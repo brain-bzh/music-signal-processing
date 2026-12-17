@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Aliasing: a tone at f sampled at fs is heard at |f − round(f/fs)·fs| (folding around fs/2).
+     Playback of the samples x[n] = cos(2π f n / fs), two ways:
+     - DAC (default): what a good digital-to-analogue converter outputs (staircase + reconstruction
+       filter ≈ sinc interpolation, Shannon 1949), i.e. a pure tone at the heard frequency;
+     - staircase: step 1 of a DAC alone (zero-order hold); the steps add images at k fs ± f, with
+       relative amplitude f / |k fs ± f|, audible near fs/2 (Oppenheim & Schafer 2010; Pohlmann 2011).
+     The playback button is shown only with the URL parameter ?staircase (S2 course text, Going
+       further); the slides embed the demo without it, so it always plays the DAC output.
+     Müller (2021), FMP §2.2.2.1. Used in the TUTO deck (test bench) and in S2.
+     Live audio: Play/Stop; f, fs and the playback mode act while it plays. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aliasing demo</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ input[type=range] { width: 260px; }
+</style></head><body>
+<div class="row">
+ <label>Tone f = <span class="out" id="fv"></span> Hz<br><input id="f" type="range" min="100" max="8000" value="1000" step="10"></label>
+ <label>Sample rate f<sub>s</sub> = <span class="out" id="fsv"></span> Hz<br><input id="fs" type="range" min="1000" max="16000" value="4000" step="100"></label>
+ <div>Heard frequency: <span class="out" id="alias"></span> Hz</div>
+ <button id="mode" class="alt" style="display:none">Playback: DAC</button>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="250" style="height:250px"></canvas>
+<div class="try">Try: play, then raise f slowly above f<sub>s</sub>/2 while it plays: the pitch you hear goes down.<span id="trystair" style="display:none"> Then set f just below f<sub>s</sub>/2 and switch the playback to "staircase".</span></div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');
+const aliasOf=(f,fs)=>{let r=f%fs; return Math.min(r, fs-r);};
+function update(){
+ const f=+$('f').value, fs=+$('fs').value, fa=aliasOf(f,fs), T=0.004, W=c.width, H=c.height, y=v=>H/2-v*H*0.4, x=t=>t/T*W;
+ $('fv').textContent=f; $('fsv').textContent=fs; $('alias').textContent=fa.toFixed(0);
+ g.clearRect(0,0,W,H); g.strokeStyle='#ddd'; g.beginPath(); g.moveTo(0,H/2); g.lineTo(W,H/2); g.stroke();
+ const curve=(fr,col,dash)=>{g.setLineDash(dash); g.strokeStyle=col; g.lineWidth=2; g.beginPath();
+   for(let i=0;i<=W;i++){const t=i/W*T; i?g.lineTo(i,y(Math.cos(2*Math.PI*fr*t))):g.moveTo(i,y(Math.cos(2*Math.PI*fr*t)));} g.stroke(); g.setLineDash([]);};
+ curve(f,'#00548a',[]); if(Math.abs(fa-f)>1) curve(fa,'#d9480f',[8,6]);
+ g.fillStyle='#1d1d1f'; for(let t=0;t<=T;t+=1/fs){g.beginPath(); g.arc(x(t),y(Math.cos(2*Math.PI*f*t)),6,0,7); g.fill();}
+ g.font='22px system-ui'; g.fillStyle='#00548a'; g.fillText('original '+f+' Hz',12,28);
+ if(Math.abs(fa-f)>1){g.fillStyle='#d9480f'; g.fillText('alias '+fa.toFixed(0)+' Hz',12,56);}
+ $('mode').textContent='Playback: '+(stair?'staircase':'DAC'); $('mode').classList.toggle('sel', stair);
+ if (stair) Live.set({partials:[[f,0.3]], hold:fs});            // sample-and-hold of the tone
+ else Live.set({partials:[[Math.max(fa,1),0.3]], hold:0});       // DAC output: a pure tone at the heard frequency
+}
+let stair=false;
+if (/[?&]staircase\b/.test(location.search)) { $('mode').style.display=''; $('trystair').style.display=''; }
+$('mode').onclick=()=>{stair=!stair; update();};
+Live.bind($('play'));
+['f','fs'].forEach(id=>$(id).oninput=update); update();
+</script></body></html>

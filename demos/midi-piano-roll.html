@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- MIDI note numbers → frequencies: f = 440 · 2^((p − 69)/12)  (MIDI 1.0: note 69 = A4, 60 = middle C).
+     The piano roll is the symbolic score; the sound comes from a synthesiser (here: additive,
+     as in part 3). Melody: opening of the "Ode to Joy" (Beethoven, public domain).
+     MMA (1996) MIDI 1.0 specification; Müller (2021), FMP §1.2. Used in S1, part 6.
+     Live audio: Play/Stop; the melody loops; transposition and synthesiser act on the next note. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIDI piano roll</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ input[type=range] { width: 240px; }
+ canvas { cursor: pointer; }
+</style></head><body>
+<div class="row">
+ <label>Transpose = <span class="out" id="tv"></span> semitones<br><input id="t" type="range" min="-12" max="12" value="0" step="1"></label>
+ <label>Synthesiser (the sound is not in the file)<br><select id="ins"><option value="clar">clarinet-like</option><option value="trum">trumpet-like</option><option value="sine">pure tone</option></select></label>
+ <button id="play">▶ Play</button>
+ <div>Clicked note: <span class="out" id="info">—</span></div>
+</div>
+<canvas id="c" width="1200" height="320" style="height:320px"></canvas>
+<div class="try">Try: click a note to read p and f. While the melody plays, transpose by +12: every p gains 12, every f doubles. Switch the synthesiser: the MIDI data do not change, only the sound.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');
+const MEL=[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,0.5],[62,2]];
+const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const name=p=>NAMES[p%12]+(Math.floor(p/12)-1), freq=p=>440*Math.pow(2,(p-69)/12);
+const notes=()=>{let t=0; return MEL.map(([p,d])=>{const n={p:p+ +$('t').value,t,d}; t+=d; return n;});};
+const PMIN=46, PMAX=81, TT=16, LOOP=17, BEAT=0.36, X=t=>60+t/TT*(c.width-70), Y=p=>c.height-20-(p-PMIN)/(PMAX-PMIN)*(c.height-40);
+const K=12, amp=(ins,k)=>ins==='sine'?(k===1?1:0):ins==='clar'?(k%2?1/k:0):Math.pow(k,1.5)*Math.exp(-k/2.5)/2;
+let playing=-1, t0=0, timer=null;
+function draw(){$('tv').textContent=(+$('t').value>0?'+':'')+$('t').value; g.clearRect(0,0,c.width,c.height); g.font='15px system-ui';
+ for(let p=PMIN;p<=PMAX;p++){ if([1,3,6,8,10].includes(p%12)){g.fillStyle='#f6f6f8'; g.fillRect(60,Y(p)-4,c.width,8);} if(p%12===0||p===69){g.fillStyle='#555'; g.fillText(p+' '+name(p),2,Y(p)+5);} }
+ notes().forEach((n,i)=>{g.fillStyle=i===playing?'#d9480f':'#00548a'; g.fillRect(X(n.t),Y(n.p)-4,(X(n.d)-60)*0.92,8);});}
+c.onclick=e=>{const r=c.getBoundingClientRect(), x=(e.clientX-r.left)*c.width/r.width, y=(e.clientY-r.top)*c.height/r.height;
+ for(const n of notes()) if(x>=X(n.t)&&x<=X(n.t+n.d)&&Math.abs(y-Y(n.p))<9){$('info').textContent=`p = ${n.p} (${name(n.p)}), f = 440·2^((${n.p}−69)/12) = ${freq(n.p).toFixed(2)} Hz`;}};
+// sequencer: every 10 ms, find the current note; silence the last 10 % of each note to re-articulate
+function tick(){const tb=((Live.ctx.currentTime-t0)/BEAT)%LOOP, ns=notes(), i=ns.findIndex(n=>tb>=n.t&&tb<n.t+n.d), ins=$('ins').value;
+ const gate=i>=0&&tb<ns[i].t+0.9*ns[i].d, f=i>=0?freq(ns[i].p):440, a=Array.from({length:K},(_,k)=>amp(ins,k+1)), G=liveNorm(a);
+ Live.set({partials:a.map((ak,k)=>[(k+1)*f,gate?G*ak:0])});
+ if(i!==playing){playing=i; draw();}}
+Live.onstop=()=>{clearInterval(timer); timer=null; playing=-1; draw();};
+Live.bind($('play'),async()=>{ if(Live.on){Live.stop(); return;}
+ Live.set({partials:[]}); await Live.start(); t0=Live.ctx.currentTime+0.05; timer=setInterval(tick,10); });
+['t','ins'].forEach(id=>$(id).oninput=draw); draw();
+</script></body></html>

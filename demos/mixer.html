@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- The mixing desk's faders and master bus (S3, last part). Three tracks of the band of S3
+     (recorded guitar and drums, placeholder bass; each at −27 dBFS RMS) are multiplied by their FADER gains
+     a = 10^(fader/20) and summed on the bus: mix[n] = a_g guitar[n] + a_b bass[n] + a_d drums[n].
+     The bus is linear (scale and sum), but it has a fixed range: above full scale (0 dBFS) the sum
+     is clipped (S2). The meters show the peak level of each scaled track (over the whole 8 s) and of
+     the sum (highest peak of the last 4 s). Playback level is not calibrated (the bus at full scale plays at −8 dBFS). Same tracks
+     as sessions/s3_pedalboard/pedals.py. Live audio. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faders and the master bus</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 22px; margin-bottom: 6px; }
+ input[type=range] { width: 250px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <label>GUITAR fader <span class="out" id="gv"></span> dB<br><input id="g" type="range" min="-40" max="12" value="0" step="0.5"></label>
+ <label>BASS fader <span class="out" id="bv"></span> dB<br><input id="b" type="range" min="-40" max="12" value="-2" step="0.5"></label>
+ <label>DRUMS fader <span class="out" id="dv"></span> dB<br><input id="d" type="range" min="-40" max="12" value="-2" step="0.5"></label>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="250" style="height:250px"></canvas>
+<div class="try">Try: bring each fader down to −40 dB and back, to hear each track. Then push the three faders to +10 dB: the bus clips.</div>
+<script src="_sounds/riff.js"></script>
+<script src="_sounds/bass.js"></script>
+<script src="_sounds/drums.js"></script>
+<script src="_fx-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const PEAK = { g: -10.4, b: -19.9, d: -9.6 };     // peak of each track at 0 dB (dBFS; at -27 dBFS RMS, from the session's .wav files)
+let pre = -100, clipT = -10, tNow = 0; const hist = [];
+const val = id => +$(id).value;
+function update() {
+  for (const k of ['g', 'b', 'd']) $(k + 'v').textContent = (val(k) > 0 ? '+' : '') + val(k);
+  const a = d => Math.pow(10, d / 20);
+  FX.set({ src: 'mix', gG: a(val('g')), gB: a(val('b')), gD: a(val('d')), clip: 1, master: 0.4 });
+}
+FX.onmeter = m => { tNow = m.t; hist.push([m.t, m.preDb]); while (hist[0][0] < m.t - 4) hist.shift();
+  pre = Math.max(...hist.map(h => h[1])); if (m.preDb > -0.05) clipT = m.t; };
+FX.onstop = () => { pre = -100; hist.length = 0; };
+function draw() {
+  const c = $('c'), x = c.getContext('2d'), W = c.width, H = c.height, Y0 = 40, Y1 = H - 45;
+  const py = d => Y0 + (12 - Math.max(-48, Math.min(12, d))) / 60 * (Y1 - Y0);
+  x.clearRect(0, 0, W, H); x.font = '20px system-ui';
+  x.strokeStyle = '#ddd'; x.lineWidth = 1; x.fillStyle = '#666';
+  for (const d of [12, 0, -12, -24, -36, -48]) { x.beginPath(); x.moveTo(70, py(d)); x.lineTo(W - 20, py(d)); x.stroke(); x.fillText((d > 0 ? '+' : '') + d, 14, py(d) + 6); }
+  x.strokeStyle = '#c92a2a'; x.lineWidth = 2; x.beginPath(); x.moveTo(70, py(0)); x.lineTo(W - 20, py(0)); x.stroke();
+  x.fillStyle = '#c92a2a'; x.fillText('full scale (0 dBFS)', 80, py(0) - 8);
+  x.fillStyle = '#333'; x.fillText('peak level (dBFS) of each track after its fader, and of the bus (last 4 s)', 80, 26);
+  const bars = [['guitar', PEAK.g + val('g'), '#00548a'], ['bass', PEAK.b + val('b'), '#2b8a3e'], ['drums', PEAK.d + val('d'), '#d9480f']];
+  bars.forEach(([lab, d, col], i) => { const x0 = 130 + i * 190; x.fillStyle = col; x.fillRect(x0, py(d), 90, Y1 - py(d)); x.fillStyle = '#333'; x.fillText(lab, x0 + 10, Y1 + 28); });
+  x.fillStyle = '#333'; x.font = 'bold 34px system-ui'; x.fillText('+', 260, py(-30)); x.fillText('+', 450, py(-30)); x.fillText('=', 660, py(-30)); x.font = '20px system-ui';
+  const x0 = 740;
+  x.fillStyle = '#1d1d1f'; x.fillRect(x0, py(pre), 110, Y1 - py(pre));
+  x.fillText('bus (sum)', x0 + 8, Y1 + 28);
+  if (pre < -90) { x.fillStyle = '#888'; x.fillText('(play to meter the sum)', x0 - 30, py(-24)); }
+  const lit = tNow - clipT < 0.8;
+  x.fillStyle = lit ? '#c92a2a' : '#eee'; x.fillRect(x0 + 130, py(12), 60, 34);
+  x.fillStyle = lit ? '#fff' : '#aaa'; x.font = 'bold 20px system-ui'; x.fillText('CLIP', x0 + 136, py(12) + 25); x.font = '20px system-ui';
+  requestAnimationFrame(draw);
+}
+$('g').oninput = $('b').oninput = $('d').oninput = update;
+FX.bind($('play')); update(); draw();
+</script></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Source–filter picture of a vowel: harmonic comb k·f0 (source, a_k ∝ 1/√k, illustrative) weighted
+     by a spectral envelope with resonances F1, F2, F3 (filter). Reference vowels: male averages of
+     Peterson & Barney (1952). The resonance shape (bandwidths 90/110/170 Hz) is illustrative.
+     Used in S1, part 3. Live audio: Play/Stop; every control acts while the sound plays. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formants</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ input[type=range] { width: 190px; }
+ .row { gap: 18px; }
+</style></head><body>
+<div class="row">
+ <label>F<sub>1</sub> = <span class="out" id="v1"></span> Hz<br><input id="F1" type="range" min="200" max="1000" value="730" step="5"></label>
+ <label>F<sub>2</sub> = <span class="out" id="v2"></span> Hz<br><input id="F2" type="range" min="600" max="2600" value="1090" step="10"></label>
+ <label>F<sub>3</sub> = <span class="out" id="v3"></span> Hz<br><input id="F3" type="range" min="1800" max="3400" value="2440" step="10"></label>
+ <label>Pitch f<sub>0</sub> = <span class="out" id="fv"></span> Hz<br><input id="f" type="range" min="80" max="400" value="120" step="1"></label>
+</div>
+<div class="row">
+ <span>Vowel presets:</span> <button class="alt" data-v="a">/a/ "father"</button><button class="alt" data-v="i">/i/ "beet"</button><button class="alt" data-v="u">/u/ "boot"</button>
+ <button id="filt" class="alt sel">Vocal tract filter: ON</button>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="290" style="height:290px"></canvas>
+<div class="try">Try: play /a/, then drag F<sub>1</sub> down and F<sub>2</sub> up (or click in the vowel chart): /a/ turns into /i/. Switch the filter off: only the buzzing source remains. Then fix the vowel and move f<sub>0</sub>: the comb slides under the envelope and the vowel stays.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');
+const V={i:[270,2290,3010], a:[730,1090,2440], u:[300,870,2240]}, BW=[90,110,170], GA=[1,0.6,0.3];
+let filterOn=true;
+const Fs=()=>[+$('F1').value,+$('F2').value,+$('F3').value];
+const env=(f,F)=>filterOn?F.reduce((s,Fi,i)=>s+GA[i]/(1+((f-Fi)/BW[i])**2),0):1;
+// vowel chart (F2 horizontal, F1 vertical downwards, as in phonetics)
+const CX0=860, CX1=1185, CY0=40, CY1=270, cx=F2=>CX0+(F2-600)/2000*(CX1-CX0), cy=F1=>CY0+(F1-200)/800*(CY1-CY0);
+function update(){
+ const F=Fs(), f0=+$('f').value, W=CX0-30, H=c.height, fmax=4000, X=f=>20+f/fmax*(W-30);
+ $('v1').textContent=F[0]; $('v2').textContent=F[1]; $('v3').textContent=F[2]; $('fv').textContent=f0;
+ $('filt').textContent='Vocal tract filter: '+(filterOn?'ON':'OFF'); $('filt').classList.toggle('sel',filterOn);
+ let m=0; for(let f=0;f<fmax;f+=5) m=Math.max(m,env(f,F));
+ g.clearRect(0,0,c.width,H);
+ for(let k=1;k*f0<fmax;k++){const h=(H-85)*env(k*f0,F)/m/Math.sqrt(k)*(filterOn?1:0.9); g.strokeStyle='#00548a'; g.lineWidth=3; g.beginPath(); g.moveTo(X(k*f0),H-24); g.lineTo(X(k*f0),H-24-h); g.stroke();}
+ if(filterOn){g.strokeStyle='#d9480f'; g.lineWidth=2.5; g.beginPath(); for(let i=20;i<=W-10;i++){const f=(i-20)/(W-30)*fmax, y=H-24-(H-85)*env(f,F)/m; i>20?g.lineTo(i,y):g.moveTo(i,y);} g.stroke();
+  g.font='16px system-ui'; g.fillStyle='#d9480f'; F.forEach((Fi,i)=>g.fillText('F'+(i+1),X(Fi)-8,H-30-(H-85)*env(Fi,F)/m-6));}
+ g.lineWidth=1; g.font='17px system-ui'; g.fillStyle='#555'; g.fillText('blue: harmonics k·f₀ (source)'+(filterOn?'   orange: envelope (filter)':'   — no filter'),12,22); g.fillText('0',14,H-4); g.fillText('4 kHz',W-55,H-4);
+ // vowel chart
+ g.strokeStyle='#ccc'; g.strokeRect(CX0,CY0,CX1-CX0,CY1-CY0); g.fillStyle='#555'; g.font='15px system-ui';
+ g.fillText('vowel chart (click)',CX0,CY0-22); g.fillText('F2 →',CX1-40,CY1+18); g.fillText('F1 ↓',CX0-40,CY0+14);
+ for(const [v,[a,b]] of Object.entries(V)){g.fillStyle='#8a8f98'; g.beginPath(); g.arc(cx(b),cy(a),5,0,7); g.fill(); g.fillText('/'+v+'/',cx(b)+8,cy(a)+5);}
+ g.fillStyle='#d9480f'; g.beginPath(); g.arc(cx(F[1]),cy(F[0]),8,0,7); g.fill();
+ // sound
+ const ks=[]; for(let k=1;k*f0<5000;k++) ks.push(env(k*f0,F)/m/Math.sqrt(k));
+ const n=liveNorm(ks); Live.set({partials:ks.map((a,i)=>[(i+1)*f0,n*a]), vib:[0.004,5.5]});
+}
+c.onclick=e=>{const r=c.getBoundingClientRect(), x=(e.clientX-r.left)*c.width/r.width, y=(e.clientY-r.top)*c.height/r.height;
+ if(x>=CX0&&x<=CX1&&y>=CY0&&y<=CY1){$('F2').value=600+(x-CX0)/(CX1-CX0)*2000; $('F1').value=200+(y-CY0)/(CY1-CY0)*800; update();}};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const F=V[b.dataset.v]; ['F1','F2','F3'].forEach((id,i)=>$(id).value=F[i]); filterOn=true; update();});
+$('filt').onclick=()=>{filterOn=!filterOn; update();};
+Live.bind($('play'));
+['F1','F2','F3','f'].forEach(id=>$(id).oninput=update); update();
+</script></body></html>

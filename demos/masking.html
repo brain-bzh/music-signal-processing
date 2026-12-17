@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Simultaneous masking: a 1 kHz masker raises the hearing threshold around it.
+     Threshold in quiet: Terhardt (1979) formula, as used by Painter & Spanias (2000).
+     Masking pattern: SCHEMATIC, plotted on the Bark scale of Zwicker & Terhardt (1980), steeper
+     below the masker than above (shape after Fastl & Zwicker 2007, ch. 4); slopes are illustrative.
+     Levels are relative: absolute dB SPL depend on your headphones. Used in S1, part 4.
+     The probe swells twice per second: a(½ − ½cos 2π·2t)cos 2πft = ½a cos 2πft − ¼a cos 2π(f±2)t,
+     i.e. three partials. Live audio: Play/Stop; masker on/off, probe frequency and level act live. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masking</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ input[type=range] { width: 260px; }
+</style></head><body>
+<div class="row">
+ <label>Probe frequency = <span class="out" id="fv"></span> Hz<br><input id="f" type="range" min="2.3" max="3.9" value="3.04" step="0.005"></label>
+ <label>Probe level = <span class="out" id="lv"></span> dB below the masker<br><input id="l" type="range" min="0" max="60" value="40" step="1"></label>
+ <button id="mask" class="alt sel">Masker 1 kHz: ON</button>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="330" style="height:330px"></canvas>
+<div class="try">The probe swells in and out twice per second. Default: probe at 1.1 kHz, 40 dB below the masker: hidden. While it plays, switch the masker off to check that the probe is there, switch it on again, then slide the probe to 3 kHz: same level, now heard.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d'), LM=70;
+let maskerOn=true;
+const bark=f=>13*Math.atan(0.76*f/1000)+3.5*Math.atan((f/7500)**2);
+const tq=f=>{const F=f/1000; return 3.64*F**-0.8-6.5*Math.exp(-0.6*(F-3.3)**2)+1e-3*F**4;};
+const mask=f=>{const dz=bark(f)-bark(1000); return LM-12-(dz<0?27*-dz:12*dz);};
+const thr=f=>maskerOn?Math.max(tq(f),mask(f)):tq(f);
+const pf=()=>Math.pow(10,+$('f').value), pl=()=>LM-+$('l').value;
+function update(){const W=c.width,H=c.height, X=f=>(Math.log10(f)-Math.log10(50))/(Math.log10(16000)-Math.log10(50))*W, Y=L=>H-20-(L+10)/100*(H-40);
+ $('fv').textContent=pf().toFixed(0); $('lv').textContent=$('l').value; g.clearRect(0,0,W,H);
+ $('mask').textContent='Masker 1 kHz: '+(maskerOn?'ON':'OFF'); $('mask').classList.toggle('sel',maskerOn);
+ const fx=i=>Math.pow(10,Math.log10(50)+i/W*(Math.log10(16000)-Math.log10(50)));
+ g.fillStyle='rgba(217,72,15,0.08)'; g.beginPath(); g.moveTo(0,Y(-10)); for(let i=0;i<=W;i++) g.lineTo(i,Y(thr(fx(i)))); g.lineTo(W,Y(-10)); g.fill();
+ g.strokeStyle='#d9480f'; g.lineWidth=2.5; g.beginPath(); for(let i=0;i<=W;i++){i?g.lineTo(i,Y(thr(fx(i)))):g.moveTo(i,Y(thr(fx(i))));} g.stroke();
+ if(maskerOn){g.strokeStyle='#00548a'; g.lineWidth=6; g.beginPath(); g.moveTo(X(1000),Y(-10)); g.lineTo(X(1000),Y(LM)); g.stroke();}
+ const hidden=pl()<thr(pf()); g.strokeStyle=hidden?'#999':'#2b8a3e'; g.lineWidth=4; g.beginPath(); g.moveTo(X(pf()),Y(-10)); g.lineTo(X(pf()),Y(pl())); g.stroke(); g.lineWidth=1;
+ g.font='19px system-ui'; if(maskerOn){g.fillStyle='#00548a'; g.fillText('masker 1 kHz',X(1000)-130,Y(LM)+4);}
+ g.fillStyle=hidden?'#999':'#2b8a3e'; g.fillText(hidden?'probe below threshold: predicted hidden':'probe above threshold: predicted heard',X(pf())+8,Y(pl())-6);
+ g.fillStyle='#d9480f'; g.fillText(maskerOn?'hearing threshold with the masker (schematic)':'threshold in quiet',12,26);
+ g.fillStyle='#555'; [100,1000,10000].forEach(f=>g.fillText(f>=1000?f/1000+' kHz':f+' Hz',X(f)-20,H-2));
+ const f=pf(), a=0.3*Math.pow(10,-(+$('l').value)/20);
+ Live.set({partials:[[1000,maskerOn?0.3:0],[f,a/2],[f+2,-a/4],[f-2,-a/4]]});}
+$('mask').onclick=()=>{maskerOn=!maskerOn; update();};
+Live.bind($('play'));
+['f','l'].forEach(id=>$(id).oninput=update); update();
+</script></body></html>

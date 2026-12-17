@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S5 – Music information retrieval – Music Signal Processing: Core Concepts and Algorithms</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="../../assets/mathjax2/MathJax.js?config=TeX-AMS_HTML-full" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo light-content">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Music Signal Processing: Core Concepts and Algorithms</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sessions">    
+        <li>
+    <a class="dropdown-item" href="../../sessions/s1_sound/handout.html">
+ <span class="dropdown-text">S1 — From sounds to notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s2_digital/handout.html">
+ <span class="dropdown-text">S2 — Digitising sound</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s3_pedalboard/handout.html">
+ <span class="dropdown-text">S3 — From the pedalboard to the mixing desk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s4_estimation/handout.html">
+ <span class="dropdown-text">S4 — Estimation and evaluation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s5_mir/handout.html">
+ <span class="dropdown-text">S5 — Music information retrieval</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../sessions/s0_intro/handout.html"> 
+<span class="menu-text">Course organisation</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../project.html">
+ <span class="dropdown-text">Instructions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/project/handout.html">
+ <span class="dropdown-text">Presentation (course and slides)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-mir-is" id="toc-what-mir-is" class="nav-link active" data-scroll-target="#what-mir-is"><span class="header-section-number">1</span> What MIR is</a>
+  <ul class="collapse">
+  <li><a href="#what-can-we-ask-a-recording" id="toc-what-can-we-ask-a-recording" class="nav-link" data-scroll-target="#what-can-we-ask-a-recording"><span class="header-section-number">1.1</span> What can we ask a recording?</a></li>
+  <li><a href="#a-community-ismir" id="toc-a-community-ismir" class="nav-link" data-scroll-target="#a-community-ismir"><span class="header-section-number">1.2</span> A community: ISMIR</a></li>
+  <li><a href="#landmarks-of-the-field" id="toc-landmarks-of-the-field" class="nav-link" data-scroll-target="#landmarks-of-the-field"><span class="header-section-number">1.3</span> Landmarks of the field</a></li>
+  <li><a href="#the-inverse-problem" id="toc-the-inverse-problem" class="nav-link" data-scroll-target="#the-inverse-problem"><span class="header-section-number">1.4</span> The inverse problem</a></li>
+  </ul></li>
+  <li><a href="#alignment-dynamic-time-warping" id="toc-alignment-dynamic-time-warping" class="nav-link" data-scroll-target="#alignment-dynamic-time-warping"><span class="header-section-number">2</span> Alignment: dynamic time warping</a>
+  <ul class="collapse">
+  <li><a href="#the-same-piece-two-versions" id="toc-the-same-piece-two-versions" class="nav-link" data-scroll-target="#the-same-piece-two-versions"><span class="header-section-number">2.1</span> The same piece, two versions</a></li>
+  <li><a href="#an-alignment-is-a-path" id="toc-an-alignment-is-a-path" class="nav-link" data-scroll-target="#an-alignment-is-a-path"><span class="header-section-number">2.2</span> An alignment is a path</a></li>
+  <li><a href="#the-best-alignment-the-cheapest-path" id="toc-the-best-alignment-the-cheapest-path" class="nav-link" data-scroll-target="#the-best-alignment-the-cheapest-path"><span class="header-section-number">2.3</span> The best alignment: the cheapest path</a></li>
+  <li><a href="#dynamic-programming-dtw" id="toc-dynamic-programming-dtw" class="nav-link" data-scroll-target="#dynamic-programming-dtw"><span class="header-section-number">2.4</span> Dynamic programming: DTW</a></li>
+  <li><a href="#dtw-cell-by-cell" id="toc-dtw-cell-by-cell" class="nav-link" data-scroll-target="#dtw-cell-by-cell"><span class="header-section-number">2.5</span> DTW, cell by cell</a></li>
+  <li><a href="#the-path-on-the-piano" id="toc-the-path-on-the-piano" class="nav-link" data-scroll-target="#the-path-on-the-piano"><span class="header-section-number">2.6</span> The path on the piano</a></li>
+  </ul></li>
+  <li><a href="#decomposition-nmf" id="toc-decomposition-nmf" class="nav-link" data-scroll-target="#decomposition-nmf"><span class="header-section-number">3</span> Decomposition: NMF</a>
+  <ul class="collapse">
+  <li><a href="#which-notes-sound-together" id="toc-which-notes-sound-together" class="nav-link" data-scroll-target="#which-notes-sound-together"><span class="header-section-number">3.1</span> Which notes sound together?</a></li>
+  <li><a href="#v-approx-w-h-spectra-times-activations" id="toc-v-approx-w-h-spectra-times-activations" class="nav-link" data-scroll-target="#v-approx-w-h-spectra-times-activations"><span class="header-section-number">3.2</span> <span class="math inline">\(V \approx W H\)</span>: spectra times activations</a></li>
+  <li><a href="#hear-each-component" id="toc-hear-each-component" class="nav-link" data-scroll-target="#hear-each-component"><span class="header-section-number">3.3</span> Hear each component</a></li>
+  <li><a href="#nmf-separates-sources" id="toc-nmf-separates-sources" class="nav-link" data-scroll-target="#nmf-separates-sources"><span class="header-section-number">3.4</span> NMF separates sources</a></li>
+  </ul></li>
+  <li><a href="#the-shift-to-deep-learning" id="toc-the-shift-to-deep-learning" class="nav-link" data-scroll-target="#the-shift-to-deep-learning"><span class="header-section-number">4</span> The shift to deep learning</a>
+  <ul class="collapse">
+  <li><a href="#supervised-learning" id="toc-supervised-learning" class="nav-link" data-scroll-target="#supervised-learning"><span class="header-section-number">4.1</span> Supervised learning</a></li>
+  <li><a href="#the-loss-and-how-to-lower-it" id="toc-the-loss-and-how-to-lower-it" class="nav-link" data-scroll-target="#the-loss-and-how-to-lower-it"><span class="header-section-number">4.2</span> The loss, and how to lower it</a></li>
+  <li><a href="#train-on-some-examples-test-on-others" id="toc-train-on-some-examples-test-on-others" class="nav-link" data-scroll-target="#train-on-some-examples-test-on-others"><span class="header-section-number">4.3</span> Train on some examples, test on others</a></li>
+  <li><a href="#a-neural-network-stacked-layers" id="toc-a-neural-network-stacked-layers" class="nav-link" data-scroll-target="#a-neural-network-stacked-layers"><span class="header-section-number">4.4</span> A neural network: stacked layers</a></li>
+  <li><a href="#architectures-vary" id="toc-architectures-vary" class="nav-link" data-scroll-target="#architectures-vary"><span class="header-section-number">4.5</span> Architectures vary</a></li>
+  </ul></li>
+  <li><a href="#deep-models-in-practice" id="toc-deep-models-in-practice" class="nav-link" data-scroll-target="#deep-models-in-practice"><span class="header-section-number">5</span> Deep models in practice</a>
+  <ul class="collapse">
+  <li><a href="#many-applications-models-you-can-use" id="toc-many-applications-models-you-can-use" class="nav-link" data-scroll-target="#many-applications-models-you-can-use"><span class="header-section-number">5.1</span> Many applications: models you can use</a></li>
+  <li><a href="#transcription-basic-pitch" id="toc-transcription-basic-pitch" class="nav-link" data-scroll-target="#transcription-basic-pitch"><span class="header-section-number">5.2</span> Transcription: Basic Pitch</a></li>
+  <li><a href="#separation-demucs" id="toc-separation-demucs" class="nav-link" data-scroll-target="#separation-demucs"><span class="header-section-number">5.3</span> Separation: Demucs</a></li>
+  <li><a href="#embeddings-replace-features" id="toc-embeddings-replace-features" class="nav-link" data-scroll-target="#embeddings-replace-features"><span class="header-section-number">5.4</span> Embeddings replace features</a></li>
+  <li><a href="#audio-and-text-together" id="toc-audio-and-text-together" class="nav-link" data-scroll-target="#audio-and-text-together"><span class="header-section-number">5.5</span> Audio and text together</a></li>
+  <li><a href="#datasets-have-biases" id="toc-datasets-have-biases" class="nav-link" data-scroll-target="#datasets-have-biases"><span class="header-section-number">5.6</span> Datasets have biases</a></li>
+  </ul></li>
+  <li><a href="#generating-music" id="toc-generating-music" class="nav-link" data-scroll-target="#generating-music"><span class="header-section-number">6</span> Generating music</a>
+  <ul class="collapse">
+  <li><a href="#text-to-music" id="toc-text-to-music" class="nav-link" data-scroll-target="#text-to-music"><span class="header-section-number">6.1</span> Text to music</a></li>
+  <li><a href="#what-ai-music-enables" id="toc-what-ai-music-enables" class="nav-link" data-scroll-target="#what-ai-music-enables"><span class="header-section-number">6.2</span> What AI music enables</a></li>
+  <li><a href="#data-and-model-the-example-of-suno" id="toc-data-and-model-the-example-of-suno" class="nav-link" data-scroll-target="#data-and-model-the-example-of-suno"><span class="header-section-number">6.3</span> Data and model: the example of Suno</a></li>
+  <li><a href="#artists-labels-and-platforms" id="toc-artists-labels-and-platforms" class="nav-link" data-scroll-target="#artists-labels-and-platforms"><span class="header-section-number">6.4</span> Artists, labels and platforms</a></li>
+  </ul></li>
+  <li><a href="#take-home" id="toc-take-home" class="nav-link" data-scroll-target="#take-home"><span class="header-section-number">7</span> Take-home</a>
+  <ul class="collapse">
+  <li><a href="#five-things-to-remember" id="toc-five-things-to-remember" class="nav-link" data-scroll-target="#five-things-to-remember"><span class="header-section-number">7.1</span> Five things to remember</a></li>
+  <li><a href="#after-s5-the-exam-and-the-projects" id="toc-after-s5-the-exam-and-the-projects" class="nav-link" data-scroll-target="#after-s5-the-exam-and-the-projects"><span class="header-section-number">7.2</span> After S5: the exam and the projects</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">8</span> References</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">S5 – Music information retrieval</h1>
+<p class="subtitle lead">Alignment, decomposition, and the shift to deep learning</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="material-bar"><a class="btn" href="slides.html"><strong>Open the slides</strong><span>the slides shown in class for this session</span></a><a class="btn" href="lab.html"><strong>Open the lab</strong><span>the Python notebook of this session</span></a></div>
+<div class="staff"></div>
+<section id="what-mir-is" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="what-mir-is"><span class="header-section-number">1</span> What MIR is</h2>
+<!-- part 1 — 7.5 min -->
+<!-- STORYLINE (third version, 2026-12-09, after the owner's second review: tasks with "enhance it" and
+     "..."; a timeline in two eras with periods and examples; "most MIR problems are inverse problems", then
+     source separation drawn as in the ISMIR 2020 tutorial; <x, y> notation and a cost (dissimilarity)
+     matrix; a toy alignment where the faster performance has fewer frames; the three arrows of DTW drawn;
+     the NMF component of C5 heard as the hammers, shown last; supervised learning redrawn; losses as
+     formulas and gradient descent as in the owner's course 4; overfitting as in course 2; a network with
+     uneven layers and the neuron equation; a real chromagram for the CNN; the four Demucs stems with an
+     SDR table; generation becomes its own part 6, with the "who makes the choices" figure of course 6.)
+Part 1 - What MIR is -> the questions of the field (legend: met in this course or not); the community
+    (ISMIR 2027, London); two eras of the field; most MIR problems are inverse problems (separation)  (7.5)
+  introduces: MIR, ISMIR, MIREX, inverse problem, prior      requires: S4 tasks; the bus (S3)
+Part 2 - Alignment: DTW -> two versions of one piece (MIDI version and performance, heard); an
+    alignment is a path; the best one is the cheapest through the cost matrix (frame by frame fails,
+    heard); dynamic programming: DTW (three arrows, formula) and its demo; the path on the piano
+    (heard, 73 %); recap                                                                         (17.5)
+  introduces: alignment path, cost matrix C, accumulated cost C_acc, dynamic programming, DTW
+  requires: chroma (S4), tolerance (S4)
+Part 3 - Decomposition: NMF -> which notes sound together (YIN gives one pitch, S4); V ~ W H on
+    chords; hear each component (clickable demo; the hammer); NMF for source separation (a phone
+    ringing over the chords, its templates learned alone); recap. HPSS (median filters, not NMF) is
+    in the lab only (owner, 2026-12-16)                                                           (14)
+  introduces: V, W, H, non-negativity, source separation   requires: spectrogram (S2), inverse problem (P1)
+Part 4 - The shift to deep learning (not exam) -> supervised learning (f_theta, examples, loss); losses
+    and gradient descent; train and test sets (overfitting); a neural network (layers, one neuron);
+    architectures vary (fully connected, CNN, Transformer); recap                                (11)
+  introduces: supervised learning, parameters, loss, gradient descent, training/validation/test sets,
+    overfitting, neuron, layer, CNN, Transformer, attention     requires: P/R/F, train/test words (S4)
+Part 5 - Deep models in practice (not exam) -> many applications (models to use, not to build);
+    transcription (Basic Pitch vs NMF, F); separation (Demucs, four stems heard, SDR table); embeddings
+    replace features (fragments); audio and text (CLAP, audio-language models); datasets are biased
+    (Western, mainstream; GTZAN); recap: what has not changed                                     (17.5)
+Part 6 - Generating music (not exam) -> text to music (the model beyond this course), open models; what AI music
+    enables (who makes the choices); data and Suno; artists, labels and platforms; recap            (9)
+Take-home (5 bullets) + after S5: exam (slides + labs, no deep learning) and free projects                                              (3)
+Going further boxes: a tutorial on source separation (ISMIR 2020); DTW in practice (cost, steps,
+  subsequences); gradient descent, backpropagation and neural networks, visually (3Blue1Brown). Course
+  text: Adam Neely's video essay (part 6). Checked against the slides on 2026-12-14.
+Estimated (slide by slide, S4 rates: 2 min per slide, +0.5 min per sound, 4.5 min per demo, 1 min per
+  recap): about 79 min (35 content slides incl. 6 recaps, 2 live demos, 25 sounds; on 2026-12-16 the
+  phone replaced HPSS on the separation slide, HPSS moved to the lab); above the 75 min accepted: in
+  class, play two of the four Demucs pairs (vocals, drums), and on the phone slide the mix and the
+  piano only, to stay at about 76 min.
+-->
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\j}{\mathrm{j}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\DFT}{\operatorname{DFT}}
+\]</span></p>
+</div>
+<section id="what-can-we-ask-a-recording" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="what-can-we-ask-a-recording"><span class="header-section-number">1.1</span> What can we ask a recording?</h3>
+<p>Sessions 1 to 4 built the tools: notes and harmonics (S1), samples and spectrograms (S2), effects and the mix (S3), estimators and their evaluation (S4). The field that uses them to extract information from music is <strong>music information retrieval</strong> (MIR) <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/mir_tasks.svg" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>The questions of <strong>music information retrieval</strong> (MIR), and more. Blue: met in this course <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>Its questions fall into a few families (in blue, those met in this course):</p>
+<ul>
+<li><em>describe</em> a recording: pitches, onsets, tempo (S4), but also chords, key, genre, mood;</li>
+<li><em>compare</em> recordings, or a recording and a score: align them (this session), find cover songs;</li>
+<li><em>take it apart</em>: find the notes of a chord, separate the instruments of a mix (this session);</li>
+<li><em>transform</em> it: change its tempo without its pitch, turn a voice into a violin (not studied here);</li>
+<li><em>enhance</em> it: mix it automatically (S3), make a voice clearer, restore an old recording;</li>
+<li><em>assist practice</em>: follow the score while a student plays, give feedback (not studied here);</li>
+<li><em>find or recommend</em> music: search by humming, build playlists (not studied here);</li>
+<li><em>make new music</em>: from a text (this session), or an accompaniment for a melody.</li>
+</ul>
+<p>The list is not closed, hence the “…” of the figure.</p>
+</section>
+<section id="a-community-ismir" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="a-community-ismir"><span class="header-section-number">1.2</span> A community: ISMIR</h3>
+<div class="side-figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/ismir2027.png" class="img-fluid figure-img"></p>
+<figcaption>The website of the 28th ISMIR conference, London, 2027 (screenshot, December 2026) <span class="citation" data-cites="ismir2027">(<a href="#ref-ismir2027" role="doc-biblioref">ISMIR 2026</a>)</span>.</figcaption>
+</figure>
+</div>
+</div>
+<p>MIR researchers meet every year at the conference of the <a href="https://ismir.net/"><strong>International Society for Music Information Retrieval</strong></a> (ISMIR), held since 2000 <span class="citation" data-cites="byrd2002history">(<a href="#ref-byrd2002history" role="doc-biblioref">Byrd and Fingerhut 2002</a>)</span>. The 28th edition takes place in London in September 2027, at Queen Mary University of London <span class="citation" data-cites="ismir2027">(<a href="#ref-ismir2027" role="doc-biblioref">ISMIR 2026</a>)</span>. Its proceedings are free online: the first place to look for a method, a dataset or a baseline for your project.</p>
+</section>
+<section id="landmarks-of-the-field" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="landmarks-of-the-field"><span class="header-section-number">1.3</span> Landmarks of the field</h3>
+<p>MIR has two eras: a <strong>signal processing and machine learning era</strong> (2000 to the mid-2010s), where people designed the features and a classifier used them, and a <strong>deep learning era</strong> (since the mid-2010s), where the features are learned too <span class="citation" data-cites="peeters2025twentyfive">(<a href="#ref-peeters2025twentyfive" role="doc-biblioref">Peeters et al. 2025</a>)</span>. The examples below mark each period; the list is not complete.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/mir_timeline.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Two eras, and examples of what each period brought, in bold (not an exhaustive list).</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>2000, a field.</strong> The first International Symposium on Music Information Retrieval, Plymouth, Massachusetts <span class="citation" data-cites="byrd2002history">(<a href="#ref-byrd2002history" role="doc-biblioref">Byrd and Fingerhut 2002</a>)</span>.</li>
+<li><strong>2002, designed features.</strong> Tzanetakis and Cook classified genres from hand-designed features (timbre, rhythm, pitch), on excerpts that became the GTZAN dataset <span class="citation" data-cites="tzanetakis2002musical">(<a href="#ref-tzanetakis2002musical" role="doc-biblioref">Tzanetakis and Cook 2002</a>)</span>. For a decade, most systems followed this recipe (a designed feature, then a rule or a classifier, as in S4). GTZAN returns in part 5.</li>
+<li><strong>2005, shared evaluation.</strong> MIREX ran every team’s algorithm on the same data with the same metrics, every year <span class="citation" data-cites="downie2014ten">(<a href="#ref-downie2014ten" role="doc-biblioref">Downie et al. 2014</a>)</span>: the method of S4, applied by a whole community.</li>
+<li><strong>Mid-2010s, deep learning.</strong> Humphrey, Bello and LeCun argued in 2012 that MIR should learn its features <span class="citation" data-cites="humphrey2012moving">(<a href="#ref-humphrey2012moving" role="doc-biblioref">Humphrey et al. 2012</a>)</span>; neural networks now dominate most tasks <span class="citation" data-cites="peeters2025twentyfive">(<a href="#ref-peeters2025twentyfive" role="doc-biblioref">Peeters et al. 2025</a>)</span> (parts 4 and 5).</li>
+<li><strong>Since 2018, learned transcription.</strong> Networks trained on aligned audio and MIDI transcribe the piano (Onsets and Frames <span class="citation" data-cites="hawthorne2018onsets">(<a href="#ref-hawthorne2018onsets" role="doc-biblioref">Hawthorne et al. 2018</a>)</span>), then any instrument (Basic Pitch <span class="citation" data-cites="bittner2022lightweight">(<a href="#ref-bittner2022lightweight" role="doc-biblioref">Bittner et al. 2022</a>)</span>, part 5).</li>
+<li><strong>Since 2019, models anyone can run.</strong> Open-source separators (Spleeter, Open-Unmix, Demucs) put source separation on a musician’s laptop <span class="citation" data-cites="hennequin2020spleeter stoter2019openunmix defossez2019music">(<a href="#ref-hennequin2020spleeter" role="doc-biblioref">Hennequin et al. 2020</a>; <a href="#ref-stoter2019openunmix" role="doc-biblioref">Stöter et al. 2019</a>; <a href="#ref-defossez2019music" role="doc-biblioref">Défossez et al. 2019</a>)</span>.</li>
+<li><strong>Since 2022, embeddings and language.</strong> Models trained on huge collections describe music with learned vectors (MERT <span class="citation" data-cites="li2024mert">(<a href="#ref-li2024mert" role="doc-biblioref"><span class="nocase">Li et al.</span> 2024</a>)</span>) and connect it with text (CLAP <span class="citation" data-cites="elizalde2023clap">(<a href="#ref-elizalde2023clap" role="doc-biblioref">Elizalde et al. 2023</a>)</span>, audio-language models).</li>
+<li><strong>Since 2023, generation.</strong> Models <em>generate</em> music from a text (MusicGen <span class="citation" data-cites="copet2023simple">(<a href="#ref-copet2023simple" role="doc-biblioref">Copet et al. 2023</a>)</span>, Stable Audio, ACE-Step, commercial services such as Suno): part 6.</li>
+</ul>
+</section>
+<section id="the-inverse-problem" class="level3" data-number="1.4">
+<h3 data-number="1.4" class="anchored" data-anchor-id="the-inverse-problem"><span class="header-section-number">1.4</span> The inverse problem</h3>
+<p>Many MIR questions share a structure: a known operation <span class="math inline">\(A\)</span> turns an unknown <span class="math inline">\(x\)</span> into what we observe,</p>
+<p><span class="math display">\[
+y = A(x).
+\]</span></p>
+<p>Computing <span class="math inline">\(y\)</span> from <span class="math inline">\(x\)</span> is the <strong>direct problem</strong>: usually easy, with one answer. Finding <span class="math inline">\(x\)</span> from <span class="math inline">\(y\)</span> is the <a href="https://en.wikipedia.org/wiki/Inverse_problem"><strong>inverse problem</strong></a>: often hard, because several <span class="math inline">\(x\)</span> can give the same <span class="math inline">\(y\)</span>. To choose among them, a method needs <strong>prior knowledge</strong> of what <span class="math inline">\(x\)</span> looks like, a <em>prior</em>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/inverse_general_2.svg" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>The direct problem, from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span>, and the inverse problem, from <span class="math inline">\(y\)</span> back to <span class="math inline">\(x\)</span>.</figcaption>
+</figure>
+</div>
+<p><strong>Source separation</strong> is the standard example. In S3, the bus <em>added</em> the tracks (voice, guitar, bass, drums) into one mix: <span class="math inline">\(A\)</span> is a sum, <span class="math inline">\(y = x_1 + x_2 + x_3 + x_4\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/inverse_problem.svg" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Source separation as an inverse problem: from the mix, find the tracks.</figcaption>
+</figure>
+</div>
+<p>From the mix, find the tracks: each sample of the mix is one equation with four unknowns, so any split that adds up to the mix is a solution, including absurd ones (the whole mix as “voice”, silence elsewhere). Transcription is another inverse problem: from the sound of a chord, find its notes. The two decomposition methods of this session differ by their prior:</p>
+<ul>
+<li>NMF (part 3) assumes the spectrogram is made of a few spectra that repeat (a piano note always has the same harmonics), each switched on and off in time;</li>
+<li>a neural separator (part 5) <em>learns</em> what a voice or a bass looks like from thousands of examples.</li>
+</ul>
+<p>Alignment (part 2) is not an inverse problem: both versions are known, and we look for the correspondence between them.</p>
+<details class="going-further" id="gf-separation">
+<summary>
+<strong>Going further</strong> — A tutorial on source separation
+</summary>
+<div class="going-further-body">
+<p>The tutorial <em>Open-Source Tools &amp; Data for Music Source Separation</em> (ISMIR 2020) introduces the problem, its evaluation and its methods, from masks to neural networks, with code that runs in a notebook <span class="citation" data-cites="manilow2020tutorial">(<a href="#ref-manilow2020tutorial" role="doc-biblioref">Manilow et al. 2020</a>)</span>. Its first chapter draws the problem as in the figure above.</p>
+</div>
+</details>
+<!-- part 2 — 17.5 min -->
+</section>
+</section>
+<section id="alignment-dynamic-time-warping" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="alignment-dynamic-time-warping"><span class="header-section-number">2</span> Alignment: dynamic time warping</h2>
+<section id="the-same-piece-two-versions" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="the-same-piece-two-versions"><span class="header-section-number">2.1</span> The same piece, two versions</h3>
+<p>A musician practising along a recording, a page-turning app, a teacher comparing two students: all need to know, at each moment of one version, <em>where we are in the other</em>. This is <strong>alignment</strong> (or synchronisation) <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021</a>, ch.&nbsp;3)</span>.</p>
+<p>The performance is a real piano recording from MAPS: a Disklavier (a piano that plays itself) played a MIDI file, so the MIDI file gives the exact time of every note <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>. It is the piece of S4 (Schumann; MAPS file MUS-schuim-1); its first phrase lasts 8.3 s, a chord then a 14-note melody, at about 109 beats per minute (BPM). The second version is built from the same MIDI file, with every duration rounded to the nearest sixteenth note, played by the computer at a steady 85 BPM with a simple synthetic piano (<code>mir.py</code>, next to this lecture), as a score would be.</p>
+<div class="listen">
+<table class="pairs">
+<tbody><tr>
+<td>
+The MIDI file, played by the computer
+</td>
+<td>
+<audio controls="" src="sounds/midi_85bpm.mp3">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+A performance (MAPS piano)
+</td>
+<td>
+<audio controls="" src="sounds/performance.mp3">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/dtw_two_versions.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Chromagrams (S4) of the two versions; orange lines: the onsets of the notes, from the MIDI file.</figcaption>
+</figure>
+</div>
+<p>The two versions have the same notes, with another instrument and another tempo: their chromagrams show the same notes in the same order, but the MIDI version lasts 12 s against 8.3 s. The chromagram is the natural feature here: it describes which pitch classes sound, and changes little with the instrument <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.1</a>)</span>.</p>
+</section>
+<section id="an-alignment-is-a-path" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="an-alignment-is-a-path"><span class="header-section-number">2.2</span> An alignment is a path</h3>
+<p>An <strong>alignment</strong> links every frame of one version with a frame of the other. In the toy example (left), the MIDI version is slower (10 frames) than the performance (6 frames), so each performance frame is linked to one or two MIDI frames. Each link is a pair <span class="math inline">\((n, m)\)</span>: frame <span class="math inline">\(n\)</span> of the performance, frame <span class="math inline">\(m\)</span> of the MIDI version. In a grid with one version on each axis, the links form a <strong>path</strong> (right).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/alignment_path.svg" class="img-fluid figure-img" style="width:92.0%"></p>
+<figcaption>Each frame of one version is linked to a frame of the other, in order: the links form a path in a grid.</figcaption>
+</figure>
+</div>
+<p>Three rules make a path a sensible alignment <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.2.1</a>)</span>:</p>
+<ul>
+<li>it starts at the first frame of both versions and ends at the last frame of both;</li>
+<li>it never goes back in time;</li>
+<li>each step moves forward by one frame in one version, in the other, or in both:</li>
+</ul>
+<p><span class="math display">\[
+(n_{i+1}, m_{i+1}) - (n_i, m_i) \in \{(1, 1),\ (1, 0),\ (0, 1)\}.
+\]</span></p>
+<p>A horizontal step links one performance frame to several MIDI frames: there, the performance goes faster. A vertical step would mean the opposite.</p>
+</section>
+<section id="the-best-alignment-the-cheapest-path" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="the-best-alignment-the-cheapest-path"><span class="header-section-number">2.3</span> The best alignment: the cheapest path</h3>
+<p>To find the best path, we first measure how different each frame of one version is from each frame of the other. Each frame is a chroma vector (S4) of 12 numbers. We normalise each to length 1, so that loudness does not count, and compare them with their <strong>dot product</strong> <span class="math inline">\(\langle \tilde{\mathbf{x}}_n, \tilde{\mathbf{y}}_m \rangle = \sum_{c} \tilde x_n[c]\, \tilde y_m[c]\)</span>: 1 when the frames hold the same pitch classes in the same proportions, 0 when they share none. (This is the <em>cosine similarity</em>: the cosine of the angle between the two vectors.) The <strong>cost</strong></p>
+<p><span class="math display">\[
+C[n, m] = 1 - \langle \tilde{\mathbf{x}}_n, \tilde{\mathbf{y}}_m \rangle, \qquad \tilde{\mathbf{x}} = \mathbf{x}/\|\mathbf{x}\|,
+\]</span></p>
+<p>is thus 0 (dark) when the two frames sound alike <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.2.1</a>)</span>: a <em>dissimilarity</em>, so that the best path has the lowest cost.</p>
+<p>The cost of a path <span class="math inline">\(p = \big((n_1, m_1), \dots, (n_L, m_L)\big)\)</span> is the sum of the costs of its cells, and the best alignment minimises it:</p>
+<p><span class="math display">\[
+\mathrm{cost}(p) = \sum_{i=1}^{L} C[n_i, m_i].
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/dtw_cost.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption><span class="math inline">\(C\)</span>: a <strong>cost</strong> (dissimilarity) matrix. The best path follows the dark valley; frame by frame (red) drifts away.</figcaption>
+</figure>
+</div>
+<p>The green dots, from the MIDI file, mark where each note really is in the performance: they lie in a dark valley.</p>
+<p>The simplest path, the diagonal (frame <span class="math inline">\(n\)</span> with frame <span class="math inline">\(n\)</span>), assumes the same tempo in both versions. Here the MIDI version is slower, so the diagonal leaves the valley: in the example, a tick at each MIDI onset falls further and further from the notes. Not one onset of the phrase is within 50 ms (the tolerance of S4) of its true time.</p>
+<div class="listen">
+<p>MIDI onsets, frame by frame: <audio controls="" src="sounds/framewise_ticks.mp3"></audio></p>
+</div>
+<p>The frames last 23 ms (hop of 512 samples at 22.05 kHz); the figure uses 93 ms frames to be readable.</p>
+</section>
+<section id="dynamic-programming-dtw" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="dynamic-programming-dtw"><span class="header-section-number">2.4</span> Dynamic programming: DTW</h3>
+<p>The number of paths grows exponentially with the length of the versions: trying them all is impossible. <a href="https://en.wikipedia.org/wiki/Dynamic_time_warping"><strong>Dynamic time warping</strong></a> (DTW) finds the cheapest one by <strong>dynamic programming</strong>: solve small pieces of the problem, store the answers, and build the next answers from them.</p>
+<p><span class="math inline">\(C_{\text{acc}}[n, m]\)</span> is the cost of the cheapest path from <span class="math inline">\((0, 0)\)</span> to <span class="math inline">\((n, m)\)</span>. Its last step arrives from one of three neighbours, each with a musical meaning (figure): diagonal, both versions move on; from below, the performance moves on while the MIDI version waits; from the left, the reverse.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/dtw_steps.svg" class="img-fluid figure-img" style="width:35.0%"></p>
+<figcaption>The three steps that reach a cell.</figcaption>
+</figure>
+</div>
+<p>The path before that step must itself be the cheapest to that neighbour (otherwise, a cheaper one would give a cheaper path to <span class="math inline">\((n, m)\)</span>). So <span class="math inline">\(C_{\text{acc}}\)</span> at <span class="math inline">\((n, m)\)</span> follows from <span class="math inline">\(C_{\text{acc}}\)</span> at the three neighbours,</p>
+<p><span class="math display">\[
+C_{\text{acc}}[n, m] = \underbrace{C[n, m]}_{\text{cost here}} + \min\big(\underbrace{C_{\text{acc}}[n{-}1, m{-}1]}_{\swarrow},\; \underbrace{C_{\text{acc}}[n{-}1, m]}_{\downarrow},\; \underbrace{C_{\text{acc}}[n, m{-}1]}_{\leftarrow}\big),
+\]</span></p>
+<p>with <span class="math inline">\(C_{\text{acc}}[0, 0] = C[0, 0]\)</span> and a single neighbour on the first row and column <span class="citation" data-cites="sakoe1978dynamic muller2021fmp">(<a href="#ref-sakoe1978dynamic" role="doc-biblioref">Sakoe and Chiba 1978</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.2.1</a>)</span>. We fill the table row by row; the last cell holds the cost of the best alignment. To find the path itself, each cell remembers which neighbour it came from, and we <strong>walk back</strong> from the last cell to the first.</p>
+<p>DTW was invented for speech recognition, to compare a spoken word with templates said at another speed <span class="citation" data-cites="sakoe1978dynamic">(<a href="#ref-sakoe1978dynamic" role="doc-biblioref">Sakoe and Chiba 1978</a>)</span>. See also the <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C3/C3.html">FMP notebooks, chapter 3</a>.</p>
+<details class="going-further" id="gf-dtw">
+<summary>
+<strong>Going further</strong> — DTW in practice: cost, steps, subsequences
+</summary>
+<div class="going-further-body">
+<p><strong>Cost.</strong> Filling the table visits each of its <span class="math inline">\(N M\)</span> cells once: time and memory grow as <span class="math inline">\(N M\)</span>. Two 3-minute recordings with 23 ms frames give about 60 million cells, fine on a computer; for longer pieces, <em>multiscale</em> DTW aligns coarse versions first, then refines only near the coarse path <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.2.2</a>)</span>.</p>
+<p><strong>Step sizes.</strong> The three steps above let the path stay on one row for a long time (one frame matched with many), which is sometimes unrealistic. Other step sets, for example <span class="math inline">\((1, 1)\)</span>, <span class="math inline">\((2, 1)\)</span> and <span class="math inline">\((1, 2)\)</span>, limit the local tempo ratio between <span class="math inline">\(1/2\)</span> and <span class="math inline">\(2\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.2.2</a>)</span>. A <em>band</em> around the diagonal (the Sakoe–Chiba band <span class="citation" data-cites="sakoe1978dynamic">(<a href="#ref-sakoe1978dynamic" role="doc-biblioref">Sakoe and Chiba 1978</a>)</span>) is another common constraint, which also saves computation.</p>
+<p><strong>Subsequence DTW.</strong> To find where a short excerpt occurs in a long recording, the path may start and end anywhere along the long recording <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 7.2</a>)</span>: the basis of score following and of some audio search tools.</p>
+</div>
+</details>
+</section>
+<section id="dtw-cell-by-cell" class="level3" data-number="2.5">
+<h3 data-number="2.5" class="anchored" data-anchor-id="dtw-cell-by-cell"><span class="header-section-number">2.5</span> DTW, cell by cell</h3>
+<p>The demo runs DTW by hand on the toy example: a slower MIDI version of 10 frames (G4 G4 B4 B4 C5 C5 D5 D5 C5 C5) and a faster performance of 6 frames (G4 B4 C5 D5 D5 C5). A cell costs 0 when the two frames hold the same note, 1 otherwise. Each click on “Next cell” fills one cell, row by row from the bottom: the side panel writes the formula with its numbers, the neighbours are framed in green, and an arrow remembers the cheapest. “Walk back” then follows the arrows from the last cell to the first.</p>
+<iframe class="demo" src="../../demos/dtw.html" style="height:430px">
+</iframe>
+<p><em>Try:</em> fill the first row and column, then a few cells inside, and check each value against the formula; then fill the table and walk back. Where does the path take a horizontal step, and why?</p>
+</section>
+<section id="the-path-on-the-piano" class="level3" data-number="2.6">
+<h3 data-number="2.6" class="anchored" data-anchor-id="the-path-on-the-piano"><span class="header-section-number">2.6</span> The path on the piano</h3>
+<p>On the piano phrase, the DTW path (orange) follows the true correspondence from the MIDI file (green dots). Each MIDI onset is moved along the path to a time in the performance; the ticks of the example now fall on the notes.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/dtw_path.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>The DTW path (orange) and the true correspondence from the MIDI file (green dots).</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>Ticks at the onsets of the MIDI file, moved along the DTW path: <audio controls="" src="sounds/aligned_ticks.mp3"></audio></p>
+</div>
+<p>With the S4 criterion (correct within 50 ms), DTW places 11 of the 15 onsets (73 %), the frame-by-frame comparison none; the median error of DTW is 23 ms, one frame. The largest errors (0.47 s and 0.25 s) are on the three repeated D5s at 3.1 to 4.2 s. There, the chromagram stays the same (D, D, D): nothing in the cost matrix says where the second D5 starts. This is a limit of the feature, not of DTW: adding a feature that sees onsets (such as the spectral flux of S4) solves most of these cases <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021</a>, ch.&nbsp;3)</span>.</p>
+<div class="box">
+<p>DTW aligns two versions of a piece: the cheapest path through their cost matrix, found by dynamic programming.</p>
+</div>
+<p>To align two versions, we compare every frame of one with every frame of the other (the cost matrix, on chroma vectors) and look for the path of lowest total cost. Dynamic programming finds it without trying every path: each cell of <span class="math inline">\(C_{\text{acc}}\)</span> comes from the cheapest of its three neighbours, and the path is found by walking back. On the MAPS piano, DTW places 73 % of the onsets within 50 ms; repeated notes, invisible to the chromagram, are its main errors. In alignment, both versions are known; the next part tackles an inverse problem, where only the mix is known.</p>
+<!-- part 3 — 13 min -->
+</section>
+</section>
+<section id="decomposition-nmf" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="decomposition-nmf"><span class="header-section-number">3</span> Decomposition: NMF</h2>
+<section id="which-notes-sound-together" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="which-notes-sound-together"><span class="header-section-number">3.1</span> Which notes sound together?</h3>
+<p>In S4, YIN found the pitch of one note; on two notes an octave apart (G4 and G5 of the opening chord of this piece), it returned G4 only, and estimating several pitches at once was left for this session. The example is a passage of chords from the same MAPS piece (11.6 to 15.0 s): seven chords of three or four notes, nine pitches in all, with G3 and G4 in every chord. A method that looks for notes must find nine notes, some of them always together.</p>
+<div class="listen">
+<p>Chords from the MAPS piece: G3 and G4 in every chord. <audio controls="" src="sounds/nmf_chords.mp3"></audio></p>
+</div>
+<p>Two facts about a piano suggest a method. First, a key played twice gives (nearly) the same spectrum: the same harmonics in the same proportions; only the loudness changes. Second, when several keys sound together, their magnitude spectra (roughly) add up: a magnitude spectrogram is approximately a <em>sum</em> of a few fixed spectra, each scaled by how loud its note is at each instant. “Roughly”, because magnitudes add exactly only when the notes share no frequency; where two harmonics overlap, their phases decide (S1, Going further on beats).</p>
+</section>
+<section id="v-approx-w-h-spectra-times-activations" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="v-approx-w-h-spectra-times-activations"><span class="header-section-number">3.2</span> <span class="math inline">\(V \approx W H\)</span>: spectra times activations</h3>
+<p>Write the magnitude spectrogram as a matrix <span class="math inline">\(V\)</span>, with <span class="math inline">\(F\)</span> rows (frequencies) and <span class="math inline">\(T\)</span> columns (frames). <a href="https://en.wikipedia.org/wiki/Non-negative_matrix_factorization"><strong>Non-negative matrix factorisation</strong></a> (NMF) approximates it by the product of two smaller matrices <span class="citation" data-cites="lee1999learning">(<a href="#ref-lee1999learning" role="doc-biblioref">Lee and Seung 1999</a>)</span>:</p>
+<ul>
+<li><span class="math inline">\(W\)</span> (<span class="math inline">\(F \times K\)</span>): <span class="math inline">\(K\)</span> spectra, the <em>templates</em> or <em>dictionary</em>;</li>
+<li><span class="math inline">\(H\)</span> (<span class="math inline">\(K \times T\)</span>): the <em>activations</em>, how strongly each template sounds in each frame.</li>
+</ul>
+<p>Column <span class="math inline">\(t\)</span> of <span class="math inline">\(W H\)</span> is <span class="math inline">\(\sum_k H[k, t]\, W[:, k]\)</span>: each frame is a weighted sum of the <span class="math inline">\(K\)</span> templates, the model of the previous section.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/nmf_vwh.svg" class="img-fluid figure-img" style="width:92.0%"></p>
+<figcaption><span class="math inline">\(V \approx W H\)</span> on the passage of chords: the spectrogram, one spectrum per note, and when each note sounds <span class="citation" data-cites="lee1999learning smaragdis2003non">(<a href="#ref-lee1999learning" role="doc-biblioref">Lee and Seung 1999</a>; <a href="#ref-smaragdis2003non" role="doc-biblioref">Smaragdis and Brown 2003</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>All entries of <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span> and <span class="math inline">\(H\)</span> are <strong>non-negative</strong>: a magnitude cannot be negative, and a note can be switched on, not “subtracted”. This constraint is the prior of this inverse problem: without it, there would be infinitely many factorisations mixing positive and negative parts; with it, the templates tend to be <em>parts</em> of the data, here notes <span class="citation" data-cites="lee1999learning">(<a href="#ref-lee1999learning" role="doc-biblioref">Lee and Seung 1999</a>)</span>.</p>
+<p>NMF finds <span class="math inline">\(W\)</span> and <span class="math inline">\(H\)</span> by minimising the distance between <span class="math inline">\(V\)</span> and <span class="math inline">\(WH\)</span>, for example</p>
+<p><span class="math display">\[
+\min_{W \ge 0,\, H \ge 0}\ \|V - W H\|^2,
+\]</span></p>
+<p>with the multiplicative updates of Lee and Seung, which <code>scikit-learn</code> implements <span class="citation" data-cites="lee2001algorithms">(<a href="#ref-lee2001algorithms" role="doc-biblioref">Lee and Seung 2001</a>)</span>:</p>
+<p><span class="math display">\[
+H \leftarrow H \odot \frac{W^\top V}{W^\top W H}, \qquad W \leftarrow W \odot \frac{V H^\top}{W H H^\top},
+\]</span></p>
+<p>where <span class="math inline">\(\odot\)</span> and the fraction act entry by entry. Each update multiplies by a positive number, so every entry stays non-negative, and the distance never increases <span class="citation" data-cites="lee2001algorithms">(<a href="#ref-lee2001algorithms" role="doc-biblioref">Lee and Seung 2001</a>)</span>.</p>
+<p>Here <span class="math inline">\(K = 9\)</span>, the number of pitches in the MIDI file, and each template starts as a <em>harmonic comb</em> of one pitch (peaks at its harmonics), so that each component keeps the name of its note; NMF then adapts the templates to the real piano <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 8.3</a>)</span>. Without this start, NMF mixes notes that always sound together (G3 and G4 here) into the same templates: on this passage, it finds the notes with F = 0.54 from a random start, against 0.74 from the combs (onsets within 50 ms, S4). NMF was first used for music transcription by Smaragdis and Brown <span class="citation" data-cites="smaragdis2003non">(<a href="#ref-smaragdis2003non" role="doc-biblioref">Smaragdis and Brown 2003</a>)</span>; see also the <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C8/C8.html">FMP notebooks, chapter 8</a>.</p>
+</section>
+<section id="hear-each-component" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="hear-each-component"><span class="header-section-number">3.3</span> Hear each component</h3>
+<p>To hear component <span class="math inline">\(k\)</span>, each cell of the spectrogram keeps the share of the energy that the model gives to it, the mask</p>
+<p><span class="math display">\[
+M_k = \frac{W_k H_k}{W H} \quad \text{(entry by entry)},
+\]</span></p>
+<p>with <span class="math inline">\(W_k H_k\)</span> the product of column <span class="math inline">\(k\)</span> of <span class="math inline">\(W\)</span> and row <span class="math inline">\(k\)</span> of <span class="math inline">\(H\)</span>. The mask is applied to the complex STFT, so that the original phase is kept (S2), and the STFT is inverted.</p>
+<p>The demo shows <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span> and <span class="math inline">\(H\)</span> for the passage of chords. Click a column of <span class="math inline">\(W\)</span>, a row of <span class="math inline">\(H\)</span> or a note name to select one component; Play then plays it, and a green line runs over the spectrogram and over <span class="math inline">\(H\)</span>.</p>
+<iframe class="demo" src="../../demos/nmf-components.html" style="height:465px">
+</iframe>
+<p>Each component plays its note when it is played in the chords, with a little of the others, because harmonics of different notes overlap (the harmonics of G3 contain G4, D5 and G5). One component is an exception: the one started from the comb of C5 sounds like the hammers hitting the strings, a short noisy attack at each chord. NMF, free to change this template, used it for what the eight other notes could not explain; it is labelled “hammer” and shown last.</p>
+<p><em>Try:</em> play the passage, then G3 and D5: G3 is in every chord, D5 in some only.</p>
+</section>
+<section id="nmf-separates-sources" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="nmf-separates-sources"><span class="header-section-number">3.4</span> NMF separates sources</h3>
+<p>Transcription by NMF is a case of <strong>source separation</strong> where each note is a source: one component gives the spectrogram of one source, and its mask turns it into sound. More generally, a source can be described by <em>several</em> templates (one per note of an instrument, or the spectra of a noise), and the source is the sum of its components: its mask is <span class="math inline">\(\sum_{k \in \text{source}} W_k H_k \,/\, W H\)</span>.</p>
+<p>The example takes the chords of the previous slides and adds a phone ringing over them, 3 dB louder than the piano. The phone is synthesised (<code>mir.ringtone</code>, next to this lecture): bursts of two tones alternating quickly, each with two weak harmonics. The separation has two steps <span class="citation" data-cites="smaragdis2007supervised">(<a href="#ref-smaragdis2007supervised" role="doc-biblioref">Smaragdis et al. 2007</a>)</span>:</p>
+<ol type="1">
+<li><strong>Learn the phone alone.</strong> NMF with <span class="math inline">\(K = 2\)</span> on a recording of the phone alone (another ring) gives <span class="math inline">\(W_{\text{phone}}\)</span>, two spectra.</li>
+<li><strong>Explain the mix.</strong> On the mix, <span class="math inline">\(W\)</span> holds the nine note templates, started from harmonic combs as before, <em>and</em> the two phone templates. The note templates and all of <span class="math inline">\(H\)</span> are updated; <span class="math inline">\(W_{\text{phone}}\)</span> stays fixed, so the phone cannot “steal” the piano’s notes, nor the piano the phone’s.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/nmf_phone.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Left: <span class="math inline">\(W_{\text{phone}}\)</span>, learned on the phone alone. Then the mix, and the two estimates: the piano (9 note components) and the phone (2 components) <span class="citation" data-cites="smaragdis2007supervised">(<a href="#ref-smaragdis2007supervised" role="doc-biblioref">Smaragdis et al. 2007</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The piano is then heard through the mask of its nine components, the phone through the mask of its two; the two masks add up to 1, so the two estimates add up to the mix.</p>
+<div class="listen">
+<table class="pairs">
+<tbody><tr>
+<td>
+The phone alone
+</td>
+<td>
+<audio controls="" src="sounds/phone_alone.flac">
+</audio>
+</td>
+<td>
+The mix
+</td>
+<td>
+<audio controls="" src="sounds/phone_mix.mp3">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+Piano (NMF)
+</td>
+<td>
+<audio controls="" src="sounds/phone_piano.mp3">
+</audio>
+</td>
+<td>
+Phone (NMF)
+</td>
+<td>
+<audio controls="" src="sounds/phone_phone.mp3">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<p>Against the true signals, with the SNR of S2 where the true source is the signal (called the SDR in separation, part 5): piano 20.7 dB, phone 23.7 dB, against −3.0 dB and 3.0 dB for “the mix as the estimate”.</p>
+<p>It works this well because the phone is NMF’s ideal source: its spectrum repeats exactly, every time it rings. A voice or a guitar with effects (S3) has no fixed spectrum; separating a band this way works much less well, which is why the separators of part 5 <em>learn</em> what a source looks like. Drum transcription with a fixed dictionary of drum templates is in the idea bank.</p>
+<div class="box">
+<p>NMF explains a spectrogram as a few non-negative spectra, each switched on and off in time: <span class="math inline">\(V \approx W H\)</span>.</p>
+</div>
+<p>NMF decomposes a magnitude spectrogram <span class="math inline">\(V\)</span> into templates <span class="math inline">\(W\)</span> and activations <span class="math inline">\(H\)</span>, all non-negative; non-negativity is the prior that makes the templates look like notes. Each component is heard through a mask: NMF separates notes, and more generally sources whose spectrum repeats, such as a phone whose templates were learned alone. This prior was written by hand: a note is a fixed spectrum. A voice, a guitar with effects (S3) or a whole band do not follow it; the next part asks whether a computer can <em>learn</em> what a source looks like from examples.</p>
+<!-- part 4 — 11 min -->
+</section>
+</section>
+<section id="the-shift-to-deep-learning" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="the-shift-to-deep-learning"><span class="header-section-number">4</span> The shift to deep learning</h2>
+<section id="supervised-learning" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="supervised-learning"><span class="header-section-number">4.1</span> Supervised learning</h3>
+<p>This part and the next two (deep learning, generation) are not exam material: they help you understand the field and prepare the projects.</p>
+<p>NMF already fitted its templates and activations to the data, without being told the answer. <strong>Supervised learning</strong> goes further: it learns a whole function from examples <em>with their answers</em> <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016</a>, ch.&nbsp;5)</span>.</p>
+<ol type="1">
+<li>Choose a family of functions <span class="math inline">\(f_\theta\)</span>, where the <strong>parameters</strong> <span class="math inline">\(\theta\)</span> are a list of numbers (from a few to billions).</li>
+<li>Collect <strong>examples</strong>: inputs <span class="math inline">\(x_i\)</span> with their truth <span class="math inline">\(y_i\)</span> (a mix and its tracks, a recording and its notes).</li>
+<li>Choose a <strong>loss</strong> <span class="math inline">\(L(\hat y, y)\)</span> that measures how wrong an answer <span class="math inline">\(\hat y = f_\theta(x)\)</span> is.</li>
+<li><strong>Train</strong>: change <span class="math inline">\(\theta\)</span> to lower the average loss over the <span class="math inline">\(N\)</span> examples,</li>
+</ol>
+<p><span class="math display">\[
+\min_\theta\ \frac{1}{N} \sum_{i=1}^{N} L\big(f_\theta(x_i),\, y_i\big).
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/supervised.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Supervised learning: the model <span class="math inline">\(f_\theta\)</span> estimates <span class="math inline">\(\hat y_i\)</span> from each example <span class="math inline">\(x_i\)</span>; the loss compares it with the truth <span class="math inline">\(y_i\)</span>, and training changes <span class="math inline">\(\theta\)</span> to lower the loss <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016</a>, ch.&nbsp;5)</span>.</figcaption>
+</figure>
+</div>
+<p>You did step 4 once by hand: in S4, the threshold <span class="math inline">\(\delta\)</span> was chosen on one piece to maximise F, a model with one parameter. Deep learning does the same with millions of parameters. It buys methods for tasks where nobody knows how to write the rules (what makes a voice a voice); it costs many annotated examples, a lot of computation, and a function whose numbers no one can read.</p>
+</section>
+<section id="the-loss-and-how-to-lower-it" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="the-loss-and-how-to-lower-it"><span class="header-section-number">4.2</span> The loss, and how to lower it</h3>
+<p>The <strong>loss</strong> encodes what “wrong” means for the task <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016, sec. 5.5</a>, §6.2)</span>.</p>
+<ul>
+<li>When the answer is a value or a signal (a separated track, a tempo), the usual loss is the <strong>squared error</strong> <span class="math inline">\(L = (\hat y - y)^2\)</span>, summed over the samples: the energy of the error, as in the SNR of S2 and the SDR of part 5. A large error costs much more than a small one.</li>
+<li>When the answer is a class (note on or off? which genre?), the model gives a probability to each class, and the loss is the <strong>cross-entropy</strong> <span class="math inline">\(-\log p_y\)</span>, with <span class="math inline">\(p_y\)</span> the probability of the right class: 0 when the model is sure and right, very large when it is sure and wrong.</li>
+</ul>
+<p>Training lowers the average loss by <strong>gradient descent</strong> <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016, sec. 4.3</a>)</span>. The figure shows it for one parameter <span class="math inline">\(\theta\)</span> (an illustrative curve). From an initial value, the slope <span class="math inline">\(\partial L / \partial \theta\)</span> says in which direction the loss increases; <span class="math inline">\(\theta\)</span> moves a little the other way, by a step set by the <em>learning rate</em> <span class="math inline">\(\eta\)</span>; repeat until the slope is flat:</p>
+<p><span class="math display">\[
+\theta \leftarrow \theta - \eta \, \frac{\partial L}{\partial \theta}.
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/descent.svg" class="img-fluid figure-img" style="width:55.0%"></p>
+<figcaption>Gradient descent on one parameter: small steps downhill (illustrative curve).</figcaption>
+</figure>
+</div>
+<p>With millions of parameters, the idea is the same, with one slope per parameter. How the slopes are computed (<em>backpropagation</em>) and how to choose <span class="math inline">\(\eta\)</span> are beyond this course (<a href="#gf-descent">Going further</a>).</p>
+<details class="going-further" id="gf-descent">
+<summary>
+<strong>Going further</strong> — Gradient descent, backpropagation and neural networks, visually
+</summary>
+<div class="going-further-body">
+<!-- OWNER: add here the source of your choice for the details of gradient descent. -->
+<!-- TODO(Axel): the former box "Neural networks, visually" (same two sources) was merged into this one. -->
+<p>For a visual introduction to neural networks, gradient descent and backpropagation, watch the series <em>Neural Networks</em> by 3Blue1Brown (Grant Sanderson); chapters 2 and 3 cover gradient descent and backpropagation, later chapters Transformers and large language models <span class="citation" data-cites="sanderson3b1b">(<a href="#ref-sanderson3b1b" role="doc-biblioref">Sanderson 2017</a>)</span>. The book of Goodfellow, Bengio and Courville gives the mathematics <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016, sec. 4.3</a>, §6.5)</span>.</p>
+</div>
+</details>
+</section>
+<section id="train-on-some-examples-test-on-others" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="train-on-some-examples-test-on-others"><span class="header-section-number">4.3</span> Train on some examples, test on others</h3>
+<!-- TODO(Axel): rework the overfitting slides: a dynamic visualisation of the polynomial example, with fragments (fit of growing degree on the same training points, then the new examples), that lands on overfitting and the error curves afterwards. Not implemented yet. -->
+<p>A model with many parameters can score almost perfectly on its training examples by “learning them by heart”, and fail on any other input: this is <a href="https://en.wikipedia.org/wiki/Overfitting"><strong>overfitting</strong></a> <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016, sec. 5.2</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/overfitting.svg" class="img-fluid figure-img" style="width:92.0%"></p>
+<figcaption>Left: the error as the model grows (schematic). Right: a simple and a complex model fitted to the same training examples, and new examples.</figcaption>
+</figure>
+</div>
+<p>On the right (a real fit, not audio), a polynomial of degree 3 and one of degree 12 are fitted to the same 15 noisy examples: the complex model passes closer to every training example but oscillates between them and misses the new examples, which the simple one predicts well. On the left (a schematic), as the model grows, the training error keeps decreasing, while the error on new examples first decreases (<em>underfitting</em> before), then increases (<em>overfitting</em>). The best model is at the minimum of the error on new examples; the gap between the curves measures what was learned by heart.</p>
+<p>A score is meaningful only on examples that played no part in training. The examples are split into three disjoint sets <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016, sec. 5.3</a>)</span>:</p>
+<ul>
+<li>the <strong>training set</strong> adjusts the parameters <span class="math inline">\(\theta\)</span>;</li>
+<li>the <strong>validation set</strong> chooses everything training does not (network size, training time, a threshold): we train several versions and keep the best on it;</li>
+<li>the <strong>test set</strong> is used once, at the end, to measure the reported score.</li>
+</ul>
+<p>This is the rule of S4 (“do not tune on the pieces you report on”), made precise. The split must also be <em>independent</em>: if the same song or artist appears in training and test, the test score is optimistic again (part 5, GTZAN).</p>
+</section>
+<section id="a-neural-network-stacked-layers" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="a-neural-network-stacked-layers"><span class="header-section-number">4.4</span> A neural network: stacked layers</h3>
+<p>The most used family <span class="math inline">\(f_\theta\)</span> is the <strong>neural network</strong>, made of <strong>layers</strong> of <em>neurons</em> <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016</a>, ch.&nbsp;6)</span>. Each neuron computes a weighted sum of the outputs <span class="math inline">\(x_d\)</span> of the previous layer, adds a constant <span class="math inline">\(b\)</span>, and applies a simple non-linear function <span class="math inline">\(f\)</span>, often <span class="math inline">\(\max(0, \cdot)\)</span> (figure, right):</p>
+<p><span class="math display">\[
+\text{output} = f\Big(\sum_d w_d\, x_d + b\Big).
+\]</span></p>
+<p>Layers need not have the same size (figure, left).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/layers.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Left: a network of stacked layers. Right: one neuron, a weighted sum then a non-linear function <span class="math inline">\(f\)</span> <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016</a>, ch.&nbsp;6)</span>.</figcaption>
+</figure>
+</div>
+<p>The first layer receives the input (for example, one spectrogram frame); the last gives the answer (a probability per note, a mask per source). All the weights (the lines of the figure) form <span class="math inline">\(\theta\)</span>. A network with many layers is <em>deep</em>, hence <strong>deep learning</strong>.</p>
+<p>Without the non-linear <span class="math inline">\(f\)</span>, a stack of weighted sums would collapse into a single weighted sum: depth would bring nothing. With it, a deep stack can represent very complex functions, and gradient descent finds weights that make it useful.</p>
+</section>
+<section id="architectures-vary" class="level3" data-number="4.5">
+<h3 data-number="4.5" class="anchored" data-anchor-id="architectures-vary"><span class="header-section-number">4.5</span> Architectures vary</h3>
+<p>In the network above, every neuron is connected to every neuron of the previous layer: it is <em>fully connected</em>. For signals, two other <em>architectures</em> are more common <span class="citation" data-cites="goodfellow2016deep">(<a href="#ref-goodfellow2016deep" role="doc-biblioref">Goodfellow et al. 2016</a>, ch.&nbsp;9)</span>:</p>
+<ul>
+<li>a <strong>convolutional neural network</strong> (CNN) slides one small filter over a time-frequency representation (in the figure, the chromagram of the piano phrase of part 2), as the convolution of S3 slides an impulse response over a signal: the same pattern (an onset, a harmonic comb, a chord) is detected wherever it appears, with few parameters;</li>
+<li>a <strong>Transformer</strong> uses <em>attention</em>: each frame computes how much every other frame of the excerpt matters for it, and combines them accordingly, so it can relate distant moments (a chorus and its return) <span class="citation" data-cites="vaswani2017attention">(<a href="#ref-vaswani2017attention" role="doc-biblioref">Vaswani et al. 2017</a>)</span>.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/architectures.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Three architectures: fully connected, convolutional (CNN, on the chromagram of part 2) and Transformer.</figcaption>
+</figure>
+</div>
+<p>Most current audio models combine both, and their details change every year. What matters here: the architecture is a choice, with consequences on what the model can see (a short or a long context), on its number of parameters, and on its cost.</p>
+<div class="box">
+<p>Deep learning fits a function with millions of parameters to examples with their truth, by lowering a loss.</p>
+</div>
+<p>Supervised learning chooses a family of functions with many parameters and a loss that measures the error on examples with their truth, then lowers the average loss by gradient descent. Neural networks are such functions: layers of weighted sums and simple non-linear functions, in an architecture (fully connected, CNN, Transformer) chosen with care. Since such a model can learn its examples by heart, it is evaluated on a test set never used for any choice. The next part shows what these models do for music today.</p>
+<!-- part 5 — 17.5 min -->
+</section>
+</section>
+<section id="deep-models-in-practice" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="deep-models-in-practice"><span class="header-section-number">5</span> Deep models in practice</h2>
+<section id="many-applications-models-you-can-use" class="level3 smaller" data-number="5.1">
+<h3 class="smaller anchored" data-number="5.1" data-anchor-id="many-applications-models-you-can-use"><span class="header-section-number">5.1</span> Many applications: models you can use</h3>
+<p>For most tasks of this course, trained models are free and run on a laptop. The table gives one per task, next to the classical method of the course.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>This course</th>
+<th>A model to use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Beats, tempo</td>
+<td>autocorrelation (S4)</td>
+<td>Beat This! <span class="citation" data-cites="foscarin2024beat">(<a href="#ref-foscarin2024beat" role="doc-biblioref">Foscarin et al. 2024</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Notes</td>
+<td>YIN (S4), NMF</td>
+<td>Basic Pitch <span class="citation" data-cites="bittner2022lightweight">(<a href="#ref-bittner2022lightweight" role="doc-biblioref">Bittner et al. 2022</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Separation</td>
+<td>NMF, HPSS (lab)</td>
+<td>Demucs <span class="citation" data-cites="rouard2023hybrid">(<a href="#ref-rouard2023hybrid" role="doc-biblioref">Rouard et al. 2023</a>)</span></td>
+</tr>
+<tr class="even">
+<td>Structure, sections</td>
+<td></td>
+<td>All-In-One <span class="citation" data-cites="kim2023allinone">(<a href="#ref-kim2023allinone" role="doc-biblioref">Kim and Nam 2023</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Mixing</td>
+<td>the desk (S3)</td>
+<td>automatic mixing <span class="citation" data-cites="steinmetz2021automatic">(<a href="#ref-steinmetz2021automatic" role="doc-biblioref">Steinmetz et al. 2021</a>)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>beats and tempo</strong>: Beat This!, which tracks beats and downbeats across many styles <span class="citation" data-cites="foscarin2024beat">(<a href="#ref-foscarin2024beat" role="doc-biblioref">Foscarin et al. 2024</a>)</span>;</li>
+<li><strong>notes</strong>: Basic Pitch, which transcribes any single instrument into a MIDI file <span class="citation" data-cites="bittner2022lightweight">(<a href="#ref-bittner2022lightweight" role="doc-biblioref">Bittner et al. 2022</a>)</span> (next section);</li>
+<li><strong>separation</strong>: Demucs, which separates voice, bass, drums and the rest <span class="citation" data-cites="rouard2023hybrid">(<a href="#ref-rouard2023hybrid" role="doc-biblioref">Rouard et al. 2023</a>)</span> (section after);</li>
+<li><strong>structure</strong>: All-In-One, which finds beats, downbeats and sections (verse, chorus) at once <span class="citation" data-cites="kim2023allinone">(<a href="#ref-kim2023allinone" role="doc-biblioref">Kim and Nam 2023</a>)</span>;</li>
+<li><strong>mixing</strong>: networks that set the gains, EQs and compressors of a desk from the tracks <span class="citation" data-cites="steinmetz2021automatic">(<a href="#ref-steinmetz2021automatic" role="doc-biblioref">Steinmetz et al. 2021</a>)</span>.</li>
+</ul>
+<p>Many more exist: chords, lyrics, restoration, instrument recognition. For a project, the easiest start is not to build such a model (training needs data and computing power) but to <em>use</em> one: run it on your music, measure it with a metric and a baseline (S4), and find where it fails.</p>
+</section>
+<section id="transcription-basic-pitch" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="transcription-basic-pitch"><span class="header-section-number">5.2</span> Transcription: Basic Pitch</h3>
+<p>Basic Pitch is a small CNN from Spotify that transcribes a recording of one instrument into a MIDI file <span class="citation" data-cites="bittner2022lightweight">(<a href="#ref-bittner2022lightweight" role="doc-biblioref">Bittner et al. 2022</a>)</span>. It was trained on thousands of annotated recordings of pianos, guitars, voices and synthesisers; MAPS is not among them, so the comparison is fair (no test-set leak). On the chords of part 3, it finds the notes with P = 0.89, R = 0.81, F = 0.85, against P = 0.64, R = 0.87, F = 0.74 for NMF started from the combs of the right notes.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/transcription.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The chords of part 3: NMF and Basic Pitch against the MIDI file (onsets within 50 ms, S4).</figcaption>
+</figure>
+</div>
+<p>NMF had to be told which notes could appear; Basic Pitch was told nothing about this piece. (<code>run_basic_pitch.py</code>, next to this lecture, reproduces these numbers.)</p>
+</section>
+<section id="separation-demucs" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="separation-demucs"><span class="header-section-number">5.3</span> Separation: Demucs</h3>
+<p>A learned separator is trained on songs whose separate tracks (<em>stems</em>) exist: the input is the mix, the truth the stems, and the loss measures the difference between estimated and true stems. The reference dataset is <strong>MUSDB18</strong>: 150 songs with four stems (vocals, bass, drums, “other”), 100 for training and 50 for testing <span class="citation" data-cites="rafii2017musdb18">(<a href="#ref-rafii2017musdb18" role="doc-biblioref">Rafii et al. 2017</a>)</span>. The example is a 7-s excerpt of “Sister Cities” by Hop Along, from the MUSDB18 dataset <span class="citation" data-cites="rafii2017musdb18">(<a href="#ref-rafii2017musdb18" role="doc-biblioref">Rafii et al. 2017</a>)</span>, separated by <strong>Hybrid Transformer Demucs</strong>, which combines convolutions and a Transformer and works on both the waveform and the spectrogram <span class="citation" data-cites="rouard2023hybrid">(<a href="#ref-rouard2023hybrid" role="doc-biblioref">Rouard et al. 2023</a>)</span>; it is open source and runs on a laptop (<code>run_demucs.py</code>, next to this lecture).</p>
+<div class="listen">
+<table class="pairs">
+<tbody><tr>
+<td>
+The mix (MUSDB18)
+</td>
+<td colspan="4">
+<audio controls="" src="sounds/musdb_mixture.mp3">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+Vocals: true
+</td>
+<td>
+<audio controls="" src="sounds/musdb_vocals.mp3">
+</audio>
+</td>
+<td>
+Demucs
+</td>
+<td>
+<audio controls="" src="sounds/musdb_demucs_vocals.mp3">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+Bass: true
+</td>
+<td>
+<audio controls="" src="sounds/musdb_bass.mp3">
+</audio>
+</td>
+<td>
+Demucs
+</td>
+<td>
+<audio controls="" src="sounds/musdb_demucs_bass.mp3">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+Drums: true
+</td>
+<td>
+<audio controls="" src="sounds/musdb_drums.mp3">
+</audio>
+</td>
+<td>
+Demucs
+</td>
+<td>
+<audio controls="" src="sounds/musdb_demucs_drums.mp3">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+Other: true
+</td>
+<td>
+<audio controls="" src="sounds/musdb_other.mp3">
+</audio>
+</td>
+<td>
+Demucs
+</td>
+<td>
+<audio controls="" src="sounds/musdb_demucs_other.mp3">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<p>The metric is the <strong>signal-to-distortion ratio</strong> (SDR), in decibels: the energy of the true source <span class="math inline">\(s\)</span> over the energy of the error <span class="math inline">\(s - \hat s\)</span>, the same form as the SNR of S2 <span class="citation" data-cites="vincent2006performance">(<a href="#ref-vincent2006performance" role="doc-biblioref">Vincent et al. 2006</a>)</span>:</p>
+<p><span class="math display">\[
+\text{SDR} = 10 \log_{10} \frac{\sum_n s[n]^2}{\sum_n (s[n] - \hat s[n])^2}.
+\]</span></p>
+<p>A perfect estimate gives an infinite SDR, the unreachable ceiling. As in S4, a score needs a baseline: the simplest returns the mix itself as the estimate of the vocals; its error is then the whole band without the voice, louder than the voice, and the SDR is negative (<span class="math inline">\(-5.8\)</span> dB). Demucs reaches 12.1 dB on the vocals, 18 dB above this baseline, and 12.6 (bass), 9.5 (“other”) and 3.0 dB (drums), against <span class="math inline">\(-1.8\)</span>, <span class="math inline">\(-3.1\)</span> and <span class="math inline">\(-11.0\)</span> dB for the baseline.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>SDR (dB)</th>
+<th>vocals</th>
+<th>bass</th>
+<th>drums</th>
+<th>other</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the mix as the estimate</td>
+<td><span class="math inline">\(-5.8\)</span></td>
+<td><span class="math inline">\(-1.8\)</span></td>
+<td><span class="math inline">\(-11.0\)</span></td>
+<td><span class="math inline">\(-3.1\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Demucs</strong></td>
+<td><strong>12.1</strong></td>
+<td><strong>12.6</strong></td>
+<td><strong>3.0</strong></td>
+<td><strong>9.5</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The drums are the hardest here: they are quiet in this excerpt, so whatever leaks into them weighs heavily in their SDR. One 7-s excerpt says little in general: on the 50 test songs of MUSDB18-HQ, published averages over the four stems are about 9 dB for HT Demucs (with extra training data) and 9.8 dB for BS-RoFormer <span class="citation" data-cites="rouard2023hybrid lu2024music">(<a href="#ref-rouard2023hybrid" role="doc-biblioref">Rouard et al. 2023</a>; <a href="#ref-lu2024music" role="doc-biblioref">Lu et al. 2024</a>)</span>. The official measure (BSS Eval, in <code>museval</code>) also allows a small filter on the estimate and averages over 1-s frames.</p>
+</section>
+<section id="embeddings-replace-features" class="level3" data-number="5.4">
+<h3 data-number="5.4" class="anchored" data-anchor-id="embeddings-replace-features"><span class="header-section-number">5.4</span> Embeddings replace features</h3>
+<p>The features of S4 were designed: the log-mel spectrogram imitates the ear, the chromagram folds the octaves. <strong>Self-supervised</strong> models learn a representation, an <em>embedding</em>, from huge amounts of audio <em>without annotation</em>: the network is trained on a task the audio provides by itself, such as guessing a hidden part of a spectrogram from the rest. Three examples: <strong>MERT</strong>, trained on music (330 million parameters, 1024 numbers 75 times per second) <span class="citation" data-cites="li2024mert">(<a href="#ref-li2024mert" role="doc-biblioref"><span class="nocase">Li et al.</span> 2024</a>)</span>; <strong>AudioMAE</strong>, which hides patches of the spectrogram and learns to rebuild them <span class="citation" data-cites="huang2022masked">(<a href="#ref-huang2022masked" role="doc-biblioref">Huang et al. 2022</a>)</span>; <strong>MATPAC++</strong>, from Télécom Paris, which matches or beats MERT on music tasks with about a quarter of its parameters <span class="citation" data-cites="quelennec2025matpac">(<a href="#ref-quelennec2025matpac" role="doc-biblioref">Quelennec et al. 2025</a>)</span>.</p>
+<p>They are used like the features of S4: the model stays fixed, its embeddings are averaged over the excerpt, and only a simple classifier, a <em>probe</em>, is trained on top for a task (genre, instrument, mood).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/embeddings_2.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Self-supervised models, learned from millions of songs without labels, give embeddings; a simple classifier is trained on top for each task <span class="citation" data-cites="li2024mert quelennec2025matpac huang2022masked">(<a href="#ref-li2024mert" role="doc-biblioref"><span class="nocase">Li et al.</span> 2024</a>; <a href="#ref-quelennec2025matpac" role="doc-biblioref">Quelennec et al. 2025</a>; <a href="#ref-huang2022masked" role="doc-biblioref">Huang et al. 2022</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The fair comparison feeds the same classifier with a designed feature, such as the average log-mel spectrogram: any difference then comes from the representation. On most tasks, learned embeddings score better <span class="citation" data-cites="li2024mert quelennec2025matpac">(<a href="#ref-li2024mert" role="doc-biblioref"><span class="nocase">Li et al.</span> 2024</a>; <a href="#ref-quelennec2025matpac" role="doc-biblioref">Quelennec et al. 2025</a>)</span>; an extension of the S5 lab measures it on one task. The price is interpretability: a chroma value says “how much D”, an embedding value says nothing a person can read. Models also come with licences: MERT is under CC BY-NC 4.0, usable for teaching and research but not in a commercial product <span class="citation" data-cites="li2024mert">(<a href="#ref-li2024mert" role="doc-biblioref"><span class="nocase">Li et al.</span> 2024</a>)</span>.</p>
+</section>
+<section id="audio-and-text-together" class="level3" data-number="5.5">
+<h3 data-number="5.5" class="anchored" data-anchor-id="audio-and-text-together"><span class="header-section-number">5.5</span> Audio and text together</h3>
+<p>Words are how people describe, search and discuss music: tags, sound-library descriptions, reviews, questions to a teacher. Until recently, MIR models answered with a fixed list of labels (ten genres, a few moods) chosen before training. A recent family links audio and text directly, so that the question and the answer can be any sentence.</p>
+<ul>
+<li><strong>CLAP</strong> learns two encoders, one for audio and one for text, so that a recording and a sentence describing it give close embeddings <span class="citation" data-cites="elizalde2023clap">(<a href="#ref-elizalde2023clap" role="doc-biblioref">Elizalde et al. 2023</a>)</span>. Searching with a sentence (“sad piano”) or tagging without training a classifier become comparisons of embeddings.</li>
+<li><strong>Audio-language models</strong> feed audio to a large language model, which answers questions about it in words (“which key?”, “which instruments?”). Audio Flamingo 3 (NVIDIA) is fully open, with code, weights and training data <span class="citation" data-cites="goel2025audioflamingo3">(<a href="#ref-goel2025audioflamingo3" role="doc-biblioref">Goel et al. 2025</a>)</span>; the Qwen-Omni models (Alibaba) handle text, images, audio and video <span class="citation" data-cites="qwen2025omni">(<a href="#ref-qwen2025omni" role="doc-biblioref">Qwen Team 2025</a>)</span>.</li>
+<li>Text-to-music models go the other way: text in, music out (part 6; Qwen-Music is one <span class="citation" data-cites="qwen2026music">(<a href="#ref-qwen2026music" role="doc-biblioref">Qwen Team 2026</a>)</span>).</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/multimodal.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Audio and text in one space (CLAP), and audio in, text out (audio-language models) <span class="citation" data-cites="elizalde2023clap goel2025audioflamingo3 qwen2025omni">(<a href="#ref-elizalde2023clap" role="doc-biblioref">Elizalde et al. 2023</a>; <a href="#ref-goel2025audioflamingo3" role="doc-biblioref">Goel et al. 2025</a>; <a href="#ref-qwen2025omni" role="doc-biblioref">Qwen Team 2025</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>How well these models understand music is still being measured: a fluent answer is not a right answer. Evaluate them as anything else: questions with known answers, a metric, a baseline.</p>
+</section>
+<section id="datasets-have-biases" class="level3" data-number="5.6">
+<h3 data-number="5.6" class="anchored" data-anchor-id="datasets-have-biases"><span class="header-section-number">5.6</span> Datasets have biases</h3>
+<p>A learned model is only as good as its data, and its data is not the music of the world. A study of more than one million hours of audio used to train music generators found that about 86 % come from the Global North; genres from the Global South make up about 15 % of the data, although about 40 % of the datasets contain some non-Western music <span class="citation" data-cites="mehta2025missing">(<a href="#ref-mehta2025missing" role="doc-biblioref">Mehta et al. 2025</a>)</span>. Such models default to Western tonal and rhythmic structures: asked for Indian classical music or a Middle Eastern <em>maqam</em>, a generator may round its microtones to the nearest Western note <span class="citation" data-cites="mehta2025missing">(<a href="#ref-mehta2025missing" role="doc-biblioref">Mehta et al. 2025</a>)</span>. Research has the same imbalance: 25 years of ISMIR papers show authorship concentrated in Western institutions <span class="citation" data-cites="gomezcanon2025beyond">(<a href="#ref-gomezcanon2025beyond" role="doc-biblioref">Gómez-Cañón et al. 2025</a>)</span>. For a description model, scores measured on Western pop say little about Carnatic music, gamelan or <em>maloya</em>, and a model may simply not “hear” what matters in them (S1: other divisions of the octave).</p>
+<p>Datasets also have internal flaws. GTZAN, for years the most used dataset for genre recognition (1000 excerpts of 30 s, 10 genres), contains repeated, mislabelled and distorted excerpts, and many excerpts of the same few artists <span class="citation" data-cites="sturm2013gtzan">(<a href="#ref-sturm2013gtzan" role="doc-biblioref">Sturm 2013</a>)</span>. If one artist’s excerpts are split at random between training and test, a model can score by recognising the artist rather than the genre; splitting by artist removes this <em>leakage</em>.</p>
+<div class="box">
+<p>Deep models changed how <span class="math inline">\(f\)</span> is obtained, not how we know whether it works.</p>
+</div>
+<p>Deep models replaced hand-written rules by functions with millions of parameters fitted on examples: transcribers and separators that outperform the classical methods of this course, embeddings that replace designed features, and models that answer questions about music. The method of S4 did not change: a metric with its tolerance, a baseline to beat, and a test set used for no choice. Deep learning adds questions about the data: whose music is in it (mostly Western and mainstream), is it sound (repetitions, mislabelling, leakage), and was it used with consent? The last part looks at generation, where these questions are sharpest.</p>
+<!-- part 6 — 12 min -->
+</section>
+</section>
+<section id="generating-music" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="generating-music"><span class="header-section-number">6</span> Generating music</h2>
+<section id="text-to-music" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="text-to-music"><span class="header-section-number">6.1</span> Text to music</h3>
+<p>This part, like the two previous ones, is not exam material.</p>
+<p>Text-to-music models produce a new recording from a description and, for some, from lyrics.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/generation.svg" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Text to music: a text prompt (and lyrics) in, a new song out.</figcaption>
+</figure>
+</div>
+<p>Their workings are beyond this course; most recent ones are <em>latent diffusion</em> models: one network (an autoencoder) compresses audio into a smaller representation, and another learns to turn noise into such a representation, step by step, guided by the text <span class="citation" data-cites="evans2026stableaudio3">(<a href="#ref-evans2026stableaudio3" role="doc-biblioref">Evans et al. 2026</a>)</span>. Some commercial services, such as Suno, are black boxes: they publish neither model nor training data (next sections). Several models are open and run on a consumer computer:</p>
+<ul>
+<li><strong>Stable Audio 3</strong> (Stability AI, May 2026): open weights for its small and medium models, trained on licensed data according to its authors <span class="citation" data-cites="evans2026stableaudio3">(<a href="#ref-evans2026stableaudio3" role="doc-biblioref">Evans et al. 2026</a>)</span>;</li>
+<li><strong>ACE-Step 1.5</strong> (ACE Studio and StepFun, January 2026): open source (MIT licence), songs with lyrics <span class="citation" data-cites="gong2026acestep">(<a href="#ref-gong2026acestep" role="doc-biblioref">Gong et al. 2026</a>)</span>;</li>
+<li><strong>MusicGen</strong> (Meta, 2023): open code, weights under a non-commercial licence <span class="citation" data-cites="copet2023simple">(<a href="#ref-copet2023simple" role="doc-biblioref">Copet et al. 2023</a>)</span>.</li>
+</ul>
+<p>How to evaluate a generated song is open: there is no ground truth, and automatic measures only say how close the generated audio is, statistically, to a set of real recordings.</p>
+</section>
+<section id="what-ai-music-enables" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="what-ai-music-enables"><span class="header-section-number">6.2</span> What AI music enables</h3>
+<p>Generative and separation models are used in very different ways, and the ethical questions depend on the use. The figure orders the uses by who makes the choices, from the human to the model.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/enables.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>From tools in the hands of a musician to music made by the model.</figcaption>
+</figure>
+</div>
+<ul>
+<li>The Beatles’ <em>Now and Then</em> (2023) used source separation to extract John Lennon’s voice from an old cassette: a <em>separation</em>, not a generation; the performance is Lennon’s <span class="citation" data-cites="beatles2023nowandthen">(<a href="#ref-beatles2023nowandthen" role="doc-biblioref">The Beatles 2023</a>)</span>.</li>
+<li>RAVE (IRCAM, Paris) transforms a sound in real time, for example a voice into a violin <span class="citation" data-cites="caillon2021rave">(<a href="#ref-caillon2021rave" role="doc-biblioref">Caillon and Esling 2021</a>)</span>.</li>
+<li>Randy Travis lost his voice after a stroke in 2013; in 2024, another singer recorded a song, and a model trained on Travis’s own recordings turned it into his voice, with his consent <span class="citation" data-cites="travis2024where">(<a href="#ref-travis2024where" role="doc-biblioref">Travis 2024</a>)</span>.</li>
+<li>At the other end, a person writes lyrics or a description, and a generator such as Suno makes the music; new “artists” appear this way.</li>
+</ul>
+<p>Some of this music was never meant to be art (jingles, video backgrounds, game loops) or serious (a birthday song, like karaoke). All these uses rely on models trained on somebody’s music: the next sections look at whose.</p>
+</section>
+<section id="data-and-model-the-example-of-suno" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="data-and-model-the-example-of-suno"><span class="header-section-number">6.3</span> Data and model: the example of Suno</h3>
+<div class="side-figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/suno_screenshot.png" class="img-fluid figure-img"></p>
+<figcaption>The Suno website (screenshot).</figcaption>
+</figure>
+</div>
+</div>
+<p>Suno, one of the most used generation services, shows the problem of the data. Defending itself against the major labels in the United States, Suno stated that it trained on essentially all music files of reasonable quality accessible on the open internet, arguing that this is <em>fair use</em> under US law <span class="citation" data-cites="suno2024filing">(<a href="#ref-suno2024filing" role="doc-biblioref">Suno, Inc. 2024</a>)</span>. It publishes no paper, no model card and no list of its training data, so nobody outside can check what the model contains. On 31 July 2026, the Munich regional court ruled, in a case brought by GEMA, that Suno infringed copyright by training on and reproducing works of GEMA’s repertoire; the judgment is not final <span class="citation" data-cites="lgmuenchen2026suno">(<a href="#ref-lgmuenchen2026suno" role="doc-biblioref">Landgericht München I 2026</a>)</span>.</p>
+<p>“But humans learn from music too!” is the usual objection. A model differs from a human learner by its <em>scale</em> (all recorded music, in weeks), its ability to <em>memorise</em> (the Munich court found works reproduced by the model), and <em>substitution</em>: it sells songs that compete with the music it learned from. In the European Union, training on works is allowed unless the rights holders opt out (2019 directive), and since August 2025 the AI Act requires providers of general-purpose models to publish a summary of their training data <span class="citation" data-cites="eu2019copyright eu2024aiact">(<a href="#ref-eu2019copyright" role="doc-biblioref">European Parliament and Council 2019</a>, <a href="#ref-eu2024aiact" role="doc-biblioref">2024</a>)</span>.</p>
+</section>
+<section id="artists-labels-and-platforms" class="level3" data-number="6.4">
+<h3 data-number="6.4" class="anchored" data-anchor-id="artists-labels-and-platforms"><span class="header-section-number">6.4</span> Artists, labels and platforms</h3>
+<p>Most musicians and authors’ organisations view generative music with concern or hostility; a minority of artists use or welcome it. In January 2024, a study for the authors’ societies SACEM (France) and GEMA (Germany) surveyed more than 15,000 members: 71 % feared that AI would deprive them of the income they live on <span class="citation" data-cites="goldmedia2024ai">(<a href="#ref-goldmedia2024ai" role="doc-biblioref">Goldmedia 2024</a>)</span>. In October 2024, a one-sentence <em>Statement on AI training</em>, calling the unlicensed use of creative works for training an unjust threat to their authors’ livelihoods, was signed by tens of thousands of creators <span class="citation" data-cites="aitrainingstatement2024">(<a href="#ref-aitrainingstatement2024" role="doc-biblioref"><em>Statement on <span>AI</span> Training</em> 2024</a>)</span>.</p>
+<p>The labels sued Suno and Udio in 2024; several then settled in exchange for licences (Warner and Suno in November 2025) <span class="citation" data-cites="rollingstone2025suno">(<a href="#ref-rollingstone2025suno" role="doc-biblioref">Rolling Stone 2025</a>)</span>. A licence is negotiated with the <em>owners of the recordings</em> (the labels), not with the musicians who play on them: a star who licenses her voice and a session musician are not in the same position.</p>
+<p>The platforms are flooded. Deezer reported in July 2026 that fully generated tracks had passed half of its daily uploads, about 90,000 tracks a day at the June 2026 peak <span class="citation" data-cites="deezer2026ai">(<a href="#ref-deezer2026ai" role="doc-biblioref">Deezer 2026a</a>)</span>. Most are barely listened to, and a large share of their streams come from bots collecting royalties from the pool shared with every other artist: fraud <span class="citation" data-cites="deezer2026survey">(<a href="#ref-deezer2026survey" role="doc-biblioref">Deezer 2026b</a>)</span>. In a blind test commissioned by Deezer, 97 % of listeners could not tell generated from human music, and 80 % wanted generated music to be labelled <span class="citation" data-cites="deezer2026survey">(<a href="#ref-deezer2026survey" role="doc-biblioref">Deezer 2026b</a>)</span>. These are questions of law, economics and ethics; opinions differ, and an engineer who builds or uses such systems should know them.</p>
+<div class="box">
+<p>Generators are trained on somebody’s music: the questions are about that music, and about who decides.</p>
+</div>
+<p>Text-to-music models generate recordings from a sentence; several are open and run on a laptop, while the most used services are closed. Their uses range from tools that leave the choices to a musician (restoration, separation, timbre transfer) to services where the model makes them. They are trained on recorded music, mostly without the consent of its makers; most musicians oppose this, courts and lawmakers are still deciding, and platforms receive more generated music every month. No agreed metric exists: there is no ground truth to compare a generated song with.</p>
+<p>For a musician’s view, watch the video essay by Adam Neely, bassist and YouTuber, on AI and music: <a href="https://youtu.be/U8dcFhF0Dlk" class="uri">https://youtu.be/U8dcFhF0Dlk</a>.</p>
+<!-- take-home — 3 min -->
+</section>
+</section>
+<section id="take-home" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="take-home"><span class="header-section-number">7</span> Take-home</h2>
+<section id="five-things-to-remember" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="five-things-to-remember"><span class="header-section-number">7.1</span> Five things to remember</h3>
+<ol type="1">
+<li><strong>MIR</strong> asks a recording questions; many are <strong>inverse problems</strong>, solved with a <strong>prior</strong>.</li>
+<li><strong>DTW</strong> aligns two versions: the cheapest path, by dynamic programming.</li>
+<li><strong>NMF</strong>: <span class="math inline">\(V \approx W H\)</span>, non-negative; it separates notes and sources.</li>
+<li><strong>Deep learning</strong>: <span class="math inline">\(f_\theta\)</span> fitted by lowering a loss on a training set; reported on a test set.</li>
+<li>Use existing models, evaluate them as in S4, and check their <strong>data</strong>.</li>
+</ol>
+<p>These five statements summarise the session. In the lab, you implement DTW and align two performances, compare HPSS and Demucs on the SDR, and run an audio–text model from Hugging Face; NMF (<code>scikit-learn</code>) and learned embeddings against a log-mel baseline are extensions.</p>
+</section>
+<section id="after-s5-the-exam-and-the-projects" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="after-s5-the-exam-and-the-projects"><span class="header-section-number">7.2</span> After S5: the exam and the projects</h3>
+<p>This is the last lecture. The written exam covers the slides and the labs of the five sessions, except parts 4 to 6 of this session (deep learning, generation). The project sessions continue, and the project is free: each method of the course, from the additive synthesis of S1 to the models of this session, can start one, and so can a question that is not technical at all. Using an existing model on your own music and evaluating it honestly (a metric, a baseline, a test set, as in S4) is a project in itself.</p>
+</section>
+</section>
+<section id="references" class="level2 smaller scrollable unlisted" data-number="8">
+<h2 class="smaller scrollable unlisted anchored" data-number="8" data-anchor-id="references"><span class="header-section-number">8</span> References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bittner2022lightweight" class="csl-entry" role="listitem">
+Bittner, Rachel M., Juan José Bosch, David Rubinstein, Gabriel Meseguer-Brocal, and Sebastian Ewert. 2022. <span>“A Lightweight Instrument-Agnostic Model for Polyphonic Note Transcription and Multipitch Estimation.”</span> <em>Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>.
+</div>
+<div id="ref-byrd2002history" class="csl-entry" role="listitem">
+Byrd, Donald, and Michael Fingerhut. 2002. <span>“The History of <span>ISMIR</span> – a Short Happy Tale.”</span> <em>D-Lib Magazine</em> 8 (11). <a href="https://ismir.ircam.fr/texts/Byrd02.html">https://ismir.ircam.fr/texts/Byrd02.html</a>.
+</div>
+<div id="ref-caillon2021rave" class="csl-entry" role="listitem">
+Caillon, Antoine, and Philippe Esling. 2021. <em><span>RAVE</span>: A Variational Autoencoder for Fast and High-Quality Neural Audio Synthesis</em>.
+</div>
+<div id="ref-copet2023simple" class="csl-entry" role="listitem">
+Copet, Jade, Felix Kreuk, Itai Gat, et al. 2023. <span>“Simple and Controllable Music Generation.”</span> <em>Advances in Neural Information Processing Systems (NeurIPS)</em>.
+</div>
+<div id="ref-deezer2026ai" class="csl-entry" role="listitem">
+Deezer. 2026a. <em><span>AI</span> Music Has Surpassed 50% of New Music Uploads for the First Time</em>. <a href="https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/" class="uri">Https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/</a>.
+</div>
+<div id="ref-deezer2026survey" class="csl-entry" role="listitem">
+Deezer. 2026b. <em><span>AI</span>-Generated Tracks Now Represent 44% of All New Uploaded Music</em>. <a href="https://newsroom-deezer.com/2026/04/ai-generated-tracks-represent-44-of-new-uploaded-music/" class="uri">Https://newsroom-deezer.com/2026/04/ai-generated-tracks-represent-44-of-new-uploaded-music/</a>.
+</div>
+<div id="ref-defossez2019music" class="csl-entry" role="listitem">
+Défossez, Alexandre, Nicolas Usunier, Léon Bottou, and Francis Bach. 2019. <em>Music Source Separation in the Waveform Domain</em>.
+</div>
+<div id="ref-downie2014ten" class="csl-entry" role="listitem">
+Downie, J. Stephen, Xiao Hu, Jin Ha Lee, Kahyun Choi, Sally Jo Cunningham, and Yun Hao. 2014. <span>“Ten Years of <span>MIREX</span>: Reflections, Challenges and Opportunities.”</span> <em>Proceedings of the International Society for Music Information Retrieval Conference (ISMIR)</em>.
+</div>
+<div id="ref-elizalde2023clap" class="csl-entry" role="listitem">
+Elizalde, Benjamin, Soham Deshmukh, Mahmoud Al Ismail, and Huaming Wang. 2023. <span>“<span>CLAP</span>: Learning Audio Concepts from Natural Language Supervision.”</span> <em>Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>.
+</div>
+<div id="ref-emiya2010maps" class="csl-entry" role="listitem">
+Emiya, Valentin, Nancy Bertin, Bertrand David, and Roland Badeau. 2010. <em><span>MAPS</span> – a Piano Database for Multipitch Estimation and Automatic Transcription of Music</em>. T<span>é</span>l<span>é</span>com ParisTech.
+</div>
+<div id="ref-eu2019copyright" class="csl-entry" role="listitem">
+European Parliament and Council. 2019. <em>Directive (EU) 2019/790 on Copyright and Related Rights in the Digital Single Market, Article 4</em>.
+</div>
+<div id="ref-eu2024aiact" class="csl-entry" role="listitem">
+European Parliament and Council. 2024. <em>Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 53</em>.
+</div>
+<div id="ref-evans2026stableaudio3" class="csl-entry" role="listitem">
+Evans, Zach, Julian D. Parker, Matthew Rice, et al. 2026. <em>Stable Audio 3</em>.
+</div>
+<div id="ref-foscarin2024beat" class="csl-entry" role="listitem">
+Foscarin, Francesco, Jan Schlüter, and Gerhard Widmer. 2024. <span>“Beat This! Accurate Beat Tracking Without <span>DBN</span> Postprocessing.”</span> <em>Proceedings of the International Society for Music Information Retrieval Conference (ISMIR)</em>.
+</div>
+<div id="ref-goel2025audioflamingo3" class="csl-entry" role="listitem">
+Goel, Arushi, Sreyan Ghosh, Jaehyeon Kim, et al. 2025. <span>“Audio Flamingo 3: Advancing Audio Intelligence with Fully Open Large Audio Language Models.”</span> <em>Advances in Neural Information Processing Systems (NeurIPS)</em>.
+</div>
+<div id="ref-goldmedia2024ai" class="csl-entry" role="listitem">
+Goldmedia. 2024. <em><span>AI</span> and Music: Market Development of <span>AI</span> in the Music Sector and Impact on Music Authors and Creators in <span>Germany</span> and <span>France</span></em>. Study commissioned by GEMA; SACEM.
+</div>
+<div id="ref-gomezcanon2025beyond" class="csl-entry" role="listitem">
+Gómez-Cañón, Juan Sebastián, Erick Siavichay, Doga Buse Cavdir, Blair Kaneshiro, and Lorenzo Porcaro. 2025. <span>“Beyond a Western Center of Music Information Retrieval: A Bibliometric Analysis of the First 25 Years of <span>ISMIR</span> Authorship.”</span> <em>Transactions of the International Society for Music Information Retrieval</em> 8 (1): 372–87.
+</div>
+<div id="ref-gong2026acestep" class="csl-entry" role="listitem">
+Gong, Junmin, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, and Jing Guo. 2026. <em><span>ACE-Step</span> 1.5: Pushing the Boundaries of Open-Source Music Generation</em>.
+</div>
+<div id="ref-goodfellow2016deep" class="csl-entry" role="listitem">
+Goodfellow, Ian, Yoshua Bengio, and Aaron Courville. 2016. <em>Deep Learning</em>. MIT Press. <a href="https://www.deeplearningbook.org">https://www.deeplearningbook.org</a>.
+</div>
+<div id="ref-hawthorne2018onsets" class="csl-entry" role="listitem">
+Hawthorne, Curtis, Erich Elsen, Jialin Song, et al. 2018. <span>“Onsets and Frames: Dual-Objective Piano Transcription.”</span> <em>Proceedings of the 19th International Society for Music Information Retrieval Conference (ISMIR)</em>, 50–57.
+</div>
+<div id="ref-hennequin2020spleeter" class="csl-entry" role="listitem">
+Hennequin, Romain, Anis Khlif, Félix Voituret, and Manuel Moussallam. 2020. <span>“Spleeter: A Fast and Efficient Music Source Separation Tool with Pre-Trained Models.”</span> <em>Journal of Open Source Software</em> 5 (50): 2154.
+</div>
+<div id="ref-huang2022masked" class="csl-entry" role="listitem">
+Huang, Po-Yao, Hu Xu, Juncheng Li, et al. 2022. <span>“Masked Autoencoders That Listen.”</span> <em>Advances in Neural Information Processing Systems (NeurIPS)</em>.
+</div>
+<div id="ref-humphrey2012moving" class="csl-entry" role="listitem">
+Humphrey, Eric J., Juan P. Bello, and Yann LeCun. 2012. <span>“Moving Beyond Feature Design: Deep Architectures and Automatic Feature Learning in Music Informatics.”</span> <em>Proceedings of the International Society for Music Information Retrieval Conference (ISMIR)</em>.
+</div>
+<div id="ref-ismir2027" class="csl-entry" role="listitem">
+ISMIR. 2026. <em><span>ISMIR</span> 2027, 28th International Society for Music Information Retrieval Conference, London</em>. <a href="https://ismir2027.ismir.net/" class="uri">Https://ismir2027.ismir.net/</a>.
+</div>
+<div id="ref-kim2023allinone" class="csl-entry" role="listitem">
+Kim, Taejun, and Juhan Nam. 2023. <span>“All-in-One Metrical and Functional Structure Analysis with Neighborhood Attentions on Demixed Audio.”</span> <em>Proceedings of the IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA)</em>.
+</div>
+<div id="ref-lgmuenchen2026suno" class="csl-entry" role="listitem">
+Landgericht München I. 2026. <em>Urteil <span>GEMA</span> Gegen <span>SUNO</span> (42 o 763/25), Pressemitteilung 16</em>. <a href="https://www.justiz.bayern.de/gerichte-und-behoerden/landgericht/muenchen-1/presse/2026/16.php" class="uri">Https://www.justiz.bayern.de/gerichte-und-behoerden/landgericht/muenchen-1/presse/2026/16.php</a>.
+</div>
+<div id="ref-lee1999learning" class="csl-entry" role="listitem">
+Lee, Daniel D., and H. Sebastian Seung. 1999. <span>“Learning the Parts of Objects by Non-Negative Matrix Factorization.”</span> <em>Nature</em> 401: 788–91.
+</div>
+<div id="ref-lee2001algorithms" class="csl-entry" role="listitem">
+Lee, Daniel D., and H. Sebastian Seung. 2001. <span>“Algorithms for Non-Negative Matrix Factorization.”</span> <em>Advances in Neural Information Processing Systems 13 (NIPS 2000)</em>, 556–62.
+</div>
+<div id="ref-li2024mert" class="csl-entry" role="listitem">
+<span class="nocase">Li, Yizhi, Ruibin Yuan, Ge Zhang, Yinghao Ma, et al.</span> 2024. <span>“<span>MERT</span>: Acoustic Music Understanding Model with Large-Scale Self-Supervised Training.”</span> <em>International Conference on Learning Representations (ICLR)</em>.
+</div>
+<div id="ref-lu2024music" class="csl-entry" role="listitem">
+Lu, Wei-Tsung, Ju-Chiang Wang, Qiuqiang Kong, and Yun-Ning Hung. 2024. <span>“Music Source Separation with Band-Split <span>RoPE</span> Transformer.”</span> <em>Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>.
+</div>
+<div id="ref-manilow2020tutorial" class="csl-entry" role="listitem">
+Manilow, Ethan, Prem Seetharaman, and Justin Salamon. 2020. <em>Open Source Tools &amp; Data for Music Source Separation</em>. Tutorial at the 21st International Society for Music Information Retrieval Conference (ISMIR), <a href="https://source-separation.github.io/tutorial" class="uri">https://source-separation.github.io/tutorial</a>.
+</div>
+<div id="ref-mehta2025missing" class="csl-entry" role="listitem">
+Mehta, Atharva, Shivam Chauhan, and Monojit Choudhury. 2025. <em>Missing Melodies: <span>AI</span> Music Generation and Its <span>“Nearly”</span> Complete Omission of the Global South</em>.
+</div>
+<div id="ref-muller2021fmp" class="csl-entry" role="listitem">
+Müller, Meinard. 2021. <em>Fundamentals of Music Processing: Using <span>Python</span> and <span>Jupyter</span> Notebooks</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-3-030-69808-9">https://doi.org/10.1007/978-3-030-69808-9</a>.
+</div>
+<div id="ref-peeters2025twentyfive" class="csl-entry" role="listitem">
+Peeters, Geoffroy, Zafar Rafii, Magdalena Fuentes, et al. 2025. <em>Twenty-Five Years of <span>MIR</span> Research: Achievements, Practices, Evaluations, and Future Challenges</em>.
+</div>
+<div id="ref-quelennec2025matpac" class="csl-entry" role="listitem">
+Quelennec, Aurian, Pierre Chouteau, Geoffroy Peeters, and Slim Essid. 2025. <em><span>MATPAC++</span>: Enhanced Masked Latent Prediction for Self-Supervised Audio Representation Learning</em>.
+</div>
+<div id="ref-qwen2025omni" class="csl-entry" role="listitem">
+Qwen Team. 2025. <em><span>Qwen3-Omni</span> Technical Report</em>.
+</div>
+<div id="ref-qwen2026music" class="csl-entry" role="listitem">
+Qwen Team. 2026. <em><span>Qwen-Music</span> Technical Report</em>.
+</div>
+<div id="ref-rafii2017musdb18" class="csl-entry" role="listitem">
+Rafii, Zafar, Antoine Liutkus, Fabian-Robert Stöter, Stylianos Ioannis Mimilakis, and Rachel Bittner. 2017. <em>The <span>MUSDB18</span> Corpus for Music Separation</em>. <a href="https://doi.org/10.5281/zenodo.1117372">https://doi.org/10.5281/zenodo.1117372</a>.
+</div>
+<div id="ref-rollingstone2025suno" class="csl-entry" role="listitem">
+Rolling Stone. 2025. <em><span>AI</span>-Music Heavyweight <span>Suno</span> Partners with <span>Warner Music Group</span> After Lawsuit Settlement</em>. <a href="https://www.rollingstone.com/music/music-features/suno-warner-music-group-AI-music-settlement-lawsuit-1235472868/" class="uri">Https://www.rollingstone.com/music/music-features/suno-warner-music-group-AI-music-settlement-lawsuit-1235472868/</a>.
+</div>
+<div id="ref-rouard2023hybrid" class="csl-entry" role="listitem">
+Rouard, Simon, Francisco Massa, and Alexandre Défossez. 2023. <span>“Hybrid Transformers for Music Source Separation.”</span> <em>Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>.
+</div>
+<div id="ref-sakoe1978dynamic" class="csl-entry" role="listitem">
+Sakoe, Hiroaki, and Seibi Chiba. 1978. <span>“Dynamic Programming Algorithm Optimization for Spoken Word Recognition.”</span> <em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em> 26 (1): 43–49.
+</div>
+<div id="ref-sanderson3b1b" class="csl-entry" role="listitem">
+Sanderson, Grant. 2017. <em>Neural Networks (Video Series, 3Blue1Brown)</em>. <a href="https://www.3blue1brown.com/topics/neural-networks" class="uri">Https://www.3blue1brown.com/topics/neural-networks</a>.
+</div>
+<div id="ref-smaragdis2003non" class="csl-entry" role="listitem">
+Smaragdis, Paris, and Judith C. Brown. 2003. <span>“Non-Negative Matrix Factorization for Polyphonic Music Transcription.”</span> <em>Proceedings of the IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA)</em>.
+</div>
+<div id="ref-smaragdis2007supervised" class="csl-entry" role="listitem">
+Smaragdis, Paris, Bhiksha Raj, and Madhusudana Shashanka. 2007. <span>“Supervised and Semi-Supervised Separation of Sounds from Single-Channel Mixtures.”</span> <em>Independent Component Analysis and Signal Separation (ICA 2007)</em>, Lecture notes in computer science, vol. 4666: 414–21. <a href="https://doi.org/10.1007/978-3-540-74494-8_52">https://doi.org/10.1007/978-3-540-74494-8_52</a>.
+</div>
+<div id="ref-aitrainingstatement2024" class="csl-entry" role="listitem">
+<em>Statement on <span>AI</span> Training</em>. 2024. <a href="https://www.aitrainingstatement.org" class="uri">Https://www.aitrainingstatement.org</a>.
+</div>
+<div id="ref-steinmetz2021automatic" class="csl-entry" role="listitem">
+Steinmetz, Christian J., Jordi Pons, Santiago Pascual, and Joan Serrà. 2021. <span>“Automatic Multitrack Mixing with a Differentiable Mixing Console of Neural Audio Effects.”</span> <em>Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>.
+</div>
+<div id="ref-stoter2019openunmix" class="csl-entry" role="listitem">
+Stöter, Fabian-Robert, Stefan Uhlich, Antoine Liutkus, and Yuki Mitsufuji. 2019. <span>“Open-Unmix – a Reference Implementation for Music Source Separation.”</span> <em>Journal of Open Source Software</em> 4 (41): 1667. <a href="https://doi.org/10.21105/joss.01667">https://doi.org/10.21105/joss.01667</a>.
+</div>
+<div id="ref-sturm2013gtzan" class="csl-entry" role="listitem">
+Sturm, Bob L. 2013. <em>The <span>GTZAN</span> Dataset: Its Contents, Its Faults, Their Effects on Evaluation, and Its Future Use</em>. arXiv:1306.1461.
+</div>
+<div id="ref-suno2024filing" class="csl-entry" role="listitem">
+Suno, Inc. 2024. <em>Answer to the Complaint, <span class="nocase">UMG Recordings, Inc. v. Suno, Inc.</span> (D. Mass.)</em>.
+</div>
+<div id="ref-beatles2023nowandthen" class="csl-entry" role="listitem">
+The Beatles. 2023. <em>Now and Then (Single, 2023)</em>.
+</div>
+<div id="ref-travis2024where" class="csl-entry" role="listitem">
+Travis, Randy. 2024. <em>Where That Came from (Single, May 2024)</em>.
+</div>
+<div id="ref-tzanetakis2002musical" class="csl-entry" role="listitem">
+Tzanetakis, George, and Perry Cook. 2002. <span>“Musical Genre Classification of Audio Signals.”</span> <em>IEEE Transactions on Speech and Audio Processing</em> 10 (5): 293–302.
+</div>
+<div id="ref-vaswani2017attention" class="csl-entry" role="listitem">
+Vaswani, Ashish, Noam Shazeer, Niki Parmar, et al. 2017. <span>“Attention Is All You Need.”</span> <em>Advances in Neural Information Processing Systems (NeurIPS)</em>.
+</div>
+<div id="ref-vincent2006performance" class="csl-entry" role="listitem">
+Vincent, Emmanuel, Rémi Gribonval, and Cédric Févotte. 2006. <span>“Performance Measurement in Blind Audio Source Separation.”</span> <em>IEEE Transactions on Audio, Speech, and Language Processing</em> 14 (4): 1462–69.
+</div>
+</div>
+
+
+<script>
+(function () {
+  function fit(f) {
+    try {
+      var d = f.contentDocument; if (!d || !d.body) return;
+      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
+    } catch (e) { /* cross-origin: keep the height set in the source */ }
+  }
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    f.addEventListener('load', function () {
+      fit(f);
+      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
+    });
+    fit(f);
+  });
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var d = el.closest('details'), opened = false;
+    while (d) { if (!d.open) { d.open = true; opened = true; } d = d.parentElement && d.parentElement.closest('details'); }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openTarget);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname) setTimeout(openTarget, 0);
+  });
+  openTarget();
+})();
+</script>
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/brain\.bzh\/music-signal-processing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Axel Marmoret, IMT Atlantique</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Moving the delay slowly: chorus and flanger (S3, part 4). y[n] = x[n] + g x[n − D(t)], g = 0.7,
+     D(t) = D0 + depth (1 − cos 2π r t) / 2 (TIME = D0, DEPTH, RATE), read between samples by linear
+     interpolation. The plot is the frequency response |H(f)| = |1 + g e^{−2πj f D(t)}| at the
+     current delay: notches every 1/D(t) Hz, which move with D(t). Short D (1–5 ms): flanger
+     (the notches sweep); D around 20–30 ms with a small, slow depth: chorus (a second, slightly
+     detuned player). Dattorro (1997); Zölzer (2011), DAFX ch. 2. Source: the recorded guitar
+     of S3 (sessions/s3_pedalboard/sounds/guitar_dry.wav, demos/_sounds/riff.js). Live audio. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chorus and flanger</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 22px; margin-bottom: 6px; }
+ input[type=range] { width: 250px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <label>TIME D<sub>0</sub> = <span class="out" id="dv"></span> ms<br><input id="d" type="range" min="0.5" max="30" value="2" step="0.1"></label>
+ <label>DEPTH = <span class="out" id="pv"></span> ms<br><input id="p" type="range" min="0" max="6" value="3" step="0.1"></label>
+ <label>RATE = <span class="out" id="rv"></span> Hz<br><input id="r" type="range" min="0.05" max="2" value="0.25" step="0.05"></label>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="320" style="height:320px"></canvas>
+<div class="try">Try: flanger first (TIME 2 ms): watch the notches sweep. Then a chorus: TIME 20 ms, DEPTH 1 ms, RATE 0.6 Hz.</div>
+<script src="_sounds/riff.js"></script>
+<script src="_fx-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let tNow = 0;
+function params() { return { d: +$('d').value, p: +$('p').value, r: +$('r').value }; }
+function update() {
+  const { d, p, r } = params();
+  $('dv').textContent = d.toFixed(1); $('pv').textContent = p.toFixed(1); $('rv').textContent = r.toFixed(2);
+  FX.set({ src: 'riff', delay: 1, D: d / 1000, ff: 0.7, fb: 0, depth: p / 1000, rate: r, master: 1 });
+}
+function draw() {
+  const { d, p, r } = params();
+  const D = (d + p * 0.5 * (1 - Math.cos(2 * Math.PI * r * tNow))) / 1000;
+  const c = $('c'), x = c.getContext('2d'), W = c.width, H = c.height, X0 = 80, X1 = W - 20, Y0 = 40, Y1 = H - 50, FM = 5000;
+  x.clearRect(0, 0, W, H); x.font = '20px system-ui';
+  const px = f => X0 + f / FM * (X1 - X0), py = db => Y1 - (db + 25) / 35 * (Y1 - Y0);
+  x.strokeStyle = '#ddd'; x.fillStyle = '#666'; x.lineWidth = 1;
+  for (let f = 0; f <= FM; f += 1000) { x.beginPath(); x.moveTo(px(f), Y0); x.lineTo(px(f), Y1); x.stroke(); x.fillText(f + ' Hz', px(f) - 24, Y1 + 26); }
+  for (const db of [-20, -10, 0]) { x.beginPath(); x.moveTo(X0, py(db)); x.lineTo(X1, py(db)); x.stroke(); x.fillText(db + ' dB', 10, py(db) + 6); }
+  x.fillStyle = '#333'; x.fillText(`|H(f)| for the current delay D = ${(D * 1000).toFixed(2)} ms: notches every 1/D = ${Math.round(1 / D)} Hz`, X0, 26);
+  x.strokeStyle = '#00548a'; x.lineWidth = 2.5; x.beginPath();
+  for (let i = 0; i <= 1200; i++) { const f = i / 1200 * FM, w = 2 * Math.PI * f * D, m = Math.hypot(1 + 0.7 * Math.cos(w), 0.7 * Math.sin(w));
+    const yy = py(Math.max(20 * Math.log10(m), -25)); i ? x.lineTo(px(f), yy) : x.moveTo(px(f), yy); }
+  x.stroke();
+  requestAnimationFrame(draw);
+}
+FX.onmeter = m => { tNow = m.t; };
+$('d').oninput = $('p').oninput = $('r').oninput = update;
+FX.bind($('play')); update(); draw();
+</script></body></html>

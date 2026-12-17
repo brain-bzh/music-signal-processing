@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Convolution (S3, part 4): the same impulse response h shapes any input, y = h * x
+     (y[n] = sum_k x[k] h[n − k]; Oppenheim & Schafer 2010, ch. 2). Input x: the click (a 30 ms tick
+     every 2.5 s), the recorded drums or guitar of S3. Impulse response h: one echo
+     (h = δ[n] + 0.6 δ[n − D], D = 375 ms), feedback (echoes 0.6^m every 375 ms), or a room
+     (illustrative, synthetic: the direct sound, six early reflections between 7 and 43 ms, then a
+     noise tail decaying by 60 dB in 1.7 s; Moorer 1979). Echo and feedback run in the shared effect
+     engine (live); the room is applied by the browser's convolution node (ConvolverNode).
+     The room button is shown only with ?room (the slide on convolution comes with the delay pedal).
+     The plots show 3 s of x, of h and of y = h * x (y computed on a 4 kHz grid, for display only).
+     Playback level is not calibrated. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convolution: any input, the same h</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 18px; margin-bottom: 6px; font-size: 15px; }
+ button { padding: 6px 12px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <span>input x: <button id="x-click" class="alt">Click</button> <button id="x-drums" class="alt">Drums</button> <button id="x-riff" class="alt">Guitar</button></span>
+ <span>h: <button id="h-echo" class="alt">One echo</button> <button id="h-fb" class="alt">Feedback</button> <button id="h-room" class="alt">Room</button></span>
+ <button id="play">▶ Play y</button>
+</div>
+<canvas id="c" width="1200" height="178" style="height:178px"></canvas>
+<div class="try">Try: keep the drums and switch h: one echo, feedback, room. Then change the input: the same h shapes every sound.</div>
+<script src="_sounds/riff.js"></script>
+<script src="_sounds/drums.js"></script>
+<script src="_fx-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const SR = 44100, T = 3.0, DS = 11, sr4 = SR / DS, N4 = Math.round(T * sr4);
+let xs = 'drums', hs = 'echo';
+// the synthetic room (also used for playback)
+function roomIR(sr) {
+  const n = Math.round(2.2 * sr), h = new Float32Array(n); let seed = 12345;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 * 2 - 1; };
+  h[0] = 1;
+  [[7, 0.5], [11, -0.42], [17, 0.38], [23, -0.33], [31, 0.29], [43, -0.25]].forEach(([ms, a]) => h[Math.round(ms * 1e-3 * sr)] += a);
+  for (let i = Math.round(0.02 * sr); i < n; i++) h[i] += 0.06 * rnd() * Math.exp(-6.91 * i / sr / 1.7);
+  return h;
+}
+// display signals on a 4 kHz grid (every DS-th sample)
+const band = fxBand(SR);
+function xsig(name) {
+  const x = new Float32Array(N4);
+  if (name === 'click') { for (let i = 0; i < 0.03 * sr4; i++) x[Math.round(0.05 * sr4) + i] = 0.45 * Math.exp(-i / (0.005 * sr4)) * Math.cos(i * 0.9); }
+  else { const b = band[name]; let m = 0; for (let i = 0; i < N4; i++) { x[i] = b[i * DS]; m = Math.max(m, Math.abs(x[i])); } for (let i = 0; i < N4; i++) x[i] *= 0.45 / m; }
+  return x;
+}
+function hsig(name) {
+  const h = new Float32Array(N4), D = Math.round(0.375 * sr4);
+  if (name === 'echo') { h[0] = 1; h[D] = 0.6; }
+  else if (name === 'fb') { for (let m = 0; m * D < N4; m++) h[m * D] = Math.pow(0.6, m); }
+  else { const r = roomIR(SR); for (let i = 0; i < Math.min(N4, r.length / DS); i++) h[i] = r[i * DS] * (i ? 1 : 1); }
+  return h;
+}
+function conv(x, h) {
+  const y = new Float32Array(N4), nz = [];
+  for (let k = 0; k < N4; k++) if (h[k] !== 0) nz.push(k);
+  for (const k of nz) { const a = h[k]; for (let n = k; n < N4; n++) y[n] += a * x[n - k]; }
+  return y;
+}
+function draw() {
+  const x = xsig(xs), h = hsig(hs), y = conv(x, h);
+  const c = $('c'), g = c.getContext('2d'), W = c.width, Hh = c.height, L = 210, R = W - 15, rows = 3, rh = (Hh - 30) / rows;
+  g.clearRect(0, 0, W, Hh);
+  const lab = [['input  x', '#00548a', x], ['impulse response  h', '#d9480f', h], ['output  y = h * x', '#1d1d1f', y]];
+  lab.forEach(([t, col, s], r) => {
+    const yc = 10 + rh * r + rh / 2; let m = 1e-9; for (const v of s) m = Math.max(m, Math.abs(v));
+    const sc = (rh / 2 - 8) / m;
+    g.strokeStyle = '#ddd'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, yc); g.lineTo(R, yc); g.stroke();
+    g.fillStyle = col; g.font = 'bold 19px system-ui'; g.fillText(t, 10, yc + 6);
+    g.strokeStyle = col; g.lineWidth = r === 1 && hs !== 'room' ? 3 : 1.2; g.beginPath();
+    if (r === 1 && hs !== 'room') { for (let i = 0; i < N4; i++) if (s[i]) { const X = L + i / N4 * (R - L); g.moveTo(X, yc); g.lineTo(X, yc - s[i] * sc); } }
+    else for (let i = 0; i < N4; i++) { const X = L + i / N4 * (R - L), Y = yc - s[i] * sc; i ? g.lineTo(X, Y) : g.moveTo(X, Y); }
+    g.stroke();
+  });
+  g.fillStyle = '#666'; g.font = '17px system-ui';
+  for (let s = 0; s <= T; s += 0.5) g.fillText(s.toFixed(1) + ' s', L + s / T * (R - L) - 16, Hh - 6);
+}
+// audio: echo and feedback in the engine; the room through a ConvolverNode
+let conv0 = null;
+const init0 = FX.init.bind(FX);
+FX.init = async function () {
+  const fresh = !this.ctx; await init0();
+  if (fresh) { conv0 = this.ctx.createConvolver(); conv0.normalize = false;
+    const ir = roomIR(this.ctx.sampleRate), buf = this.ctx.createBuffer(1, ir.length, this.ctx.sampleRate);
+    buf.copyToChannel(ir, 0); conv0.buffer = buf; conv0.connect(this.gain); route(); }
+};
+function route() {
+  if (!FX.node || !conv0) return;
+  FX.node.disconnect(); FX.node.connect(hs === 'room' ? conv0 : FX.gain);
+}
+function update() {
+  for (const s of ['click', 'drums', 'riff']) $('x-' + s).classList.toggle('sel', s === xs);
+  for (const s of ['echo', 'fb', 'room']) $('h-' + s).classList.toggle('sel', s === hs);
+  FX.set({ src: xs, clickT: 2.5, delay: hs === 'room' ? 0 : 1, D: 0.375, ff: hs === 'echo' ? 0.6 : 0, fb: hs === 'fb' ? 0.6 : 0,
+           master: hs === 'room' ? 0.55 : (hs === 'fb' ? 0.6 : 0.8), reset: true });
+  route(); draw();
+}
+for (const s of ['click', 'drums', 'riff']) $('x-' + s).onclick = () => { xs = s; update(); };
+for (const s of ['echo', 'fb', 'room']) $('h-' + s).onclick = () => { hs = s; update(); };
+// the room is shown only with ?room (S3: on the slides, convolution comes with the delay; the room comes with the reverb)
+if (!new URLSearchParams(location.search).has('room')) {
+  $('h-room').style.display = 'none';
+  document.querySelector('.try').textContent = 'Try: keep the drums and switch h: one echo, then feedback. Then change the input: the same h shapes every sound.';
+}
+FX.bind($('play'));
+FX.lockWhilePlaying([...document.querySelectorAll('button.alt')]);   // stop, change, play again (each change clears the echoes)
+update();
+</script></body></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Dynamic time warping, cell by cell (S5, part "Alignment", slide "Dynamic programming: DTW").
+     Toy example, same as the slide "Aligning frames": the MIDI version is slower (10 frames:
+     G G B B C C D D C C), the performance is faster (6 frames: G B C D D C).
+     Cost C[n, m] = 0 if the two frames hold the same note, 1 otherwise.
+     Accumulated cost (Muller 2021, FMP 3.2.1; Sakoe & Chiba 1978; steps (1,0), (0,1), (1,1), no weights):
+       C_acc[0, 0] = C[0, 0];   C_acc[n, m] = C[n, m] + min(C_acc[n-1, m-1], C_acc[n-1, m], C_acc[n, m-1])
+     (first row and first column: one neighbour only). Each filled cell keeps an arrow to the neighbour
+     it came from; "Walk back" follows these arrows from the last cell to the first. No sound. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DTW, cell by cell</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 8px 12px; }
+ .row { gap: 12px; margin-bottom: 6px; }
+ button:disabled { opacity: .4; cursor: default; }
+ .wrap { display: flex; gap: 14px; align-items: flex-start; }
+ #side { font-size: 17px; line-height: 1.5; min-width: 330px; }
+ #side .eq { font-size: 20px; font-variant-numeric: tabular-nums; margin: 6px 0; padding: 6px 8px; background: #f4f6f9; border-radius: 6px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row"><button id="step">Next cell</button><button id="all">Fill all</button><button id="back">Walk back</button></div>
+<div class="wrap">
+ <canvas id="c" width="620" height="360" style="width:620px;height:360px"></canvas>
+ <div id="side"></div>
+</div>
+<div class="try">Try: fill the first row and the first column, then a few cells inside; then "Fill all" and "Walk back".</div>
+<script>
+const NN=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'], nm=p=>NN[p%12]+(Math.floor(p/12)-1);
+const midi=[67,67,71,71,72,72,74,74,72,72]; // columns m: the MIDI version (slower), one cell per frame
+const perf=[67,71,72,74,74,72];             // rows n: the performance (faster), one cell per frame
+const N=perf.length, M=midi.length, C=perf.map(p=>midi.map(q=>p===q?0:1));
+let D,from,k,path;
+const side=document.getElementById('side'), cv=document.getElementById('c'), g=cv.getContext('2d');
+const x0=70,y0=10,cw=(cv.width-x0-10)/M,ch=(cv.height-y0-40)/N;
+const X=m=>x0+(m+.5)*cw, Y=n=>y0+(N-1-n+.5)*ch;
+function reset(){D=perf.map(()=>midi.map(()=>null));from=perf.map(()=>midi.map(()=>null));k=0;path=null;
+  side.innerHTML='<b>C</b> (in each cell): 0 if the frame and the note are the same, 1 otherwise.<br><b>D</b>: the cost of the cheapest path from the first cell to this one.<br>Click "Next cell".';draw();}
+function fill(){const n=Math.floor(k/M),m=k%M; let nb=[];
+  if(n>0&&m>0) nb=[[n-1,m-1,'↙ diagonal'],[n-1,m,'↓ below'],[n,m-1,'← left']]; else if(n>0) nb=[[n-1,m,'↓ below']]; else if(m>0) nb=[[n,m-1,'← left']];
+  let best=null; for(const b of nb) if(best===null||D[b[0]][b[1]]<D[best[0]][best[1]]) best=b;
+  D[n][m]=C[n][m]+(best?D[best[0]][best[1]]:0); from[n][m]=best;
+  const cell=`cell (performance frame ${n+1} = ${nm(perf[n])}, MIDI frame ${m+1} = ${nm(midi[m])})`;
+  side.innerHTML= best? `${cell}<div class="eq">C<sub>acc</sub> = C + min(${nb.map(b=>D[b[0]][b[1]]).join(', ')})<br>&nbsp;&nbsp;&nbsp;= ${C[n][m]} + ${D[best[0]][best[1]]} = <b>${D[n][m]}</b></div>Cheapest neighbour: <b>${best[2]}</b> (green). The arrow remembers it.`
+                      : `${cell}<div class="eq">C<sub>acc</sub> = C = <b>${D[n][m]}</b></div>The first cell: both versions start together.`;
+  k++; return [n,m,nb,best];}
+function back(){let n=N-1,m=M-1; path=[[n,m]]; while(from[n][m]){[n,m]=from[n][m];path.push([n,m]);} path.reverse();
+  side.innerHTML=`Walk back from the last cell, following the arrows.<div class="eq">total cost = <b>${D[N-1][M-1]}</b></div>The path links every frame of one version to frames of the other. A horizontal step: the MIDI version moves on while the performance stays on the same frame (here the performance is faster).`;}
+function arrow(x1,y1,x2,y2,col,w){g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-8*Math.cos(a-.4),y2-8*Math.sin(a-.4));g.lineTo(x2-8*Math.cos(a+.4),y2-8*Math.sin(a+.4));g.fill();}
+function draw(cur){g.clearRect(0,0,cv.width,cv.height); g.textAlign='center'; g.textBaseline='middle';
+  for(let n=0;n<N;n++)for(let m=0;m<M;m++){const x=x0+m*cw,y=y0+(N-1-n)*ch;
+    g.fillStyle=C[n][m]===0?'rgba(0,84,138,0.35)':'#f4f6f9'; g.fillRect(x+1,y+1,cw-2,ch-2);
+    g.fillStyle='#555'; g.font='12px system-ui'; g.fillText('C '+C[n][m],x+12,y+10);
+    if(D[n][m]!==null){g.fillStyle='#1d1d1f';g.font='bold 17px system-ui';g.fillText(D[n][m],x+cw/2,y+ch/2+3);}}
+  for(let n=0;n<N;n++)for(let m=0;m<M;m++) if(from[n][m]){const [a,b]=from[n][m]; arrow(X(m)-(m-b)*cw*0.18,Y(n)+(n-a)*ch*0.22,X(b)+(m-b)*cw*0.3,Y(a)-(n-a)*ch*0.3,'rgba(120,120,120,0.55)',1.5);}
+  if(cur){for(const b of cur[2]){g.strokeStyle='#2b8a3e';g.lineWidth=b===cur[3]?4:2;g.strokeRect(x0+b[1]*cw+3,y0+(N-1-b[0])*ch+3,cw-6,ch-6);}
+    g.strokeStyle='#d9480f';g.lineWidth=4;g.strokeRect(x0+cur[1]*cw+3,y0+(N-1-cur[0])*ch+3,cw-6,ch-6);}
+  if(path){g.strokeStyle='#d9480f';g.lineWidth=5;g.beginPath();path.forEach(([n,m],i)=>i?g.lineTo(X(m),Y(n)):g.moveTo(X(m),Y(n)));g.stroke();}
+  g.fillStyle='#1d1d1f';g.font='16px system-ui';
+  for(let m=0;m<M;m++) g.fillText(nm(midi[m]),X(m),cv.height-26);
+  for(let n=0;n<N;n++){g.textAlign='right';g.fillText(nm(perf[n]),x0-8,Y(n));g.textAlign='center';}
+  g.font='13px system-ui';g.fillStyle='#555';g.fillText('MIDI version (slower): one cell per frame →',x0+(cv.width-x0)/2,cv.height-8);
+  g.save();g.translate(14,y0+(cv.height-y0-40)/2);g.rotate(-Math.PI/2);g.fillText('performance (faster) →',0,0);g.restore();
+  document.getElementById('step').disabled=k>=N*M;document.getElementById('all').disabled=k>=N*M;document.getElementById('back').disabled=k<N*M||!!path;}
+document.getElementById('step').onclick=()=>draw(fill());
+document.getElementById('all').onclick=()=>{while(k<N*M) fill(); side.innerHTML='Every cell filled, row by row from the bottom. Each arrow points to the cheapest neighbour.'; draw();};
+document.getElementById('back').onclick=()=>{back();draw();};
+window.addEventListener('message',()=>{});
+reset();
+</script></body></html>

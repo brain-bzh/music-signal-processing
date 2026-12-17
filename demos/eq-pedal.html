@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- The EQ (S3, part 3): an EQ pedal, the tone stack of an amplifier, or the EQ of a desk channel.
+     Three bands, each y = x + (a − 1) F(x) with a = 10^(gain/20): LOW, F = first-order low-pass at
+     fL (a low shelf); MID, F = resonator with unity gain and no phase shift at fM, Q = 1 (a peak; same
+     response as scipy.signal.iirpeak); HIGH, F = first-order high-pass at fH (a high shelf).
+     Same model as sessions/s3_pedalboard/pedals.py. Each dot sets one band: up/down = gain (±15 dB),
+     left/right = frequency. The thick curve is the gain of the whole EQ at each frequency (its
+     frequency response), from the analog prototypes of these filters; thin curves: each band.
+     Zölzer (2011), DAFX ch. 2. Source: the recorded guitar or drums of S3 (demos/_sounds/), or white noise.
+     Live audio: dragging a dot changes the sound while it plays. Playback level is not calibrated. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The EQ</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 22px; margin-bottom: 6px; }
+ canvas { touch-action: none; cursor: grab; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <span><button id="s-riff" class="alt sel">Guitar</button> <button id="s-drums" class="alt">Drums</button> <button id="s-noise" class="alt">Noise</button></span>
+ <span id="read" class="out"></span>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="330" style="height:330px"></canvas>
+<div class="try">Try: drag the MID dot up to +12 dB, then move it left and right. Then pull LOW down. Double-click a dot to reset it.</div>
+<script src="_sounds/riff.js"></script>
+<script src="_sounds/drums.js"></script>
+<script src="_fx-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const cdiv = (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const B = { low: { f: 200, g: 0, lo: 30, hi: 600, col: '#00548a', name: 'LOW' },
+            mid: { f: 800, g: 0, lo: 150, hi: 6000, col: '#2b8a3e', name: 'MID' },
+            high: { f: 2500, g: 0, lo: 1000, hi: 14000, col: '#d9480f', name: 'HIGH' } };
+let src = 'riff', drag = null;
+function band(k, f) {
+  const b = B[k], G = Math.pow(10, b.g / 20) - 1; let F;
+  if (k === 'low') F = cdiv([1, 0], [1, f / b.f]);
+  else if (k === 'high') F = cdiv([0, f / b.f], [1, f / b.f]);
+  else { const u = f / b.f; F = cdiv([0, u], [1 - u * u, u]); }
+  return [1 + G * F[0], G * F[1]];
+}
+const total = f => Object.keys(B).reduce((acc, k) => cmul(acc, band(k, f)), [1, 0]);
+const dB = h => 20 * Math.log10(Math.hypot(h[0], h[1]));
+const c = $("c"), X0 = 90, Y0 = 44;
+const W = () => c.width, H = () => c.height, X1 = () => W() - 20, Y1 = () => H() - 45;
+const px = f => X0 + Math.log(f / 20) / Math.log(1000) * (X1() - X0), fx = x => 20 * Math.pow(1000, (x - X0) / (X1() - X0));
+const py = d => Y1() - (d + 18) / 36 * (Y1() - Y0), dy = y => (Y1() - y) / (Y1() - Y0) * 36 - 18;
+function update() {
+  let peak = 0; for (let i = 0; i <= 200; i++) peak = Math.max(peak, dB(total(20 * Math.pow(1000, i / 200))));
+  FX.set({ src, eq: 1, bass: B.low.g, mid: B.mid.g, treble: B.high.g, lowF: B.low.f, midF: B.mid.f, highF: B.high.f,
+           master: Math.pow(10, -Math.max(peak, 0) / 20 * 0.7) * (src === 'noise' ? 0.8 : 1) });
+  $('read').textContent = Object.values(B).map(b => `${b.name} ${b.g > 0 ? '+' : ''}${b.g.toFixed(0)} dB @ ${b.f >= 1000 ? (b.f / 1000).toFixed(1) + ' kHz' : Math.round(b.f) + ' Hz'}`).join('  ·  ');
+  draw();
+}
+function draw() {
+  const x = c.getContext('2d');
+  x.clearRect(0, 0, W(), H()); x.font = '20px system-ui'; x.strokeStyle = '#e5e5e5'; x.fillStyle = '#666'; x.lineWidth = 1;
+  for (const f of [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]) { x.beginPath(); x.moveTo(px(f), Y0); x.lineTo(px(f), Y1()); x.stroke(); x.fillText(f >= 1000 ? f / 1000 + 'k' : f, px(f) - 12, Y1() + 26); }
+  for (const d of [-12, -6, 0, 6, 12]) { x.strokeStyle = d === 0 ? '#bbb' : '#e5e5e5'; x.beginPath(); x.moveTo(X0, py(d)); x.lineTo(X1(), py(d)); x.stroke(); x.fillText((d > 0 ? '+' : '') + d + ' dB', 8, py(d) + 6); }
+  const curve = (fn, col, lw) => { x.strokeStyle = col; x.lineWidth = lw; x.beginPath();
+    for (let i = 0; i <= 600; i++) { const f = 20 * Math.pow(1000, i / 600), yy = py(Math.max(-18, Math.min(18, dB(fn(f))))); i ? x.lineTo(px(f), yy) : x.moveTo(px(f), yy); } x.stroke(); };
+  for (const k in B) curve(f => band(k, f), B[k].col + '88', 1.5);
+  x.fillStyle = 'rgba(0,84,138,0.07)'; x.beginPath(); x.moveTo(X0, py(0));
+  for (let i = 0; i <= 600; i++) { const f = 20 * Math.pow(1000, i / 600); x.lineTo(px(f), py(Math.max(-18, Math.min(18, dB(total(f)))))); }
+  x.lineTo(X1(), py(0)); x.closePath(); x.fill();
+  curve(total, '#1d1d1f', 4);
+  for (const k in B) { const b = B[k], X = px(b.f), Y = py(b.g);
+    x.fillStyle = b.col; x.beginPath(); x.arc(X, Y, drag === k ? 15 : 12, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.font = 'bold 13px system-ui'; x.fillText(b.name[0], X - 5, Y + 5); }
+  x.font = '18px system-ui'; x.fillStyle = '#333'; x.fillText('gain of the EQ at each frequency, in dB (thick); each band (thin); frequency in Hz', X0 + 10, Y0 + 20);
+}
+function pos(e) { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * W() / r.width, (e.clientY - r.top) * H() / r.height]; }
+function nearest(p) { let best = null, bd = 40 * 40;
+  for (const k in B) { const d = (px(B[k].f) - p[0]) ** 2 + (py(B[k].g) - p[1]) ** 2; if (d < bd) { bd = d; best = k; } } return best; }
+c.onpointerdown = e => { drag = nearest(pos(e)); if (drag) c.setPointerCapture(e.pointerId); draw(); };
+c.onpointermove = e => { if (!drag) return; const [X, Y] = pos(e), b = B[drag];
+  b.f = Math.max(b.lo, Math.min(b.hi, fx(X))); b.g = Math.max(-15, Math.min(15, Math.round(dy(Y)))); update(); };
+c.onpointerup = c.onpointercancel = () => { drag = null; draw(); };
+c.ondblclick = e => { const k = nearest(pos(e)); if (k) { B[k].g = 0; update(); } };
+for (const s of ['riff', 'drums', 'noise']) $('s-' + s).onclick = () => {
+  src = s; for (const t of ['riff', 'drums', 'noise']) $('s-' + t).classList.toggle('sel', t === s); update(); };
+FX.bind($('play')); update();
+</script></body></html>

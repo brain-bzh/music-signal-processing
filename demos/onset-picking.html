@@ -1,0 +1,140 @@
+<!doctype html>
+<!-- Onset detection by spectral flux and peak picking (S4, part "Onsets"); with ?eval, its evaluation
+     (S4, part "Is the estimate good?"). Spectral flux on a log-mel spectrogram, peak picking above a
+     moving average + DELTA (Bello et al. 2005; Müller 2021, FMP §6.1), same parameters as
+     sessions/s4_estimation/estimators.py (core between the ONSET-CORE markers, tested with node
+     against it: demos/_onset-core.js). Evaluation (?eval): one-to-one matching within ±50 ms,
+     precision P = TP / (TP + FP), recall R = TP / (TP + FN), F = 2PR / (P + R) (mir_eval.onset,
+     Raffel et al. 2014).
+     With ?eval, a precision-recall curve over δ = 0 ... 1 and its area (AUC, computed as the average
+     precision, as estimators.average_precision), and a second source: the piano in a hall (another
+     passage of the same MAPS piece, in the simulated hall of S3, with noise 20 dB below; placeholder;
+     sessions/s4_estimation/sounds/make_sounds.py; base64 WAV below).
+     Source: the piano excerpt of S4, MAPS schuim-1 ENSTDkCl, 0.3 to 10.3 s (Emiya et al. 2010,
+     CC BY-NC-SA 2.0 FR; a Disklavier played from a MIDI file, whose note onsets are the reference,
+     notes closer than 30 ms merged), embedded below as a base64 WAV. Audio: the source plus a tick (the
+     30 ms tick of S3) at each detection, looped; moving DELTA changes the ticks while it plays. Level not calibrated.
+     Stops when reveal.js leaves the slide ("slide:stop"). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onsets: spectral flux and peak picking</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 22px; margin-bottom: 6px; }
+ input[type=range] { width: 280px; }
+ .try { margin-top: 4px; }
+ #score { font-size: 16px; }
+</style></head><body>
+<div class="row">
+ <span><button id="s-piano" class="alt">Piano</button> <button id="s-hall" class="alt">Piano in a hall</button></span>
+ <label>threshold δ = <span class="out" id="dv"></span><br><input id="d" type="range" min="0" max="60" value="10" step="1"></label>
+ <button id="play">▶ Play</button>
+ <span id="score" class="out"></span>
+</div>
+<div id="legend" style="font-size:16px;margin:2px 0 4px 2px"><span style="color:#00548a;font-weight:600">━━ spectral flux ν[m]</span> &nbsp;&nbsp; <span style="color:#d9480f;font-weight:600">╍╍ moving average + δ</span> &nbsp;&nbsp; <span style="color:#2b8a3e;font-weight:600">▼ detection</span> <span id="merged-note" style="color:#8a8f98"></span></div>
+<canvas id="c" width="1200" height="280" style="height:280px"></canvas>
+<div class="try" id="try"></div>
+<script src="_sounds/piano.js"></script>
+<script src="_sounds/piano_hall.js"></script>
+<script src="_onset-core.js"></script>
+<script>
+const EVAL = new URLSearchParams(location.search).has('eval');
+const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
+const SR = 44100;
+const HALL_ONSETS = [0.281, 0.694, 0.831, 1.369, 1.923, 2.469, 2.882, 3.021, 3.553, 3.970, 4.100, 4.652, 5.059, 5.198, 5.748];
+const HALL_B64 = DEMO_SOUNDS.piano_hall;
+const PIANO_ONSETS = [0.218, 2.504, 2.914, 3.053, 3.617, 4.162, 4.705, 5.126, 5.258, 6.088, 6.364, 6.914, 7.324, 7.464, 8.017, 8.429, 8.566, 9.136, 9.553, 9.707];
+const PIANO_B64 = DEMO_SOUNDS.piano;
+function parseWav(b64) {            // 16-bit PCM mono WAV -> Float32Array in [-1, 1]
+  const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const dv = new DataView(u8.buffer); let p = 12;
+  while (p < u8.length) { const id = String.fromCharCode(u8[p], u8[p + 1], u8[p + 2], u8[p + 3]), n = dv.getUint32(p + 4, true);
+    if (id === 'data') { const out = new Float32Array(n / 2); for (let i = 0; i < out.length; i++) out[i] = dv.getInt16(p + 8 + 2 * i, true) / 32768; return out; }
+    p += 8 + n; }
+}
+const tick = (() => { const n = Math.round(0.03 * SR), s = new Float32Array(n); let m = 0;
+  for (let i = 0; i < n; i++) { s[i] = Math.exp(-i / (0.005 * SR)) * (0.75 * Math.sin(2 * Math.PI * 1600 * i / SR) + 0.25 * Math.sin(2 * Math.PI * 2900 * i / SR)); m = Math.max(m, Math.abs(s[i])); }
+  return s.map(v => v / m); })();
+const SRC = {};
+function source(name) {
+  if (SRC[name]) return SRC[name];
+  let x, ref;
+  if (name === 'hall') { x = parseWav(HALL_B64); ref = HALL_ONSETS; }
+  else { x = parseWav(PIANO_B64); ref = PIANO_ONSETS; }
+  const f = OnsetCore.flux(x, SR);
+  const S = { x, ref, nov: f.nov, dt: f.dt, avg: OnsetCore.average(f.nov, f.dt) };
+  // precision-recall curve over delta = 0, 0.01, ..., 1, and its area (average precision, as estimators.average_precision)
+  S.pr = []; for (let k = 0; k <= 100; k++) { const e = OnsetCore.evaluate(S.ref, OnsetCore.peaks(S.nov, S.avg, S.dt, k / 100).map(m => m * S.dt)); S.pr.push([e.R, e.P]); }
+  const Rs = [...new Set(S.pr.map(p => p[0]))].sort((a, b) => a - b); let prev = 0; S.ap = 0;
+  for (const r of Rs) { let best = 0; for (const p of S.pr) if (p[0] >= r) best = Math.max(best, p[1]); S.ap += (r - prev) * best; prev = r; }
+  return (SRC[name] = S);
+}
+let cur = EVAL ? 'hall' : 'piano', det = [];
+function update() {
+  const S = source(cur), delta = +$('d').value / 100;
+  $('dv').textContent = delta.toFixed(2);
+  const mergedIdx = []; det = OnsetCore.peaks(S.nov, S.avg, S.dt, delta, 0.05, mergedIdx).map(m => m * S.dt);
+  const YMAX = 0.6;   // the opening chord (1.0) would squash the rest: clipped, as in figures/onsets_flux.svg
+  const PRW = EVAL ? 290 : 0, W = c.width - PRW, H = c.height, T = S.x.length / SR, X = t => 10 + t / T * (W - 20), top = 40, Y = v => top + (1 - Math.min(v, YMAX) / YMAX) * (H - top - 30);
+  g.clearRect(0, 0, c.width, H); g.font = '17px system-ui';
+  g.fillStyle = '#1d1d1f'; for (let t = 0; t <= T + 1e-9; t += (T > 4 ? 1 : 0.5)) g.fillText(t.toFixed(1) + ' s', Math.min(W - 44, X(t) + 2), H - 6);
+  let ev = null;
+  if (EVAL) {
+    ev = OnsetCore.evaluate(S.ref, det);
+    S.ref.forEach((r, i) => { g.strokeStyle = ev.refHit.has(i) ? '#d9480f' : '#c92a2a'; g.setLineDash(ev.refHit.has(i) ? [] : [6, 5]); g.lineWidth = 2;
+      g.beginPath(); g.moveTo(X(r), top - 8); g.lineTo(X(r), H - 28); g.stroke(); if (!ev.refHit.has(i)) { g.fillStyle = '#c92a2a'; g.fillText('FN', X(r) + 3, top + 6); } });
+    g.setLineDash([]);
+  }
+  g.strokeStyle = '#eee'; g.lineWidth = 1; [0, 0.2, 0.4, 0.6].forEach(v => { g.beginPath(); g.moveTo(X(0), Y(v)); g.lineTo(W - 10, Y(v)); g.stroke(); });
+  g.fillStyle = '#888'; g.font = '13px system-ui'; [0.2, 0.4, 0.6].forEach(v => g.fillText(v.toFixed(1), W - 34, Y(v) - 3)); g.font = '17px system-ui';
+  g.strokeStyle = '#d9480f'; g.setLineDash([9, 6]); g.lineWidth = 2.6; g.beginPath();
+  for (let m = 0; m < S.nov.length; m++) { const v = Math.min(1, S.avg[m] + delta); m ? g.lineTo(X(m * S.dt), Y(v)) : g.moveTo(X(0), Y(v)); } g.stroke(); g.setLineDash([]);
+  g.strokeStyle = '#00548a'; g.lineWidth = 2; g.beginPath();
+  for (let m = 0; m < S.nov.length; m++) { m ? g.lineTo(X(m * S.dt), Y(S.nov[m])) : g.moveTo(X(0), Y(S.nov[0])); } g.stroke();
+  let mxi = 0; for (let m = 0; m < S.nov.length; m++) if (S.nov[m] > S.nov[mxi]) mxi = m;
+  if (S.nov[mxi] > YMAX) { g.fillStyle = '#00548a'; g.font = '14px system-ui'; g.fillText('↑ ' + S.nov[mxi].toFixed(1) + ' (off scale)', X(mxi * S.dt) + 6, top + 14); g.font = '17px system-ui'; }
+  det.forEach((t, j) => { const ok = !EVAL || ev.estHit.has(j); g.fillStyle = ok ? '#2b8a3e' : '#c92a2a';
+    const x = X(t), y = top - 4; g.beginPath(); g.moveTo(x - 8, y - 14); g.lineTo(x + 8, y - 14); g.lineTo(x, y); g.fill(); if (!ok) g.fillText('FP', x + 9, y - 2); });
+  mergedIdx.forEach(m => { const x = X(m * S.dt), y = top - 4; g.strokeStyle = '#8a8f98'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - 8, y - 14); g.lineTo(x + 8, y - 14); g.lineTo(x, y); g.closePath(); g.stroke();
+    });
+  $('merged-note').textContent = mergedIdx.length ? '  ▽ merged (less than 50 ms from a higher peak)' : '';
+  if (EVAL) {   // precision-recall curve (all thresholds), the current threshold as a dot, and its area
+    const x0 = W + 40, x1 = c.width - 12, y0 = 20, y1 = H - 40, px = r => x0 + r * (x1 - x0), py = p => y1 - p * (y1 - y0);
+    g.strokeStyle = '#aaa'; g.lineWidth = 1; g.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    g.fillStyle = 'rgba(0,84,138,0.12)'; g.beginPath();
+    const pts = S.pr.filter(p => p[0] > 0).sort((a, b) => a[0] - b[0] || b[1] - a[1]); g.moveTo(px(pts[0][0]), py(0)); pts.forEach(p => g.lineTo(px(p[0]), py(p[1]))); g.lineTo(px(pts[pts.length - 1][0]), py(0)); g.closePath(); g.fill();
+    g.strokeStyle = '#00548a'; g.lineWidth = 2; g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(px(p[0]), py(p[1])) : g.moveTo(px(p[0]), py(p[1]))); g.stroke();
+    g.fillStyle = '#d9480f'; g.beginPath(); g.arc(px(ev.R), py(ev.P), 7, 0, 2 * Math.PI); g.fill();
+    g.fillStyle = '#1d1d1f'; g.font = '15px system-ui'; g.fillText('recall →', x1 - 64, H - 22); g.save(); g.translate(x0 - 10, y1); g.rotate(-Math.PI / 2); g.fillText('precision →', 0, 0); g.restore();
+    g.font = 'bold 16px system-ui'; g.fillStyle = '#00548a'; g.fillText('AUC = ' + S.ap.toFixed(2), x0 + 10, y1 - 10); g.font = '17px system-ui';
+  }
+  $('score').innerHTML = EVAL ? `TP ${ev.tp} · FP ${ev.fp} · FN ${ev.fn} &nbsp; P = ${ev.P.toFixed(2)} · R = ${ev.R.toFixed(2)} · <b>F = ${ev.F.toFixed(2)}</b>` : `${det.length} onsets detected`;
+  if (A.on) A.retick();
+}
+// ---- looped player: the source + a tick at each detection (rebuilt when δ changes)
+const A = { ctx: null, src: null, tk: null, gain: null, on: false, t0: 0,
+  buf(x) { const b = this.ctx.createBuffer(1, x.length, SR); b.getChannelData(0).set(x); return b; },
+  tickBuf(n) { const y = new Float32Array(n); for (const t of det) { const i = Math.round(t * SR); for (let k = 0; k < tick.length && i + k < n; k++) y[i + k] += 0.35 * tick[k]; } return y; },
+  start() { if (!this.ctx) { this.ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SR }); this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); }
+    this.ctx.resume(); const S = source(cur); let m = 0; for (const v of S.x) m = Math.max(m, Math.abs(v));
+    this.src = this.ctx.createBufferSource(); this.src.buffer = this.buf(S.x.map(v => v * 0.35 / m)); this.src.loop = true; this.src.connect(this.gain);
+    const now = this.ctx.currentTime + 0.03; this.t0 = now; this.dur = S.x.length / SR;
+    this.gain.gain.cancelScheduledValues(now); this.gain.gain.setValueAtTime(0, now); this.gain.gain.setTargetAtTime(1, now, 0.01);
+    this.src.start(now); this.on = true; this.retick(); this.label(); },
+  retick() { const S = source(cur), old = this.tk; this.tk = this.ctx.createBufferSource(); this.tk.buffer = this.buf(this.tickBuf(S.x.length)); this.tk.loop = true; this.tk.connect(this.gain);
+    const now = Math.max(this.ctx.currentTime, this.t0); this.tk.start(now, (now - this.t0) % this.dur); if (old) try { old.stop(); } catch (e) {} },
+  stop() { if (!this.on) return; const now = this.ctx.currentTime, s = this.src, k = this.tk; this.gain.gain.cancelScheduledValues(now); this.gain.gain.setValueAtTime(this.gain.gain.value, now); this.gain.gain.setTargetAtTime(0, now, 0.01);
+    setTimeout(() => { try { s.stop(); k.stop(); } catch (e) {} }, 80); this.on = false; this.tk = null; this.label(); },
+  label() { $('play').textContent = this.on ? '■ Stop' : '▶ Play'; $('play').classList.toggle('on', this.on); } };
+function pick(name) { const was = A.on; if (was) A.stop(); cur = name; ['piano', 'hall'].forEach(n => $('s-' + n).classList.toggle('sel', name === n)); update(); if (was) setTimeout(() => A.start(), 100); }
+$('s-piano').onclick = () => pick('piano'); $('s-hall').onclick = () => pick('hall');
+if (!EVAL) $('s-hall').style.display = 'none';
+$('play').onclick = () => A.on ? A.stop() : A.start();
+$('d').oninput = update;
+window.addEventListener('message', e => { if (e.data === 'slide:stop') A.stop(); });
+window.addEventListener('pagehide', () => A.stop());
+$('try').textContent = EVAL
+  ? 'Try: move δ from 0 to 0.2 on the piano in a hall: the dot moves along the precision-recall curve. Which δ would you report? Then compare the AUC of the two recordings.'
+  : 'Try: play the piano, then lower δ to 0.02: extra ticks appear in the ringing chord. Raise it to 0.3: the soft notes lose their tick.';
+pick(cur); A.label();
+</script></body></html>

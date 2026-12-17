@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S4 lab – One estimator, taken seriously – Music Signal Processing: Core Concepts and Algorithms</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8afc3b983272e8ff265bf9ee817e5214.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="../../assets/mathjax2/MathJax.js?config=TeX-AMS_HTML-full" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo light-content">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Music Signal Processing: Core Concepts and Algorithms</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sessions">    
+        <li>
+    <a class="dropdown-item" href="../../sessions/s1_sound/handout.html">
+ <span class="dropdown-text">S1 — From sounds to notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s2_digital/handout.html">
+ <span class="dropdown-text">S2 — Digitising sound</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s3_pedalboard/handout.html">
+ <span class="dropdown-text">S3 — From the pedalboard to the mixing desk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s4_estimation/handout.html">
+ <span class="dropdown-text">S4 — Estimation and evaluation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s5_mir/handout.html">
+ <span class="dropdown-text">S5 — Music information retrieval</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../sessions/s0_intro/handout.html"> 
+<span class="menu-text">Course organisation</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../project.html">
+ <span class="dropdown-text">Instructions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/project/handout.html">
+ <span class="dropdown-text">Presentation (course and slides)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Lab</h2>
+   
+  <ul class="collapse">
+  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#ex1" id="toc-ex1" class="nav-link" data-scroll-target="#ex1">Exercise 1: Pitch</a>
+  <ul class="collapse">
+  <li><a href="#the-autocorrelation-of-one-frame" id="toc-the-autocorrelation-of-one-frame" class="nav-link" data-scroll-target="#the-autocorrelation-of-one-frame">1.1 The autocorrelation of one frame</a></li>
+  <li><a href="#three-pitch-tracks-of-a-piano-scale" id="toc-three-pitch-tracks-of-a-piano-scale" class="nav-link" data-scroll-target="#three-pitch-tracks-of-a-piano-scale">1.2 Three pitch tracks of a piano scale</a></li>
+  <li><a href="#raw-pitch-accuracy-and-octave-errors" id="toc-raw-pitch-accuracy-and-octave-errors" class="nav-link" data-scroll-target="#raw-pitch-accuracy-and-octave-errors">1.3 Raw pitch accuracy and octave errors</a></li>
+  </ul></li>
+  <li><a href="#ex2" id="toc-ex2" class="nav-link" data-scroll-target="#ex2">Exercise 2: Onsets and tempo</a>
+  <ul class="collapse">
+  <li><a href="#the-spectral-flux" id="toc-the-spectral-flux" class="nav-link" data-scroll-target="#the-spectral-flux">2.1 The spectral flux</a></li>
+  <li><a href="#peak-picking-then-p-r-and-f" id="toc-peak-picking-then-p-r-and-f" class="nav-link" data-scroll-target="#peak-picking-then-p-r-and-f">2.2 Peak picking, then P, R and F</a></li>
+  <li><a href="#the-librosa-onset-detector" id="toc-the-librosa-onset-detector" class="nav-link" data-scroll-target="#the-librosa-onset-detector">2.3 The librosa onset detector</a></li>
+  <li><a href="#tempo-with-librosa-and-its-tolerance" id="toc-tempo-with-librosa-and-its-tolerance" class="nav-link" data-scroll-target="#tempo-with-librosa-and-its-tolerance">2.4 Tempo with librosa, and its tolerance</a></li>
+  </ul></li>
+  <li><a href="#ex3" id="toc-ex3" class="nav-link" data-scroll-target="#ex3">Exercise 3: Evaluation in honest settings</a>
+  <ul class="collapse">
+  <li><a href="#a-score-needs-a-baseline" id="toc-a-score-needs-a-baseline" class="nav-link" data-scroll-target="#a-score-needs-a-baseline">3.1 A score needs a baseline</a></li>
+  <li><a href="#choose-delta-before-you-see-the-test" id="toc-choose-delta-before-you-see-the-test" class="nav-link" data-scroll-target="#choose-delta-before-you-see-the-test">3.2 Choose <span class="math inline">\(\delta\)</span> before you see the test</a></li>
+  </ul></li>
+  <li><a href="#wrap-up" id="toc-wrap-up" class="nav-link" data-scroll-target="#wrap-up">Wrap-up</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">S4 lab – One estimator, taken seriously</h1>
+<p class="subtitle lead">Write a pitch and an onset estimator, run librosa’s, and evaluate all of them honestly</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="material-bar"><a class="btn" href="handout.html"><strong>Written course</strong><span>the lecture this lab builds on</span></a><a class="btn" href="lab4.ipynb" download=""><strong>Download the notebook</strong><span>lab4.ipynb, the code to complete</span></a><a class="btn" href="lab4-data.zip" download=""><strong>Download the data</strong><span>lab4-data.zip, the sounds of this lab; unzip it next to the notebook</span></a><a class="btn" href="../../labs/audio_utils.py" download=""><strong>audio_utils.py</strong><span>helpers to build, play and plot sounds; put it next to the notebook</span></a></div>
+<div class="staff"></div>
+<div class="lab-plan"><a class="seg setup" style="flex-grow:5" href="#setup"><strong>5 min</strong><span>Setup</span></a><a class="seg" style="flex-grow:35" href="#ex1"><strong>35 min</strong><span>1. Pitch</span></a><a class="seg" style="flex-grow:50" href="#ex2"><strong>50 min</strong><span>2. Onsets and tempo</span></a><a class="seg" style="flex-grow:30" href="#ex3"><strong>30 min</strong><span>3. Evaluation in honest settings</span></a><a class="seg slack" style="flex-grow:30" href="#wrap-up"><strong>30 min</strong><span>Wrap-up</span></a></div><p class="lab-plan-caption">Two slots of 1 h 15, 150 min in all. Extensions (closed boxes) are not timed: open them only if you have time left.</p>
+<!-- Lab of S4, first version (2026-12-16). Plan and minutes: COURSE.md §3 (S4 lab); template: theme/lab.lua (header) and AGENT.md §5.
+Three exercises (owner, 2026-12-16): (1) pitch, (2) onsets and tempo, (3) evaluation in honest settings. Students write the autocorrelation and the spectral flux with peak picking, the two estimators the lecture derives; run librosa's YIN, onset detector and tempo estimator; evaluate everything with mir_eval (raw pitch accuracy, P/R/F at 50 ms, PR curve and AUC, baselines, train / test).
+Data: two synthesised guitar notes (sounds/guitar_E3.wav, guitar_A3_E3.wav: cut from the former S3 riff), MAPS (scale E2-E4, schuim-1 0.3-10.3 s), a tempo set (six synthetic placeholders and the song of the lecture, Hop Along "Sister Cities"), and one MAPS room recording as the hidden test of Exercise 3 (sounds/piano_room.wav).
+TODO(Axel): (1) the tempo set is still mostly a PLACEHOLDER (COURSE.md §9 #10): six excerpts of the S3 drum machine and bass at known tempi (sounds/make_tempo_set.py, CC0), and one real excerpt, hop_along.wav (the lecture's song, MedleyDB via MUSDB18, CC BY-NC-SA 4.0, 90 BPM, checked by tapping by the owner). Replace the six by free recordings with an annotated tempo (other MUSDB18/MedleyDB tracks?); the lab only reads sounds/tempo_set.txt and the files it lists.
+(2) Exercise 3, simplified (owner, 2026-12-16 14:12): one experiment, one message: delta chosen on the piano of Exercise 2 (train), reported on a hidden real-room recording (sounds/piano_room.wav, MAPS ENSTDkAm, cut_piano_room.py): honest 0.72 vs cheating 0.91. Baselines (random, grid) in 3.1; your own estimator as an extension; no energy baseline.
+Solutions: the cells labelled sol-... (run when the page is rendered, never shown, removed from the notebook by theme/make_lab_downloads.py). -->
+<p>The lecture estimated three things from a recording: the pitch of a note, the onsets of notes, the tempo. Today you write the two estimators it derives (the autocorrelation and the spectral flux), run the <code>librosa</code> versions, and evaluate all of them as the last part of the lecture asks: with a tolerance, a baseline, and data not used for tuning. Each question is a green block: take its tabs in order (Context, What to do, Your code, Check, Take-home). The notebook holds only the code: keep this page open next to it. Headphones, low volume.</p>
+<section id="setup" class="level1 setup">
+<h1 class="setup">Setup</h1>
+<div class="ex-meta">
+<span class="minutes">5 min</span>
+</div>
+<p>Same environment as the previous labs (<a href="../../labs/setup.html">Python setup for the labs</a>); it already contains <code>mir_eval</code> <span class="citation" data-cites="raffel2014mireval">(<a href="#ref-raffel2014mireval" role="doc-biblioref">Raffel et al. 2014</a>)</span>, the library that computes the scores. Download <code>lab4.ipynb</code>, the latest <code>audio_utils.py</code> and the sounds of this lab, <code>lab4-data.zip</code> (boxes at the top), into <code>msp-labs/</code>; unzip the sounds there (it makes the folder <code>lab4-data/</code>), open the notebook with its environment, and run the cell below.</p>
+<div id="133c2768" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> soundfile <span class="im">as</span> sf</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> librosa</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> librosa.display</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mir_eval</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> audio_utils <span class="im">import</span> play, plot_wave</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, message<span class="op">=</span><span class="st">"Estimated onsets are empty"</span>)   <span class="co"># mir_eval, when a threshold finds nothing</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>DATA <span class="op">=</span> <span class="st">"lab4-data/"</span>             <span class="co"># the sounds and annotations of this lab: lab4-data.zip, unzipped next to this notebook</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> os.path.isdir(DATA), <span class="st">"No folder lab4-data/ here: download lab4-data.zip (lab page) and unzip it next to the notebook"</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>e3, fs <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"guitar_E3.flac"</span>)                     <span class="co"># a synthesised guitar E3</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>a3_e3, _ <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"guitar_A3_E3.flac"</span>)                 <span class="co"># a synthesised A3, then the start of E3 (at 0.25 s)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>scale, _ <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"piano_scale.flac"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>scale_notes <span class="op">=</span> np.loadtxt(DATA <span class="op">+</span> <span class="st">"piano_scale.notes"</span>)       <span class="co"># one row per note: onset (s), offset (s), MIDI</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>piano, _ <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"piano_maps.flac"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>piano_onsets <span class="op">=</span> np.loadtxt(DATA <span class="op">+</span> <span class="st">"piano_maps.onsets"</span>)      <span class="co"># the 20 onsets of the MIDI file (s)</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"fs = </span><span class="sc">{</span>fs<span class="sc">}</span><span class="ss"> Hz | scale: </span><span class="sc">{</span><span class="bu">len</span>(scale) <span class="op">/</span> fs<span class="sc">:.1f}</span><span class="ss"> s, </span><span class="sc">{</span><span class="bu">len</span>(scale_notes)<span class="sc">}</span><span class="ss"> notes | "</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"piano: </span><span class="sc">{</span><span class="bu">len</span>(piano) <span class="op">/</span> fs<span class="sc">:.1f}</span><span class="ss"> s, </span><span class="sc">{</span><span class="bu">len</span>(piano_onsets)<span class="sc">}</span><span class="ss"> onsets"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> with_ticks(x, times, fs):</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""x plus a short tick at each time (s): to hear where an estimator puts its onsets."""</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> np.arange(<span class="bu">int</span>(<span class="fl">0.03</span> <span class="op">*</span> fs)) <span class="op">/</span> fs</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    tick <span class="op">=</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">2000</span> <span class="op">*</span> t) <span class="op">*</span> np.exp(<span class="op">-</span>t <span class="op">/</span> <span class="fl">0.006</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> x <span class="op">/</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(x))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> s <span class="kw">in</span> times:</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        i <span class="op">=</span> <span class="bu">int</span>(<span class="bu">round</span>(s <span class="op">*</span> fs))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        n <span class="op">=</span> <span class="bu">min</span>(<span class="bu">len</span>(tick), <span class="bu">len</span>(y) <span class="op">-</span> i)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="dv">0</span> <span class="op">&lt;=</span> i <span class="op">&lt;</span> <span class="bu">len</span>(y):</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>            y[i:i <span class="op">+</span> n] <span class="op">+=</span> <span class="fl">0.5</span> <span class="op">*</span> tick[:n]</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>play(scale, sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"a chromatic scale on a real piano, E2 to E4 (MAPS)"</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>play(piano, sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"the piano of the lecture: an opening chord, then a melody (MAPS)"</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>play(with_ticks(piano, piano_onsets, fs), sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"the same, with a tick at each onset of the ground truth"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>fs = 44100 Hz | scale: 8.0 s, 26 notes | piano: 10.0 s, 20 onsets
+a chromatic scale on a real piano, E2 to E4 (MAPS)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/26078bc0cd.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>the piano of the lecture: an opening chord, then a melody (MAPS)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/dacdff2fb7.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>the same, with a tick at each onset of the ground truth</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/22e3a67d4b.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<p><code>fs = 44100 Hz | scale: 8.0 s, 26 notes | piano: 10.0 s, 20 onsets</code>. The scale climbs one semitone every 0.31 s; the ticks fall on the start of every note (the four notes of the opening chord count as one onset). Every ground truth here comes from the MIDI file that played the piano <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>.</p>
+</div>
+</section>
+<section id="ex1" class="level1">
+<h1>Exercise 1: Pitch</h1>
+<div class="ex-meta">
+<span class="minutes">35 min</span>
+</div>
+<p>Lecture: <a href="handout.html#easy-right-just-keep-the-highest-peak">easy, right? just keep the highest peak</a>, <a href="handout.html#hmm-well-more-complicated">hmm… well, more complicated</a>, <a href="handout.html#measure-the-period-autocorrelation">autocorrelation</a>, <a href="handout.html#octave-errors-yin-takes-the-first-dip">octave errors</a>, <a href="handout.html#every-task-has-its-tolerance">raw pitch accuracy</a>.</p>
+<section id="the-autocorrelation-of-one-frame" class="level2">
+<h2 class="anchored" data-anchor-id="the-autocorrelation-of-one-frame">1.1 The autocorrelation of one frame</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q1" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q1-tab-context" aria-controls="q1-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q1-tab-todo" aria-controls="q1-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q1-tab-yourcode" aria-controls="q1-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q1-tab-validate" aria-controls="q1-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q1-tab-takehome" aria-controls="q1-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q1-context" class="q-panel q-panel-context" aria-labelledby="q1-tab-context" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>A periodic note lines up with a copy of itself shifted by its period <span class="math inline">\(T_0\)</span>. The autocorrelation measures this alignment for every lag <span class="math inline">\(\tau\)</span> <span class="citation" data-cites="rabiner1977use">(<a href="#ref-rabiner1977use" role="doc-biblioref">Rabiner 1977</a>)</span>:</p>
+<div class="box">
+<p><span class="math display">\[
+r[\tau] = \sum_{n} x[n]\, x[n + \tau], \qquad
+\hat f_0 = \frac{f_s}{\tau^\star}, \quad \tau^\star = \arg\max_{\tau_{\min} \le \tau \le \tau_{\max}} r[\tau]
+\]</span> <span class="math inline">\(r\)</span> peaks at <span class="math inline">\(T_0\)</span>, and again at <span class="math inline">\(2T_0, 3T_0, \dots\)</span></p>
+</div>
+<p>Search between the lags of the highest and the lowest expected <span class="math inline">\(f_0\)</span>: <span class="math inline">\(\tau_{\min} = f_s / f_{\max}\)</span>, <span class="math inline">\(\tau_{\max} = f_s / f_{\min}\)</span> (here 70 to 1000 Hz). Lecture: <a href="handout.html#measure-the-period-autocorrelation">autocorrelation</a>, <a href="handout.html#octave-errors-yin-takes-the-first-dip">octave errors</a>.</p>
+<button type="button" class="q-next" data-next="q1-tab-todo">Next: What to do →</button>
+</div>
+<div id="q1-todo" class="q-panel q-panel-todo" aria-labelledby="q1-tab-todo" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>autocorr(frame, max_lag)</code>: <span class="math inline">\(r[\tau]\)</span> for <span class="math inline">\(\tau = 0, \dots,\)</span> <code>max_lag</code>, summed over the samples where both <code>frame[n]</code> and <code>frame[n + tau]</code> exist (one line).</li>
+<li>Write the end of <code>f0_autocorr</code>: the lag of the highest peak between <span class="math inline">\(\tau_{\min}\)</span> and <span class="math inline">\(\tau_{\max}\)</span>, in hertz (one line).</li>
+<li>Run <strong>Check</strong>: on two frames of a synthesised guitar, as in the lecture (E3 near its start; the end of A3, where E3 already sounds).</li>
+</ol>
+<button type="button" class="q-next" data-next="q1-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q1-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q1-tab-yourcode" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="ac39904c" class="cell your-turn" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> autocorr(frame, max_lag):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""r[tau] for tau = 0 .. max_lag."""</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(frame)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f0_autocorr(frame, fs, fmin<span class="op">=</span><span class="dv">70</span>, fmax<span class="op">=</span><span class="dv">1000</span>):</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""f0 (Hz) of one frame: the highest peak of r between the lags of fmax and fmin."""</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> autocorr(frame, <span class="bu">int</span>(fs <span class="op">/</span> fmin))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    tau_min <span class="op">=</span> <span class="bu">int</span>(fs <span class="op">/</span> fmax)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>np.dot(frame[:n - tau], frame[tau:])</code> is one value of <span class="math inline">\(r\)</span>; <code>np.argmax</code> on <code>r[tau_min:]</code>, then add <code>tau_min</code> back.</p>
+<button type="button" class="q-next" data-next="q1-tab-validate">Next: Check →</button>
+</div>
+<div id="q1-validate" class="q-panel q-panel-validate" aria-labelledby="q1-tab-validate" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it. A frame holds 40 ms plus the longest lag (2394 samples).</p>
+<div id="40839719" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>max_lag <span class="op">=</span> <span class="bu">int</span>(fs <span class="op">/</span> <span class="dv">70</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="bu">int</span>(<span class="fl">0.04</span> <span class="op">*</span> fs) <span class="op">+</span> max_lag                       <span class="co"># frame length used in the whole exercise</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>frames <span class="op">=</span> {<span class="st">"E3 (164.8 Hz), at 0.05 s"</span>: e3[<span class="bu">int</span>(<span class="fl">0.05</span> <span class="op">*</span> fs):<span class="bu">int</span>(<span class="fl">0.05</span> <span class="op">*</span> fs) <span class="op">+</span> N],</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">"end of A3 (220 Hz), at 0.237 s"</span>: a3_e3[<span class="bu">int</span>(<span class="bu">round</span>(<span class="fl">0.237</span> <span class="op">*</span> fs <span class="op">-</span> N <span class="op">/</span> <span class="dv">2</span>)):<span class="bu">int</span>(<span class="bu">round</span>(<span class="fl">0.237</span> <span class="op">*</span> fs <span class="op">-</span> N <span class="op">/</span> <span class="dv">2</span>)) <span class="op">+</span> N]}</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">3</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (name, fr) <span class="kw">in</span> <span class="bu">zip</span>(axs, frames.items()):</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> autocorr(fr, max_lag)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    f0 <span class="op">=</span> f0_autocorr(fr, fs)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: f0 = </span><span class="sc">{</span>f0<span class="sc">:.1f}</span><span class="ss"> Hz"</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    ax.plot(np.arange(max_lag <span class="op">+</span> <span class="dv">1</span>) <span class="op">/</span> fs <span class="op">*</span> <span class="dv">1000</span>, r <span class="op">/</span> r[<span class="dv">0</span>])</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">1000</span> <span class="op">/</span> f0, color<span class="op">=</span><span class="st">"C3"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="ss">f"highest peak: </span><span class="sc">{</span>f0<span class="sc">:.0f}</span><span class="ss"> Hz"</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"lag (ms)"</span>)<span class="op">;</span> ax.set_title(name)<span class="op">;</span> ax.legend(loc<span class="op">=</span><span class="st">"lower right"</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">0</span>].set_ylabel(<span class="st">"r / r[0]"</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>E3 (164.8 Hz), at 0.05 s: f0 = 164.6 Hz
+end of A3 (220 Hz), at 0.237 s: f0 = 110.0 Hz</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-6-output-2.png" width="907" height="303" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>E3:</strong> about 164.6 Hz, within 2 cents of 164.8 Hz; peaks at 6.1, 12.2, 18.2 ms (<span class="math inline">\(T_0, 2T_0, 3T_0\)</span>), slowly decreasing.</li>
+<li><strong>End of A3:</strong> <strong>110 Hz</strong>, an octave too low. The peak at <span class="math inline">\(T_0 = 4.5\)</span> ms (0.38) is slightly lower than the one at <span class="math inline">\(2T_0\)</span> (0.41), because the frame already holds the next note: the octave error of the lecture’s figure.</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> why does every multiple of the period also give a peak? Why do the peaks get lower as the lag grows, even on a clean note?</p>
+<button type="button" class="q-next" data-next="q1-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q1-takehome" class="q-panel q-panel-takehome" aria-labelledby="q1-tab-takehome" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>The autocorrelation finds the period of a note, but every multiple of the period is a candidate: hence octave errors (downwards).</p>
+</div>
+</div>
+</section>
+<section id="three-pitch-tracks-of-a-piano-scale" class="level2">
+<h2 class="anchored" data-anchor-id="three-pitch-tracks-of-a-piano-scale">1.2 Three pitch tracks of a piano scale</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q2" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q2-tab-context" aria-controls="q2-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q2-tab-todo" aria-controls="q2-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q2-tab-yourcode" aria-controls="q2-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q2-tab-validate" aria-controls="q2-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q2-tab-takehome" aria-controls="q2-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q2-context" class="q-panel q-panel-context" aria-labelledby="q2-tab-context" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>A pitch track is one <span class="math inline">\(f_0\)</span> per frame: frames of <span class="math inline">\(N\)</span> samples every 10 ms (<span class="math inline">\(J = 441\)</span> samples), frame <span class="math inline">\(m\)</span> dated at its centre, <span class="math inline">\(t_m = (mJ + N/2)/f_s\)</span>. Three estimators:</p>
+<ul>
+<li>the <strong>highest peak</strong> of the DFT of the frame (the lecture’s first idea, S2), given: a baseline;</li>
+<li>your <strong>autocorrelation</strong>, <code>f0_autocorr</code>;</li>
+<li><strong>YIN</strong>, the first dip of <span class="math inline">\(d'\)</span> <span class="citation" data-cites="decheveigne2002yin">(<a href="#ref-decheveigne2002yin" role="doc-biblioref"><span class="nocase">de Cheveigné and Kawahara</span> 2002</a>)</span>, from librosa <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>.</li>
+</ul>
+<p>Lecture: <a href="handout.html#easy-right-just-keep-the-highest-peak">just keep the highest peak</a>, <a href="handout.html#hmm-well-more-complicated">more complicated</a>.</p>
+<button type="button" class="q-next" data-next="q2-tab-todo">Next: What to do →</button>
+</div>
+<div id="q2-todo" class="q-panel q-panel-todo" aria-labelledby="q2-tab-todo" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Compute <code>f_peak</code> and <code>f_acf</code>, the tracks of the highest peak and of your autocorrelation (a list comprehension over the frames each).</li>
+<li>Compute <code>f_yin</code> and its times <code>t_yin</code> with librosa.</li>
+<li>Run <strong>Check</strong>: the three tracks over the CQT of a chromatic piano scale, with the ground truth.</li>
+</ol>
+<button type="button" class="q-next" data-next="q2-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q2-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q2-tab-yourcode" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<p>Given: <code>f0_peak</code>, the highest-peak estimator.</p>
+<div id="5d69308f" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f0_peak(frame, fs, n_fft<span class="op">=</span><span class="dv">8192</span>):</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Given: the frequency of the highest DFT peak of the Hann-windowed frame, between 70 and 4000 Hz."""</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> np.<span class="bu">abs</span>(np.fft.rfft(frame <span class="op">*</span> np.hanning(<span class="bu">len</span>(frame)), n_fft))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> np.fft.rfftfreq(n_fft, <span class="dv">1</span> <span class="op">/</span> fs)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    band <span class="op">=</span> (f <span class="op">&gt;=</span> <span class="dv">70</span>) <span class="op">&amp;</span> (f <span class="op">&lt;=</span> <span class="dv">4000</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> f[band][np.argmax(X[band])]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="ae84483c" class="cell your-turn" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> <span class="dv">441</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>starts <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="bu">len</span>(scale) <span class="op">-</span> N, J)          <span class="co"># the first sample of each frame</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>t_track <span class="op">=</span> (starts <span class="op">+</span> N <span class="op">/</span> <span class="dv">2</span>) <span class="op">/</span> fs                   <span class="co"># the time of each frame (its centre)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>f_peak <span class="op">=</span> ...   <span class="co"># your code: f0_peak on every frame of the scale</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>f_acf <span class="op">=</span> ...    <span class="co"># your code: f0_autocorr on every frame</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>f_yin <span class="op">=</span> ...    <span class="co"># your code: librosa.yin</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>t_yin <span class="op">=</span> ...    <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>librosa.yin(x, fmin=70, fmax=1000, sr=fs, hop_length=441)</code>, dated with <code>librosa.times_like(f0, sr=fs, hop_length=441)</code>.</p>
+<button type="button" class="q-next" data-next="q2-tab-validate">Next: Check →</button>
+</div>
+<div id="q2-validate" class="q-panel q-panel-validate" aria-labelledby="q2-tab-validate" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="fbe277c6" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> truth_f0(times, notes):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Ground-truth f0 (Hz) at each time: the MIDI note sounding, 0 where none sounds."""</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> np.zeros(<span class="bu">len</span>(times))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> onset, offset, p <span class="kw">in</span> notes:</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        f[(times <span class="op">&gt;=</span> onset) <span class="op">&amp;</span> (times <span class="op">&lt;</span> offset)] <span class="op">=</span> <span class="dv">440</span> <span class="op">*</span> <span class="dv">2</span> <span class="op">**</span> ((p <span class="op">-</span> <span class="dv">69</span>) <span class="op">/</span> <span class="dv">12</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> f</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> librosa.amplitude_to_db(np.<span class="bu">abs</span>(librosa.cqt(scale, sr<span class="op">=</span>fs, hop_length<span class="op">=</span>J, fmin<span class="op">=</span>librosa.midi_to_hz(<span class="dv">36</span>), n_bins<span class="op">=</span><span class="dv">48</span>)), ref<span class="op">=</span>np.<span class="bu">max</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="fl">4.5</span>))</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>ax.imshow(C, origin<span class="op">=</span><span class="st">"lower"</span>, aspect<span class="op">=</span><span class="st">"auto"</span>, cmap<span class="op">=</span><span class="st">"magma"</span>, vmin<span class="op">=-</span><span class="dv">50</span>, extent<span class="op">=</span>[<span class="dv">0</span>, <span class="bu">len</span>(scale) <span class="op">/</span> fs, <span class="fl">35.5</span>, <span class="fl">83.5</span>])</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>f_ref <span class="op">=</span> truth_f0(t_track, scale_notes)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>ax.plot(t_track[f_ref <span class="op">&gt;</span> <span class="dv">0</span>], librosa.hz_to_midi(f_ref[f_ref <span class="op">&gt;</span> <span class="dv">0</span>]), <span class="st">"s"</span>, color<span class="op">=</span><span class="st">"white"</span>, ms<span class="op">=</span><span class="dv">7</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">"ground truth"</span>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>ax.plot(t_track, librosa.hz_to_midi(f_peak), <span class="st">"."</span>, color<span class="op">=</span><span class="st">"#69db7c"</span>, ms<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span><span class="st">"highest peak"</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>ax.plot(t_track, librosa.hz_to_midi(f_acf), <span class="st">"."</span>, color<span class="op">=</span><span class="st">"#ffa94d"</span>, ms<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span><span class="st">"autocorrelation"</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>ax.plot(t_yin, librosa.hz_to_midi(f_yin), <span class="st">"."</span>, color<span class="op">=</span><span class="st">"#7fd3ff"</span>, ms<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="st">"YIN (librosa)"</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>ax.set_yticks([<span class="dv">40</span>, <span class="dv">52</span>, <span class="dv">64</span>, <span class="dv">76</span>], [<span class="st">"E2"</span>, <span class="st">"E3"</span>, <span class="st">"E4"</span>, <span class="st">"E5"</span>])<span class="op">;</span> ax.set_ylabel(<span class="st">"note (CQT, one row per semitone)"</span>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="fl">35.5</span>, <span class="fl">83.5</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"time (s)"</span>)<span class="op">;</span> ax.legend(loc<span class="op">=</span><span class="st">"upper left"</span>, ncol<span class="op">=</span><span class="dv">4</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-10-output-1.png" width="809" height="394" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="check">
+<ul>
+<li>The scale climbs from E2 to E4 on the CQT (one row per semitone), and the white squares follow it.</li>
+<li>Autocorrelation and YIN sit on the squares almost everywhere; their few stray dots are at note changes.</li>
+<li>The highest peak jumps above the notes, mostly in the low octave: one octave higher (the 2nd harmonic) or an octave and a fifth (the 3rd).</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q2-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q2-takehome" class="q-panel q-panel-takehome" aria-labelledby="q2-tab-takehome" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>The highest DFT peak is often a harmonic, not <span class="math inline">\(f_0\)</span>: its octave errors go upwards. Measuring the period does much better.</p>
+</div>
+</div>
+</section>
+<section id="raw-pitch-accuracy-and-octave-errors" class="level2">
+<h2 class="anchored" data-anchor-id="raw-pitch-accuracy-and-octave-errors">1.3 Raw pitch accuracy and octave errors</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q3" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q3-tab-context" aria-controls="q3-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q3-tab-todo" aria-controls="q3-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q3-tab-yourcode" aria-controls="q3-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q3-tab-validate" aria-controls="q3-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q3-tab-takehome" aria-controls="q3-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q3-context" class="q-panel q-panel-context" aria-labelledby="q3-tab-context" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>A frame is right if the estimate is within 50 cents of the ground truth; the <strong>raw pitch accuracy</strong> (RPA) is the share of right frames among those with a ground-truth pitch <span class="citation" data-cites="salamon2014melody">(<a href="#ref-salamon2014melody" role="doc-biblioref">Salamon et al. 2014</a>)</span>. The <strong>raw chroma accuracy</strong> (RCA) forgives any number of octaves, so RCA <span class="math inline">\(-\)</span> RPA is the share of octave errors.</p>
+<p>Lecture: <a href="handout.html#every-task-has-its-tolerance">every task has its tolerance</a>.</p>
+<button type="button" class="q-next" data-next="q3-tab-todo">Next: What to do →</button>
+</div>
+<div id="q3-todo" class="q-panel q-panel-todo" aria-labelledby="q3-tab-todo" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>evaluate_pitch(t_est, f_est)</code>: the RPA and the share of octave errors, against <code>truth_f0</code> at the times of the estimate.</li>
+<li>Run <strong>Check</strong>: a table for the three trackers of 1.2.</li>
+</ol>
+<button type="button" class="q-next" data-next="q3-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q3-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q3-tab-yourcode" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="77d10748" class="cell your-turn" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evaluate_pitch(t_est, f_est):</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""(raw pitch accuracy, share of octave errors) of a pitch track on the scale."""</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    f_ref <span class="op">=</span> truth_f0(t_est, scale_notes)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: in <code>mir_eval.melody</code> <span class="citation" data-cites="raffel2014mireval">(<a href="#ref-raffel2014mireval" role="doc-biblioref">Raffel et al. 2014</a>)</span>: <code>ref_v, ref_c, est_v, est_c = to_cent_voicing(ref_time, ref_freq, est_time, est_freq)</code>, then <code>raw_pitch_accuracy(ref_v, ref_c, est_v, est_c)</code> and <code>raw_chroma_accuracy(...)</code> with the same four arguments.</p>
+<button type="button" class="q-next" data-next="q3-tab-validate">Next: Check →</button>
+</div>
+<div id="q3-validate" class="q-panel q-panel-validate" aria-labelledby="q3-tab-validate" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="dd4f5d4e" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"method              right (RPA)   octave errors"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, t, f <span class="kw">in</span> [(<span class="st">"highest peak"</span>, t_track, f_peak), (<span class="st">"autocorrelation"</span>, t_track, f_acf), (<span class="st">"YIN (librosa)"</span>, t_yin, f_yin)]:</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    rpa, octave <span class="op">=</span> evaluate_pitch(t, f)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:18s}</span><span class="ss"> </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> rpa<span class="sc">:9.1f}</span><span class="ss"> %   </span><span class="sc">{</span><span class="dv">100</span> <span class="op">*</span> octave<span class="sc">:9.1f}</span><span class="ss"> %"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>method              right (RPA)   octave errors
+highest peak            39.3 %        41.2 %
+autocorrelation         97.5 %         0.0 %
+YIN (librosa)           97.9 %         0.0 %</code></pre>
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Highest peak:</strong> 39 % right, 41 % octave errors (almost all one octave up).</li>
+<li><strong>Autocorrelation:</strong> 97.5 %; <strong>YIN:</strong> 97.9 %; both with no octave error on this scale.</li>
+<li>The 2.5 % left are frames at note changes, where a frame holds two notes. (Our own YIN, as in the extension below, gives 98 %.)</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> raise the tolerance to 100 cents (<code>raw_pitch_accuracy</code> has a <code>cent_tolerance</code> argument). What would a score “right within 100 cents” still tell a tuner?</p>
+<button type="button" class="q-next" data-next="q3-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q3-takehome" class="q-panel q-panel-takehome" aria-labelledby="q3-tab-takehome" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>A score is a tolerance plus a count: RPA within 50 cents, and RCA <span class="math inline">\(-\)</span> RPA to count octave errors.</p>
+</div>
+</div>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — YIN written by hand
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#octave-errors-yin-takes-the-first-dip">octave errors: YIN takes the first dip</a>. <span class="math display">\[
+d[\tau] = \sum_{n=0}^{W-1} \big(x[n] - x[n+\tau]\big)^2, \qquad d'[0] = 1, \quad d'[\tau] = \frac{d[\tau]}{\frac{1}{\tau} \sum_{j=1}^{\tau} d[j]},
+\]</span> with <span class="math inline">\(W = N - \tau_{\max}\)</span> samples compared at every lag <span class="citation" data-cites="decheveigne2002yin">(<a href="#ref-decheveigne2002yin" role="doc-biblioref"><span class="nocase">de Cheveigné and Kawahara</span> 2002</a>)</span>.</p>
+<ol type="1">
+<li>Write <code>yin_frame(frame, fs, fmin=70, fmax=1000, threshold=0.1)</code>: compute <span class="math inline">\(d\)</span> and <span class="math inline">\(d'\)</span> (<code>np.cumsum</code>), find the first <span class="math inline">\(\tau \ge f_s / f_{\max}\)</span> with <span class="math inline">\(d'[\tau] &lt; 0.1\)</span>, then walk down to the bottom of that dip. If no dip goes below 0.1, return the deepest one (and say the frame is not voiced).</li>
+<li>On the end-of-A3 frame (0.237 s of <code>guitar_A3_E3.flac</code>): plot <span class="math inline">\(d'\)</span>, and check that YIN returns 220 Hz where the autocorrelation returned 110 Hz.</li>
+<li>Your YIN on the whole scale: the lecture finds 98 %, and <strong>no</strong> wrong pitch among the voiced frames. Which frames does it mark unvoiced?</li>
+</ol>
+</div>
+</details>
+</section>
+</section>
+<section id="ex2" class="level1">
+<h1>Exercise 2: Onsets and tempo</h1>
+<div class="ex-meta">
+<span class="minutes">50 min</span>
+</div>
+<p>Lecture: <a href="handout.html#where-does-a-note-start-not-the-energy">not the energy</a>, <a href="handout.html#new-frequencies-appear-spectral-flux">spectral flux</a>, <a href="handout.html#peak-picking-where-is-the-threshold">peak picking</a>, <a href="handout.html#precision-recall-f">precision, recall, F</a>.</p>
+<section id="the-spectral-flux" class="level2">
+<h2 class="anchored" data-anchor-id="the-spectral-flux">2.1 The spectral flux</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q4" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q4-tab-context" aria-controls="q4-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q4-tab-todo" aria-controls="q4-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q4-tab-yourcode" aria-controls="q4-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q4-tab-validate" aria-controls="q4-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q4-tab-takehome" aria-controls="q4-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q4-context" class="q-panel q-panel-context" aria-labelledby="q4-tab-context" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>A note starts where new frequencies appear, even if the total energy goes down. The spectral flux adds up what increased, band by band <span class="citation" data-cites="bello2005tutorial muller2021fmp">(<a href="#ref-bello2005tutorial" role="doc-biblioref">Bello et al. 2005</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.1</a>)</span>:</p>
+<div class="box">
+<p><span class="math display">\[
+\nu[m] = \sum_{k} \max\big(0,\; Y[m, k] - Y[m-1, k]\big), \qquad Y = \log\big(1 + \gamma\, |X_{\text{mel}}|\big)
+\]</span> Then divide by the maximum, so that <span class="math inline">\(\nu\)</span> lies between 0 and 1.</p>
+</div>
+<p>Lecture: <a href="handout.html#where-does-a-note-start-not-the-energy">not the energy</a>, <a href="handout.html#new-frequencies-appear-spectral-flux">spectral flux</a>.</p>
+<button type="button" class="q-next" data-next="q4-tab-todo">Next: What to do →</button>
+</div>
+<div id="q4-todo" class="q-panel q-panel-todo" aria-labelledby="q4-tab-todo" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>spectral_flux(Y)</code> (two lines). Set <span class="math inline">\(\nu[0] = 0\)</span>, so that <span class="math inline">\(\nu[m]\)</span> belongs to frame <span class="math inline">\(m\)</span>.</li>
+<li>Run <strong>Check</strong>: the log-mel spectrogram of the piano, and your flux under it with the ground-truth onsets.</li>
+</ol>
+<button type="button" class="q-next" data-next="q4-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q4-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q4-tab-yourcode" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<p>Given: <code>log_mel</code>, the log-mel spectrogram (80 mel bands, frames every 10 ms, <span class="math inline">\(\gamma = 100\)</span>, as in the lecture).</p>
+<div id="40cc0093" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> log_mel(x, fs, n_fft<span class="op">=</span><span class="dv">2048</span>, hop<span class="op">=</span><span class="dv">441</span>, n_mels<span class="op">=</span><span class="dv">80</span>, gamma<span class="op">=</span><span class="dv">100</span>):</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The log-mel spectrogram Y (bands x frames) and the time between frames dt (s)."""</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> np.<span class="bu">abs</span>(librosa.stft(x, n_fft<span class="op">=</span>n_fft, hop_length<span class="op">=</span>hop))</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> librosa.feature.melspectrogram(S<span class="op">=</span>S <span class="op">**</span> <span class="dv">2</span>, sr<span class="op">=</span>fs, n_mels<span class="op">=</span>n_mels, htk<span class="op">=</span><span class="va">True</span>) <span class="op">**</span> <span class="fl">0.5</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.log1p(gamma <span class="op">*</span> M), hop <span class="op">/</span> fs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="0282d738" class="cell your-turn" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> spectral_flux(Y):</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""nu[m]: the sum of the increases of Y from frame m - 1 to frame m, divided by its maximum; nu[0] = 0."""</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>np.diff(Y, axis=1)</code>, <code>np.maximum(0, ...)</code>, then sum over the bands (<code>axis=0</code>).</p>
+<button type="button" class="q-next" data-next="q4-tab-validate">Next: Check →</button>
+</div>
+<div id="q4-validate" class="q-panel q-panel-validate" aria-labelledby="q4-tab-validate" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="86fa1144" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Y, dt <span class="op">=</span> log_mel(piano, fs)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>nu <span class="op">=</span> spectral_flux(Y)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>t_nu <span class="op">=</span> np.arange(<span class="bu">len</span>(nu)) <span class="op">*</span> dt</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">5</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>librosa.display.specshow(Y, sr<span class="op">=</span>fs, hop_length<span class="op">=</span><span class="dv">441</span>, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"mel"</span>, ax<span class="op">=</span>axs[<span class="dv">0</span>], cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">0</span>].set_title(<span class="st">"log-mel spectrogram Y of the piano"</span>)<span class="op">;</span> axs[<span class="dv">0</span>].set_xlabel(<span class="st">""</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">1</span>].plot(t_nu, nu, label<span class="op">=</span><span class="st">"spectral flux"</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">1</span>].vlines(piano_onsets, <span class="dv">0</span>, <span class="dv">1</span>, color<span class="op">=</span><span class="st">"C2"</span>, ls<span class="op">=</span><span class="st">":"</span>, label<span class="op">=</span><span class="st">"ground-truth onsets"</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">1</span>].set_xlabel(<span class="st">"time (s)"</span>)<span class="op">;</span> axs[<span class="dv">1</span>].legend(loc<span class="op">=</span><span class="st">"upper right"</span>)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-17-output-1.png" width="834" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="check">
+<ul>
+<li>At each new note, new bands light up in <span class="math inline">\(Y\)</span>, and <span class="math inline">\(\nu\)</span> has a peak on almost every green line, even where the piano is getting quieter (5.26 s: a short E$$5 after a D5).</li>
+<li>The highest peak is the opening chord; small bumps between the notes are the ringing of the chord.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q4-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q4-takehome" class="q-panel q-panel-takehome" aria-labelledby="q4-tab-takehome" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>Onsets are where new frequencies appear: the spectral flux keeps only the increases of the spectrogram.</p>
+</div>
+</div>
+</section>
+<section id="peak-picking-then-p-r-and-f" class="level2">
+<h2 class="anchored" data-anchor-id="peak-picking-then-p-r-and-f">2.2 Peak picking, then P, R and F</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q5" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q5-tab-context" aria-controls="q5-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q5-tab-todo" aria-controls="q5-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q5-tab-yourcode" aria-controls="q5-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q5-tab-validate" aria-controls="q5-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q5-tab-takehome" aria-controls="q5-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q5-context" class="q-panel q-panel-context" aria-labelledby="q5-tab-context" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>The flux has peaks; we must decide which ones are onsets <span class="citation" data-cites="bello2005tutorial">(<a href="#ref-bello2005tutorial" role="doc-biblioref">Bello et al. 2005</a>)</span>:</p>
+<div class="box">
+<p>Keep frame <span class="math inline">\(m\)</span> if it is a local maximum of <span class="math inline">\(\nu\)</span> and if <span class="math display">\[
+\nu[m] &gt; \frac{1}{2W + 1} \sum_{j=-W}^{W} \nu[m + j] + \delta,
+\]</span> a moving average over <span class="math inline">\(\pm 0.1\)</span> s (<span class="math inline">\(W = 10\)</span> frames) plus a threshold <span class="math inline">\(\delta\)</span>.</p>
+</div>
+<p>An estimate is right within <span class="math inline">\(\pm 50\)</span> ms, each reference matching one estimate at most: <code>F, P, R = mir_eval.onset.f_measure(reference, estimate, window=0.05)</code> (in this order) <span class="citation" data-cites="raffel2014mireval">(<a href="#ref-raffel2014mireval" role="doc-biblioref">Raffel et al. 2014</a>)</span>. Lecture: <a href="handout.html#peak-picking-where-is-the-threshold">peak picking</a>, <a href="handout.html#precision-recall-f">precision, recall, F</a>.</p>
+<button type="button" class="q-next" data-next="q5-tab-todo">Next: What to do →</button>
+</div>
+<div id="q5-todo" class="q-panel q-panel-todo" aria-labelledby="q5-tab-todo" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>In <code>pick_peaks</code>, compute the moving average <code>avg</code> (one line).</li>
+<li>Write the test <code>keep</code> (one line).</li>
+<li>Run <strong>Check</strong>: P, R and F for three thresholds, then the piano with a tick at each of your onsets.</li>
+</ol>
+<button type="button" class="q-next" data-next="q5-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q5-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q5-tab-yourcode" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<p>Given: <code>merge_close</code>, which merges peaks closer than 50 ms.</p>
+<div id="b66073ef" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> merge_close(peaks, nu, dt, min_gap_s):</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Given: of two peaks closer than min_gap_s, keep the higher one; return the times (s)."""</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    kept <span class="op">=</span> []</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p <span class="kw">in</span> peaks:</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> kept <span class="kw">and</span> (p <span class="op">-</span> kept[<span class="op">-</span><span class="dv">1</span>]) <span class="op">*</span> dt <span class="op">&lt;</span> min_gap_s:</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> nu[p] <span class="op">&gt;</span> nu[kept[<span class="op">-</span><span class="dv">1</span>]]:</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>                kept[<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> p</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>        kept.append(p)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(kept) <span class="op">*</span> dt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="5f9ac52a" class="cell your-turn" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pick_peaks(nu, dt, delta, avg_s<span class="op">=</span><span class="fl">0.1</span>, min_gap_s<span class="op">=</span><span class="fl">0.05</span>):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Onset times (s): local maxima of nu above its moving average + delta."""</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    W <span class="op">=</span> <span class="bu">int</span>(avg_s <span class="op">/</span> dt)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    avg <span class="op">=</span> ...        <span class="co"># your code: the moving average of nu, same length as nu</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="bu">len</span>(nu) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    keep <span class="op">=</span> ...       <span class="co"># your code: True where nu[m] is a local maximum above avg[m] + delta</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> merge_close(m[keep], nu, dt, min_gap_s)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: pad <code>nu</code> with <code>W</code> copies of its edge values, <code>np.pad(nu, W, mode="edge")</code>, then <code>np.convolve(..., mode="valid")</code> with <code>2W + 1</code> equal weights.</p>
+<button type="button" class="q-next" data-next="q5-tab-validate">Next: Check →</button>
+</div>
+<div id="q5-validate" class="q-panel q-panel-validate" aria-labelledby="q5-tab-validate" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="2be64b54" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> delta <span class="kw">in</span> [<span class="fl">0.02</span>, <span class="fl">0.1</span>, <span class="fl">0.3</span>]:</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    est <span class="op">=</span> pick_peaks(nu, dt, delta)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    F, P, R <span class="op">=</span> mir_eval.onset.f_measure(piano_onsets, est, window<span class="op">=</span><span class="fl">0.05</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"delta = </span><span class="sc">{</span>delta<span class="sc">:4.2f}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(est)<span class="sc">:2d}</span><span class="ss"> onsets found, P = </span><span class="sc">{</span>P<span class="sc">:.2f}</span><span class="ss">, R = </span><span class="sc">{</span>R<span class="sc">:.2f}</span><span class="ss">, F = </span><span class="sc">{</span>F<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>flux_onsets <span class="op">=</span> pick_peaks(nu, dt, <span class="fl">0.1</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>play(with_ticks(piano, flux_onsets, fs), sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"the piano, a tick at each onset of your detector (delta = 0.1)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>delta = 0.02: 32 onsets found, P = 0.59, R = 0.95, F = 0.73
+delta = 0.10: 19 onsets found, P = 0.95, R = 0.90, F = 0.92
+delta = 0.30:  4 onsets found, P = 1.00, R = 0.20, F = 0.33
+the piano, a tick at each onset of your detector (delta = 0.1)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/e819d7905c.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><span class="math inline">\(\delta = 0.02\)</span>: 32 detections, 13 of them false (P = 0.59, R = 0.95).</li>
+<li><span class="math inline">\(\delta = 0.1\)</span>: 19 detections, P = 0.95, R = 0.90, F = <strong>0.92</strong>, the lecture’s numbers.</li>
+<li><span class="math inline">\(\delta = 0.3\)</span>: 4 detections (R = 0.20).</li>
+<li><strong>Ear:</strong> with <span class="math inline">\(\delta = 0.1\)</span>, every note gets its tick but two: the first note of the melody (as the chord is released, near 2.5 s) and a short ornament just after.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q5-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q5-takehome" class="q-panel q-panel-takehome" aria-labelledby="q5-tab-takehome" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>The threshold <span class="math inline">\(\delta\)</span> trades precision against recall; F sums both up, within a tolerance of <span class="math inline">\(\pm 50\)</span> ms.</p>
+</div>
+</div>
+</section>
+<section id="the-librosa-onset-detector" class="level2">
+<h2 class="anchored" data-anchor-id="the-librosa-onset-detector">2.3 The librosa onset detector</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q6" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q6-tab-context" aria-controls="q6-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q6-tab-todo" aria-controls="q6-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q6-tab-yourcode" aria-controls="q6-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q6-tab-validate" aria-controls="q6-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q6-tab-takehome" aria-controls="q6-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q6-context" class="q-panel q-panel-context" aria-labelledby="q6-tab-context" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p><code>librosa.onset.onset_detect(y=x, sr=fs, units="time")</code> computes its own spectral flux (on a log-power mel spectrogram) and its own peak picking <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>.</p>
+<button type="button" class="q-next" data-next="q6-tab-todo">Next: What to do →</button>
+</div>
+<div id="q6-todo" class="q-panel q-panel-todo" aria-labelledby="q6-tab-todo" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Run it on the piano (<code>lib_onsets</code>, one line).</li>
+<li>Evaluate it as yours (<code>lib_scores</code>, one line).</li>
+<li>Run <strong>Check</strong> and listen.</li>
+</ol>
+<button type="button" class="q-next" data-next="q6-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q6-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q6-tab-yourcode" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="b7a3f1b7" class="cell your-turn" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>lib_onsets <span class="op">=</span> ...   <span class="co"># your code</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>lib_scores <span class="op">=</span> ...   <span class="co"># your code: F, P, R, as in 2.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<button type="button" class="q-next" data-next="q6-tab-validate">Next: Check →</button>
+</div>
+<div id="q6-validate" class="q-panel q-panel-validate" aria-labelledby="q6-tab-validate" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="ec6f6313" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>F, P, R <span class="op">=</span> lib_scores</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"librosa: </span><span class="sc">{</span><span class="bu">len</span>(lib_onsets)<span class="sc">}</span><span class="ss"> onsets found, P = </span><span class="sc">{</span>P<span class="sc">:.2f}</span><span class="ss">, R = </span><span class="sc">{</span>R<span class="sc">:.2f}</span><span class="ss">, F = </span><span class="sc">{</span>F<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>play(with_ticks(piano, lib_onsets, fs), sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"the piano, a tick at each onset of librosa"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>librosa: 21 onsets found, P = 0.86, R = 0.90, F = 0.88
+the piano, a tick at each onset of librosa</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/8eefcec34f.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<p>21 detections, P = 0.86, R = 0.90, F = 0.88: close to yours, with three false onsets in the ringing chord instead of one.</p>
+</div>
+<button type="button" class="q-next" data-next="q6-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q6-takehome" class="q-panel q-panel-takehome" aria-labelledby="q6-tab-takehome" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>A library detector is the same idea with other settings: evaluate it exactly as your own.</p>
+</div>
+</div>
+</section>
+<section id="tempo-with-librosa-and-its-tolerance" class="level2">
+<h2 class="anchored" data-anchor-id="tempo-with-librosa-and-its-tolerance">2.4 Tempo with librosa, and its tolerance</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q7" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q7-tab-context" aria-controls="q7-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q7-tab-todo" aria-controls="q7-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q7-tab-yourcode" aria-controls="q7-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q7-tab-validate" aria-controls="q7-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q7-tab-takehome" aria-controls="q7-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q7-context" class="q-panel q-panel-context" aria-labelledby="q7-tab-context" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>The onsets of a band come back at the beat: the tempo is the period of the spectral flux, found by its autocorrelation. <code>librosa.feature.tempo(y=x, sr=fs)[0]</code> does this, with a preference for tempi near 120 BPM <span class="citation" data-cites="mcfee2015librosa ellis2007beat">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>; <a href="#ref-ellis2007beat" role="doc-biblioref">Ellis 2007</a>)</span>.</p>
+<div class="box">
+<p>A tempo estimate <span class="math inline">\(\hat b\)</span> is right within 4 % of the reference <span class="math inline">\(b\)</span> <span class="citation" data-cites="gouyon2006experimental">(<a href="#ref-gouyon2006experimental" role="doc-biblioref">Gouyon et al. 2006</a>)</span>:</p>
+<ul>
+<li><strong>Accuracy 1</strong>: <span class="math inline">\(|\hat b - b| \le 0.04\, b\)</span>;</li>
+<li><strong>Accuracy 2</strong>: the same for <span class="math inline">\(b\)</span>, <span class="math inline">\(2b\)</span>, <span class="math inline">\(3b\)</span>, <span class="math inline">\(b/2\)</span> or <span class="math inline">\(b/3\)</span>: octave errors are forgiven.</li>
+</ul>
+</div>
+<p>Seven excerpts of 8 s with a known tempo are listed in <code>tempo_set.txt</code> (file name, tempo in BPM). The first six are synthetic, <em>for now</em>: the drum machine and bass of S3 at six tempi. The seventh is real: the song of the lecture, Hop Along, “Sister Cities”, at 90 BPM <span class="citation" data-cites="hopalong2013sistercities">(<a href="#ref-hopalong2013sistercities" role="doc-biblioref">Hop Along 2013</a>)</span>.</p>
+<p>Lecture: <a href="handout.html#find-the-period-autocorrelation-of-the-flux">find the period</a>, <a href="handout.html#twice-as-fast-half-as-fast">twice as fast, half as fast?</a>.</p>
+<button type="button" class="q-next" data-next="q7-tab-todo">Next: What to do →</button>
+</div>
+<div id="q7-todo" class="q-panel q-panel-todo" aria-labelledby="q7-tab-todo" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>acc1(est, ref)</code> and <code>acc2(est, ref)</code> (one line each).</li>
+<li>In the loop, estimate the tempo of each excerpt and append <code>(file, reference, estimate)</code> to <code>results</code>.</li>
+<li>Run <strong>Check</strong>: the table, both accuracies, and the song to tap along.</li>
+</ol>
+<button type="button" class="q-next" data-next="q7-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q7-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q7-tab-yourcode" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="5d99aa24" class="cell your-turn" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> acc1(est, ref):</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> acc2(est, ref):</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>tempo_set <span class="op">=</span> [line.split() <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">open</span>(DATA <span class="op">+</span> <span class="st">"tempo_set.txt"</span>) <span class="cf">if</span> <span class="kw">not</span> line.startswith(<span class="st">"#"</span>)]</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> []   <span class="co"># one (file, reference, estimate) per excerpt</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, bpm <span class="kw">in</span> tempo_set:</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<button type="button" class="q-next" data-next="q7-tab-validate">Next: Check →</button>
+</div>
+<div id="q7-validate" class="q-panel q-panel-validate" aria-labelledby="q7-tab-validate" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="a7a1114d" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"excerpt        reference  estimate  ratio  Acc1   Acc2"</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, ref, est <span class="kw">in</span> results:</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:14s}</span><span class="ss"> </span><span class="sc">{</span>ref<span class="sc">:6.0f}</span><span class="ss">   </span><span class="sc">{</span>est<span class="sc">:8.1f}</span><span class="ss">   </span><span class="sc">{</span>est <span class="op">/</span> ref<span class="sc">:5.2f}</span><span class="ss">  </span><span class="sc">{</span><span class="bu">str</span>(acc1(est, ref))<span class="sc">:5s}</span><span class="ss">  </span><span class="sc">{</span>acc2(est, ref)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Accuracy 1 = </span><span class="sc">{</span>np<span class="sc">.</span>mean([acc1(e, r) <span class="cf">for</span> _, r, e <span class="kw">in</span> results])<span class="sc">:.2f}</span><span class="ss">, "</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"Accuracy 2 = </span><span class="sc">{</span>np<span class="sc">.</span>mean([acc2(e, r) <span class="cf">for</span> _, r, e <span class="kw">in</span> results])<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>y, _ <span class="op">=</span> sf.read(DATA <span class="op">+</span> results[<span class="op">-</span><span class="dv">1</span>][<span class="dv">0</span>])</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>play(y, sr<span class="op">=</span>fs, label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>results[<span class="op">-</span><span class="dv">1</span>][<span class="dv">0</span>]<span class="sc">}</span><span class="ss">: tap along. </span><span class="sc">{</span>results[<span class="op">-</span><span class="dv">1</span>][<span class="dv">1</span>]<span class="sc">:.0f}</span><span class="ss"> or </span><span class="sc">{</span>results[<span class="op">-</span><span class="dv">1</span>][<span class="dv">2</span>]<span class="sc">:.0f}</span><span class="ss"> BPM?"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>excerpt        reference  estimate  ratio  Acc1   Acc2
+tempo_1.flac      120      120.2    1.00  True   True
+tempo_2.flac       72      143.6    1.99  False  True
+tempo_3.flac      150       74.9    0.50  False  True
+tempo_4.flac      100       99.4    0.99  True   True
+tempo_5.flac      184       92.3    0.50  False  True
+tempo_6.flac      168      166.7    0.99  True   True
+hop_along.flac     90      120.2    1.34  False  False
+Accuracy 1 = 0.43, Accuracy 2 = 0.86
+hop_along.flac: tap along. 90 or 120 BPM?</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/fdc0f1a9ab.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li>Right at 120, 100 and 168 BPM; at 72 librosa says 144 (twice), at 150 and 184 it says 75 and 92 (half); on the song, at 90, it says 120.</li>
+<li>Accuracy 1 = 0.43, Accuracy 2 = 0.86.</li>
+<li>On the synthetic excerpts every error is an octave error, pulled towards 120 BPM. On the song, a ratio of 4/3, not forgiven by Accuracy 2. Tap along: the song is at 90. At 72 BPM with a fast hi-hat, 144 is not absurd: listeners disagree too <span class="citation" data-cites="mckinney2007evaluation">(<a href="#ref-mckinney2007evaluation" role="doc-biblioref">McKinney et al. 2007</a>)</span>.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q7-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q7-takehome" class="q-panel q-panel-takehome" aria-labelledby="q7-tab-takehome" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>Most tempo errors are octave errors. Report both accuracies: their gap counts them.</p>
+</div>
+</div>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — The tempo from the autocorrelation of your own flux
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#find-the-period-autocorrelation-of-the-flux">find the period: autocorrelation of the flux</a>. A lag of <span class="math inline">\(\tau\)</span> seconds in the autocorrelation of the spectral flux is a tempo of <span class="math inline">\(60/\tau\)</span> BPM <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.2</a>)</span>.</p>
+<ol type="1">
+<li>For each excerpt: your <code>spectral_flux</code> (2.1), minus its mean; its autocorrelation with your <code>autocorr</code> (1.1), up to a lag of 2 s.</li>
+<li>Keep the highest peak between 30 and 300 BPM. Plot the autocorrelation against the tempo for one excerpt and mark the reference.</li>
+<li>Accuracy 1 and 2 of your estimator, next to librosa’s. (We find 240, 143, 75, 200, 92 and 42 BPM on the synthetic excerpts, and about 91 on the song, right where librosa was wrong: what went wrong at 168 BPM, and is it forgiven by Accuracy 2?)</li>
+</ol>
+</div>
+</details>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — From the tempo to the beats
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#gf-beats">Going further: from the tempo to the beats</a>. <code>tempo, beats = librosa.beat.beat_track(y=x, sr=fs, units="time")</code> places the beats by dynamic programming <span class="citation" data-cites="ellis2007beat">(<a href="#ref-ellis2007beat" role="doc-biblioref">Ellis 2007</a>)</span>. In the tempo set, the reference beats are at <span class="math inline">\(k \cdot 60/b\)</span> seconds from 0 (from 0.02 s for <code>hop_along.flac</code>).</p>
+<ol type="1">
+<li>Run it on the seven excerpts and score the beats with <code>mir_eval.beat.f_measure(reference, estimate)</code> (<span class="math inline">\(\pm 70\)</span> ms by default) <span class="citation" data-cites="raffel2014mireval">(<a href="#ref-raffel2014mireval" role="doc-biblioref">Raffel et al. 2014</a>)</span>; drop the first 5 s of both with <code>mir_eval.beat.trim_beats</code>, as is usual.</li>
+<li>Which excerpts score lower, and why (hint: compare with 2.4)? Listen with <code>with_ticks</code>.</li>
+</ol>
+</div>
+</details>
+</section>
+</section>
+<section id="ex3" class="level1">
+<h1>Exercise 3: Evaluation in honest settings</h1>
+<div class="ex-meta">
+<span class="minutes">30 min</span>
+</div>
+<p>Lecture: <a href="handout.html#a-score-needs-a-baseline">a score needs a baseline</a>, <a href="handout.html#do-not-tune-on-the-pieces-you-report-on">do not tune on the pieces you report on</a>.</p>
+<p>Your onset detector reached F = 0.92 on the piano. Is that a result? Two checks: compare it with a baseline, and make sure the score was measured in real conditions.</p>
+<section id="a-score-needs-a-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="a-score-needs-a-baseline">3.1 A score needs a baseline</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q8" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q8-tab-context" aria-controls="q8-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q8-tab-todo" aria-controls="q8-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q8-tab-yourcode" aria-controls="q8-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q8-tab-validate" aria-controls="q8-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q8-tab-takehome" aria-controls="q8-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q8-context" class="q-panel q-panel-context" aria-labelledby="q8-tab-context" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>Is F = 0.92 good? A number alone does not say: compare it with a <strong>baseline</strong>, a simple method any useful detector must beat. Two of them ignore the music entirely:</p>
+<ul>
+<li><strong>random</strong>: as many onsets as the ground truth, drawn uniformly over the recording; F averaged over 1000 draws;</li>
+<li><strong>grid</strong>: one onset every 100 ms.</li>
+</ul>
+<p>Lecture: <a href="handout.html#a-score-needs-a-baseline">a score needs a baseline</a>.</p>
+<button type="button" class="q-next" data-next="q8-tab-todo">Next: What to do →</button>
+</div>
+<div id="q8-todo" class="q-panel q-panel-todo" aria-labelledby="q8-tab-todo" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>random_onsets()</code> and <code>grid</code> (one line each), for the piano of Exercise 2.</li>
+<li>Run <strong>Check</strong>: P, R and F of the two baselines, your flux and librosa.</li>
+</ol>
+<button type="button" class="q-next" data-next="q8-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q8-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q8-tab-yourcode" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="5d3c739a" class="cell your-turn" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>dur <span class="op">=</span> <span class="bu">len</span>(piano) <span class="op">/</span> fs</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> random_onsets():</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>rng.uniform(0, dur, n)</code>, sorted; <code>np.arange</code>.</p>
+<button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
+</div>
+<div id="q8-validate" class="q-panel q-panel-validate" aria-labelledby="q8-tab-validate" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="0a245b60" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"detector                    P      R      F"</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>F_rand <span class="op">=</span> np.mean([mir_eval.onset.f_measure(piano_onsets, random_onsets(), window<span class="op">=</span><span class="fl">0.05</span>)[<span class="dv">0</span>] <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>)])</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"random (averaged)                         </span><span class="sc">{</span>F_rand<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, est <span class="kw">in</span> [(<span class="st">"an onset every 100 ms"</span>, grid), (<span class="st">"spectral flux, delta = 0.1"</span>, flux_onsets), (<span class="st">"librosa"</span>, lib_onsets)]:</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    F, P, R <span class="op">=</span> mir_eval.onset.f_measure(piano_onsets, est, window<span class="op">=</span><span class="fl">0.05</span>)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:26s}</span><span class="ss"> </span><span class="sc">{</span>P<span class="sc">:5.2f}</span><span class="ss">  </span><span class="sc">{</span>R<span class="sc">:5.2f}</span><span class="ss">  </span><span class="sc">{</span>F<span class="sc">:5.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>detector                    P      R      F
+random (averaged)                         0.18
+an onset every 100 ms       0.20   1.00   0.33
+spectral flux, delta = 0.1  0.95   0.90   0.92
+librosa                     0.86   0.90   0.88</code></pre>
+</div>
+</div>
+<div class="check">
+<ul>
+<li>Random 0.18, grid 0.33 (R = 1.00: at <span class="math inline">\(\pm 50\)</span> ms, a tick every 100 ms is close to every onset without listening), spectral flux 0.92, librosa 0.88: the lecture’s table.</li>
+<li>On a denser recording (a band with drums), the same grid would score much higher: a baseline belongs to its data and its tolerance.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q8-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q8-takehome" class="q-panel q-panel-takehome" aria-labelledby="q8-tab-takehome" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>A score means something only next to a baseline: what chance and a regular grid get for free.</p>
+</div>
+</div>
+</section>
+<section id="choose-delta-before-you-see-the-test" class="level2">
+<h2 class="anchored" data-anchor-id="choose-delta-before-you-see-the-test">3.2 Choose <span class="math inline">\(\delta\)</span> before you see the test</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q9" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q9-tab-context" aria-controls="q9-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q9-tab-todo" aria-controls="q9-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q9-tab-yourcode" aria-controls="q9-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q9-tab-validate" aria-controls="q9-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q9-tab-takehome" aria-controls="q9-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q9-context" class="q-panel q-panel-context" aria-labelledby="q9-tab-context" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>In Exercise 2 you used <span class="math inline">\(\delta = 0.1\)</span>: the lecture chose it by looking at this very piano <em>and its ground truth</em>. A detector is built for recordings nobody has annotated: there, you cannot choose <span class="math inline">\(\delta\)</span> by looking at the answer.</p>
+<div class="box">
+<p><span class="math inline">\(\delta\)</span> is a setting that you choose, not one the detector learns (a <strong>hyperparameter</strong>). Honest protocol: choose it on recordings whose ground truth you have (the <strong>train</strong> recordings), then apply it, unchanged, to new recordings (the <strong>test</strong> recordings), as a user would. Choosing it with the ground truth of the test is cheating: in real use, that ground truth does not exist.</p>
+</div>
+<p>Lecture: <a href="handout.html#do-not-tune-on-the-pieces-you-report-on">do not tune on the pieces you report on</a>.</p>
+<button type="button" class="q-next" data-next="q9-tab-todo">Next: What to do →</button>
+</div>
+<div id="q9-todo" class="q-panel q-panel-todo" aria-labelledby="q9-tab-todo" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li><strong>Train.</strong> On the piano of Exercise 2 only, compute F for every <span class="math inline">\(\delta\)</span> from 0 to 1 (step 0.01), and keep the best. Several values tie: take the middle one (<code>np.median</code>, rounded to 0.01).</li>
+<li><strong>Test.</strong> Only then, run <strong>Check</strong>. It loads a recording kept aside until now (another piece on the same piano, recorded by microphones in the room, MAPS <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>), applies <em>your</em> <span class="math inline">\(\delta\)</span>, then shows what a cheater would report.</li>
+</ol>
+<button type="button" class="q-next" data-next="q9-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q9-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q9-tab-yourcode" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="61d63be5" class="cell your-turn" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>deltas <span class="op">=</span> np.<span class="bu">round</span>(np.arange(<span class="dv">0</span>, <span class="fl">1.001</span>, <span class="fl">0.01</span>), <span class="dv">2</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>F_train <span class="op">=</span> ...       <span class="co"># your code: F on the piano for each delta (pick_peaks, mir_eval)</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>delta_chosen <span class="op">=</span> ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<button type="button" class="q-next" data-next="q9-tab-validate">Next: Check →</button>
+</div>
+<div id="q9-validate" class="q-panel q-panel-validate" aria-labelledby="q9-tab-validate" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="42fada1c" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the test recording, kept aside until delta is chosen</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>test, _ <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"piano_room.flac"</span>)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>test_onsets <span class="op">=</span> np.loadtxt(DATA <span class="op">+</span> <span class="st">"piano_room.onsets"</span>)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>nu_test <span class="op">=</span> spectral_flux(log_mel(test, fs)[<span class="dv">0</span>])</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>F_test <span class="op">=</span> np.array([mir_eval.onset.f_measure(test_onsets, pick_peaks(nu_test, dt, d), window<span class="op">=</span><span class="fl">0.05</span>)[<span class="dv">0</span>] <span class="cf">for</span> d <span class="kw">in</span> deltas])</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>honest <span class="op">=</span> F_test[np.argmin(np.<span class="bu">abs</span>(deltas <span class="op">-</span> delta_chosen))]</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"train (the piano):   best F = </span><span class="sc">{</span>F_train<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss">, delta chosen = </span><span class="sc">{</span>delta_chosen<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"test, honest:        F = </span><span class="sc">{</span>honest<span class="sc">:.2f}</span><span class="ss"> with delta = </span><span class="sc">{</span>delta_chosen<span class="sc">}</span><span class="ss">   &lt;- the score to report"</span>)</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"test, cheating:      F = </span><span class="sc">{</span>F_test<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss"> with delta = </span><span class="sc">{</span>deltas[np.argmax(F_test)]<span class="sc">}</span><span class="ss"> (chosen with the test's ground truth)"</span>)</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">3</span>))</span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>ax.plot(deltas, F_train, label<span class="op">=</span><span class="st">"train: the piano of Exercise 2"</span>)</span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>ax.plot(deltas, F_test, label<span class="op">=</span><span class="st">"test: another piece, in the room"</span>)</span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>ax.plot(delta_chosen, honest, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"C2"</span>, ms<span class="op">=</span><span class="dv">9</span>, label<span class="op">=</span><span class="st">"honest: delta chosen on train"</span>)</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>ax.plot(deltas[np.argmax(F_test)], F_test.<span class="bu">max</span>(), <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"C3"</span>, ms<span class="op">=</span><span class="dv">9</span>, label<span class="op">=</span><span class="st">"cheating: delta chosen on test"</span>)</span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="fl">0.4</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">0</span>, <span class="dv">1</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"threshold delta"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"F"</span>)</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">"lower left"</span>, fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>play(with_ticks(test, pick_peaks(nu_test, dt, delta_chosen), fs), sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"the test recording, a tick at each onset found with your delta"</span>)</span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a>play(with_ticks(test, test_onsets, fs), sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"the same, a tick at each onset of the ground truth"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>train (the piano):   best F = 0.95, delta chosen = 0.12
+test, honest:        F = 0.72 with delta = 0.12   &lt;- the score to report
+test, cheating:      F = 0.91 with delta = 0.08 (chosen with the test's ground truth)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-33-output-2.png" width="679" height="288" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>the test recording, a tick at each onset found with your delta</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/df1918a4e1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>the same, a tick at each onset of the ground truth</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/b2d2e3cd2d.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Train:</strong> best F = 0.95 for <span class="math inline">\(\delta\)</span> from 0.11 to 0.14, so <span class="math inline">\(\delta = 0.12\)</span>.</li>
+<li><strong>Test, honest:</strong> <strong>F = 0.72</strong>: in the room the attacks are softer, and your <span class="math inline">\(\delta\)</span> misses 9 of the 22 onsets (listen: notes without a tick).</li>
+<li><strong>Test, cheating:</strong> F = 0.91 at <span class="math inline">\(\delta = 0.08\)</span>. That number says how well <span class="math inline">\(\delta\)</span> was fitted to <em>this</em> recording, with an answer a real user never has. Cheating can only raise the score.</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> you have ten annotated recordings, some close, some in a room. Which would you use to choose <span class="math inline">\(\delta\)</span>, and which to report the score?</p>
+<button type="button" class="q-next" data-next="q9-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q9-takehome" class="q-panel q-panel-takehome" aria-labelledby="q9-tab-takehome" role="tabpanel">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>A score means something only in real conditions: next to a baseline, on recordings never used to choose anything. Choosing a setting with the test’s ground truth raises the score, never the detector.</p>
+</div>
+</div>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — Your own estimator
+</summary>
+<div class="going-further-body">
+<p>Design an onset detector of your own (another feature than the log-mel, another peak picking, librosa’s <code>onset_strength</code> with your peak picking…) and evaluate it honestly: every setting chosen on the piano, the score reported on the room recording, next to the baselines, your flux and librosa. A negative result, honestly measured, is a result.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="wrap-up" class="level1 slack">
+<h1 class="slack">Wrap-up</h1>
+<div class="ex-meta">
+<span class="minutes">30 min</span>
+</div>
+<p>Buffer time: finish, listen again, or try an extension. Then answer in one sentence each and check with the <a href="handout.html#five-things-to-remember">written course</a>.</p>
+<ol type="1">
+<li>Why does the highest DFT peak make octave errors upwards, and the autocorrelation downwards?</li>
+<li>Your detector finds 19 onsets on the piano, 18 of them within 50 ms of one of the 20 references: what are TP, FP, FN, P, R and F?</li>
+<li>Why is “F = 0.92” not a result on its own? Name the three things that must come with it.</li>
+<li>librosa says 144 BPM for an excerpt annotated at 72: right or wrong?</li>
+</ol>
+<p><em>Next time (S5):</em> align two performances of the same piece, take a spectrogram apart into notes, then learned models, evaluated with the same care as today.</p>
+</section>
+<section id="references" class="level1 unnumbered">
+<h1 class="unnumbered">References</h1>
+<p>Piano: MAPS, <code>MAPS_ISOL_CH0.3_F_ENSTDkCl</code> (6.3 to 14.25 s) and <code>MAPS_MUS-schuim-1_ENSTDkCl</code> (0.3 to 10.3 s and 11.5 to 17.5 s), with their MIDI ground truth <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>, <strong>CC BY-NC-SA 2.0 FR</strong>. Guitar notes: E3, and A3 into E3, cut from the former synthesised riff of S3 (<code>sessions/s4_estimation/sounds/guitar_E3.wav</code>, <code>guitar_A3_E3.wav</code>, CC0). Tempo set: the drum machine and bass of S3 at six tempi (<code>sessions/s4_estimation/sounds/make_tempo_set.py</code>, CC0), a placeholder; and 8 s of Hop Along, “Sister Cities” (from 0:45.33, first beat at 0.02 s), from MedleyDB <span class="citation" data-cites="bittner2014medleydb">(<a href="#ref-bittner2014medleydb" role="doc-biblioref">Bittner et al. 2014</a>)</span> via MUSDB18 <span class="citation" data-cites="rafii2017musdb18">(<a href="#ref-rafii2017musdb18" role="doc-biblioref">Rafii et al. 2017</a>)</span>, <strong>CC BY-NC-SA 4.0</strong>, the song of the lecture. Test recording of Exercise 3: MAPS <code>MAPS_MUS-mendel_op62_5_ENSTDkAm</code> (Mendelssohn, <em>Lieder ohne Worte</em> op. 62 no. 5; ambient microphones), 1.755 to 11.755 s (<code>sessions/s4_estimation/sounds/cut_piano_room.py</code>), <strong>CC BY-NC-SA 2.0 FR</strong>.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bello2005tutorial" class="csl-entry" role="listitem">
+Bello, Juan Pablo, Laurent Daudet, Samer Abdallah, Chris Duxbury, Mike Davies, and Mark B. Sandler. 2005. <span>“A Tutorial on Onset Detection in Music Signals.”</span> <em>IEEE Transactions on Speech and Audio Processing</em> 13 (5): 1035–47. <a href="https://doi.org/10.1109/TSA.2005.851998">https://doi.org/10.1109/TSA.2005.851998</a>.
+</div>
+<div id="ref-bittner2014medleydb" class="csl-entry" role="listitem">
+Bittner, Rachel M., Justin Salamon, Mike Tierney, Matthias Mauch, Chris Cannam, and Juan Pablo Bello. 2014. <span>“<span>MedleyDB</span>: A Multitrack Dataset for Annotation-Intensive <span>MIR</span> Research.”</span> <em>Proceedings of the International Society for Music Information Retrieval Conference (ISMIR)</em> (Taipei, Taiwan), 155–60.
+</div>
+<div id="ref-decheveigne2002yin" class="csl-entry" role="listitem">
+<span class="nocase">de Cheveigné, Alain, and Hideki Kawahara</span>. 2002. <span>“<span>YIN</span>, a Fundamental Frequency Estimator for Speech and Music.”</span> <em>The Journal of the Acoustical Society of America</em> 111 (4): 1917–30. <a href="https://doi.org/10.1121/1.1458024">https://doi.org/10.1121/1.1458024</a>.
+</div>
+<div id="ref-ellis2007beat" class="csl-entry" role="listitem">
+Ellis, Daniel P. W. 2007. <span>“Beat Tracking by Dynamic Programming.”</span> <em>Journal of New Music Research</em> 36 (1): 51–60. <a href="https://doi.org/10.1080/09298210701653344">https://doi.org/10.1080/09298210701653344</a>.
+</div>
+<div id="ref-emiya2010maps" class="csl-entry" role="listitem">
+Emiya, Valentin, Nancy Bertin, Bertrand David, and Roland Badeau. 2010. <em><span>MAPS</span> – a Piano Database for Multipitch Estimation and Automatic Transcription of Music</em>. T<span>é</span>l<span>é</span>com ParisTech.
+</div>
+<div id="ref-gouyon2006experimental" class="csl-entry" role="listitem">
+Gouyon, Fabien, Anssi Klapuri, Simon Dixon, et al. 2006. <span>“An Experimental Comparison of Audio Tempo Induction Algorithms.”</span> <em>IEEE Transactions on Audio, Speech, and Language Processing</em> 14 (5): 1832–44. <a href="https://doi.org/10.1109/TSA.2005.858509">https://doi.org/10.1109/TSA.2005.858509</a>.
+</div>
+<div id="ref-hopalong2013sistercities" class="csl-entry" role="listitem">
+Hop Along. 2013. <em>Sister Cities</em>. Multitrack recording of the <em>Shaking Through</em> session; in MedleyDB (Bittner et al. 2014) and MUSDB18 (Rafii et al. 2017).
+</div>
+<div id="ref-mcfee2015librosa" class="csl-entry" role="listitem">
+McFee, Brian, Colin Raffel, Dawen Liang, et al. 2015. <span>“Librosa: Audio and Music Signal Analysis in <span>Python</span>.”</span> <em>Proceedings of the 14th Python in Science Conference (SciPy)</em>, 18–25. <a href="https://doi.org/10.25080/Majora-7b98e3ed-003">https://doi.org/10.25080/Majora-7b98e3ed-003</a>.
+</div>
+<div id="ref-mckinney2007evaluation" class="csl-entry" role="listitem">
+McKinney, Martin F., Dirk Moelants, Matthew E. P. Davies, and Anssi Klapuri. 2007. <span>“Evaluation of Audio Beat Tracking and Music Tempo Extraction Algorithms.”</span> <em>Journal of New Music Research</em> 36 (1): 1–16. <a href="https://doi.org/10.1080/09298210701653252">https://doi.org/10.1080/09298210701653252</a>.
+</div>
+<div id="ref-muller2021fmp" class="csl-entry" role="listitem">
+Müller, Meinard. 2021. <em>Fundamentals of Music Processing: Using <span>Python</span> and <span>Jupyter</span> Notebooks</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-3-030-69808-9">https://doi.org/10.1007/978-3-030-69808-9</a>.
+</div>
+<div id="ref-rabiner1977use" class="csl-entry" role="listitem">
+Rabiner, Lawrence R. 1977. <span>“On the Use of Autocorrelation Analysis for Pitch Detection.”</span> <em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em> 25 (1): 24–33. <a href="https://doi.org/10.1109/TASSP.1977.1162905">https://doi.org/10.1109/TASSP.1977.1162905</a>.
+</div>
+<div id="ref-raffel2014mireval" class="csl-entry" role="listitem">
+Raffel, Colin, Brian McFee, Eric J. Humphrey, et al. 2014. <span>“<span class="nocase">mir_eval</span>: A Transparent Implementation of Common <span>MIR</span> Metrics.”</span> <em>Proceedings of the International Society for Music Information Retrieval Conference (ISMIR)</em> (Taipei, Taiwan), 367–72.
+</div>
+<div id="ref-rafii2017musdb18" class="csl-entry" role="listitem">
+Rafii, Zafar, Antoine Liutkus, Fabian-Robert Stöter, Stylianos Ioannis Mimilakis, and Rachel Bittner. 2017. <em>The <span>MUSDB18</span> Corpus for Music Separation</em>. <a href="https://doi.org/10.5281/zenodo.1117372">https://doi.org/10.5281/zenodo.1117372</a>.
+</div>
+<div id="ref-salamon2014melody" class="csl-entry" role="listitem">
+Salamon, Justin, Emilia Gómez, Daniel P. W. Ellis, and Gaël Richard. 2014. <span>“Melody Extraction from Polyphonic Music Signals: Approaches, Applications, and Challenges.”</span> <em>IEEE Signal Processing Magazine</em> 31 (2): 118–34. <a href="https://doi.org/10.1109/MSP.2013.2271648">https://doi.org/10.1109/MSP.2013.2271648</a>.
+</div>
+</div>
+
+
+<script>
+document.querySelectorAll(".question").forEach(function (q) {
+  var tabs = Array.prototype.slice.call(q.querySelectorAll(":scope > .q-tabs > .q-tab"));
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+      if (j !== null && tabs[j]) { e.preventDefault(); show(tabs[j], true); }
+    });
+  });
+  q.querySelectorAll(".q-next").forEach(function (b) {
+    b.addEventListener("click", function () {
+      show(document.getElementById(b.dataset.next), true);
+      if (q.getBoundingClientRect().top < 0) q.scrollIntoView({behavior: "smooth"});
+    });
+  });
+  q.classList.add("js");
+  show(tabs[0]);
+});
+</script>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/brain\.bzh\/music-signal-processing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Axel Marmoret, IMT Atlantique</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

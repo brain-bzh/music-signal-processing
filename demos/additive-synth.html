@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Playing with timbre: x(t) = Σ_k a_k cos(2π k f0 t), f0 = 220 Hz, k = 1..K, with
+     a_k = k^(-α) for odd k and e · k^(-α) for even k (illustrative parametric family:
+     α sets the brightness, e the weight of the even harmonics, K the number of harmonics).
+     Müller (2021), FMP §1.3 (Harmonic series, Timbre). Used in S1, part 2.
+     Live audio: Play/Stop; every control acts on the sound while it plays. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playing with timbre</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ .plots { display: flex; gap: 12px; }
+ .plots canvas { width: 50%; height: 250px; }
+</style></head><body>
+<div class="row">
+ <label>Brightness: a<sub>k</sub> = k<sup>−α</sup>, α = <span class="out" id="av"></span><br><input id="a" type="range" min="0.3" max="3" value="1" step="0.05"></label>
+ <label>Even harmonics: weight <span class="out" id="ev"></span><br><input id="e" type="range" min="0" max="1" value="0" step="0.01"></label>
+ <label>Number of harmonics K = <span class="out" id="kv"></span><br><input id="k" type="range" min="1" max="30" value="15" step="1"></label>
+ <button id="play">▶ Play</button>
+</div>
+<div class="row"><span>Start from:</span>
+ <button class="alt" data-p="1,0,1">pure tone</button>
+ <button class="alt" data-p="1,0,15">clarinet-like (odd only)</button>
+ <button class="alt" data-p="1,1,15">all harmonics, 1/k</button>
+ <button class="alt" data-p="2,1,15">soft (1/k²)</button>
+ <button class="alt" data-p="0.5,1,30">bright, buzzy</button>
+</div>
+<div class="plots"><canvas id="w" width="700" height="250"></canvas><canvas id="s" width="700" height="250"></canvas></div>
+<div class="try">Try: while it plays, start from "clarinet-like" and raise the even harmonics: the hollow sound fills in. Then lower α: the sound gets brighter. The pitch never changes.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), F0=220, KMAX=30;
+function amps(){const al=+$('a').value, e=+$('e').value, K=+$('k').value, a=[];
+ for(let k=1;k<=KMAX;k++) a.push(k>K?0:(k%2?1:e)*Math.pow(k,-al)); return a;}
+function update(){
+ const a=amps(), m=Math.max(...a); $('av').textContent=(+$('a').value).toFixed(2); $('ev').textContent=(+$('e').value).toFixed(2); $('kv').textContent=$('k').value;
+ let c=$('w'), g=c.getContext('2d'), W=c.width, H=c.height, T=3/F0, y=[];
+ for(let i=0;i<=W;i++){const t=i/W*T; let v=0; a.forEach((ak,j)=>{if(ak) v+=ak*Math.cos(2*Math.PI*(j+1)*F0*t)}); y.push(v);}
+ const ym=Math.max(...y.map(Math.abs))||1; g.clearRect(0,0,W,H); g.strokeStyle='#ddd'; g.beginPath(); g.moveTo(0,H/2); g.lineTo(W,H/2); g.stroke();
+ g.strokeStyle='#00548a'; g.lineWidth=2.5; g.beginPath(); y.forEach((v,i)=>{const yy=H/2-0.42*H*v/ym; i?g.lineTo(i,yy):g.moveTo(i,yy)}); g.stroke(); g.lineWidth=1;
+ g.font='18px system-ui'; g.fillStyle='#555'; g.fillText('waveform: 3 periods of f₀ = 220 Hz',10,24);
+ c=$('s'); g=c.getContext('2d'); W=c.width; H=c.height; const X=k=>30+(k-0.5)/KMAX*(W-40);
+ g.clearRect(0,0,W,H);
+ a.forEach((ak,j)=>{const h=(H-70)*ak/m; g.strokeStyle=ak>0?'#d9480f':'#eee'; g.lineWidth=7; g.beginPath(); g.moveTo(X(j+1),H-30); g.lineTo(X(j+1),H-30-Math.max(h,ak>0?2:0)); g.stroke(); g.lineWidth=1;});
+ g.fillStyle='#555'; g.font='18px system-ui'; g.fillText('spectrum: amplitudes a_k of the harmonics k·f₀',10,24); g.font='14px system-ui';
+ [1,5,10,15,20,25,30].forEach(k=>g.fillText(k,X(k)-5,H-10));
+ const n=liveNorm(a); Live.set({partials:a.map((ak,j)=>[(j+1)*F0,n*ak])});
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [al,e,K]=b.dataset.p.split(','); $('a').value=al; $('e').value=e; $('k').value=K; update();});
+Live.bind($('play'));
+['a','e','k'].forEach(id=>$(id).oninput=update); update();
+</script></body></html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Resolving two partials with a windowed DFT. x[n] = cos(2π f1 (n − N/2)/fs) + a2 cos(2π f2 (n − N/2)/fs)
+     (in phase at the centre of the frame),
+     f1 = 440 Hz, f2 = 460 Hz, analysed over T seconds (N = T fs samples, fs = 8 kHz) with a
+     rectangular or Hann window. The curve is the spectrum of the windowed frame on a dense grid
+     (what zero-padding computes); the dots are the N-point DFT, one bin every fs/N = 1/T Hz.
+     Two peaks are resolved when T ≥ 2 / |f2 − f1| (rectangular) or 4 / |f2 − f1| (Hann) [Smith, SASP §5.5];
+     side lobes: −13 dB (rectangular), −31 dB (Hann) [Harris 1978]. Müller (2021), FMP §2.4, §2.5.
+     Used in S2, part 4. Live audio: Play/Stop plays the two partials; every control acts while it plays. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Window length and window shape</title>
+<link rel="stylesheet" href="_demo.css"></head><body>
+<div class="row">
+ <div>Window: <button id="wr" class="alt">rectangular</button> <button id="wh" class="alt">Hann</button></div>
+ <label>Window length T = <span class="out" id="tv"></span> ms<br><input id="t" type="range" min="20" max="500" value="50" step="5"></label>
+ <div>Partial 2 (460 Hz): <button id="a0" class="alt">0 dB</button> <button id="a40" class="alt">−40 dB</button></div>
+ <button id="play">▶ Play</button>
+</div>
+<div class="row"><div>Bin spacing f<sub>s</sub>/N = 1/T = <span class="out" id="bin"></span> Hz</div>
+ <div>Needed for 20 Hz: T ≥ <span class="out" id="kk"></span>/20 Hz = <span class="out" id="need"></span> ms</div></div>
+<canvas id="c" width="1200" height="320" style="height:320px"></canvas>
+<div class="try">Try: Hann, 50 ms: one peak. Lengthen the window until two peaks appear. Then set partial 2 to −40 dB and switch to rectangular.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
+const fs = 8000, f1 = 440, f2 = 460, FMIN = 340, FMAX = 560, DBMIN = -80;
+let win = 'hann', a2 = 1;
+function spec(w, f) {   // |Σ w[n] (cos(2π f1 n/fs) + a2 cos(2π f2 n/fs)) e^{-j2π f n/fs}|, positive-frequency terms
+  let re = 0, im = 0;
+  const d1 = 2 * Math.PI * (f1 - f) / fs, d2 = 2 * Math.PI * (f2 - f) / fs;
+  const c0 = w.length / 2;   // both partials in phase at the centre of the frame
+  for (let n = 0; n < w.length; n++) { const m = n - c0; re += w[n] * (Math.cos(d1 * m) + a2 * Math.cos(d2 * m)); im += w[n] * (Math.sin(d1 * m) + a2 * Math.sin(d2 * m)); }
+  return Math.hypot(re, im) / 2;
+}
+function update() {
+  const T = +$('t').value / 1000, N = Math.round(T * fs), K = win === 'hann' ? 4 : 2;
+  const w = new Float64Array(N);
+  for (let n = 0; n < N; n++) w[n] = win === 'hann' ? 0.5 - 0.5 * Math.cos(2 * Math.PI * n / N) : 1;
+  let s = 0; for (let n = 0; n < N; n++) s += w[n]; const ref = s / 2;
+  $('tv').textContent = Math.round(T * 1000); $('bin').textContent = (1 / T).toFixed(1);
+  $('need').textContent = (K / 20 * 1000).toFixed(0); $('kk').textContent = K;
+  $('wr').classList.toggle('sel', win === 'rect'); $('wh').classList.toggle('sel', win === 'hann');
+  $('a0').classList.toggle('sel', a2 === 1); $('a40').classList.toggle('sel', a2 !== 1);
+  const W = c.width, H = c.height, X = f => (f - FMIN) / (FMAX - FMIN) * W, Y = d => 30 + (0 - d) / (0 - DBMIN) * (H - 60);
+  const dB = v => Math.max(20 * Math.log10(v / ref + 1e-12), DBMIN);
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = '#eee'; g.font = '18px system-ui'; g.fillStyle = '#8a8f98';
+  for (let d = 0; d >= DBMIN; d -= 20) { g.beginPath(); g.moveTo(0, Y(d)); g.lineTo(W, Y(d)); g.stroke(); g.fillText(d + ' dB', 6, Y(d) - 4); }
+  for (let f = 360; f <= 540; f += 20) g.fillText(f + ' Hz', X(f) - 24, H - 6);
+  g.setLineDash([6, 6]); g.strokeStyle = '#8a8f98';
+  for (const f of [f1, f2]) { g.beginPath(); g.moveTo(X(f), 20); g.lineTo(X(f), H - 28); g.stroke(); }
+  g.setLineDash([]);
+  g.strokeStyle = '#d9480f'; g.lineWidth = 2.2; g.beginPath();
+  for (let i = 0; i <= 600; i++) { const f = FMIN + i / 600 * (FMAX - FMIN), v = Y(dB(spec(w, f))); i ? g.lineTo(X(f), v) : g.moveTo(X(f), v); }
+  g.stroke();
+  g.fillStyle = '#00548a';
+  for (let k = Math.ceil(FMIN * T); k <= FMAX * T; k++) { const f = k / T; g.beginPath(); g.arc(X(f), Y(dB(spec(w, f))), 5, 0, 7); g.fill(); }
+  g.fillStyle = '#d9480f'; g.fillText('spectrum of the windowed frame (dense grid)', W - 420, 24);
+  g.fillStyle = '#00548a'; g.fillText('● DFT bins', W - 420, 46);
+  const a = liveNorm([1, a2]);
+  Live.set({ partials: [[f1, a], [f2, a * a2]] });
+}
+$('wr').onclick = () => { win = 'rect'; update(); }; $('wh').onclick = () => { win = 'hann'; update(); };
+$('a0').onclick = () => { a2 = 1; update(); }; $('a40').onclick = () => { a2 = 0.01; update(); };
+Live.bind($('play'));
+$('t').oninput = update; update();
+</script></body></html>

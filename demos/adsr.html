@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- ADSR envelope applied to a fixed harmonic spectrum (trumpet-like, f0 = 440 Hz).
+     Attack–Decay–Sustain–Release: Müller (2021), FMP §1.3 (Timbre). Used in S1, part 3.
+     Audio: "Play" plays one note exactly as drawn (key held 1 s, then released); a new click restarts it.
+     Exponential decay and release with time constant D/3; linear attack. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADSR envelope</title>
+<link rel="stylesheet" href="_demo.css"></head><body>
+<div class="row">
+ <label>Attack = <span class="out" id="av"></span> ms<br><input id="a" type="range" min="2" max="600" value="5" step="1"></label>
+ <label>Sustain level = <span class="out" id="sv"></span><br><input id="s" type="range" min="0" max="1" value="0" step="0.01"></label>
+ <label>Decay / release = <span class="out" id="dv"></span> ms<br><input id="d" type="range" min="20" max="1500" value="600" step="10"></label>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="300" style="height:300px"></canvas>
+<div class="try">Play plays one note as drawn: the key is held for 1 s, then released. Default: fast attack, no sustain: struck or plucked. Try: attack 300 ms and sustain 1 (bowed or blown). Same spectrum every time: only the envelope changes.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d'), HOLD=1.0;
+function env(t,A,S,D){ // picture: key held for HOLD s, then release with the same time constant D/3
+ if(t<A) return t/A; const tt=t-A;
+ if(t<HOLD) return S+(1-S)*Math.exp(-tt/(D/3));
+ const lev=S+(1-S)*Math.exp(-(HOLD-A)/(D/3)); return lev*Math.exp(-(t-HOLD)/(D/3));}
+const P=()=>[+$('a').value/1000,+$('s').value,+$('d').value/1000];
+let t0=null, tr=null;
+function draw(){const [A,S,D]=P(); $('av').textContent=$('a').value; $('sv').textContent=S.toFixed(2); $('dv').textContent=$('d').value;
+ const W=c.width,H=c.height,T=2.9; g.clearRect(0,0,W,H);
+ g.fillStyle='#f3f7fb'; g.fillRect(0,0,HOLD/T*W,H); g.fillStyle='#555'; g.font='18px system-ui'; g.fillText('key held (example: 1 s)',10,24); g.fillText('key released',HOLD/T*W+10,24);
+ g.strokeStyle='#00548a'; g.lineWidth=3; g.beginPath(); for(let i=0;i<=W;i++){const t=i/W*T, y=H-20-(H-50)*env(t,A,S,D); i?g.lineTo(i,y):g.moveTo(i,y);} g.stroke(); g.lineWidth=1;
+ g.fillText('0 s',6,H-2); g.fillText(T+' s',W-50,H-2);}
+const amps=[]; for(let k=1;k<=20;k++) amps.push(Math.pow(k,1.5)*Math.exp(-k/2.5)/2);
+const n=liveNorm(amps,0.15); Live.set({partials:amps.map((a,i)=>[440*(i+1),n*a])});
+// One note per click, played as drawn: key held for HOLD s, then released. A new click restarts it.
+async function playNote(){const [A,S,D]=P(); await Live.start(false); const gg=Live.gain.gain, now=Live.ctx.currentTime;
+ gg.cancelScheduledValues(now); gg.setValueAtTime(0,now); gg.linearRampToValueAtTime(1,now+A);
+ gg.setTargetAtTime(S,now+A,D/3); gg.setTargetAtTime(0,now+Math.max(HOLD,A),D/3);
+}
+Live.label=()=>{};   // the button always reads "Play"
+Live.bind($('play'),playNote);
+['a','s','d'].forEach(id=>$(id).addEventListener('input',draw)); draw();
+</script></body></html>

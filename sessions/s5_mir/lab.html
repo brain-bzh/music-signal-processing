@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S5 lab – Classical methods, then modern models, on one metric – Music Signal Processing: Core Concepts and Algorithms</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8afc3b983272e8ff265bf9ee817e5214.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@*/dist/embed-amd.js" crossorigin="anonymous"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="../../assets/mathjax2/MathJax.js?config=TeX-AMS_HTML-full" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo light-content">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Music Signal Processing: Core Concepts and Algorithms</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sessions">    
+        <li>
+    <a class="dropdown-item" href="../../sessions/s1_sound/handout.html">
+ <span class="dropdown-text">S1 — From sounds to notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s2_digital/handout.html">
+ <span class="dropdown-text">S2 — Digitising sound</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s3_pedalboard/handout.html">
+ <span class="dropdown-text">S3 — From the pedalboard to the mixing desk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s4_estimation/handout.html">
+ <span class="dropdown-text">S4 — Estimation and evaluation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s5_mir/handout.html">
+ <span class="dropdown-text">S5 — Music information retrieval</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../sessions/s0_intro/handout.html"> 
+<span class="menu-text">Course organisation</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../project.html">
+ <span class="dropdown-text">Instructions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/project/handout.html">
+ <span class="dropdown-text">Presentation (course and slides)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Lab</h2>
+   
+  <ul class="collapse">
+  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#ex1" id="toc-ex1" class="nav-link" data-scroll-target="#ex1">Exercise 1: Alignment with DTW</a>
+  <ul class="collapse">
+  <li><a href="#the-cost-matrix" id="toc-the-cost-matrix" class="nav-link" data-scroll-target="#the-cost-matrix">1.1 The cost matrix</a></li>
+  <li><a href="#accumulated-cost-then-walk-back" id="toc-accumulated-cost-then-walk-back" class="nav-link" data-scroll-target="#accumulated-cost-then-walk-back">1.2 Accumulated cost, then walk back</a></li>
+  </ul></li>
+  <li><a href="#ex2" id="toc-ex2" class="nav-link" data-scroll-target="#ex2">Exercise 2: Separation: HPSS and Demucs</a>
+  <ul class="collapse">
+  <li><a href="#hpss-with-librosa" id="toc-hpss-with-librosa" class="nav-link" data-scroll-target="#hpss-with-librosa">2.1 HPSS with librosa</a></li>
+  <li><a href="#the-sdr-and-a-baseline" id="toc-the-sdr-and-a-baseline" class="nav-link" data-scroll-target="#the-sdr-and-a-baseline">2.2 The SDR, and a baseline</a></li>
+  <li><a href="#demucs" id="toc-demucs" class="nav-link" data-scroll-target="#demucs">2.3 Demucs</a></li>
+  </ul></li>
+  <li><a href="#ex3" id="toc-ex3" class="nav-link" data-scroll-target="#ex3">Exercise 3: An audio–text model from Hugging Face</a>
+  <ul class="collapse">
+  <li><a href="#embed-sounds-and-sentences" id="toc-embed-sounds-and-sentences" class="nav-link" data-scroll-target="#embed-sounds-and-sentences">3.1 Embed sounds and sentences</a></li>
+  <li><a href="#accuracy-against-chance" id="toc-accuracy-against-chance" class="nav-link" data-scroll-target="#accuracy-against-chance">3.2 Accuracy, against chance</a></li>
+  <li><a href="#search-with-a-sentence" id="toc-search-with-a-sentence" class="nav-link" data-scroll-target="#search-with-a-sentence">3.3 Search with a sentence</a></li>
+  </ul></li>
+  <li><a href="#wrap-up" id="toc-wrap-up" class="nav-link" data-scroll-target="#wrap-up">Wrap-up</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">S5 lab – Classical methods, then modern models, on one metric</h1>
+<p class="subtitle lead">Align two performances with DTW, separate a band with HPSS and Demucs, and label sounds with an audio–text model</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="material-bar"><a class="btn" href="handout.html"><strong>Written course</strong><span>the lecture this lab builds on</span></a><a class="btn" href="lab5.ipynb" download=""><strong>Download the notebook</strong><span>lab5.ipynb, the code to complete</span></a><a class="btn" href="lab5-data.zip" download=""><strong>Download the data</strong><span>lab5-data.zip, the sounds of this lab; unzip it next to the notebook</span></a><a class="btn" href="../../labs/audio_utils.py" download=""><strong>audio_utils.py</strong><span>helpers to build, play and plot sounds; put it next to the notebook</span></a></div>
+<div class="staff"></div>
+<div class="lab-plan"><a class="seg setup" style="flex-grow:10" href="#setup"><strong>10 min</strong><span>Setup</span></a><a class="seg" style="flex-grow:40" href="#ex1"><strong>40 min</strong><span>1. Alignment with DTW</span></a><a class="seg" style="flex-grow:35" href="#ex2"><strong>35 min</strong><span>2. Separation: HPSS and Demucs</span></a><a class="seg" style="flex-grow:35" href="#ex3"><strong>35 min</strong><span>3. An audio–text model from Hugging Face</span></a><a class="seg slack" style="flex-grow:30" href="#wrap-up"><strong>30 min</strong><span>Wrap-up</span></a></div><p class="lab-plan-caption">Two slots of 1 h 15, 150 min in all. Extensions (closed boxes) are not timed: open them only if you have time left.</p>
+<!-- Lab of S5, first version (2026-12-16). Plan and minutes: COURSE.md §3 (S5 lab); template: theme/lab.lua (header) and AGENT.md §5.
+Three exercises, as planned in COURSE.md: (1) DTW written by hand on the lecture's alignment example (MAPS performance vs the MIDI version at 85 BPM), checked on the toy of the demo and against librosa.sequence.dtw; (2) separation of the MUSDB18 preview: HPSS (librosa) and Demucs, scored with the SDR of the slides against "the mix as the estimate"; (3) an audio--text model from Hugging Face: CLAP (laion/clap-htsat-unfused), zero-shot instrument labels on 15 clips of the course's own recordings, accuracy against chance, and a search with a sentence.
+Deep learning is not exam material (COURSE.md §4 item 7): Exercises 2.3 and 3 practise it, nothing more.
+Data: the lecture's files (sessions/s5_mir/sounds/), plus the lab files written by sounds/make_lab_files.py (onsets, stereo MUSDB18 copies, Demucs stems of run_demucs.py as a fallback), and clips of S3 and S4 recordings for Exercise 3.
+TODO(Axel): (1) Exercise 3 is a PLACEHOLDER set (15 clips cut from 9 course recordings; COURSE.md §11 item 8 and §9 #11): replace by clips of the data pack when it exists. Its numbers are NOT measured yet (no Hugging Face access in the build environment): render once on your machine and fill the three "TO MEASURE" lines of the check boxes. Model (owner, 2026-12-16): larger_clap_music labelled every clip "drums"; the general laion/clap-htsat-unfused is now the default. It works (owner, 2026-12-16). (2) Environment: labs/pyproject.toml has a new group "s5" (torch, torchaudio, demucs, transformers; CPU wheels on Linux): run `uv lock` in labs/ and a no-GPU dry run. The render needs demucs and transformers in the root environment, and downloads the weights (Demucs about 80 MB, CLAP 615 MB) once.
+Solutions: the cells labelled sol-... (run when the page is rendered, never shown, removed from the notebook by theme/make_lab_downloads.py). -->
+<p>The lecture met three ways to get information out of music: compare two versions (DTW), take a mix apart (NMF and the separators of deep learning), and connect sound with words. Today you write DTW yourself, as you wrote the estimators of S4; then you <em>use</em> trained models, and evaluate them with the method of S4: a metric, a baseline, honest data. Each question is a green block: take its tabs in order (Context, What to do, Your code, Check, Take-home). The notebook holds only the code: keep this page open next to it. Headphones, low volume.</p>
+<section id="setup" class="level1 setup">
+<h1 class="setup">Setup</h1>
+<div class="ex-meta">
+<span class="minutes">10 min</span>
+</div>
+<p>Same environment as the previous labs (<a href="../../labs/setup.html">Python setup for the labs</a>), <strong>plus three packages for this lab only</strong>: PyTorch (<code>torch</code>), the separator Demucs, and <code>transformers</code>, the library of <a href="https://huggingface.co">Hugging Face</a> that loads trained models. They are large: install them <strong>before the lab</strong>, on a good network. In <code>msp-labs/</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--group</span> s5      <span class="co"># adds torch, demucs, transformers (S5 only)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first run of Exercises 2 and 3 also downloads two models, once: Demucs (about 80 MB) and CLAP (615 MB). Run the first cell of 2.3 and of 3.1 at home, too. No graphics card is needed: every model here runs on a laptop processor, on excerpts of a few seconds.</p>
+<p>Then, as usual: download <code>lab5.ipynb</code>, the latest <code>audio_utils.py</code> and the sounds of this lab, <code>lab5-data.zip</code> (boxes at the top), into <code>msp-labs/</code>; unzip the sounds there (it makes the folder <code>lab5-data/</code>), open the notebook with its environment, and run the cell below.</p>
+<div id="dce49463" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> soundfile <span class="im">as</span> sf</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> librosa</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> librosa.display</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mir_eval</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> audio_utils <span class="im">import</span> play</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>DATA <span class="op">=</span> <span class="st">"lab5-data/"</span>             <span class="co"># the sounds and annotations of this lab: lab5-data.zip, unzipped next to this notebook</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> os.path.isdir(DATA), <span class="st">"No folder lab5-data/ here: download lab5-data.zip (lab page) and unzip it next to the notebook"</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>perf, sr <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"performance.flac"</span>)            <span class="co"># the MAPS piano (22.05 kHz)</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>midi, _ <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"midi_85bpm.flac"</span>)             <span class="co"># the MIDI version, played by the computer</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>t_perf <span class="op">=</span> np.loadtxt(DATA <span class="op">+</span> <span class="st">"performance.onsets"</span>)       <span class="co"># the 15 onsets of the performance (s)</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>t_midi <span class="op">=</span> np.loadtxt(DATA <span class="op">+</span> <span class="st">"midi_85bpm.onsets"</span>)        <span class="co"># the same 15 onsets in the MIDI version (s)</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"sr = </span><span class="sc">{</span>sr<span class="sc">}</span><span class="ss"> Hz | performance: </span><span class="sc">{</span><span class="bu">len</span>(perf) <span class="op">/</span> sr<span class="sc">:.1f}</span><span class="ss"> s | MIDI version: </span><span class="sc">{</span><span class="bu">len</span>(midi) <span class="op">/</span> sr<span class="sc">:.1f}</span><span class="ss"> s | </span><span class="sc">{</span><span class="bu">len</span>(t_perf)<span class="sc">}</span><span class="ss"> onsets"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>play(perf, sr<span class="op">=</span>sr, label<span class="op">=</span><span class="st">"the performance: a real piano (MAPS)"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>play(midi, sr<span class="op">=</span>sr, label<span class="op">=</span><span class="st">"the MIDI version: the same notes, played by the computer at 85 BPM"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sr = 22050 Hz | performance: 8.3 s | MIDI version: 12.1 s | 15 onsets
+the performance: a real piano (MAPS)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/d215d790e8.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>the MIDI version: the same notes, played by the computer at 85 BPM</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/223d104e81.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<p><code>sr = 22050 Hz | performance: 8.3 s | MIDI version: 12.1 s | 15 onsets</code>. The two versions of the lecture: the same chord and melody, on two instruments, at two tempi (about 109 and 85 BPM). The performance and its notes come from MAPS <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>; the MIDI version is built from the same MIDI file, every duration rounded to a sixteenth note.</p>
+</div>
+</section>
+<section id="ex1" class="level1">
+<h1>Exercise 1: Alignment with DTW</h1>
+<div class="ex-meta">
+<span class="minutes">40 min</span>
+</div>
+<p>Lecture: <a href="handout.html#the-same-piece-two-versions">the same piece, two versions</a>, <a href="handout.html#an-alignment-is-a-path">an alignment is a path</a>, <a href="handout.html#the-best-alignment-the-cheapest-path">the cheapest path</a>, <a href="handout.html#dynamic-programming-dtw">dynamic programming</a>, <a href="handout.html#the-path-on-the-piano">the path on the piano</a>.</p>
+<section id="the-cost-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="the-cost-matrix">1.1 The cost matrix</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q1" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q1-tab-context" aria-controls="q1-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q1-tab-todo" aria-controls="q1-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q1-tab-yourcode" aria-controls="q1-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q1-tab-validate" aria-controls="q1-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q1-tab-takehome" aria-controls="q1-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q1-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q1-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>To align two versions of a piece, first measure how different each frame of one is from each frame of the other <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.2.1</a>)</span>:</p>
+<div class="box">
+<p><span class="math display">\[
+C[n, m] = 1 - \langle \tilde{\mathbf{x}}_n, \tilde{\mathbf{y}}_m \rangle, \qquad \tilde{\mathbf{x}} = \mathbf{x}/\|\mathbf{x}\|
+\]</span> <span class="math inline">\(\mathbf{x}_n\)</span>: the chroma vector (12 numbers, S4) of frame <span class="math inline">\(n\)</span> of the performance; <span class="math inline">\(\mathbf{y}_m\)</span>: frame <span class="math inline">\(m\)</span> of the MIDI version. <span class="math inline">\(C[n, m] = 0\)</span> when the two frames hold the same pitch classes in the same proportions.</p>
+</div>
+<p>Lecture: <a href="handout.html#the-same-piece-two-versions">the same piece, two versions</a>, <a href="handout.html#an-alignment-is-a-path">an alignment is a path</a>.</p>
+<button type="button" class="q-next" data-next="q1-tab-todo">Next: What to do →</button>
+</div>
+<div id="q1-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q1-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>cost_matrix(X, Y)</code> (three lines).</li>
+<li>Run <strong>Check</strong>: it computes <span class="math inline">\(C\)</span> for the two versions and shows it, with the true correspondence of the onsets.</li>
+</ol>
+<button type="button" class="q-next" data-next="q1-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q1-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q1-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<p>Given: the chromagrams (<code>librosa.feature.chroma_cqt</code>, frames every 512 samples, 23 ms).</p>
+<div id="a0e7699d" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>hop <span class="op">=</span> <span class="dv">512</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>dt <span class="op">=</span> hop <span class="op">/</span> sr                                                <span class="co"># 23 ms between frames</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> librosa.feature.chroma_cqt(y<span class="op">=</span>perf, sr<span class="op">=</span>sr, hop_length<span class="op">=</span>hop)   <span class="co"># 12 x N, the performance</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>Y <span class="op">=</span> librosa.feature.chroma_cqt(y<span class="op">=</span>midi, sr<span class="op">=</span>sr, hop_length<span class="op">=</span>hop)   <span class="co"># 12 x M, the MIDI version</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"performance: N = </span><span class="sc">{</span>X<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> frames, MIDI version: M = </span><span class="sc">{</span>Y<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> frames"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>performance: N = 358 frames, MIDI version: M = 520 frames</code></pre>
+</div>
+</div>
+<div id="d60b8d4f" class="cell your-turn" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cost_matrix(X, Y):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""C[n, m] = 1 - cosine similarity of column n of X and column m of Y (N x M)."""</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: divide each column by its length (<code>np.linalg.norm(..., axis=0, keepdims=True)</code>); then one matrix product gives every dot product at once.</p>
+<button type="button" class="q-next" data-next="q1-tab-validate">Next: Check →</button>
+</div>
+<div id="q1-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q1-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="e7c505e1" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> cost_matrix(X, Y)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_cost(C, path<span class="op">=</span><span class="va">None</span>, title<span class="op">=</span><span class="st">"cost matrix C"</span>):</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.6</span>))</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    ax.imshow(C, origin<span class="op">=</span><span class="st">"lower"</span>, aspect<span class="op">=</span><span class="st">"auto"</span>, cmap<span class="op">=</span><span class="st">"gray"</span>, extent<span class="op">=</span>[<span class="dv">0</span>, C.shape[<span class="dv">1</span>] <span class="op">*</span> dt, <span class="dv">0</span>, C.shape[<span class="dv">0</span>] <span class="op">*</span> dt])</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    ax.plot(t_midi, t_perf, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#2b8a3e"</span>, ms<span class="op">=</span><span class="dv">6</span>, label<span class="op">=</span><span class="st">"where each onset really is (MIDI file)"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    ax.plot([<span class="dv">0</span>, C.shape[<span class="dv">0</span>] <span class="op">*</span> dt], [<span class="dv">0</span>, C.shape[<span class="dv">0</span>] <span class="op">*</span> dt], color<span class="op">=</span><span class="st">"C3"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"frame by frame (same time)"</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> path <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        ax.plot(path[:, <span class="dv">1</span>] <span class="op">*</span> dt, path[:, <span class="dv">0</span>] <span class="op">*</span> dt, color<span class="op">=</span><span class="st">"C1"</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"DTW path"</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"MIDI version (s)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"performance (s)"</span>)<span class="op">;</span> ax.set_title(title)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    ax.legend(loc<span class="op">=</span><span class="st">"lower right"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"C is </span><span class="sc">{</span>C<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> x </span><span class="sc">{</span>C<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss">, from </span><span class="sc">{</span>C<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.2f}</span><span class="ss"> to </span><span class="sc">{</span>C<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>show_cost(C)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>C is 358 x 520, from 0.00 to 0.97</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-7-output-2.png" width="582" height="421" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="check">
+<ul>
+<li><code>C is 358 x 520</code>, from 0.00 to 0.97. Dark means similar: a dark valley runs from the bottom left to the top right, and the green dots (the true correspondence) lie in it.</li>
+<li>The red line (frame <span class="math inline">\(n\)</span> with frame <span class="math inline">\(n\)</span>) stays in the valley during the opening chord, then drifts above it: the MIDI version is slower.</li>
+<li>Dark patches off the valley are notes and chords that come back.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q1-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q1-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q1-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>The cost matrix compares every frame of one version with every frame of the other: the alignment is a path through its dark valley.</p>
+</div>
+</div>
+</section>
+<section id="accumulated-cost-then-walk-back" class="level2">
+<h2 class="anchored" data-anchor-id="accumulated-cost-then-walk-back">1.2 Accumulated cost, then walk back</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q2" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q2-tab-context" aria-controls="q2-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q2-tab-todo" aria-controls="q2-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q2-tab-yourcode" aria-controls="q2-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q2-tab-validate" aria-controls="q2-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q2-tab-takehome" aria-controls="q2-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q2-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q2-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>The cheapest path through <span class="math inline">\(C\)</span> is found by dynamic programming: each cell stores the cost of the cheapest path that reaches it <span class="citation" data-cites="sakoe1978dynamic muller2021fmp">(<a href="#ref-sakoe1978dynamic" role="doc-biblioref">Sakoe and Chiba 1978</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.2.1</a>)</span>.</p>
+<div class="box">
+<p><span class="math display">\[
+C_{\text{acc}}[n, m] = C[n, m] + \min\big(C_{\text{acc}}[n{-}1, m{-}1],\; C_{\text{acc}}[n{-}1, m],\; C_{\text{acc}}[n, m{-}1]\big)
+\]</span> with <span class="math inline">\(C_{\text{acc}}[0, 0] = C[0, 0]\)</span>, and one neighbour only on the first row and column. Then <strong>walk back</strong> from <span class="math inline">\((N-1, M-1)\)</span> to <span class="math inline">\((0, 0)\)</span>: at each cell, step to the cheapest of the three neighbours (in this order: diagonal, below, left, as in the demo), along the edge when <span class="math inline">\(n = 0\)</span> or <span class="math inline">\(m = 0\)</span>.</p>
+</div>
+<p>Lecture: <a href="handout.html#the-best-alignment-the-cheapest-path">the cheapest path</a>, <a href="handout.html#dynamic-programming-dtw">dynamic programming</a>, <a href="handout.html#the-path-on-the-piano">the path on the piano</a>.</p>
+<button type="button" class="q-next" data-next="q2-tab-todo">Next: What to do →</button>
+</div>
+<div id="q2-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q2-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>dtw(C)</code>: fill <span class="math inline">\(C_{\text{acc}}\)</span> row by row (two loops), then walk back (about 15 lines).</li>
+<li>Run the first cell of <strong>Check</strong>: the toy example of the demo <a href="handout.html#dtw-cell-by-cell">DTW, cell by cell</a>.</li>
+<li>Run the second: the piano, against <code>librosa.sequence.dtw</code>.</li>
+</ol>
+<button type="button" class="q-next" data-next="q2-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q2-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q2-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="264b9625" class="cell your-turn" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dtw(C):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Accumulated cost C_acc (N x M) and the cheapest path, an array of (n, m) from (0, 0) to (N-1, M-1)."""</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    N, M <span class="op">=</span> C.shape</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    D <span class="op">=</span> np.zeros((N, M))</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code: the first cell, the first column, the first row, then every other cell</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    n, m <span class="op">=</span> N <span class="op">-</span> <span class="dv">1</span>, M <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> [(n, m)]</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> (n, m) <span class="op">!=</span> (<span class="dv">0</span>, <span class="dv">0</span>):</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        ...  <span class="co"># your code: one step back</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        path.append((n, m))</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> D, np.array(path[::<span class="op">-</span><span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: on ties, <code>np.argmin</code> returns the first of the list: keep the order diagonal, below, left.</p>
+<button type="button" class="q-next" data-next="q2-tab-validate">Next: Check →</button>
+</div>
+<div id="q2-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q2-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<p>The toy: a performance of 6 frames (rows) and a slower MIDI version of 10 frames (columns); a cell costs 0 when the two frames hold the same note, 1 otherwise.</p>
+<div id="e461a47a" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>toy_perf <span class="op">=</span> [<span class="st">"G4"</span>, <span class="st">"B4"</span>, <span class="st">"C5"</span>, <span class="st">"D5"</span>, <span class="st">"D5"</span>, <span class="st">"C5"</span>]</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>toy_midi <span class="op">=</span> [<span class="st">"G4"</span>, <span class="st">"G4"</span>, <span class="st">"B4"</span>, <span class="st">"B4"</span>, <span class="st">"C5"</span>, <span class="st">"C5"</span>, <span class="st">"D5"</span>, <span class="st">"D5"</span>, <span class="st">"C5"</span>, <span class="st">"C5"</span>]</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>C_toy <span class="op">=</span> np.array([[<span class="fl">0.0</span> <span class="cf">if</span> p <span class="op">==</span> q <span class="cf">else</span> <span class="fl">1.0</span> <span class="cf">for</span> q <span class="kw">in</span> toy_midi] <span class="cf">for</span> p <span class="kw">in</span> toy_perf])</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>D_toy, path_toy <span class="op">=</span> dtw(C_toy)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"total cost: </span><span class="sc">{</span>D_toy[<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>]<span class="sc">:.0f}</span><span class="ss">"</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"path (n, m):"</span>, [<span class="bu">tuple</span>(<span class="bu">int</span>(v) <span class="cf">for</span> v <span class="kw">in</span> p) <span class="cf">for</span> p <span class="kw">in</span> path_toy])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>total cost: 0
+path (n, m): [(0, 0), (0, 1), (1, 2), (1, 3), (2, 4), (2, 5), (3, 6), (4, 7), (5, 8), (5, 9)]</code></pre>
+</div>
+</div>
+<div class="check">
+<ul>
+<li>Total cost 0, and the path <code>(0, 0), (0, 1), (1, 2), (1, 3), (2, 4), (2, 5), (3, 6), (4, 7), (5, 8), (5, 9)</code>: the one the demo draws after “Walk back”.</li>
+<li>G4, B4, C5 and the last C5 each take a horizontal step (there the performance is faster); the two D5s take one MIDI frame each.</li>
+<li>If your path differs but has the same cost, check the order of the neighbours.</li>
+</ul>
+</div>
+<p>The piano:</p>
+<div id="acd7b387" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>D, path <span class="op">=</span> dtw(C)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"cheapest path: </span><span class="sc">{</span><span class="bu">len</span>(path)<span class="sc">}</span><span class="ss"> cells, total cost </span><span class="sc">{</span>D[<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>D_lib, path_lib <span class="op">=</span> librosa.sequence.dtw(C<span class="op">=</span>C)       <span class="co"># librosa's DTW, for comparison (its path runs from the end to the start)</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"librosa: total cost </span><span class="sc">{</span>D_lib[<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">, same path as yours: </span><span class="sc">{</span>np<span class="sc">.</span>array_equal(path_lib[::<span class="op">-</span><span class="dv">1</span>], path)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>show_cost(C, path, <span class="st">"the cheapest path through C"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>cheapest path: 602 cells, total cost 64.5
+librosa: total cost 64.5, same path as yours: True</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-11-output-2.png" width="582" height="421" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="check">
+<ul>
+<li>602 cells, total cost 64.5 (about a second in Python); librosa <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span> finds the same cost and exactly the same path.</li>
+<li>The orange path follows the valley and passes through or next to most green dots; it misses two near 3.6 and 4.2 s (performance), where the melody repeats D5.</li>
+<li>Its long horizontal steps are where the MIDI version holds a note or a chord longer.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q2-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q2-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q2-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>DTW finds the cheapest path in <span class="math inline">\(N \times M\)</span> steps, by dynamic programming. It can only be as good as the cost: the chroma does not see a repeated note restart.</p>
+</div>
+</div>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — Repeated notes: let DTW see the onsets
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#the-path-on-the-piano">the path on the piano</a>. DTW works with any feature, as long as the cost says how different two frames are. A chromagram says <em>which</em> notes sound, not when one restarts: on the repeated D5s, every frame looks the same and the path cannot know where the second D5 starts. Add a second cost that compares the spectral flux <span class="math inline">\(\nu\)</span> of S4 in the two versions <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021</a>, ch.&nbsp;3)</span>: <span class="math display">\[
+C'[n, m] = C[n, m] + \lambda\, \big|\nu_x[n] - \nu_y[m]\big|.
+\]</span></p>
+<ol type="1">
+<li>Compute <span class="math inline">\(\nu_x\)</span> and <span class="math inline">\(\nu_y\)</span> with your <code>spectral_flux</code> of Lab 4, on a log-mel spectrogram with the same hop of 512 samples, so that each flux has one value per chroma frame; divide each by its maximum.</li>
+<li><span class="math inline">\(C'\)</span> with <span class="math inline">\(\lambda = 0.5\)</span> (one line with broadcasting: <code>nu_x[:, None] - nu_y[None, :]</code>), then your <code>dtw</code> on <span class="math inline">\(C'\)</span>.</li>
+<li>Draw both paths over <span class="math inline">\(C\)</span> with the green dots of the true onsets, and zoom on the repeated D5s (2.5 to 5 s of the performance). Then try <span class="math inline">\(\lambda\)</span> = 0.25, 1, 2.</li>
+</ol>
+<p>We find:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/lab_dtw_flux.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>With the flux, the path (dashed) goes through the green dots of the repeated D5s, which the chroma alone missed.</figcaption>
+</figure>
+</div>
+</div>
+</details>
+</section>
+</section>
+<section id="ex2" class="level1">
+<h1>Exercise 2: Separation: HPSS and Demucs</h1>
+<div class="ex-meta">
+<span class="minutes">35 min</span>
+</div>
+<p>Lecture: <a href="handout.html#the-inverse-problem">the inverse problem</a>, <a href="handout.html#nmf-separates-sources">NMF separates sources</a>, <a href="handout.html#separation-demucs">separation: Demucs</a>.</p>
+<p>The example of the lecture: 7 s of Hop Along, “Sister Cities”, from MUSDB18 <span class="citation" data-cites="rafii2017musdb18">(<a href="#ref-rafii2017musdb18" role="doc-biblioref">Rafii et al. 2017</a>)</span>, in stereo, with its four true stems (vocals, bass, drums, other). The stems add up to the mix: the bus of S3.</p>
+<div id="5599951e" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>mix, sr_mix <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"musdb_stereo_mixture.flac"</span>)        <span class="co"># n x 2, 44.1 kHz</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>stems <span class="op">=</span> {name: sf.read(DATA <span class="op">+</span> <span class="ss">f"musdb_stereo_</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.flac"</span>)[<span class="dv">0</span>] <span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"vocals"</span>, <span class="st">"bass"</span>, <span class="st">"drums"</span>, <span class="st">"other"</span>]}</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(mix) <span class="op">/</span> sr_mix<span class="sc">:.1f}</span><span class="ss"> s, </span><span class="sc">{</span>mix<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> channels, </span><span class="sc">{</span>sr_mix<span class="sc">}</span><span class="ss"> Hz | "</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"largest |mix - sum of the stems| = </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">max</span>(np.<span class="bu">abs</span>(mix <span class="op">-</span> <span class="bu">sum</span>(stems.values())))<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>play(mix.mean(axis<span class="op">=</span><span class="dv">1</span>), sr<span class="op">=</span>sr_mix, label<span class="op">=</span><span class="st">"the mix"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>7.0 s, 2 channels, 44100 Hz | largest |mix - sum of the stems| = 0.052
+the mix</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/d8b0f60cd9.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<p><code>7.0 s, 2 channels, 44100 Hz</code>, and the stems add up to the mix up to about 0.05 (the dataset’s own rounding and limiting). The players of this exercise are mono (the mean of the two channels); the scores use both channels.</p>
+</div>
+<section id="hpss-with-librosa" class="level2">
+<h2 class="anchored" data-anchor-id="hpss-with-librosa">2.1 HPSS with librosa</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q3" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q3-tab-context" aria-controls="q3-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q3-tab-todo" aria-controls="q3-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q3-tab-yourcode" aria-controls="q3-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q3-tab-validate" aria-controls="q3-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q3-tab-takehome" aria-controls="q3-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q3-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q3-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p><strong>Harmonic-percussive separation</strong> (HPSS) is a separator that the lecture did not show; its <em>principle</em> is exam material. It uses no NMF: no templates, no activations. It separates two sources defined by their <em>shape</em> in the spectrogram: a sustained note is a horizontal line, a hit a vertical one. A <em>median</em> filter keeps a line and removes isolated points: along time it keeps the horizontal lines, along frequency the vertical ones. With <span class="math inline">\(X\)</span> the STFT <span class="citation" data-cites="fitzgerald2010harmonic">(<a href="#ref-fitzgerald2010harmonic" role="doc-biblioref">FitzGerald 2010</a>)</span>:</p>
+<div class="box">
+<p><span class="math display">\[
+\tilde X_{\mathrm{h}} = \mathrm{median}_{\text{time}}(|X|), \qquad \tilde X_{\mathrm{p}} = \mathrm{median}_{\text{freq}}(|X|),
+\]</span> and two masks that add up to 1, applied to <span class="math inline">\(X\)</span> as the masks of NMF in the lecture: <span class="math display">\[
+M_{\mathrm{h}} = \frac{\tilde X_{\mathrm{h}}^2}{\tilde X_{\mathrm{h}}^2 + \tilde X_{\mathrm{p}}^2}, \qquad M_{\mathrm{p}} = 1 - M_{\mathrm{h}}.
+\]</span></p>
+</div>
+<p><code>H, P = librosa.decompose.hpss(X)</code> applies them to the complex STFT <code>X</code> (its defaults, <code>margin=1</code> and <code>power=2</code>, are these masks) <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>; <code>librosa.istft(H, length=n)</code> gives the sound back (S2).</p>
+<button type="button" class="q-next" data-next="q3-tab-todo">Next: What to do →</button>
+</div>
+<div id="q3-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q3-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<p>Write the four lines: STFT, HPSS, then two inverse STFTs (<code>length=len(mix)</code>), transposed back to n <span class="math inline">\(\times\)</span> 2. Then run <strong>Check</strong>.</p>
+<button type="button" class="q-next" data-next="q3-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q3-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q3-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="3d46be3d" class="cell your-turn" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>X_mix <span class="op">=</span> ...      <span class="co"># your code</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>H, P <span class="op">=</span> ...       <span class="co"># your code</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>harmonic <span class="op">=</span> ...   <span class="co"># your code: n x 2</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>percussive <span class="op">=</span> ... <span class="co"># your code: n x 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>librosa.stft</code> accepts both channels at once: pass <code>mix.T</code> (shape 2 <span class="math inline">\(\times\)</span> n).</p>
+<button type="button" class="q-next" data-next="q3-tab-validate">Next: Check →</button>
+</div>
+<div id="q3-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q3-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="87d23ad2" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"largest |harmonic + percussive - mix| = </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">max</span>(np.<span class="bu">abs</span>(harmonic <span class="op">+</span> percussive <span class="op">-</span> mix))<span class="sc">:.1e}</span><span class="ss">"</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>play(harmonic.mean(axis<span class="op">=</span><span class="dv">1</span>), sr<span class="op">=</span>sr_mix, label<span class="op">=</span><span class="st">"HPSS: harmonic part"</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>play(percussive.mean(axis<span class="op">=</span><span class="dv">1</span>), sr<span class="op">=</span>sr_mix, label<span class="op">=</span><span class="st">"HPSS: percussive part"</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>play(stems[<span class="st">"drums"</span>].mean(axis<span class="op">=</span><span class="dv">1</span>), sr<span class="op">=</span>sr_mix, label<span class="op">=</span><span class="st">"the true drums, to compare"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>largest |harmonic + percussive - mix| = 2.8e-16
+HPSS: harmonic part</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/73d1948b3c.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>HPSS: percussive part</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/7665679188.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>the true drums, to compare</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/641834759c.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Printed:</strong> the two parts add up to the mix (<span class="math inline">\(10^{-16}\)</span>: the masks add up to 1).</li>
+<li><strong>Ear:</strong> the harmonic part keeps the voice and the guitars, softened; the percussive part has the drums, but also the consonants of the voice and the attacks of the guitar. The true drums are quieter and cleaner.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q3-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q3-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q3-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>HPSS separates by shape, horizontal or vertical: “percussive” is a shape in the spectrogram, not an instrument.</p>
+</div>
+</div>
+</section>
+<section id="the-sdr-and-a-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="the-sdr-and-a-baseline">2.2 The SDR, and a baseline</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q4" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q4-tab-context" aria-controls="q4-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q4-tab-todo" aria-controls="q4-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q4-tab-yourcode" aria-controls="q4-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q4-tab-validate" aria-controls="q4-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q4-tab-takehome" aria-controls="q4-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q4-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q4-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>How good is a separation? The SDR is the SNR of S2, with the error of the separation as the noise <span class="citation" data-cites="vincent2006performance">(<a href="#ref-vincent2006performance" role="doc-biblioref">Vincent et al. 2006</a>)</span>:</p>
+<div class="box">
+<p><span class="math display">\[
+\text{SDR} = 10 \log_{10} \frac{\sum_n s[n]^2}{\sum_n \big(s[n] - \hat s[n]\big)^2} \ \text{dB}
+\]</span> <span class="math inline">\(s\)</span>: the true stem, <span class="math inline">\(\hat s\)</span>: its estimate; sum over the samples of both channels.</p>
+</div>
+<p>The baseline of the lecture uses the mix itself as the estimate of every stem.</p>
+<button type="button" class="q-next" data-next="q4-tab-todo">Next: What to do →</button>
+</div>
+<div id="q4-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q4-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>sdr(s, s_hat)</code> (one line).</li>
+<li>Fill the table: the mix as the estimate of each stem and of the rest; the percussive part as the estimate of the drums, the harmonic part as the estimate of “everything but the drums” (vocals + bass + other).</li>
+<li>Run <strong>Check</strong>.</li>
+</ol>
+<button type="button" class="q-next" data-next="q4-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q4-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q4-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="8ddd9609" class="cell your-turn" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sdr(s, s_hat):</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>rest <span class="op">=</span> stems[<span class="st">"vocals"</span>] <span class="op">+</span> stems[<span class="st">"bass"</span>] <span class="op">+</span> stems[<span class="st">"other"</span>]   <span class="co"># everything but the drums</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> {}   <span class="co"># one row per estimate: {stem name: SDR in dB}</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>table[<span class="st">"the mix as the estimate"</span>] <span class="op">=</span> ...   <span class="co"># your code: the four stems, and the rest</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>table[<span class="st">"HPSS"</span>] <span class="op">=</span> ...                      <span class="co"># your code: drums &lt;- percussive, rest &lt;- harmonic</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<button type="button" class="q-next" data-next="q4-tab-validate">Next: Check →</button>
+</div>
+<div id="q4-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q4-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="634981f3" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_table(table):</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> [<span class="st">"vocals"</span>, <span class="st">"bass"</span>, <span class="st">"drums"</span>, <span class="st">"other"</span>, <span class="st">"rest"</span>]</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'SDR (dB)'</span><span class="sc">:26s}</span><span class="ss">"</span> <span class="op">+</span> <span class="st">""</span>.join(<span class="ss">f"</span><span class="sc">{</span>c<span class="sc">:&gt;9s}</span><span class="ss">"</span> <span class="cf">for</span> c <span class="kw">in</span> cols))</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row, scores <span class="kw">in</span> table.items():</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>row<span class="sc">:26s}</span><span class="ss">"</span> <span class="op">+</span> <span class="st">""</span>.join(<span class="ss">f"</span><span class="sc">{</span>scores[c]<span class="sc">:9.1f}</span><span class="ss">"</span> <span class="cf">if</span> c <span class="kw">in</span> scores <span class="cf">else</span> <span class="ss">f"</span><span class="sc">{</span><span class="st">''</span><span class="sc">:&gt;9s}</span><span class="ss">"</span> <span class="cf">for</span> c <span class="kw">in</span> cols))</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>show_table(table)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>SDR (dB)                     vocals     bass    drums    other     rest
+the mix as the estimate        -5.8     -1.8    -11.0     -3.1     11.0
+HPSS                                             -1.4               9.6</code></pre>
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>The mix as the estimate:</strong> <span class="math inline">\(-5.8\)</span>, <span class="math inline">\(-1.8\)</span>, <span class="math inline">\(-11.0\)</span>, <span class="math inline">\(-3.1\)</span> dB (the lecture’s baseline), and <span class="math inline">\(+11.0\)</span> dB for the rest (the error is then the drums alone, quiet here).</li>
+<li><strong>HPSS:</strong> <span class="math inline">\(-1.4\)</span> dB on the drums, 9.6 dB above the baseline but still below 0. On the rest, 9.6 dB: <strong>below</strong> the baseline (11.0): returning the mix untouched beats HPSS.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q4-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q4-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q4-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>A score of 9.6 dB means nothing alone: next to its baseline, here it is a loss.</p>
+</div>
+</div>
+</section>
+<section id="demucs" class="level2">
+<h2 class="anchored" data-anchor-id="demucs">2.3 Demucs</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q5" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q5-tab-context" aria-controls="q5-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q5-tab-todo" aria-controls="q5-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q5-tab-yourcode" aria-controls="q5-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q5-tab-validate" aria-controls="q5-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q5-tab-takehome" aria-controls="q5-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q5-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q5-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>Hybrid Transformer Demucs (<code>htdemucs</code>) is a network trained on the stems of the 100 training songs of MUSDB18 and 800 more songs <span class="citation" data-cites="rouard2023hybrid">(<a href="#ref-rouard2023hybrid" role="doc-biblioref">Rouard et al. 2023</a>)</span>. In Python <span class="citation" data-cites="defossez2019music">(<a href="#ref-defossez2019music" role="doc-biblioref">Défossez et al. 2019</a>)</span>:</p>
+<ul>
+<li><code>model = get_model("htdemucs")</code> (from <code>demucs.pretrained</code>) downloads it once (about 80 MB, MIT licence);</li>
+<li>the input is a <code>torch</code> tensor of shape (1, 2, n) at 44.1 kHz, normalised by the mean and the standard deviation of the mono mix: <code>ref = wav.mean(0)</code>, <code>wav = (wav - ref.mean()) / ref.std()</code>;</li>
+<li><code>apply_model(model, wav[None])[0]</code> (from <code>demucs.apply</code>) returns the stems, shape (4, 2, n), in the order <code>model.sources</code>; multiply back by <code>ref.std()</code> and add <code>ref.mean()</code>.</li>
+</ul>
+<p>Lecture: <a href="handout.html#separation-demucs">separation: Demucs</a>.</p>
+<button type="button" class="q-next" data-next="q5-tab-todo">Next: What to do →</button>
+</div>
+<div id="q5-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q5-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Separate the mix with Demucs: normalise, apply the model, undo the normalisation, and store the stems in <code>demucs_stems</code>.</li>
+<li>If Demucs does not run on your machine, the next cell loads the stems the lecture computed with the same model.</li>
+<li>Run <strong>Check</strong>: it adds a row “Demucs” to the table and plays two stems.</li>
+</ol>
+<button type="button" class="q-next" data-next="q5-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q5-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q5-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="016f1a14" class="cell your-turn" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> demucs.pretrained <span class="im">import</span> get_model</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> demucs.<span class="bu">apply</span> <span class="im">import</span> apply_model</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> get_model(<span class="st">"htdemucs"</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>wav <span class="op">=</span> torch.tensor(mix.T, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>...  <span class="co"># your code: normalise, apply_model, undo the normalisation</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>demucs_stems <span class="op">=</span> ...   <span class="co"># your code: {name: n x 2 numpy array}, for name in model.sources</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="f1ff33c8" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plan B, only if Demucs could not run: the stems of the lecture (same model, run_demucs.py)</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"demucs_stems"</span> <span class="kw">not</span> <span class="kw">in</span> <span class="bu">globals</span>() <span class="kw">or</span> demucs_stems <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    demucs_stems <span class="op">=</span> {name: sf.read(DATA <span class="op">+</span> <span class="ss">f"musdb_stereo_htdemucs_</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.flac"</span>)[<span class="dv">0</span>] <span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"vocals"</span>, <span class="st">"bass"</span>, <span class="st">"drums"</span>, <span class="st">"other"</span>]}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<button type="button" class="q-next" data-next="q5-tab-validate">Next: Check →</button>
+</div>
+<div id="q5-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q5-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="18163ab2" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>table[<span class="st">"Demucs"</span>] <span class="op">=</span> {<span class="op">**</span>{k: sdr(stems[k], demucs_stems[k]) <span class="cf">for</span> k <span class="kw">in</span> stems},</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"rest"</span>: sdr(rest, demucs_stems[<span class="st">"vocals"</span>] <span class="op">+</span> demucs_stems[<span class="st">"bass"</span>] <span class="op">+</span> demucs_stems[<span class="st">"other"</span>])}</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>show_table(table)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>play(demucs_stems[<span class="st">"vocals"</span>].mean(axis<span class="op">=</span><span class="dv">1</span>), sr<span class="op">=</span>sr_mix, label<span class="op">=</span><span class="st">"Demucs: vocals"</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>play(demucs_stems[<span class="st">"drums"</span>].mean(axis<span class="op">=</span><span class="dv">1</span>), sr<span class="op">=</span>sr_mix, label<span class="op">=</span><span class="st">"Demucs: drums"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>SDR (dB)                     vocals     bass    drums    other     rest
+the mix as the estimate        -5.8     -1.8    -11.0     -3.1     11.0
+HPSS                                             -1.4               9.6
+Demucs                         12.1     11.7      2.6      9.4     13.6
+Demucs: vocals</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/3826867721.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Demucs: drums</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/af766ce8c4.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Demucs:</strong> about 12.1, 12.6, 3.0 and 9.5 dB (within a few tenths: Demucs shifts its input by a random amount), the lecture’s table; the rest at about 14.1 dB, 3 dB above the baseline where HPSS was 1.4 dB below.</li>
+<li><strong>Ear:</strong> the voice is clean, with faint guitar in the gaps; the drums are the weakest stem, quiet in this excerpt.</li>
+<li><strong>Two warnings.</strong> “Sister Cities” is one of the 100 <em>training</em> songs of MUSDB18: Demucs has most probably heard it, so its score here is optimistic (S4). And one excerpt says little: on the 50 test songs, published averages are about 9 dB for this model <span class="citation" data-cites="rouard2023hybrid">(<a href="#ref-rouard2023hybrid" role="doc-biblioref">Rouard et al. 2023</a>)</span>.</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> the SDR of the drums is 3.0 dB, the SDR of the rest 14.1 dB, for the same separation. Why is the same error worth so much more against a quiet stem?</p>
+<button type="button" class="q-next" data-next="q5-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q5-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q5-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>A trained separator beats the baseline by far here, but a score on training data is optimistic: check where the test data comes from.</p>
+</div>
+</div>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — NMF with scikit-learn
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#v-approx-w-h-spectra-times-activations"><span class="math inline">\(V \approx W H\)</span></a>, <a href="handout.html#hear-each-component">hear each component</a>. The passage of chords of the lecture (<code>nmf_chords.flac</code>, 22.05 kHz) and its notes (<code>nmf_chords.notes</code>: onset, offset, MIDI pitch, nine pitches). <code>sklearn.decomposition.NMF(n_components=9, solver="mu", beta_loss="frobenius", max_iter=300)</code> runs the multiplicative updates of the written course on the Euclidean cost <span class="citation" data-cites="lee2001algorithms pedregosa2011scikit">(<a href="#ref-lee2001algorithms" role="doc-biblioref">Lee and Seung 2001</a>; <a href="#ref-pedregosa2011scikit" role="doc-biblioref">Pedregosa et al. 2011</a>)</span>: <code>W = model.fit_transform(V)</code>, <code>H = model.components_</code>.</p>
+<ol type="1">
+<li><span class="math inline">\(V\)</span>: the magnitude STFT (<code>n_fft=4096</code>, hop 512), rows below 5 kHz. Fit with <code>init="nndsvd"</code>: a start computed from the singular value decomposition of <span class="math inline">\(V\)</span>, the same every time (no random seed) <span class="citation" data-cites="boutsidis2008svd">(<a href="#ref-boutsidis2008svd" role="doc-biblioref">Boutsidis and Gallopoulos 2008</a>)</span>. Plot <span class="math inline">\(W\)</span> (one spectrum per column) and <span class="math inline">\(H\)</span>. Do the templates look like notes?</li>
+<li>Give each template a pitch: the frequency of its largest peak, in MIDI (<code>librosa.hz_to_midi</code>, rounded). Which of the nine pitches are found twice, and which are missing? Why can the largest peak be the second harmonic rather than the fundamental?</li>
+<li>Transcribe: an onset where a row of <span class="math inline">\(H\)</span> (divided by its maximum) rises above 0.15, with the pitch of its template; score with <code>mir_eval.transcription.precision_recall_f1_overlap(..., onset_tolerance=0.05, offset_ratio=None)</code>.</li>
+</ol>
+<p>We find P = 0.45, R = 0.68, F = 0.54, the score of the lecture’s random start; the lecture’s harmonic combs give 0.74. Two templates go to G4 and two to D$<span class="math inline">\(4, one to F\)</span>$3, which is never played, and D4 and C5 are missing: without being told which notes to look for, NMF splits and merges the notes that always sound together.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="ex3" class="level1">
+<h1>Exercise 3: An audio–text model from Hugging Face</h1>
+<div class="ex-meta">
+<span class="minutes">35 min</span>
+</div>
+<p>Lecture: <a href="handout.html#audio-and-text-together">audio and text together</a>, <a href="handout.html#datasets-have-biases">datasets have biases</a>.</p>
+<p>CLAP turns a sound and a sentence into two vectors of the same space, close when the sentence describes the sound <span class="citation" data-cites="wu2023clap elizalde2023clap">(<a href="#ref-wu2023clap" role="doc-biblioref">Wu et al. 2023</a>; <a href="#ref-elizalde2023clap" role="doc-biblioref">Elizalde et al. 2023</a>)</span>. Labelling a clip then needs no training: compare its vector with the vectors of a few sentences, one per label, and keep the closest (<em>zero-shot</em> classification). We use <code>laion/clap-htsat-unfused</code>, the general LAION CLAP, trained on about 630,000 sound–text pairs of all kinds, not only music (Apache 2.0 licence) <span class="citation" data-cites="wu2023clap laion2023clapunfused">(<a href="#ref-wu2023clap" role="doc-biblioref">Wu et al. 2023</a>; <a href="#ref-laion2023clapunfused" role="doc-biblioref">LAION 2023</a>)</span>.</p>
+<section id="embed-sounds-and-sentences" class="level2">
+<h2 class="anchored" data-anchor-id="embed-sounds-and-sentences">3.1 Embed sounds and sentences</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q6" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q6-tab-context" aria-controls="q6-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q6-tab-todo" aria-controls="q6-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q6-tab-yourcode" aria-controls="q6-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q6-tab-validate" aria-controls="q6-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q6-tab-takehome" aria-controls="q6-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q6-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q6-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>CLAP gives vectors of length 1, so a dot product is a cosine similarity, as in 1.1. To label a clip, compare its vector with the vectors of a few sentences, one per label, and keep the closest: <em>zero-shot</em> classification, no training.</p>
+<p>A small labelled set, <em>for now</em> cut from the recordings of the course: 15 clips of 2 s, five instruments, three clips each.</p>
+<button type="button" class="q-next" data-next="q6-tab-todo">Next: What to do →</button>
+</div>
+<div id="q6-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q6-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write one sentence per label, <code>"the sound of a " + label</code> (adapt the grammar if you like).</li>
+<li>Embed the 15 clips (<code>A</code>) and the sentences (<code>T</code>).</li>
+<li>Compute the 15 <span class="math inline">\(\times\)</span> 5 matrix <code>S</code> of cosine similarities (one matrix product), and <code>pred</code>, the label of each clip.</li>
+<li>Run <strong>Check</strong>.</li>
+</ol>
+<button type="button" class="q-next" data-next="q6-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q6-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q6-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<p>Given: the model, <code>embed_audio</code> and <code>embed_text</code> (first cell; downloaded once, 615 MB), then the clips (second cell).</p>
+<div id="91f60695" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> transformers <span class="im">import</span> ClapModel, ClapProcessor</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>CLAP <span class="op">=</span> <span class="st">"laion/clap-htsat-unfused"</span>          <span class="co"># downloaded once (615 MB)</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>clap <span class="op">=</span> ClapModel.from_pretrained(CLAP).<span class="bu">eval</span>()</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>processor <span class="op">=</span> ClapProcessor.from_pretrained(CLAP)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>CLAP_SR <span class="op">=</span> <span class="dv">48000</span>                           <span class="co"># the sampling rate CLAP expects</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> embed_audio(clips):</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Given: one CLAP vector (length 1) per clip; clips: list of mono arrays at 48 kHz."""</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>    inputs <span class="op">=</span> processor.feature_extractor(clips, sampling_rate<span class="op">=</span>CLAP_SR, return_tensors<span class="op">=</span><span class="st">"pt"</span>)</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>        e <span class="op">=</span> clap.get_audio_features(<span class="op">**</span>inputs)</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> <span class="bu">getattr</span>(e, <span class="st">"pooler_output"</span>, e)    <span class="co"># recent transformers return an object; the vectors are in pooler_output</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> torch.nn.functional.normalize(e, dim<span class="op">=-</span><span class="dv">1</span>).numpy()</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> embed_text(sentences):</span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Given: one CLAP vector (length 1) per sentence."""</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>    inputs <span class="op">=</span> processor.tokenizer(sentences, padding<span class="op">=</span><span class="va">True</span>, return_tensors<span class="op">=</span><span class="st">"pt"</span>)</span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>        e <span class="op">=</span> clap.get_text_features(<span class="op">**</span>inputs)</span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> <span class="bu">getattr</span>(e, <span class="st">"pooler_output"</span>, e)</span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> torch.nn.functional.normalize(e, dim<span class="op">=-</span><span class="dv">1</span>).numpy()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="58c75596" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>clip_list <span class="op">=</span> [</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"piano_maps.flac"</span>, <span class="fl">0.0</span>, <span class="st">"piano"</span>), (<span class="st">"piano_room.flac"</span>, <span class="fl">7.0</span>, <span class="st">"piano"</span>), (<span class="st">"piano_scale.flac"</span>, <span class="fl">3.0</span>, <span class="st">"piano"</span>),</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"guitar_dry.flac"</span>, <span class="fl">0.0</span>, <span class="st">"electric guitar"</span>), (<span class="st">"guitar_dry.flac"</span>, <span class="fl">4.0</span>, <span class="st">"electric guitar"</span>), (<span class="st">"amp_cabinet.flac"</span>, <span class="fl">2.0</span>, <span class="st">"electric guitar"</span>),</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"drums_dry.flac"</span>, <span class="fl">0.0</span>, <span class="st">"drums"</span>), (<span class="st">"drums_dry.flac"</span>, <span class="fl">4.0</span>, <span class="st">"drums"</span>), (<span class="st">"musdb_drums.flac"</span>, <span class="fl">2.0</span>, <span class="st">"drums"</span>),</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"musdb_vocals.flac"</span>, <span class="fl">0.0</span>, <span class="st">"singing voice"</span>), (<span class="st">"musdb_vocals.flac"</span>, <span class="fl">2.5</span>, <span class="st">"singing voice"</span>), (<span class="st">"musdb_vocals.flac"</span>, <span class="fl">5.0</span>, <span class="st">"singing voice"</span>),</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"musdb_bass.flac"</span>, <span class="fl">0.0</span>, <span class="st">"bass guitar"</span>), (<span class="st">"musdb_bass.flac"</span>, <span class="fl">2.5</span>, <span class="st">"bass guitar"</span>), (<span class="st">"musdb_bass.flac"</span>, <span class="fl">5.0</span>, <span class="st">"bass guitar"</span>),</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> [<span class="st">"piano"</span>, <span class="st">"electric guitar"</span>, <span class="st">"drums"</span>, <span class="st">"singing voice"</span>, <span class="st">"bass guitar"</span>]</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>clips <span class="op">=</span> [librosa.util.fix_length(librosa.load(DATA <span class="op">+</span> f, sr<span class="op">=</span>CLAP_SR, offset<span class="op">=</span>start, duration<span class="op">=</span><span class="fl">2.0</span>)[<span class="dv">0</span>], size<span class="op">=</span><span class="dv">2</span> <span class="op">*</span> CLAP_SR)</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>         <span class="cf">for</span> f, start, _ <span class="kw">in</span> clip_list]</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>truth <span class="op">=</span> np.array([labels.index(lab) <span class="cf">for</span> _, _, lab <span class="kw">in</span> clip_list])</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">9</span>, <span class="dv">12</span>]:</span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>    play(clips[k], sr<span class="op">=</span>CLAP_SR, label<span class="op">=</span><span class="ss">f"clip </span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>clip_list[k][<span class="dv">2</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>clip 0: piano</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/448cd1e573.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>clip 3: electric guitar</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/a4b6f5b70d.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>clip 6: drums</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/fe64a2c2bd.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>clip 9: singing voice</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/ca80b89229.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>clip 12: bass guitar</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/9c3358722e.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div id="ac500bc1" class="cell your-turn" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>prompts <span class="op">=</span> ...   <span class="co"># your code: one sentence per label</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> ...         <span class="co"># your code: 15 x d, the clips</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> ...         <span class="co"># your code: 5 x d, the sentences</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> ...         <span class="co"># your code: 15 x 5, cosine similarities</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> ...      <span class="co"># your code: the label index of each clip</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: the label of a clip is the column of its highest similarity: <code>np.argmax(S, axis=1)</code>.</p>
+<button type="button" class="q-next" data-next="q6-tab-validate">Next: Check →</button>
+</div>
+<div id="q6-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q6-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="cb362fba" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.5</span>))</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> ax.imshow(S, cmap<span class="op">=</span><span class="st">"viridis"</span>, aspect<span class="op">=</span><span class="st">"auto"</span>)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>fig.colorbar(im, ax<span class="op">=</span>ax, label<span class="op">=</span><span class="st">"cosine similarity"</span>)</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="bu">len</span>(labels)), labels, rotation<span class="op">=</span><span class="dv">20</span>)<span class="op">;</span> ax.set_yticks(<span class="bu">range</span>(<span class="bu">len</span>(clips)), [<span class="ss">f"</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>lab<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> k, (_, _, lab) <span class="kw">in</span> <span class="bu">enumerate</span>(clip_list)], fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>ax.plot(pred, <span class="bu">range</span>(<span class="bu">len</span>(clips)), <span class="st">"wx"</span>, ms<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"similarity of each clip to each sentence; x: the label chosen"</span>)</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-28-output-1.png" width="638" height="427" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="check">
+<p>TO MEASURE (owner, at the first render): which clips are labelled right, which confusions appear. A clip is labelled right when its cross sits in the column of its own instrument. Look at the confusions rather than the count: does the dry guitar (straight from the cable, no amplifier, S3) look more like a guitar or like something else? The bass and the voice come from the same song: does that help or hurt?</p>
+</div>
+<button type="button" class="q-next" data-next="q6-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q6-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q6-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>An audio–text model puts sounds and sentences in one space: labelling is choosing the closest sentence.</p>
+</div>
+</div>
+</section>
+<section id="accuracy-against-chance" class="level2">
+<h2 class="anchored" data-anchor-id="accuracy-against-chance">3.2 Accuracy, against chance</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q7" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q7-tab-context" aria-controls="q7-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q7-tab-todo" aria-controls="q7-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q7-tab-yourcode" aria-controls="q7-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q7-tab-validate" aria-controls="q7-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q7-tab-takehome" aria-controls="q7-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q7-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q7-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>The <strong>accuracy</strong> is the share of clips labelled right. With five balanced labels, a random guess is right one time in five: <strong>chance</strong> is 0.20, the baseline of this task (S4: a score needs a baseline).</p>
+<button type="button" class="q-next" data-next="q7-tab-todo">Next: What to do →</button>
+</div>
+<div id="q7-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q7-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Compute <code>acc</code>, the accuracy of CLAP.</li>
+<li>Compute <code>acc_random</code>, the accuracy of random labels averaged over 1000 draws.</li>
+<li>Run <strong>Check</strong>: both, then the accuracy per instrument.</li>
+</ol>
+<button type="button" class="q-next" data-next="q7-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q7-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q7-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="e8e500c7" class="cell your-turn" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>acc <span class="op">=</span> ...          <span class="co"># your code</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>acc_random <span class="op">=</span> ...   <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>rng.integers(0, 5, 15)</code> draws 15 random labels.</p>
+<button type="button" class="q-next" data-next="q7-tab-validate">Next: Check →</button>
+</div>
+<div id="q7-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q7-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="213ca556" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"CLAP, zero-shot: accuracy </span><span class="sc">{</span>acc<span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>(pred <span class="op">==</span> truth)<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(truth)<span class="sc">}</span><span class="ss">) | random labels: </span><span class="sc">{</span>acc_random<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k, lab <span class="kw">in</span> <span class="bu">enumerate</span>(labels):</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>lab<span class="sc">:16s}</span><span class="ss"> </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>((pred <span class="op">==</span> k) <span class="op">&amp;</span> (truth <span class="op">==</span> k))<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>(truth <span class="op">==</span> k)<span class="sc">}</span><span class="ss"> right"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>CLAP, zero-shot: accuracy 0.93 (14 of 15) | random labels: 0.20
+  piano            3 of 3 right
+  electric guitar  2 of 3 right
+  drums            3 of 3 right
+  singing voice    3 of 3 right
+  bass guitar      3 of 3 right</code></pre>
+</div>
+</div>
+<div class="check">
+<p>Random labels: 0.20, as expected. CLAP: TO MEASURE (owner, at the first render). Fifteen clips from nine recordings say little: one clip more or less moves the accuracy by 0.07, and the three clips of one recording are not three independent tests.</p>
+</div>
+<p><em>Ask yourself:</em> try two other phrasings of the sentences (“a recording of a piano”, or the bare label “piano”). If one gives a better accuracy on these 15 clips, may you report that accuracy? (S4: do not tune on the pieces you report on.)</p>
+<button type="button" class="q-next" data-next="q7-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q7-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q7-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>Before claiming that a model “recognises instruments”, compare it with chance, on many clips from many recordings.</p>
+</div>
+</div>
+</section>
+<section id="search-with-a-sentence" class="level2">
+<h2 class="anchored" data-anchor-id="search-with-a-sentence">3.3 Search with a sentence</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q8" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q8-tab-context" aria-controls="q8-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q8-tab-todo" aria-controls="q8-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q8-tab-yourcode" aria-controls="q8-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q8-tab-validate" aria-controls="q8-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q8-tab-takehome" aria-controls="q8-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q8-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q8-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>The same vectors let you <em>search</em> a collection with any sentence, without labels: rank the clips by their similarity to the vector of the sentence. <strong>The collection searched here is the 15 clips of 3.1, nothing else</strong>: their vectors are the rows of <code>A</code>, and only the sentence is new. A search engine for music does the same on millions of tracks, whose vectors are computed once and stored.</p>
+<button type="button" class="q-next" data-next="q8-tab-todo">Next: What to do →</button>
+</div>
+<div id="q8-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q8-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>search(sentence)</code>: the indices of the clips, from the closest to the farthest (two lines).</li>
+<li>Run <strong>Check</strong> with the three sentences, then add one of your own; listen to the first clip of each.</li>
+</ol>
+<button type="button" class="q-next" data-next="q8-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q8-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q8-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="4333edaa" class="cell your-turn" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> search(sentence):</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Indices of the clips, from the most to the least similar to the sentence."""</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>embed_text([sentence])[0]</code>, then <code>np.argsort</code> of minus the similarities.</p>
+<button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
+</div>
+<div id="q8-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q8-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="74930b26" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sentence <span class="kw">in</span> [<span class="st">"a calm piano melody"</span>, <span class="st">"a distorted electric guitar"</span>, <span class="st">"a loud drum kit"</span>]:</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>    order <span class="op">=</span> search(sentence)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"'</span><span class="sc">{</span>sentence<span class="sc">}</span><span class="ss">': "</span> <span class="op">+</span> <span class="st">", "</span>.join(<span class="ss">f"</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>clip_list[k][<span class="dv">2</span>]<span class="sc">}</span><span class="ss">)"</span> <span class="cf">for</span> k <span class="kw">in</span> order[:<span class="dv">3</span>]))</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    play(clips[order[<span class="dv">0</span>]], sr<span class="op">=</span>CLAP_SR, label<span class="op">=</span><span class="ss">f"  first result for '</span><span class="sc">{</span>sentence<span class="sc">}</span><span class="ss">'"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'a calm piano melody': 1 (piano), 0 (piano), 2 (piano)
+  first result for 'a calm piano melody'</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/8b15101421.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'a distorted electric guitar': 5 (electric guitar), 4 (electric guitar), 3 (electric guitar)
+  first result for 'a distorted electric guitar'</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/913c94d91b.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'a loud drum kit': 6 (drums), 7 (drums), 5 (electric guitar)
+  first result for 'a loud drum kit'</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/fe64a2c2bd.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<p>TO MEASURE (owner, at the first render): the three first results of each sentence. The answer can only be one of the 15 clips. No clip is labelled “calm” or “distorted”: the model answers anyway. Check by ear whether the order makes sense (is the guitar through the amplifier, <code>amp_cabinet.flac</code>, ranked above the dry one for “distorted”?).</p>
+</div>
+<button type="button" class="q-next" data-next="q8-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q8-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q8-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>A fluent answer is not a right answer. A trained model is a tool like <code>librosa.yin</code>: you run it in a few lines, and evaluate it with a metric, a baseline and honest data. DTW and HPSS you can write and explain; Demucs and CLAP you can only measure.</p>
+</div>
+</div>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — Learned embeddings against a designed feature (MERT)
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#embeddings-replace-features">embeddings replace features</a>. The fair comparison of the lecture: the same simple classifier, fed either a designed feature or a learned embedding.</p>
+<ol type="1">
+<li>Features: the mean log-mel spectrogram of each clip (S4, 80 bands) and the mean MERT embedding (<code>m-a-p/MERT-v1-95M</code> or <code>-330M</code>, through <code>transformers</code> with <code>trust_remote_code=True</code>, 24 kHz; <strong>CC BY-NC 4.0</strong>: teaching and research only) <span class="citation" data-cites="li2024mert">(<a href="#ref-li2024mert" role="doc-biblioref"><span class="nocase">Li et al.</span> 2024</a>)</span>.</li>
+<li>Classifier: <code>sklearn.linear_model.LogisticRegression</code>, trained on some clips and tested on the others <span class="citation" data-cites="pedregosa2011scikit">(<a href="#ref-pedregosa2011scikit" role="doc-biblioref">Pedregosa et al. 2011</a>)</span>.</li>
+<li>Split <strong>by recording</strong>, never by clip: the three clips of <code>musdb_vocals.flac</code> are all in training or all in test. Otherwise the classifier can recognise the recording rather than the instrument (leakage, as GTZAN in the lecture). With this small set, leave one recording out at a time.</li>
+</ol>
+<p>No reference numbers yet: a negative result, honestly measured, is a result.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="wrap-up" class="level1 slack">
+<h1 class="slack">Wrap-up</h1>
+<div class="ex-meta">
+<span class="minutes">30 min</span>
+</div>
+<p>Buffer time: finish, listen again, or try an extension. Then answer in one sentence each and check with the <a href="handout.html#five-things-to-remember">written course</a>.</p>
+<ol type="1">
+<li>Why does the cheapest path through <span class="math inline">\(C\)</span> need dynamic programming, and how many cells does DTW visit for two versions of <span class="math inline">\(N\)</span> and <span class="math inline">\(M\)</span> frames?</li>
+<li>Where did DTW fail on the piano, and why is it a limit of the chroma, not of DTW?</li>
+<li>HPSS gets 9.6 dB on “everything but the drums”. Good or bad? What do you compare it with?</li>
+<li>CLAP labels 15 clips without training. What would you need before writing “CLAP recognises instruments” in a project report?</li>
+</ol>
+<p><em>After S5:</em> the exam covers the slides and labs of S1 to S5, except deep learning (parts 4 to 6 of S5; Exercises 2.3 and 3 of this lab). In the projects, a model that exists, run on your own music and evaluated as today, is one way to start.</p>
+</section>
+<section id="references" class="level1 unnumbered">
+<h1 class="unnumbered">References</h1>
+<p>Alignment: MAPS <code>MAPS_MUS-schuim-1_ENSTDkCl</code>, 0.3 to 8.6 s, and the MIDI version built from its MIDI file (<code>sessions/s5_mir/mir.py</code>, 85 BPM) <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>, <strong>CC BY-NC-SA 2.0 FR</strong>. NMF extension: the same file, 11.6 to 15.0 s. Separation: the MUSDB18 7-s preview of Hop Along, “Sister Cities” <span class="citation" data-cites="rafii2017musdb18 hopalong2013sistercities">(<a href="#ref-rafii2017musdb18" role="doc-biblioref">Rafii et al. 2017</a>; <a href="#ref-hopalong2013sistercities" role="doc-biblioref">Hop Along 2013</a>)</span>, from MedleyDB <span class="citation" data-cites="bittner2014medleydb">(<a href="#ref-bittner2014medleydb" role="doc-biblioref">Bittner et al. 2014</a>)</span>, stereo, <strong>CC BY-NC-SA 4.0</strong>; Demucs stems from <code>sessions/s5_mir/run_demucs.py</code> (HT Demucs, MIT licence). Clips of Exercise 3: the MAPS piano of S4 (<code>piano_maps.wav</code>, <code>piano_room.wav</code>, <code>piano_scale.wav</code>, <strong>CC BY-NC-SA 2.0 FR</strong>); the DI guitar of S3 (Guitar-TECHS, <strong>CC BY 4.0</strong>) <span class="citation" data-cites="pedroza2025guitartechs">(<a href="#ref-pedroza2025guitartechs" role="doc-biblioref">Pedroza et al. 2025</a>)</span>, dry and through the lecture’s amplifier (<code>amp_cabinet.wav</code>); the drums of S3 (played by the teacher); the vocals, bass and drums of the MUSDB18 preview. Model: <code>laion/clap-htsat-unfused</code>, Apache 2.0.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bittner2014medleydb" class="csl-entry" role="listitem">
+Bittner, Rachel M., Justin Salamon, Mike Tierney, Matthias Mauch, Chris Cannam, and Juan Pablo Bello. 2014. <span>“<span>MedleyDB</span>: A Multitrack Dataset for Annotation-Intensive <span>MIR</span> Research.”</span> <em>Proceedings of the International Society for Music Information Retrieval Conference (ISMIR)</em> (Taipei, Taiwan), 155–60.
+</div>
+<div id="ref-boutsidis2008svd" class="csl-entry" role="listitem">
+Boutsidis, Christos, and Efstratios Gallopoulos. 2008. <span>“<span>SVD</span> Based Initialization: A Head Start for Nonnegative Matrix Factorization.”</span> <em>Pattern Recognition</em> 41 (4): 1350–62.
+</div>
+<div id="ref-defossez2019music" class="csl-entry" role="listitem">
+Défossez, Alexandre, Nicolas Usunier, Léon Bottou, and Francis Bach. 2019. <em>Music Source Separation in the Waveform Domain</em>.
+</div>
+<div id="ref-elizalde2023clap" class="csl-entry" role="listitem">
+Elizalde, Benjamin, Soham Deshmukh, Mahmoud Al Ismail, and Huaming Wang. 2023. <span>“<span>CLAP</span>: Learning Audio Concepts from Natural Language Supervision.”</span> <em>Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>.
+</div>
+<div id="ref-emiya2010maps" class="csl-entry" role="listitem">
+Emiya, Valentin, Nancy Bertin, Bertrand David, and Roland Badeau. 2010. <em><span>MAPS</span> – a Piano Database for Multipitch Estimation and Automatic Transcription of Music</em>. T<span>é</span>l<span>é</span>com ParisTech.
+</div>
+<div id="ref-fitzgerald2010harmonic" class="csl-entry" role="listitem">
+FitzGerald, Derry. 2010. <span>“Harmonic/Percussive Separation Using Median Filtering.”</span> <em>Proceedings of the International Conference on Digital Audio Effects (DAFx)</em>.
+</div>
+<div id="ref-hopalong2013sistercities" class="csl-entry" role="listitem">
+Hop Along. 2013. <em>Sister Cities</em>. Multitrack recording of the <em>Shaking Through</em> session; in MedleyDB (Bittner et al. 2014) and MUSDB18 (Rafii et al. 2017).
+</div>
+<div id="ref-laion2023clapunfused" class="csl-entry" role="listitem">
+LAION. 2023. <em>Clap-Htsat-Unfused: The General <span>LAION</span> <span>CLAP</span> Checkpoint</em>. Hugging Face model card, https://huggingface.co/laion/clap-htsat-unfused.
+</div>
+<div id="ref-lee2001algorithms" class="csl-entry" role="listitem">
+Lee, Daniel D., and H. Sebastian Seung. 2001. <span>“Algorithms for Non-Negative Matrix Factorization.”</span> <em>Advances in Neural Information Processing Systems 13 (NIPS 2000)</em>, 556–62.
+</div>
+<div id="ref-li2024mert" class="csl-entry" role="listitem">
+<span class="nocase">Li, Yizhi, Ruibin Yuan, Ge Zhang, Yinghao Ma, et al.</span> 2024. <span>“<span>MERT</span>: Acoustic Music Understanding Model with Large-Scale Self-Supervised Training.”</span> <em>International Conference on Learning Representations (ICLR)</em>.
+</div>
+<div id="ref-mcfee2015librosa" class="csl-entry" role="listitem">
+McFee, Brian, Colin Raffel, Dawen Liang, et al. 2015. <span>“Librosa: Audio and Music Signal Analysis in <span>Python</span>.”</span> <em>Proceedings of the 14th Python in Science Conference (SciPy)</em>, 18–25. <a href="https://doi.org/10.25080/Majora-7b98e3ed-003">https://doi.org/10.25080/Majora-7b98e3ed-003</a>.
+</div>
+<div id="ref-muller2021fmp" class="csl-entry" role="listitem">
+Müller, Meinard. 2021. <em>Fundamentals of Music Processing: Using <span>Python</span> and <span>Jupyter</span> Notebooks</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-3-030-69808-9">https://doi.org/10.1007/978-3-030-69808-9</a>.
+</div>
+<div id="ref-pedregosa2011scikit" class="csl-entry" role="listitem">
+Pedregosa, Fabian, Gaël Varoquaux, Alexandre Gramfort, et al. 2011. <span>“Scikit-Learn: Machine Learning in <span>P</span>ython.”</span> <em>Journal of Machine Learning Research</em> 12: 2825–30.
+</div>
+<div id="ref-pedroza2025guitartechs" class="csl-entry" role="listitem">
+Pedroza, Hegel, Wallace Abreu, Ryan M. Corey, and Iran R. Roman. 2025. <em><span>Guitar-TECHS</span>: An Electric Guitar Dataset Covering Techniques, Musical Excerpts, Chords and Scales Using a Diverse Array of Hardware</em>. arXiv:2501.03720.
+</div>
+<div id="ref-rafii2017musdb18" class="csl-entry" role="listitem">
+Rafii, Zafar, Antoine Liutkus, Fabian-Robert Stöter, Stylianos Ioannis Mimilakis, and Rachel Bittner. 2017. <em>The <span>MUSDB18</span> Corpus for Music Separation</em>. <a href="https://doi.org/10.5281/zenodo.1117372">https://doi.org/10.5281/zenodo.1117372</a>.
+</div>
+<div id="ref-rouard2023hybrid" class="csl-entry" role="listitem">
+Rouard, Simon, Francisco Massa, and Alexandre Défossez. 2023. <span>“Hybrid Transformers for Music Source Separation.”</span> <em>Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>.
+</div>
+<div id="ref-sakoe1978dynamic" class="csl-entry" role="listitem">
+Sakoe, Hiroaki, and Seibi Chiba. 1978. <span>“Dynamic Programming Algorithm Optimization for Spoken Word Recognition.”</span> <em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em> 26 (1): 43–49.
+</div>
+<div id="ref-vincent2006performance" class="csl-entry" role="listitem">
+Vincent, Emmanuel, Rémi Gribonval, and Cédric Févotte. 2006. <span>“Performance Measurement in Blind Audio Source Separation.”</span> <em>IEEE Transactions on Audio, Speech, and Language Processing</em> 14 (4): 1462–69.
+</div>
+<div id="ref-wu2023clap" class="csl-entry" role="listitem">
+Wu, Yusong, Ke Chen, Tianyu Zhang, Yuchen Hui, Taylor Berg-Kirkpatrick, and Shlomo Dubnov. 2023. <span>“Large-Scale Contrastive Language-Audio Pretraining with Feature Fusion and Keyword-to-Caption Augmentation.”</span> <em>Proceedings of the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>.
+</div>
+</div>
+
+
+<script>
+document.querySelectorAll(".question").forEach(function (q) {
+  var tabs = Array.prototype.slice.call(q.querySelectorAll(":scope > .q-tabs > .q-tab"));
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+      if (j !== null && tabs[j]) { e.preventDefault(); show(tabs[j], true); }
+    });
+  });
+  q.querySelectorAll(".q-next").forEach(function (b) {
+    b.addEventListener("click", function () {
+      show(document.getElementById(b.dataset.next), true);
+      if (q.getBoundingClientRect().top < 0) q.scrollIntoView({behavior: "smooth"});
+    });
+  });
+  q.classList.add("js");
+  show(tabs[0]);
+});
+</script>
+</section>
+
+</main> <!-- /main -->
+<script type="application/vnd.jupyter.widget-state+json">
+{"state":{"074e6a27800643249ef4254da046bf02":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"ProgressStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","bar_color":null,"description_width":""}},"138f3db50eb8450f8f4e88189f6aaf46":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"15cf2089504b4fda9f8d89d012c1d87f":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"15ee75e8e584465f8e21b83246f10b99":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_742bdb4e2f2343cdaf3fd6c497a91bfb","placeholder":"​","style":"IPY_MODEL_c90a7b83a22e484cb099ddbc5286f067","tabbable":null,"tooltip":null,"value":" 447/447 [00:00&lt;00:00, 23771.45it/s]"}},"1cbf95eb2b644a91a7aae8309c7bb402":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"FloatProgressModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"ProgressView","bar_style":"","description":"","description_allow_html":false,"layout":"IPY_MODEL_8d47e84658f943f0abe55629e37f4f6e","max":614431440,"min":0,"orientation":"horizontal","style":"IPY_MODEL_074e6a27800643249ef4254da046bf02","tabbable":null,"tooltip":null,"value":480383}},"1e0e0193442545f587304f3b7c62ead4":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"299337788a2347d3aa5fa8d7d9af6a35":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"2aafd56728ad4c70aa165a459a15c298":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"2f67e5939f3f46fab0f30a0ab3097330":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_138f3db50eb8450f8f4e88189f6aaf46","placeholder":"​","style":"IPY_MODEL_15cf2089504b4fda9f8d89d012c1d87f","tabbable":null,"tooltip":null,"value":"Loading weights: 100%"}},"34d501ae9cc243068ef8584a11324e1e":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"369ecf5dbc78463e9aaa6a6dbae081b2":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"46b695f70ac249e89cfbaf5021fe91b3":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_79ede750428e455abc5b6d2fad2ea809","placeholder":"​","style":"IPY_MODEL_34d501ae9cc243068ef8584a11324e1e","tabbable":null,"tooltip":null,"value":"  480kB /  614MB            "}},"572a3626200f440ca80885ab0a1addde":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"5cf61b56d3b1486494f2843f33aa7d95":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"FloatProgressModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"ProgressView","bar_style":"success","description":"","description_allow_html":false,"layout":"IPY_MODEL_93906d25c55b48839c44386cb8e6bdf5","max":447,"min":0,"orientation":"horizontal","style":"IPY_MODEL_5de864d7c8a6464a8263abd9f5b05d55","tabbable":null,"tooltip":null,"value":447}},"5de864d7c8a6464a8263abd9f5b05d55":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"ProgressStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","bar_color":null,"description_width":""}},"5f9b93e0ffe34356a3406433d775b524":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HBoxModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HBoxView","box_style":"","children":["IPY_MODEL_2f67e5939f3f46fab0f30a0ab3097330","IPY_MODEL_5cf61b56d3b1486494f2843f33aa7d95","IPY_MODEL_15ee75e8e584465f8e21b83246f10b99"],"layout":"IPY_MODEL_99ba1602bc154d5091dcdc1e85ba4267","tabbable":null,"tooltip":null}},"6babaf362c57466fb645c5628deab5e8":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_8aaead515690465286b5ad7d438631bd","placeholder":"​","style":"IPY_MODEL_299337788a2347d3aa5fa8d7d9af6a35","tabbable":null,"tooltip":null,"value":"model.safetensors: downloading bytes"}},"742bdb4e2f2343cdaf3fd6c497a91bfb":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"79ede750428e455abc5b6d2fad2ea809":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"8aaead515690465286b5ad7d438631bd":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"8d47e84658f943f0abe55629e37f4f6e":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"93906d25c55b48839c44386cb8e6bdf5":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"9679c1e4632b446993d13cc4bb0a970c":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"99ba1602bc154d5091dcdc1e85ba4267":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"9a5a9158000e4edf992dee436a5a4e06":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_572a3626200f440ca80885ab0a1addde","placeholder":"​","style":"IPY_MODEL_9679c1e4632b446993d13cc4bb0a970c","tabbable":null,"tooltip":null,"value":"model.safetensors: reconstructing file:   0%"}},"abb76d57408d4d0a95a7a6f3ed5ecfa7":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"c4aef6a1d1cd446dac60eb754ae62018":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HBoxModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HBoxView","box_style":"","children":["IPY_MODEL_6babaf362c57466fb645c5628deab5e8","IPY_MODEL_dbe7b732cbc244728d3c57233fadd418","IPY_MODEL_da4a904959254219bef24902ad6b2baa"],"layout":"IPY_MODEL_abb76d57408d4d0a95a7a6f3ed5ecfa7","tabbable":null,"tooltip":null}},"c789ac238a5241139b850cdf08bf7e86":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"ProgressStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"ProgressStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","bar_color":null,"description_width":""}},"c90a7b83a22e484cb099ddbc5286f067":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLStyleModel","state":{"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLStyleModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"StyleView","background":null,"description_width":"","font_size":null,"text_color":null}},"cac94680dc55425490fd4ee1ac91c673":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"da4a904959254219bef24902ad6b2baa":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HTMLModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HTMLModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HTMLView","description":"","description_allow_html":false,"layout":"IPY_MODEL_2aafd56728ad4c70aa165a459a15c298","placeholder":"​","style":"IPY_MODEL_369ecf5dbc78463e9aaa6a6dbae081b2","tabbable":null,"tooltip":null,"value":" 25.1MB, 2.06MB/s  "}},"dbe7b732cbc244728d3c57233fadd418":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"FloatProgressModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"FloatProgressModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"ProgressView","bar_style":"","description":"","description_allow_html":false,"layout":"IPY_MODEL_cac94680dc55425490fd4ee1ac91c673","max":614431440,"min":0,"orientation":"horizontal","style":"IPY_MODEL_c789ac238a5241139b850cdf08bf7e86","tabbable":null,"tooltip":null,"value":25083964}},"ec0819cadeba4cefafca1e96c8255731":{"model_module":"@jupyter-widgets/controls","model_module_version":"2.0.0","model_name":"HBoxModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/controls","_model_module_version":"2.0.0","_model_name":"HBoxModel","_view_count":null,"_view_module":"@jupyter-widgets/controls","_view_module_version":"2.0.0","_view_name":"HBoxView","box_style":"","children":["IPY_MODEL_9a5a9158000e4edf992dee436a5a4e06","IPY_MODEL_1cbf95eb2b644a91a7aae8309c7bb402","IPY_MODEL_46b695f70ac249e89cfbaf5021fe91b3"],"layout":"IPY_MODEL_1e0e0193442545f587304f3b7c62ead4","tabbable":null,"tooltip":null}}},"version_major":2,"version_minor":0}
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/brain\.bzh\/music-signal-processing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Axel Marmoret, IMT Atlantique</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

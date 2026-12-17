@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- The TONE knob of an overdrive (S3, part 3): a first-order low-pass filter after the soft-clipping
+     curve tanh(G x)/tanh(G), with its cut-off frequency set by TONE (Zölzer 2011, DAFX ch. 4; same
+     model as sessions/s3_pedalboard/pedals.py). The curve is its frequency response, the gain at each
+     frequency, |H(f)| = 1 / sqrt(1 + (f / f_TONE)^2) (the analog prototype of the engine's filter).
+     With the sine (220 Hz, G = 4): bars = harmonics of the clipped sine after TONE, dashed outlines =
+     before TONE, in dB relative to the fundamental (DFT of one period). With the guitar (G = 10):
+     the curve only. Live audio: TONE changes the sound while it plays. Level not calibrated. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The TONE knob</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 22px; margin-bottom: 6px; }
+ input[type=range] { width: 300px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <span><button id="s-sine" class="alt sel">Sine 220 Hz</button> <button id="s-riff" class="alt">Guitar</button></span>
+ <label>TONE = <span class="out" id="fv"></span><br><input id="f" type="range" min="0" max="100" value="50" step="1"></label>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="300" style="height:300px"></canvas>
+<div class="try">Try: play the sine and move TONE from right to left: the high harmonics go down first. Then the guitar.</div>
+<script src="_sounds/riff.js"></script>
+<script src="_fx-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let src = 'sine';
+const fOf = v => 200 * Math.pow(100, v / 100);               // 200 Hz ... 20 kHz
+const H = (f, fc) => 1 / Math.sqrt(1 + (f / fc) ** 2);
+const G = () => src === 'sine' ? 4 : 10;
+const curve = u => Math.tanh(G() * u) / Math.tanh(G());
+function harmonics() {                                       // harmonics 1..40 of the clipped sine
+  const N = 1024, y = Array.from({ length: N }, (_, i) => curve(Math.sin(2 * Math.PI * i / N))), a = [];
+  for (let k = 1; k <= 40; k++) { let re = 0, im = 0; for (let i = 0; i < N; i++) { re += y[i] * Math.cos(2 * Math.PI * k * i / N); im += y[i] * Math.sin(2 * Math.PI * k * i / N); } a.push(Math.hypot(re, im) * 2 / N); }
+  return a.map(v => v / a[0]);
+}
+let HARM = harmonics();
+function update() {
+  const fc = fOf(+$('f').value);
+  $('fv').textContent = fc >= 1000 ? (fc / 1000).toFixed(1) + ' kHz' : Math.round(fc) + ' Hz';
+  FX.set({ src, f: 220, amp: 1, drive: 1, hard: 0, G: G(), tone: fc, lvl: 1, master: src === 'sine' ? 0.3 : 1 });
+  draw(fc);
+}
+function draw(fc) {
+  const c = $('c'), x = c.getContext('2d'), W = c.width, Hh = c.height, X0 = 80, X1 = W - 20, Y0 = 40, Y1 = Hh - 45;
+  const px = f => X0 + Math.log(f / 50) / Math.log(400) * (X1 - X0), py = d => Y0 + (-d) / 60 * (Y1 - Y0);
+  const dB = v => Math.max(-60, 20 * Math.log10(v + 1e-12));
+  x.clearRect(0, 0, W, Hh); x.font = '19px system-ui'; x.lineWidth = 1;
+  for (const f of [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]) { x.strokeStyle = '#e5e5e5'; x.beginPath(); x.moveTo(px(f), Y0); x.lineTo(px(f), Y1); x.stroke(); x.fillStyle = '#666'; x.fillText(f >= 1000 ? f / 1000 + 'k' : f, px(f) - 12, Y1 + 26); }
+  for (const d of [0, -20, -40, -60]) { x.strokeStyle = '#e5e5e5'; x.beginPath(); x.moveTo(X0, py(d)); x.lineTo(X1, py(d)); x.stroke(); x.fillStyle = '#666'; x.fillText(d + ' dB', 8, py(d) + 6); }
+  if (src === 'sine') HARM.forEach((a, k) => { const f = 220 * (k + 1); if (f > 20000 || a < 1e-4) return;
+    const before = dB(a), after = dB(a * H(f, fc) / H(220, fc));
+    x.setLineDash([4, 3]); x.strokeStyle = '#999'; x.strokeRect(px(f) - 4, py(before), 8, Y1 - py(before)); x.setLineDash([]);
+    x.fillStyle = k ? '#d9480f' : '#00548a'; x.fillRect(px(f) - 4, py(after), 8, Y1 - py(after)); });
+  x.strokeStyle = '#1d1d1f'; x.lineWidth = 4; x.beginPath();
+  for (let i = 0; i <= 400; i++) { const f = 50 * Math.pow(400, i / 400), yy = py(dB(H(f, fc))); i ? x.lineTo(px(f), yy) : x.moveTo(px(f), yy); } x.stroke();
+  x.fillStyle = '#333'; x.font = '18px system-ui';
+  x.fillText(src === 'sine' ? 'TONE: gain at each frequency (black); harmonics of the clipped sine after TONE (bars), before (dashed)' : 'TONE: gain at each frequency (its frequency response); frequency in Hz', X0, 26);
+}
+for (const s of ['sine', 'riff']) $('s-' + s).onclick = () => {
+  src = s; $('s-sine').classList.toggle('sel', s === 'sine'); $('s-riff').classList.toggle('sel', s === 'riff'); HARM = harmonics(); update(); };
+$('f').oninput = update;
+FX.bind($('play')); update();
+</script></body></html>

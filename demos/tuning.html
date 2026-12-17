@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Intervals in three tunings. Just: small-integer ratios; Pythagorean: built from 3/2 and 2 only;
+     12-TET: 2^(n/12). Size in cents = 1200·log2(ratio). Loy (2006), Musimathics vol. 1;
+     Müller (2021), FMP §1.3. Used in S1, part 5. Tone: 8 harmonics (odd 1/k, even 0.3/k).
+     Live audio: Play/Stop; interval, tuning and the upper note act while the sound plays. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuning systems</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ table { border-collapse: collapse; font-size: 20px; margin-top: 8px; }
+ td, th { padding: 6px 16px; border-bottom: 1px solid #eee; text-align: right; }
+ tr.sel { background: #f3f7fb; font-weight: 600; }
+ tr { cursor: pointer; }
+</style></head><body>
+<div class="row">
+ <label>Interval above A3 (220 Hz)<br><select id="iv">
+  <option value="fifth">fifth (E4)</option><option value="third" selected>major third (C♯4)</option><option value="sixth">major sixth (F♯4)</option></select></label>
+ <label>Tuning<br><select id="tu"><option value="just">just</option><option value="et" selected>12-TET</option><option value="pyth">Pythagorean</option></select></label>
+ <button id="up" class="alt sel">Upper note: ON</button>
+ <button id="play">▶ Play</button>
+</div>
+<table id="tab"></table>
+<div class="try">Try: major third, play, then switch just → 12-TET → Pythagorean while it plays (or click a row). Listen to the beating: slow for 12-TET, fast for Pythagorean, none for just. Then try the fifth: 12-TET is almost just.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const I={fifth:{just:[3,2],pyth:[3,2],n:7}, third:{just:[5,4],pyth:[81,64],n:4}, sixth:{just:[5,3],pyth:[27,16],n:9}};
+const ratio=(iv,tu)=>tu==='et'?Math.pow(2,I[iv].n/12):I[iv][tu][0]/I[iv][tu][1];
+const label=(iv,tu)=>tu==='et'?`2^(${I[iv].n}/12)`:`${I[iv][tu][0]}/${I[iv][tu][1]}`;
+const K=8, amp=k=>k%2?1/k:0.3/k, G=0.5*liveNorm(Array.from({length:K},(_,i)=>amp(i+1)));
+let upper=true;
+function update(){const iv=$('iv').value, sel=$('tu').value;
+ let h='<tr><th style="text-align:left">tuning</th><th>frequency ratio</th><th>upper note (lower: 220 Hz)</th><th>size (cents)</th><th>difference from just (cents)</th></tr>';
+ for(const tu of ['just','et','pyth']){const r=ratio(iv,tu), c=1200*Math.log2(r), cj=1200*Math.log2(ratio(iv,'just'));
+  h+=`<tr data-tu="${tu}" class="${tu===sel?'sel':''}"><td style="text-align:left">${{just:'just',et:'12-TET',pyth:'Pythagorean'}[tu]}</td><td>${label(iv,tu)}</td><td>${(220*r).toFixed(2)} Hz</td><td>${c.toFixed(2)}</td><td>${(c-cj>=0?'+':'')+(c-cj).toFixed(2)}</td></tr>`;}
+ $('tab').innerHTML=h; document.querySelectorAll('tr[data-tu]').forEach(tr=>tr.onclick=()=>{$('tu').value=tr.dataset.tu; update();});
+ $('up').textContent='Upper note: '+(upper?'ON':'OFF'); $('up').classList.toggle('sel',upper);
+ const r=ratio(iv,sel), p=[];
+ for(let k=1;k<=K;k++) p.push([220*k,G*amp(k)]);
+ for(let k=1;k<=K;k++) p.push([220*r*k,upper?G*amp(k):0]);
+ Live.set({partials:p});}
+$('up').onclick=()=>{upper=!upper; update();};
+Live.bind($('play'));
+['iv','tu'].forEach(id=>$(id).oninput=update); update();
+</script></body></html>

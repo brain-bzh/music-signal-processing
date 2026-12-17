@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- The delay pedal. Plain URL (S3, part 2): one echo, y[n] = x[n] + g x[n − D]
+     (knobs TIME = D / fs, MIX = g); opens on the guitar with the setting of the previous slide
+     (375 ms, g = 0.6). With ?feedback (S3, part 2): y[n] = x[n] + g y[n − D] (knobs TIME,
+     FEEDBACK = g), opens on the click, one click every 4 s; the loop gain must be below 1 or the
+     sound grows without bound. Zölzer (2011), DAFX ch. 2. The plot is the impulse response h[n] of
+     the current setting; while the click plays, a cursor follows the time since the last click.
+     The click is a 30 ms tick (a metronome-like stand-in for the unit impulse, see pedals.tick).
+     With ?feedback, a meter shows the level of the output before the protection.
+     Source: the click, or the recorded guitar of S3 (sessions/s3_pedalboard/sounds/guitar_dry.wav,
+     demos/_sounds/riff.js). Playback level is not calibrated; above g = 1 the sound is
+     loud (soft-limited at −6 dBFS). Live audio; the knobs are locked while it plays (stop, change, play again: changing the delay
+     while it plays would smear the echoes already in the loop). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The delay pedal</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 22px; margin-bottom: 6px; }
+ input[type=range] { width: 300px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <span><button id="s-riff" class="alt">Guitar</button> <button id="s-click" class="alt">Click</button></span>
+ <label>TIME = <span class="out" id="dv"></span> ms<br><input id="d" type="range" min="10" max="800" value="375" step="5"></label>
+ <label><span id="gname">MIX</span> g = <span class="out" id="gv"></span><br><input id="g" type="range" min="0" max="1" value="0.6" step="0.01"></label>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="180" style="height:180px"></canvas>
+<div class="try" id="try"></div>
+<script src="_sounds/riff.js"></script>
+<script src="_fx-engine.js"></script>
+<script>
+const FB = new URLSearchParams(location.search).has('feedback');
+const $ = id => document.getElementById(id);
+const PERIOD = FB ? 4.0 : 1.5;              // one click every PERIOD seconds; the plot shows one period
+let src = FB ? 'click' : 'riff';
+let meter = { t: 0, at: 0, pre: -100 };
+if (FB) { $('gname').textContent = 'FEEDBACK'; $('g').max = 1.1;
+  $('try').textContent = 'Try: raise FEEDBACK to 0.9: the echoes last longer. Then above 1 (lower your volume first): each echo is louder than the one before.'; }
+else $('try').textContent = 'Try: switch to the click: one click in, two clicks out. Then lower TIME to 30 ms, on the guitar.';
+function sel() { $('s-click').classList.toggle('sel', src === 'click'); $('s-riff').classList.toggle('sel', src === 'riff'); }
+function update() {
+  const d = +$('d').value, g = +$('g').value;
+  $('dv').textContent = d; $('gv').textContent = g.toFixed(2);
+  FX.set({ src, clickT: PERIOD, delay: 1, D: d / 1000, ff: FB ? 0 : g, fb: FB ? g : 0, master: 1 });
+  draw();
+}
+function draw() {
+  const d = +$('d').value, g = +$('g').value;
+  const c = $('c'), x = c.getContext('2d'), W = c.width, H = c.height, T = PERIOD, m0 = 60, x1 = FB ? W - 150 : W - 30, y0 = H - 50;
+  x.clearRect(0, 0, W, H); x.font = '22px system-ui'; x.fillStyle = '#333';
+  x.fillText('what comes out for one click', m0, 32);
+  const ech = [];
+  if (FB) for (let m = 0; m * d / 1000 <= T; m++) ech.push([m * d / 1000, Math.pow(g, m)]);
+  else ech.push([0, 1], [d / 1000, g]);
+  const top = Math.min(8, Math.max(1, ...ech.map(e => e[1]))) * 1.12, sy = (y0 - 60) / top;
+  const px = t => m0 + t / T * (x1 - m0);
+  x.strokeStyle = '#8a8f98'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(m0, y0); x.lineTo(x1, y0); x.stroke();
+  x.setLineDash([6, 6]); x.beginPath(); x.moveTo(m0, y0 - sy); x.lineTo(x1, y0 - sy); x.stroke(); x.setLineDash([]);
+  x.fillStyle = '#8a8f98'; x.font = '18px system-ui'; x.fillText('1 (the click)', x1 - 110, y0 - sy - 8);
+  x.font = '20px system-ui';
+  for (let s = 0; s <= T + 1e-9; s += 0.5) x.fillText(s.toFixed(1) + ' s', px(s) - 18, y0 + 30);
+  const playing = FX.on && src === 'click';
+  const now = playing ? ((meter.t + (performance.now() - meter.at) / 1000 - 0.05) % T + T) % T : null;
+  const bad = FB && g >= 1;
+  for (const [t, a] of ech) {
+    const hh = Math.min(a, top / 1.12) * sy, past = now === null || t <= now;
+    const col = bad ? '#c92a2a' : '#d9480f';
+    x.globalAlpha = past ? 1 : 0.25; x.strokeStyle = x.fillStyle = col; x.lineWidth = 4;
+    x.beginPath(); x.moveTo(px(t), y0); x.lineTo(px(t), y0 - hh); x.stroke();
+    x.beginPath(); x.arc(px(t), y0 - hh, 7, 0, 7); x.fill();
+  }
+  x.globalAlpha = 1;
+  if (now !== null) { x.strokeStyle = '#00548a'; x.lineWidth = 2; x.beginPath(); x.moveTo(px(now), 45); x.lineTo(px(now), y0); x.stroke(); }
+  if (bad) { x.fillStyle = '#c92a2a'; x.font = 'bold 22px system-ui'; x.fillText('loop gain ≥ 1: each echo is larger than the one before', m0 + 200, 66); }
+  if (FB) {                                   // the level of the output, before the protection
+    const lo = -40, hi = 20, bx = W - 95, bw = 34, bt = 60, bb = y0, yv = v => bb - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (bb - bt);
+    x.fillStyle = '#f1f3f5'; x.fillRect(bx, bt, bw, bb - bt);
+    const v = FX.on ? meter.pre : lo; x.fillStyle = v > 0 ? '#c92a2a' : '#2b8a3e'; x.fillRect(bx, yv(v), bw, bb - yv(v));
+    x.strokeStyle = '#333'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(bx - 6, yv(0)); x.lineTo(bx + bw + 6, yv(0)); x.stroke();
+    x.fillStyle = '#333'; x.font = '16px system-ui'; x.fillText('0 dBFS', bx - 4, yv(0) - 6);
+    x.fillText('level', bx - 2, bb + 22); x.fillText(FX.on ? Math.round(meter.pre) + ' dB' : '', bx - 4, bb + 42);
+  }
+}
+FX.onmeter = m => { meter = { t: m.t, at: performance.now(), pre: m.preDb }; };
+(function loop() { if (FX.on) draw(); requestAnimationFrame(loop); })();
+FX.onstop = () => setTimeout(draw, 30);
+for (const s of ['click', 'riff']) $('s-' + s).onclick = () => { src = s; sel(); update(); };
+$('d').oninput = $('g').oninput = update;
+FX.bind($('play')); FX.lockWhilePlaying([$('d'), $('g'), $('s-click'), $('s-riff')]); sel(); update();
+</script></body></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Autocorrelation of one note (S4, part "Pitch"): the frame x[n] (40 ms + 20 ms) is compared with a
+     copy shifted by the lag τ; r[τ] = Σ_n x[n] x[n + τ] (Rabiner 1977; Müller 2021, FMP), drawn as
+     r[τ] / r[0] up to the current lag. The peaks of r are at the period T0 = 1/f0 and its multiples.
+     Sources: a sine at 164.8 Hz (E3), or a synthesised guitar E3 (sessions/s4_estimation/sounds/guitar_E3.wav,
+     demos/_sounds/guitar_e3.js; frame from 0.10 s, as figures/acf_peaks.svg of S4).
+     Audio: the source, looped (the whole E3 note, 0.5 s, for the guitar). Level not calibrated.
+     Stops when reveal.js leaves the slide ("slide:stop"). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autocorrelation: compare a note with a shifted copy</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 22px; margin-bottom: 6px; }
+ input[type=range] { width: 340px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <span><button id="s-sine" class="alt">Sine 164.8 Hz</button> <button id="s-gtr" class="alt sel">Synthesised guitar E3</button></span>
+ <label>lag τ = <span class="out" id="tv"></span> ms &nbsp; (1/τ = <span class="out" id="fv"></span> Hz)<br><input id="t" type="range" min="0" max="882" value="0" step="1"></label>
+ <span>r[τ] / r[0] = <span class="out" id="rv"></span></span>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="270" style="height:270px"></canvas>
+<div class="try">Try: drag τ slowly from 0 to 20 ms. The copy lines up with the note at τ = T0 ≈ 6.07 ms: r has a peak there, and again at 2T0, 3T0.</div>
+<script src="_sounds/guitar_e3.js"></script>
+<script src="_fx-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
+const SR = 44100, F0 = 164.814, MAXLAG = 882, N = Math.round(0.04 * SR) + MAXLAG;   // 20 ms of lags, as estimators.yin_frame (fmin 50 Hz)
+let RIFF = null, cur = 'gtr', frame = null, r = null;
+const gtrE3 = () => { const w = fxWav(DEMO_SOUNDS.guitar_e3); return w.sr === SR ? w.x : fxResample(w.x, w.sr, SR, Math.round(w.x.length * SR / w.sr)); };   // a synthesised guitar E3 (s4_estimation/sounds/guitar_E3.wav)
+function load(name) {
+  if (name === 'gtr') { if (!RIFF) RIFF = gtrE3(); frame = RIFF.slice(Math.round(0.1 * SR), Math.round(0.1 * SR) + N); }
+  else { frame = new Float32Array(N); for (let n = 0; n < N; n++) frame[n] = Math.sin(2 * Math.PI * F0 * n / SR); }
+  r = new Float64Array(MAXLAG + 1);
+  for (let t = 0; t <= MAXLAG; t++) { let s = 0; for (let n = 0; n < N - t; n++) s += frame[n] * frame[n + t]; r[t] = s; }
+  const r0 = r[0]; for (let t = 0; t <= MAXLAG; t++) r[t] /= r0;
+}
+function draw() {
+  const tau = +$('t').value, W = c.width, H = c.height, h1 = 125, L = 40, R = W - 20;
+  $('tv').textContent = (tau / SR * 1000).toFixed(2); $('fv').textContent = tau ? (SR / tau).toFixed(1) : '∞'; $('rv').textContent = r[tau].toFixed(2);
+  g.clearRect(0, 0, W, H); g.font = '16px system-ui';
+  // top: the frame (first 25 ms) and its copy shifted by tau
+  const show = Math.round(0.025 * SR); let m = 1e-9; for (let n = 0; n < show + MAXLAG && n < N; n++) m = Math.max(m, Math.abs(frame[n]));
+  const xs = n => L + n / show * (R - L), ys = v => 15 + (1 - v / m) * (h1 - 30) / 2;
+  g.lineWidth = 2;
+  g.strokeStyle = '#00548a'; g.beginPath(); for (let n = 0; n < show; n++) n ? g.lineTo(xs(n), ys(frame[n])) : g.moveTo(xs(0), ys(frame[0])); g.stroke();
+  g.strokeStyle = 'rgba(217,72,15,0.85)'; g.beginPath(); for (let n = 0; n < show; n++) n ? g.lineTo(xs(n), ys(frame[n + tau])) : g.moveTo(xs(0), ys(frame[tau])); g.stroke();
+  g.fillStyle = '#00548a'; g.fillText('x[n]', 4, 30); g.fillStyle = '#d9480f'; g.fillText('x[n + τ]', 4, 52);
+  g.fillStyle = '#555'; g.fillText('0', L, h1 + 2); g.fillText('25 ms', R - 46, h1 + 2);
+  // bottom: r[tau] / r[0] up to the current lag
+  const y0 = h1 + 20, hh = H - y0 - 28, xl = t => L + t / MAXLAG * (R - L), yl = v => y0 + (1 - v) / 2 * hh;
+  g.strokeStyle = '#ddd'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, yl(0)); g.lineTo(R, yl(0)); g.stroke();
+  [1, 2, 3].forEach(k => { const t = k * SR / F0; g.setLineDash([4, 4]); g.strokeStyle = '#aaa'; g.beginPath(); g.moveTo(xl(t), y0); g.lineTo(xl(t), y0 + hh); g.stroke(); g.setLineDash([]); g.fillStyle = '#888'; g.fillText(k === 1 ? 'T0' : k + 'T0', xl(t) - 10, y0 + 14); });
+  g.strokeStyle = '#00548a'; g.lineWidth = 2.2; g.beginPath(); for (let t = 0; t <= tau; t++) t ? g.lineTo(xl(t), yl(r[t])) : g.moveTo(xl(0), yl(r[0])); g.stroke();
+  g.fillStyle = '#d9480f'; g.beginPath(); g.arc(xl(tau), yl(r[tau]), 6, 0, 2 * Math.PI); g.fill();
+  g.fillStyle = '#1d1d1f'; g.fillText('r[τ] / r[0]', R - 90, y0 + 14); g.fillText('1', L - 14, yl(1) + 5); g.fillText('0', L - 14, yl(0) + 5);
+  for (let ms = 0; ms <= 20; ms += 5) g.fillText(ms + ' ms', Math.min(R - 44, xl(ms / 1000 * SR) - 8), H - 6);
+}
+// ---- looped player
+const A = { ctx: null, src: null, gain: null, on: false,
+  start() { if (!this.ctx) { this.ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SR }); this.gain = this.ctx.createGain(); this.gain.connect(this.ctx.destination); }
+    this.ctx.resume(); let x;
+    if (cur === 'gtr') { if (!RIFF) RIFF = gtrE3(); x = RIFF.slice(0, Math.round(0.5 * SR)); }
+    else { x = new Float32Array(SR); for (let n = 0; n < SR; n++) x[n] = Math.sin(2 * Math.PI * F0 * n / SR); }
+    let m = 0; for (const v of x) m = Math.max(m, Math.abs(v)); const k = (cur === 'gtr' ? 0.5 : 0.25) / m;
+    const b = this.ctx.createBuffer(1, x.length, SR); b.getChannelData(0).set(x.map(v => v * k));
+    this.src = this.ctx.createBufferSource(); this.src.buffer = b; this.src.loop = true; this.src.connect(this.gain);
+    const now = this.ctx.currentTime; this.gain.gain.cancelScheduledValues(now); this.gain.gain.setValueAtTime(0, now); this.gain.gain.setTargetAtTime(1, now, 0.01);
+    this.src.start(); this.on = true; this.label(); },
+  stop() { if (!this.on) return; const now = this.ctx.currentTime, s = this.src; this.gain.gain.cancelScheduledValues(now); this.gain.gain.setValueAtTime(this.gain.gain.value, now); this.gain.gain.setTargetAtTime(0, now, 0.01);
+    setTimeout(() => { try { s.stop(); } catch (e) {} }, 80); this.on = false; this.label(); },
+  label() { $('play').textContent = this.on ? '■ Stop' : '▶ Play'; $('play').classList.toggle('on', this.on); } };
+function pick(name) { const was = A.on; if (was) A.stop(); cur = name; $('s-sine').classList.toggle('sel', name === 'sine'); $('s-gtr').classList.toggle('sel', name === 'gtr'); load(name); draw(); if (was) setTimeout(() => A.start(), 100); }
+$('s-sine').onclick = () => pick('sine'); $('s-gtr').onclick = () => pick('gtr');
+$('play').onclick = () => A.on ? A.stop() : A.start();
+$('t').oninput = draw;
+window.addEventListener('message', e => { if (e.data === 'slide:stop') A.stop(); });
+window.addEventListener('pagehide', () => A.stop());
+pick('gtr'); A.label();
+</script></body></html>

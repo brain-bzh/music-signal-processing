@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S3 lab – Distortion, rooms, and a whole amplifier – Music Signal Processing: Core Concepts and Algorithms</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-8afc3b983272e8ff265bf9ee817e5214.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="../../assets/mathjax2/MathJax.js?config=TeX-AMS_HTML-full" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo light-content">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Music Signal Processing: Core Concepts and Algorithms</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sessions">    
+        <li>
+    <a class="dropdown-item" href="../../sessions/s1_sound/handout.html">
+ <span class="dropdown-text">S1 — From sounds to notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s2_digital/handout.html">
+ <span class="dropdown-text">S2 — Digitising sound</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s3_pedalboard/handout.html">
+ <span class="dropdown-text">S3 — From the pedalboard to the mixing desk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s4_estimation/handout.html">
+ <span class="dropdown-text">S4 — Estimation and evaluation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s5_mir/handout.html">
+ <span class="dropdown-text">S5 — Music information retrieval</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../sessions/s0_intro/handout.html"> 
+<span class="menu-text">Course organisation</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../project.html">
+ <span class="dropdown-text">Instructions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/project/handout.html">
+ <span class="dropdown-text">Presentation (course and slides)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Lab</h2>
+   
+  <ul class="collapse">
+  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#ex1" id="toc-ex1" class="nav-link" data-scroll-target="#ex1">Exercise 1: Distortion</a>
+  <ul class="collapse">
+  <li><a href="#hard-and-soft-clipping" id="toc-hard-and-soft-clipping" class="nav-link" data-scroll-target="#hard-and-soft-clipping">1.1 Hard and soft clipping</a></li>
+  <li><a href="#clipping-changes-the-harmonic-series-non-linearly" id="toc-clipping-changes-the-harmonic-series-non-linearly" class="nav-link" data-scroll-target="#clipping-changes-the-harmonic-series-non-linearly">1.2 Clipping changes the harmonic series, non-linearly</a></li>
+  <li><a href="#tone-after-the-clipping" id="toc-tone-after-the-clipping" class="nav-link" data-scroll-target="#tone-after-the-clipping">1.3 TONE after the clipping</a></li>
+  </ul></li>
+  <li><a href="#ex2" id="toc-ex2" class="nav-link" data-scroll-target="#ex2">Exercise 2: Rooms: impulse responses and convolution</a>
+  <ul class="collapse">
+  <li><a href="#the-echo-is-an-impulse-response" id="toc-the-echo-is-an-impulse-response" class="nav-link" data-scroll-target="#the-echo-is-an-impulse-response">2.1 The echo is an impulse response</a></li>
+  <li><a href="#the-impulse-response-of-a-room" id="toc-the-impulse-response-of-a-room" class="nav-link" data-scroll-target="#the-impulse-response-of-a-room">2.2 The impulse response of a room</a></li>
+  <li><a href="#send-the-guitar-to-a-room" id="toc-send-the-guitar-to-a-room" class="nav-link" data-scroll-target="#send-the-guitar-to-a-room">2.3 Send the guitar to a room</a></li>
+  </ul></li>
+  <li><a href="#ex3" id="toc-ex3" class="nav-link" data-scroll-target="#ex3">Exercise 3: Build your own amplifier</a>
+  <ul class="collapse">
+  <li><a href="#the-tone-stack" id="toc-the-tone-stack" class="nav-link" data-scroll-target="#the-tone-stack">3.1 The tone stack</a></li>
+  <li><a href="#chain-the-four-blocks" id="toc-chain-the-four-blocks" class="nav-link" data-scroll-target="#chain-the-four-blocks">3.2 Chain the four blocks</a></li>
+  <li><a href="#play-your-amplifier" id="toc-play-your-amplifier" class="nav-link" data-scroll-target="#play-your-amplifier">3.3 Play your amplifier</a></li>
+  </ul></li>
+  <li><a href="#wrap-up" id="toc-wrap-up" class="nav-link" data-scroll-target="#wrap-up">Wrap-up</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">S3 lab – Distortion, rooms, and a whole amplifier</h1>
+<p class="subtitle lead">Clip a guitar on purpose, play it in real rooms by convolution, then build your own amplifier</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="material-bar"><a class="btn" href="handout.html"><strong>Written course</strong><span>the lecture this lab builds on</span></a><a class="btn" href="lab3.ipynb" download=""><strong>Download the notebook</strong><span>lab3.ipynb, the code to complete</span></a><a class="btn" href="lab3-data.zip" download=""><strong>Download the data</strong><span>lab3-data.zip, the sounds of this lab; unzip it next to the notebook</span></a><a class="btn" href="../../labs/audio_utils.py" download=""><strong>audio_utils.py</strong><span>helpers to build, play and plot sounds; put it next to the notebook</span></a></div>
+<div class="staff"></div>
+<div class="lab-plan"><a class="seg setup" style="flex-grow:5" href="#setup"><strong>5 min</strong><span>Setup</span></a><a class="seg" style="flex-grow:40" href="#ex1"><strong>40 min</strong><span>1. Distortion</span></a><a class="seg" style="flex-grow:40" href="#ex2"><strong>40 min</strong><span>2. Rooms: impulse responses and convolution</span></a><a class="seg" style="flex-grow:40" href="#ex3"><strong>40 min</strong><span>3. Build your own amplifier</span></a><a class="seg slack" style="flex-grow:25" href="#wrap-up"><strong>25 min</strong><span>Wrap-up</span></a></div><p class="lab-plan-caption">Two slots of 1 h 15, 150 min in all. Extensions (closed boxes) are not timed: open them only if you have time left.</p>
+<!-- Lab of S3, first version (2026-12-16). Plan and minutes: COURSE.md §3 (S3 lab); template: theme/lab.lua (header) and AGENT.md §5.
+Three thirds, three ideas of the lecture: clipping (not linear), the impulse response and convolution (rooms), and the four blocks of the amplifier.
+No physical measurement anywhere (owner, 2026-12-16): every impulse response is given (synthesised; OpenAIR studio, concert hall, cathedral, at similar direct/room balance; the illustrative cabinet).
+Guitar (2026-12-16, owner): the running example is now a real DI recording (Guitar-TECHS, player 3, directinput_07.wav, 0-8 s, CC BY 4.0; sounds/cut_guitar.py), same file name.
+TODO(Axel): (1) the bass (extension "a small mix") is still the synthesised placeholder; the drums are the owner's drum part (2026-12-16).
+(2) Rooms chosen 2026-12-16 (owner): OpenAIR Genesis 6 (snare_ir), Jack Lyons (lp1), York Minster (W channels). Unused since the owner's review of 2026-12-16 ("Where you sit" extension removed), to delete with the owner's permission: rir_classroom_c4dm_30x*.wav, figures/c4dm_classroom_{map.png,photo.jpg}, and the old rir_{classroom,octagon,greathall}_c4dm.wav.
+Solutions: the cells labelled sol-... (run when the page is rendered, never shown, removed from the notebook by theme/make_lab_downloads.py). -->
+<p>The lecture followed one guitar from its cable to the mix. Today you build three of its blocks yourself: the clipping of a distortion pedal, the convolution that puts the guitar in a real room, and a whole amplifier. Each question is a green block: take its tabs in order (Context, What to do, Your code, Check, Take-home). The notebook holds only the code: keep this page open next to it. Headphones, low volume: clipped sounds are harsh.</p>
+<section id="setup" class="level1 setup">
+<h1 class="setup">Setup</h1>
+<div class="ex-meta">
+<span class="minutes">5 min</span>
+</div>
+<p>Same environment as Labs 1 and 2 (<a href="../../labs/setup.html">Python setup for the labs</a>). Download <code>lab3.ipynb</code>, the latest <code>audio_utils.py</code> and the sounds of this lab, <code>lab3-data.zip</code> (boxes at the top), into <code>msp-labs/</code>; unzip the sounds there (it makes the folder <code>lab3-data/</code>), open the notebook with its environment, and run the cell below.</p>
+<div id="a85f295d" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> soundfile <span class="im">as</span> sf</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> librosa</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> librosa.display</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.signal <span class="im">import</span> butter, iirpeak, lfilter, fftconvolve</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> audio_utils <span class="im">import</span> play, plot_wave</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>DATA <span class="op">=</span> <span class="st">"lab3-data/"</span>             <span class="co"># the sounds of this lab: lab3-data.zip, unzipped next to this notebook</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> os.path.isdir(DATA), <span class="st">"No folder lab3-data/ here: download lab3-data.zip (lab page) and unzip it next to the notebook"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>guitar, fs <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"guitar_dry.flac"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>piano, fs_piano <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"piano_maps.flac"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>guitar <span class="op">=</span> guitar <span class="op">/</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(guitar))   <span class="co"># peak 1: G = 10 then means "10 times full scale"</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>piano <span class="op">=</span> piano <span class="op">/</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(piano))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"guitar: </span><span class="sc">{</span><span class="bu">len</span>(guitar) <span class="op">/</span> fs<span class="sc">:.1f}</span><span class="ss"> s, piano: </span><span class="sc">{</span><span class="bu">len</span>(piano) <span class="op">/</span> fs_piano<span class="sc">:.1f}</span><span class="ss"> s, fs = </span><span class="sc">{</span>fs<span class="sc">}</span><span class="ss"> Hz"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> same_rms(y, ref):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""y scaled to the RMS level of ref: compare effects at the same loudness (the louder always seems better)."""</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y <span class="op">*</span> np.sqrt(np.mean(ref <span class="op">**</span> <span class="dv">2</span>) <span class="op">/</span> np.mean(y <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_spectrogram(x, fs, ax<span class="op">=</span><span class="va">None</span>, title<span class="op">=</span><span class="va">None</span>, fmax<span class="op">=</span><span class="dv">8000</span>):</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The spectrogram of Lab 2 (N = 4096, J = 512), in dB, 80 dB of range."""</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    S_db <span class="op">=</span> <span class="dv">20</span> <span class="op">*</span> np.log10(np.<span class="bu">abs</span>(librosa.stft(x, n_fft<span class="op">=</span><span class="dv">4096</span>, hop_length<span class="op">=</span><span class="dv">512</span>)) <span class="op">+</span> <span class="fl">1e-10</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ax <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        _, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">3</span>))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    librosa.display.specshow(S_db, sr<span class="op">=</span>fs, hop_length<span class="op">=</span><span class="dv">512</span>, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"hz"</span>, ax<span class="op">=</span>ax,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>                             vmin<span class="op">=</span>S_db.<span class="bu">max</span>() <span class="op">-</span> <span class="dv">80</span>, vmax<span class="op">=</span>S_db.<span class="bu">max</span>(), cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="dv">0</span>, fmax)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> title:</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        ax.set_title(title)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ax</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>play(guitar, sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"the running example of the lecture: the guitar, dry"</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>play(piano, sr<span class="op">=</span>fs_piano, label<span class="op">=</span><span class="st">"a real piano, recorded close and nearly dry (MAPS)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>guitar: 8.0 s, piano: 10.0 s, fs = 44100 Hz
+the running example of the lecture: the guitar, dry</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/bc5fff5e7b.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>a real piano, recorded close and nearly dry (MAPS)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/dacdff2fb7.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<p><code>guitar: 8.0 s, piano: 10.0 s, fs = 44100 Hz</code>; the guitar of the lecture (a few strummed chords, then a held chord with a melody on top), then a piano: a chord and a melody. Both are <em>dry</em>: no effect, almost no room.</p>
+</div>
+</section>
+<section id="ex1" class="level1">
+<h1>Exercise 1: Distortion</h1>
+<div class="ex-meta">
+<span class="minutes">40 min</span>
+</div>
+<p>Lecture: <a href="handout.html#hard-clipping-the-peaks-cut-flat">hard clipping</a>, <a href="handout.html#soft-clipping-the-corners-rounded">soft clipping</a>, <a href="handout.html#clipping-creates-new-frequencies">clipping creates new frequencies</a>, <a href="handout.html#tone-a-low-pass-after-the-clipping">TONE</a>.</p>
+<section id="hard-and-soft-clipping" class="level2">
+<h2 class="anchored" data-anchor-id="hard-and-soft-clipping">1.1 Hard and soft clipping</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q1" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q1-tab-context" aria-controls="q1-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q1-tab-todo" aria-controls="q1-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q1-tab-yourcode" aria-controls="q1-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q1-tab-validate" aria-controls="q1-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q1-tab-takehome" aria-controls="q1-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q1-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q1-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>A distortion pedal amplifies the signal, then clips it at full scale <span class="citation" data-cites="reiss2014audio zolzer2011dafx">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>, ch.&nbsp;7; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;4)</span>:</p>
+<div class="box">
+<p><span class="math display">\[
+\text{hard:}\quad y[n] = \max\big(-1,\ \min(1,\ G\,x[n])\big), \qquad
+\text{soft:}\quad y[n] = \frac{\tanh(G\,x[n])}{\tanh(G)}
+\]</span> GAIN <span class="math inline">\(G\)</span>, then sharp corners (distortion, fuzz) or rounded ones (overdrive).</p>
+</div>
+<p>Lecture: <a href="handout.html#hard-clipping-the-peaks-cut-flat">hard clipping</a>, <a href="handout.html#soft-clipping-the-corners-rounded">soft clipping</a>.</p>
+<button type="button" class="q-next" data-next="q1-tab-todo">Next: What to do →</button>
+</div>
+<div id="q1-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q1-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>hard_clip</code> and <code>soft_clip</code> (one line each).</li>
+<li>Run <strong>Check</strong>: it plots both curves and a clipped sine, and plays a sine, the guitar and the piano through each.</li>
+</ol>
+<button type="button" class="q-next" data-next="q1-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q1-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q1-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="7ae7a98d" class="cell your-turn" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hard_clip(x, G):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Distortion: amplify by G, then cut at -1 and 1."""</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> soft_clip(x, G):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Overdrive: tanh(G x) / tanh(G)."""</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>np.clip</code> and <code>np.tanh</code>.</p>
+<button type="button" class="q-next" data-next="q1-tab-validate">Next: Check →</button>
+</div>
+<div id="q1-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q1-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="2f5652ae" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">401</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.arange(fs) <span class="op">/</span> fs                          <span class="co"># 1 s</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>sine <span class="op">=</span> np.sin(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">220</span> <span class="op">*</span> t)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">3</span>))</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">0</span>].plot(u, u, <span class="st">"k:"</span>, label<span class="op">=</span><span class="st">"no effect"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">0</span>].plot(u, hard_clip(u, <span class="dv">2</span>), label<span class="op">=</span><span class="st">"hard, G = 2"</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">0</span>].plot(u, soft_clip(u, <span class="dv">2</span>), label<span class="op">=</span><span class="st">"soft, G = 2"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">0</span>].set_xlabel(<span class="st">"input sample"</span>)<span class="op">;</span> axs[<span class="dv">0</span>].set_ylabel(<span class="st">"output sample"</span>)<span class="op">;</span> axs[<span class="dv">0</span>].legend()</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> y, lab <span class="kw">in</span> [(sine, <span class="st">"sine"</span>), (hard_clip(sine, <span class="dv">2</span>), <span class="st">"hard"</span>), (soft_clip(sine, <span class="dv">2</span>), <span class="st">"soft"</span>)]:</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    plot_wave(y, sr<span class="op">=</span>fs, dur<span class="op">=</span><span class="fl">0.01</span>, ax<span class="op">=</span>axs[<span class="dv">1</span>], label<span class="op">=</span>lab)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>play([sine, same_rms(hard_clip(sine, <span class="dv">2</span>), sine), same_rms(soft_clip(sine, <span class="dv">2</span>), sine)], sr<span class="op">=</span>fs,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>     label<span class="op">=</span><span class="st">"sine 220 Hz: clean, hard (G = 2), soft (G = 2), same loudness"</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, name <span class="kw">in</span> [(guitar, <span class="st">"guitar"</span>), (piano, <span class="st">"piano"</span>)]:</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    play([x, same_rms(hard_clip(x, <span class="dv">10</span>), x), same_rms(soft_clip(x, <span class="dv">10</span>), x)], sr<span class="op">=</span>fs,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>         label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: dry, hard (G = 10), soft (G = 10), same loudness"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-6-output-1.png" width="899" height="283" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sine 220 Hz: clean, hard (G = 2), soft (G = 2), same loudness</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/53c1aff91f.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>guitar: dry, hard (G = 10), soft (G = 10), same loudness</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/d058bcc229.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>piano: dry, hard (G = 10), soft (G = 10), same loudness</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/9512615b10.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Left plot:</strong> a line of slope 2 cut flat at <span class="math inline">\(\pm 1\)</span> (hard), the same with rounded corners (soft). <strong>Right:</strong> the sine with flat tops.</li>
+<li><strong>Ear:</strong> the sine turns buzzy, more with hard clipping; the guitar and the piano become a distortion pedal’s sound, the soft one warmer.</li>
+<li>On the piano chord, notes played together sound rough (1.2 says why).</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> with <span class="math inline">\(G = 1\)</span>, what does <code>hard_clip</code> do to the guitar (peak 1)? And <code>soft_clip</code>?</p>
+<button type="button" class="q-next" data-next="q1-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q1-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q1-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>Distortion is a curve applied to each sample: amplify, then clip. Hard corners buzz more than rounded ones.</p>
+</div>
+</div>
+</section>
+<section id="clipping-changes-the-harmonic-series-non-linearly" class="level2">
+<h2 class="anchored" data-anchor-id="clipping-changes-the-harmonic-series-non-linearly">1.2 Clipping changes the harmonic series, non-linearly</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q2" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q2-tab-context" aria-controls="q2-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q2-tab-todo" aria-controls="q2-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q2-tab-yourcode" aria-controls="q2-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q2-tab-validate" aria-controls="q2-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q2-tab-takehome" aria-controls="q2-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q2-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q2-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>Clipping creates frequencies that were not in the input. To measure them on a sine at 220 Hz:</p>
+<div class="box">
+<p>A frame of <span class="math inline">\(N = f_s\)</span> samples (1 s) has bins <span class="math inline">\(f_s/N = 1\)</span> Hz apart (S2): harmonic <span class="math inline">\(k\)</span> of the 220 Hz sine sits exactly on bin <span class="math inline">\(220\,k\)</span>. Its level relative to the fundamental, in dB: <span class="math display">\[
+L_k = 20 \log_{10} \frac{|X[220\,k]|}{|X[220]|}.
+\]</span></p>
+</div>
+<p>Lecture: <a href="handout.html#clipping-creates-new-frequencies">clipping creates new frequencies</a>.</p>
+<button type="button" class="q-next" data-next="q2-tab-todo">Next: What to do →</button>
+</div>
+<div id="q2-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q2-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>harmonic_levels(y, f0, K)</code>: <span class="math inline">\(L_1, \dots, L_K\)</span> for a 1 s signal (two lines).</li>
+<li>Run <strong>Check</strong>: a table and bars of the harmonics for hard and soft clipping, the spectrogram of the clipped guitar, and a linearity test.</li>
+</ol>
+<button type="button" class="q-next" data-next="q2-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q2-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q2-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="ab184d65" class="cell your-turn" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> harmonic_levels(y, f0, K):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Levels (dB) of harmonics 1..K of f0 relative to harmonic 1; y lasts 1 s, f0 in whole hertz."""</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> ...  <span class="co"># your code: the magnitudes of the DFT</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    ...      <span class="co"># your code: return the K levels</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>np.fft.rfft</code>; the harmonics are the bins <code>f0 * np.arange(1, K + 1)</code>.</p>
+<button type="button" class="q-next" data-next="q2-tab-validate">Next: Check →</button>
+</div>
+<div id="q2-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q2-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="03b0f8b0" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> <span class="dv">9</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"harmonic k:      "</span> <span class="op">+</span> <span class="st">""</span>.join(<span class="ss">f"</span><span class="sc">{</span>k<span class="sc">:7d}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>)))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> G <span class="kw">in</span> [<span class="dv">2</span>, <span class="dv">10</span>]:</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, clip <span class="kw">in</span> [(<span class="st">"hard"</span>, hard_clip), (<span class="st">"soft"</span>, soft_clip)]:</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">, G = </span><span class="sc">{</span>G<span class="sc">:2d}</span><span class="ss">:     "</span> <span class="op">+</span> <span class="st">""</span>.join(<span class="ss">f"</span><span class="sc">{</span>L<span class="sc">:7.1f}</span><span class="ss">"</span> <span class="cf">for</span> L <span class="kw">in</span> harmonic_levels(clip(sine, G), <span class="dv">220</span>, K)))</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"square wave 1/k: "</span> <span class="op">+</span> <span class="st">""</span>.join(<span class="ss">f"</span><span class="sc">{</span><span class="dv">20</span> <span class="op">*</span> np<span class="sc">.</span>log10(<span class="dv">1</span> <span class="op">/</span> k) <span class="cf">if</span> k <span class="op">%</span> <span class="dv">2</span> <span class="cf">else</span> <span class="op">-</span>np<span class="sc">.</span>inf<span class="sc">:7.1f}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>)))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># the same levels as bars (bottom of the plot: -80 dB)</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> np.arange(<span class="dv">1</span>, K <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">3</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, G <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="dv">2</span>, <span class="dv">10</span>]):</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> shift, (name, clip) <span class="kw">in</span> <span class="bu">zip</span>([<span class="op">-</span><span class="fl">0.2</span>, <span class="fl">0.2</span>], [(<span class="st">"hard"</span>, hard_clip), (<span class="st">"soft"</span>, soft_clip)]):</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        L <span class="op">=</span> np.maximum(harmonic_levels(clip(sine, G), <span class="dv">220</span>, K), <span class="op">-</span><span class="dv">80</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        ax.bar(k <span class="op">+</span> shift, L <span class="op">+</span> <span class="dv">80</span>, width<span class="op">=</span><span class="fl">0.4</span>, bottom<span class="op">=-</span><span class="dv">80</span>, label<span class="op">=</span>name)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    ax.plot(k[::<span class="dv">2</span>], <span class="dv">20</span> <span class="op">*</span> np.log10(<span class="dv">1</span> <span class="op">/</span> k[::<span class="dv">2</span>]), <span class="st">"k_"</span>, markersize<span class="op">=</span><span class="dv">14</span>, label<span class="op">=</span><span class="st">"square wave, 1/k"</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    ax.set_xticks(k)<span class="op">;</span> ax.set_xlabel(<span class="st">"harmonic k"</span>)<span class="op">;</span> ax.set_title(<span class="ss">f"sine 220 Hz clipped, G = </span><span class="sc">{</span>G<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="op">-</span><span class="dv">80</span>, <span class="dv">3</span>)<span class="op">;</span> ax.grid(axis<span class="op">=</span><span class="st">"y"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">0</span>].set_ylabel(<span class="st">"level (dB, harmonic 1 = 0)"</span>)<span class="op">;</span> axs[<span class="dv">0</span>].legend(loc<span class="op">=</span><span class="st">"lower left"</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="dv">3</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>show_spectrogram(guitar, fs, ax<span class="op">=</span>axs[<span class="dv">0</span>], title<span class="op">=</span><span class="st">"guitar, dry"</span>)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>show_spectrogram(hard_clip(guitar, <span class="dv">10</span>), fs, ax<span class="op">=</span>axs[<span class="dv">1</span>], title<span class="op">=</span><span class="st">"guitar, hard clipping G = 10"</span>)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> clip <span class="kw">in</span> [hard_clip, soft_clip]:</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>clip<span class="sc">.</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">, G = 30: peak out for a sine of 0.1: </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">max</span>(clip(<span class="fl">0.1</span> <span class="op">*</span> sine, <span class="dv">30</span>))<span class="sc">:.3f}</span><span class="ss">, "</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"of 0.2: </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">max</span>(clip(<span class="fl">0.2</span> <span class="op">*</span> sine, <span class="dv">30</span>))<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>harmonic k:            1      2      3      4      5      6      7      8      9
+hard, G =  2:         0.0 -186.2  -12.9 -176.6  -26.9 -168.1  -35.8 -172.2  -32.9
+soft, G =  2:         0.0 -240.0  -15.5 -240.0  -28.3 -240.0  -40.9 -240.0  -53.4
+hard, G = 10:         0.0 -128.2   -9.7 -122.4  -14.3 -119.2  -17.6 -117.1  -20.3
+soft, G = 10:         0.0 -240.0   -9.8 -240.0  -14.8 -240.0  -18.6 -240.0  -21.8
+square wave 1/k:     0.0   -inf   -9.5   -inf  -14.0   -inf  -16.9   -inf  -19.1</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-9-output-2.png" width="894" height="303" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-9-output-3.png" width="904" height="303" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>hard_clip, G = 30: peak out for a sine of 0.1: 1.000, of 0.2: 1.000
+soft_clip, G = 30: peak out for a sine of 0.1: 0.995, of 0.2: 1.000</code></pre>
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Odd harmonics only</strong> (even ones below <span class="math inline">\(-100\)</span> dB: rounding errors, no bar), as for the S1 clarinet: both curves are symmetric.</li>
+<li>At <span class="math inline">\(G = 2\)</span>, hard clipping keeps more of the high ones (harmonic 9: about <span class="math inline">\(-33\)</span> dB, soft about <span class="math inline">\(-53\)</span> dB). At <span class="math inline">\(G = 10\)</span> both are almost square waves, close to <span class="math inline">\(1/k\)</span> (<span class="math inline">\(-9.5\)</span>, <span class="math inline">\(-14.0\)</span>, <span class="math inline">\(-16.9\)</span>, <span class="math inline">\(-19.1\)</span> dB).</li>
+<li><strong>Spectrogram:</strong> the clipped guitar fills it up to the top, with energy between the partials (sums and differences of the notes’ frequencies).</li>
+<li><strong>Last lines:</strong> twice the input, the same output (1.000 and 1.000; 0.995 and 1.000): not linear.</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> a 1 kHz sine, hard-clipped at <span class="math inline">\(G = 10\)</span>: harmonic 23 is at 23 kHz, above <span class="math inline">\(f_s/2\)</span>. At which frequency is it heard (Lab 2)? The extension at the end of this exercise follows this up.</p>
+<button type="button" class="q-next" data-next="q2-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q2-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q2-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>Clipping is not linear: it creates new harmonics (and, on chords, sums and differences of frequencies). No EQ can do this.</p>
+</div>
+</div>
+</section>
+<section id="tone-after-the-clipping" class="level2">
+<h2 class="anchored" data-anchor-id="tone-after-the-clipping">1.3 TONE after the clipping</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q3" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q3-tab-context" aria-controls="q3-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q3-tab-todo" aria-controls="q3-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q3-tab-yourcode" aria-controls="q3-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q3-tab-validate" aria-controls="q3-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q3-tab-takehome" aria-controls="q3-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q3-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q3-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>TONE is a low-pass filter after the curve: below its frequency <span class="math inline">\(f_c\)</span> it lets everything through; above, it turns the level down, about 6 dB each time the frequency doubles <span class="citation" data-cites="yeh2009digital">(<a href="#ref-yeh2009digital" role="doc-biblioref">Yeh 2009, sec. 2.4</a>)</span>. We specify it, and <code>scipy.signal</code> designs it <span class="citation" data-cites="virtanen2020scipy">(<a href="#ref-virtanen2020scipy" role="doc-biblioref"><span class="nocase">Virtanen et al.</span> 2020</a>)</span>: <code>b, a = butter(1, fc, "low", fs=fs)</code>, applied with <code>lfilter(b, a, y)</code>.</p>
+<p>Lecture: <a href="handout.html#tone-a-low-pass-after-the-clipping">TONE</a>.</p>
+<button type="button" class="q-next" data-next="q3-tab-todo">Next: What to do →</button>
+</div>
+<div id="q3-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q3-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>overdrive(x, G, tone_hz)</code>: soft clipping, then TONE (two lines).</li>
+<li>Run <strong>Check</strong>: harmonics before and after TONE, then the guitar with TONE open and at 1.5 kHz.</li>
+</ol>
+<button type="button" class="q-next" data-next="q3-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q3-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q3-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="f38a9ea1" class="cell your-turn" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> overdrive(x, G, tone_hz):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""An overdrive pedal: soft clipping with GAIN G, then a low-pass TONE at tone_hz."""</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    b, a <span class="op">=</span> ...  <span class="co"># your code</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    ...         <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<button type="button" class="q-next" data-next="q3-tab-validate">Next: Check →</button>
+</div>
+<div id="q3-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q3-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="27d508b2" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>ks <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">15</span>, <span class="dv">21</span>])</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>before <span class="op">=</span> harmonic_levels(soft_clip(sine, <span class="dv">10</span>), <span class="dv">220</span>, <span class="dv">21</span>)[ks <span class="op">-</span> <span class="dv">1</span>]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>after <span class="op">=</span> harmonic_levels(overdrive(sine, <span class="dv">10</span>, <span class="dv">1500</span>), <span class="dv">220</span>, <span class="dv">21</span>)[ks <span class="op">-</span> <span class="dv">1</span>]</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"harmonic k:        "</span>, <span class="st">""</span>.join(<span class="ss">f"</span><span class="sc">{</span>k<span class="sc">:7d}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> ks))</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"frequency (Hz):    "</span>, <span class="st">""</span>.join(<span class="ss">f"</span><span class="sc">{</span><span class="dv">220</span> <span class="op">*</span> k<span class="sc">:7d}</span><span class="ss">"</span> <span class="cf">for</span> k <span class="kw">in</span> ks))</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"TONE changes (dB): "</span>, <span class="st">""</span>.join(<span class="ss">f"</span><span class="sc">{</span>d<span class="sc">:7.1f}</span><span class="ss">"</span> <span class="cf">for</span> d <span class="kw">in</span> after <span class="op">-</span> before))</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">3</span>))</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>pos <span class="op">=</span> np.arange(<span class="bu">len</span>(ks))</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>ax.bar(pos <span class="op">-</span> <span class="fl">0.2</span>, before <span class="op">+</span> <span class="dv">60</span>, width<span class="op">=</span><span class="fl">0.4</span>, bottom<span class="op">=-</span><span class="dv">60</span>, label<span class="op">=</span><span class="st">"TONE open"</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>ax.bar(pos <span class="op">+</span> <span class="fl">0.2</span>, after <span class="op">+</span> <span class="dv">60</span>, width<span class="op">=</span><span class="fl">0.4</span>, bottom<span class="op">=-</span><span class="dv">60</span>, label<span class="op">=</span><span class="st">"TONE at 1.5 kHz"</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(pos, [<span class="ss">f"k = </span><span class="sc">{</span>kk<span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span><span class="dv">220</span> <span class="op">*</span> kk<span class="sc">}</span><span class="ss"> Hz"</span> <span class="cf">for</span> kk <span class="kw">in</span> ks])</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="dv">60</span>, <span class="dv">3</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"level (dB, harmonic 1 = 0)"</span>)<span class="op">;</span> ax.grid(axis<span class="op">=</span><span class="st">"y"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> ax.legend()</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"sine 220 Hz, soft clipping G = 10: harmonics before and after TONE"</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>y_open <span class="op">=</span> soft_clip(guitar, <span class="dv">10</span>)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>y_dark <span class="op">=</span> overdrive(guitar, <span class="dv">10</span>, <span class="dv">1500</span>)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>play([y_open, same_rms(y_dark, y_open)], sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"overdrive G = 10: TONE open, then TONE at 1.5 kHz (same loudness)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>harmonic k:               1      3      5      7      9     15     21
+frequency (Hz):         220    660   1100   1540   1980   3300   4620
+TONE changes (dB):      0.0   -0.7   -1.8   -3.0   -4.3   -7.7  -10.4</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-12-output-2.png" width="746" height="303" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>overdrive G = 10: TONE open, then TONE at 1.5 kHz (same loudness)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/d4a6a8d368.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Printed:</strong> below 1.5 kHz almost nothing changes (harmonic 3, 660 Hz: <span class="math inline">\(-0.7\)</span> dB); above, more and more: <span class="math inline">\(-7.7\)</span> dB at 3.3 kHz, <span class="math inline">\(-10.4\)</span> dB at 4.6 kHz.</li>
+<li><strong>Bars:</strong> the pairs part more and more from left to right.</li>
+<li><strong>Ear:</strong> the fizz goes away.</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> why is TONE placed <em>after</em> the clipping? Swap the two lines and listen.</p>
+<button type="button" class="q-next" data-next="q3-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q3-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q3-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>TONE removes part of what the clipping created, and creates nothing: a filter is linear.</p>
+</div>
+</div>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — Aliasing, and why digital overdrives oversample
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#gf-overdrive">the third knob of an overdrive, and aliasing</a>.</p>
+<p><strong>The problem.</strong> An analog pedal clips a continuous voltage: its new harmonics can go as high as they like. Your <code>hard_clip</code> works on <em>samples</em> at <span class="math inline">\(f_s = 44.1\)</span> kHz, where no frequency above <span class="math inline">\(f_s/2 = 22.05\)</span> kHz can exist. The harmonics that clipping creates above 22.05 kHz do not vanish: they fold back below it (aliasing, Lab 2). Take a high note, 1760 Hz: its harmonic 25 is at 44 000 Hz, and folds back to <span class="math inline">\(44\,100 - 44\,000 = 100\)</span> Hz, a low hum under the note, with no relation to it. Notes with a low <span class="math inline">\(f_0\)</span> suffer much less: their folded harmonics are of high order, so very weak.</p>
+<p><strong>The fix: oversampling.</strong> Clip at a higher rate, where the new harmonics have room, then remove them before coming back:</p>
+<ul>
+<li>go up to <span class="math inline">\(8 f_s = 352.8\)</span> kHz: <code>x8 = resample_poly(x, 8, 1)</code> (<code>from scipy.signal import resample_poly</code>): the same sound, with 8 times more samples;</li>
+<li>clip <code>x8</code>: harmonics up to 176.4 kHz now exist without folding;</li>
+<li>come back to <span class="math inline">\(f_s\)</span>: <code>resample_poly(y8, 1, 8)</code> first low-passes at 22.05 kHz (the anti-aliasing filter of S2, in software), then keeps one sample in 8.</li>
+</ul>
+<ol type="1">
+<li>Hard-clip a 1760 Hz sine (1 s, <span class="math inline">\(G = 10\)</span>). Plot its spectrum in dB (<code>np.fft.rfft</code>, bins 1 Hz apart as in 1.2) and mark the true harmonics (multiples of 1760 Hz) with vertical lines: every other peak is an alias. With <code>f_heard</code> (Lab 2), check that harmonics 13, 15, …, 25 land on those peaks.</li>
+<li>Do the same with oversampling, and plot both spectra on the same axes. How many dB weaker are the aliases below 18 kHz? (About <span class="math inline">\(-27\)</span> to <span class="math inline">\(-40\)</span> dB without, below <span class="math inline">\(-75\)</span> dB with.)</li>
+<li>Listen to both, same loudness: the 100 Hz hum should disappear.</li>
+</ol>
+</div>
+</details>
+</section>
+</section>
+<section id="ex2" class="level1">
+<h1>Exercise 2: Rooms: impulse responses and convolution</h1>
+<div class="ex-meta">
+<span class="minutes">40 min</span>
+</div>
+<p>Lecture: <a href="handout.html#one-echo-the-delay-pedal">one echo</a>, <a href="handout.html#convolution-any-input-the-same-h">convolution: any input, the same <span class="math inline">\(h\)</span></a>, <a href="handout.html#send-the-guitar-to-a-room">send the guitar to a room</a>.</p>
+<section id="the-echo-is-an-impulse-response" class="level2">
+<h2 class="anchored" data-anchor-id="the-echo-is-an-impulse-response">2.1 The echo is an impulse response</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q4" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q4-tab-context" aria-controls="q4-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q4-tab-todo" aria-controls="q4-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q4-tab-yourcode" aria-controls="q4-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q4-tab-validate" aria-controls="q4-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q4-tab-takehome" aria-controls="q4-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q4-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q4-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>The delay pedal adds one echo. It is a linear, time-invariant box, so it is entirely described by its impulse response <span class="math inline">\(h\)</span> <span class="citation" data-cites="oppenheim2010discrete zolzer2011dafx">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>, ch.&nbsp;2; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>:</p>
+<div class="box">
+<p><span class="math display">\[
+y[n] = x[n] + g\,x[n - D] \quad\Longleftrightarrow\quad y = h * x, \qquad h[n] = \delta[n] + g\,\delta[n - D], \qquad D = \text{TIME} \cdot f_s
+\]</span> Each input sample <span class="math inline">\(x[k]\)</span> launches a copy of <span class="math inline">\(h\)</span>, shifted to <span class="math inline">\(k\)</span> and scaled by <span class="math inline">\(x[k]\)</span>; the output is the sum of the copies: <span class="math inline">\((h * x)[n] = \sum_k x[k]\, h[n - k]\)</span>.</p>
+</div>
+<p>Lecture: <a href="handout.html#one-echo-the-delay-pedal">one echo</a>, <a href="handout.html#convolution-any-input-the-same-h">convolution: any input, the same <span class="math inline">\(h\)</span></a>.</p>
+<button type="button" class="q-next" data-next="q4-tab-todo">Next: What to do →</button>
+</div>
+<div id="q4-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q4-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Build the impulse response <code>h_echo</code> of the lecture’s pedal: TIME 375 ms, MIX <span class="math inline">\(g = 0.6\)</span>.</li>
+<li>Write <code>convolve_copies</code>: one copy of <span class="math inline">\(h\)</span> per input sample (one line in the loop).</li>
+<li>Run <strong>Check</strong>: it tests your convolution on the three clicks of the lecture’s figure, against <code>np.convolve</code>, then plays the guitar through the pedal.</li>
+</ol>
+<p>From then on, use <code>np.convolve</code>: the same result, much faster than a Python loop.</p>
+<button type="button" class="q-next" data-next="q4-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q4-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q4-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="8034ce1f" class="cell your-turn" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> <span class="fl">0.6</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> ...                 <span class="co"># your code: the delay in samples, for 375 ms at fs</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>h_echo <span class="op">=</span> np.zeros(D <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>...                     <span class="co"># your code: the two clicks of h</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> convolve_copies(x, h):</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""y = h * x: each sample x[k] adds a copy of h, shifted to k and scaled by x[k]."""</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> np.zeros(<span class="bu">len</span>(x) <span class="op">+</span> <span class="bu">len</span>(h) <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(x)):</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>        ...             <span class="co"># your code: one line</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<button type="button" class="q-next" data-next="q4-tab-validate">Next: Check →</button>
+</div>
+<div id="q4-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q4-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="f2057f55" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"D = </span><span class="sc">{</span>D<span class="sc">}</span><span class="ss"> samples (</span><span class="sc">{</span><span class="fl">0.375</span> <span class="op">*</span> fs<span class="sc">}</span><span class="ss"> before rounding)"</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>x3 <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="op">-</span><span class="fl">0.5</span>, <span class="fl">0.8</span>])                  <span class="co"># the lecture's figure: three clicks, D = 3, g = 0.6</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>h3 <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="fl">0.6</span>])</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"three clicks:"</span>, convolve_copies(x3, h3), <span class="st">"| same as np.convolve:"</span>, np.allclose(convolve_copies(x3, h3), np.convolve(x3, h3)))</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>play(np.convolve(guitar, h_echo), sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"the guitar through the delay pedal: TIME 375 ms, MIX 0.6"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>D = 16538 samples (16537.5 before rounding)
+three clicks: [ 1.   -0.5   0.8   0.6  -0.3   0.48] | same as np.convolve: True
+the guitar through the delay pedal: TIME 375 ms, MIX 0.6</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/39ef021855.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><code>D = 16538 samples (16537.5 before rounding)</code>: a delay is a whole number of samples.</li>
+<li>The three clicks give <code>[1, -0.5, 0.8, 0.6, -0.3, 0.48]</code> and <code>True</code>: the clicks, then the same times 0.6, three samples later.</li>
+<li><strong>Ear:</strong> one echo 375 ms after each note of the guitar.</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> <code>convolve_copies</code> loops over 352 800 samples of the guitar, each time adding 16 539 numbers. How many multiplications is that? Most are by 0: why?</p>
+<button type="button" class="q-next" data-next="q4-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q4-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q4-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>A linear, time-invariant box is its impulse response <span class="math inline">\(h\)</span>: the output for any input is <span class="math inline">\(h * x\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="the-impulse-response-of-a-room" class="level2">
+<h2 class="anchored" data-anchor-id="the-impulse-response-of-a-room">2.2 The impulse response of a room</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q5" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q5-tab-context" aria-controls="q5-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q5-tab-todo" aria-controls="q5-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q5-tab-yourcode" aria-controls="q5-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q5-tab-validate" aria-controls="q5-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q5-tab-takehome" aria-controls="q5-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q5-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q5-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>A room (source and listener at fixed places) is linear and time-invariant: its impulse response <span class="math inline">\(h_{\text{room}}\)</span> is what one click becomes in it <span class="citation" data-cites="kuttruff2009room">(<a href="#ref-kuttruff2009room" role="doc-biblioref">Kuttruff 2009</a>)</span>. A simple synthetic one is noise whose level falls by <span class="math inline">\(r\)</span> dB every second:</p>
+<div class="box">
+<p><span class="math display">\[
+h[n] = w[n]\cdot 10^{-r\, t_n / 20}, \qquad t_n = n/f_s, \quad w[n] \text{ random noise of RMS 1}.
+\]</span></p>
+</div>
+<p>Three real ones are given, from the OpenAIR library of the University of York <span class="citation" data-cites="murphy2010openair">(<a href="#ref-murphy2010openair" role="doc-biblioref">Murphy and Shelley 2010</a>)</span>: the Genesis 6 studio (a small live room with absorbing panels), the Jack Lyons concert hall (350 seats) and York Minster. In all three the microphone stands a few metres from the loudspeaker, with about the same balance between direct sound and room: only the room changes.</p>
+<button type="button" class="q-next" data-next="q5-tab-todo">Next: What to do →</button>
+</div>
+<div id="q5-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q5-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>tail_ir(dur, r, fs)</code> (two lines).</li>
+<li>Each room file has its own sampling rate (96, 96 and 48 kHz): resample it to the <span class="math inline">\(f_s\)</span> of the guitar (one line).</li>
+<li>Run <strong>Check</strong>: it plots the level of each response in dB, and plays a click in each room.</li>
+</ol>
+<button type="button" class="q-next" data-next="q5-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q5-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q5-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="6761231b" class="cell your-turn" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tail_ir(dur, r, fs):</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A synthetic room: dur seconds of noise whose level falls by r dB per second."""</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> ...  <span class="co"># your code</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    ...      <span class="co"># your code: return h</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>rooms <span class="op">=</span> {<span class="st">"synthetic tail"</span>: tail_ir(<span class="fl">2.0</span>, <span class="dv">40</span>, fs)}</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, <span class="bu">file</span> <span class="kw">in</span> [(<span class="st">"studio"</span>, <span class="st">"rir_studio_genesis6.flac"</span>), (<span class="st">"concert hall"</span>, <span class="st">"rir_concert_hall_jack_lyons.flac"</span>),</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>                   (<span class="st">"cathedral"</span>, <span class="st">"rir_cathedral_york_minster.flac"</span>)]:</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    h, fs_h <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="bu">file</span>)</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    rooms[name] <span class="op">=</span> ...    <span class="co"># your code: h at fs instead of fs_h</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: <code>rng.standard_normal(n)</code> is noise of RMS 1; <code>librosa.resample(h, orig_sr=..., target_sr=...)</code>.</p>
+<button type="button" class="q-next" data-next="q5-tab-validate">Next: Check →</button>
+</div>
+<div id="q5-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q5-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="dcfffd4c" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> level_db(h, fs, block<span class="op">=</span><span class="fl">0.01</span>):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Level of h in blocks of 10 ms, in dB relative to its loudest block."""</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> <span class="bu">int</span>(block <span class="op">*</span> fs)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> np.mean(h[:<span class="bu">len</span>(h) <span class="op">//</span> w <span class="op">*</span> w].reshape(<span class="op">-</span><span class="dv">1</span>, w) <span class="op">**</span> <span class="dv">2</span>, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.arange(<span class="bu">len</span>(e)) <span class="op">*</span> block, <span class="dv">10</span> <span class="op">*</span> np.log10(e <span class="op">/</span> e.<span class="bu">max</span>() <span class="op">+</span> <span class="fl">1e-12</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, h <span class="kw">in</span> rooms.items():</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:15s}</span><span class="ss"> </span><span class="sc">{</span><span class="bu">len</span>(h) <span class="op">/</span> fs<span class="sc">:5.1f}</span><span class="ss"> s at </span><span class="sc">{</span>fs<span class="sc">}</span><span class="ss"> Hz"</span>)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.2</span>))</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, h <span class="kw">in</span> rooms.items():</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    ax.plot(<span class="op">*</span>level_db(h, fs), label<span class="op">=</span>name)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="dv">8</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="dv">80</span>, <span class="dv">3</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"time (s)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"level (dB)"</span>)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> ax.legend()</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>click_dry <span class="op">=</span> np.zeros(fs)                         <span class="co"># 1 s: one click, then silence</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>click_dry[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>play(click_dry, sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"the click alone, dry: what goes into each room"</span>)</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, h <span class="kw">in</span> rooms.items():</span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>    play(h, sr<span class="op">=</span>fs, label<span class="op">=</span><span class="ss">f"a click in the room: </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>synthetic tail    2.0 s at 44100 Hz
+studio            2.0 s at 44100 Hz
+concert hall      4.0 s at 44100 Hz
+cathedral        10.0 s at 44100 Hz</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-18-output-2.png" width="750" height="297" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>the click alone, dry: what goes into each room</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/32d52b5bb4.flac" type="audio/flac">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>a click in the room: synthetic tail</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/1d91ca6efa.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>a click in the room: studio</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/fde18b452e.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>a click in the room: concert hall</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/df4fcdee91.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>a click in the room: cathedral</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/3613bea2e8.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Printed:</strong> 2 s, 2 s, 4 s and 10 s.</li>
+<li><strong>Plot:</strong> in dB, every tail falls along a nearly straight line, down to the background noise of the recording (<span class="math inline">\(-65\)</span> to <span class="math inline">\(-80\)</span> dB). Synthetic: 40 dB per second, as asked; studio: well over 100 dB per second; concert hall: about 35; cathedral: about 10, still audible after 5 s.</li>
+<li><strong>Ear:</strong> the dry click is a short tick; each room turns it into a sound of its own. The real rooms start with the direct sound and separate early reflections, which the synthetic tail lacks.</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> what would the cathedral sound like if you forgot to resample it (a 48 kHz response used as if it were at 44.1 kHz)? And the concert hall (96 kHz)?</p>
+<button type="button" class="q-next" data-next="q5-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q5-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q5-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>A room is a click turned into a long sound: its impulse response. Its slope in dB per second says how long it rings.</p>
+</div>
+</div>
+</section>
+<section id="send-the-guitar-to-a-room" class="level2">
+<h2 class="anchored" data-anchor-id="send-the-guitar-to-a-room">2.3 Send the guitar to a room</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q6" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q6-tab-context" aria-controls="q6-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q6-tab-todo" aria-controls="q6-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q6-tab-yourcode" aria-controls="q6-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q6-tab-validate" aria-controls="q6-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q6-tab-takehome" aria-controls="q6-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q6-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q6-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>A reverb convolves the dry signal with the room’s impulse response; SEND sets how much of it returns to the mix:</p>
+<div class="box">
+<p><span class="math display">\[
+y = x + \text{SEND} \cdot (h_{\text{room}} * x)
+\]</span></p>
+</div>
+<p>Each room is first scaled to unit energy, so that SEND means the same for every room. Lecture: <a href="handout.html#send-the-guitar-to-a-room">send the guitar to a room</a>.</p>
+<button type="button" class="q-next" data-next="q6-tab-todo">Next: What to do →</button>
+</div>
+<div id="q6-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q6-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>reverb(x, h, send)</code>: the formula of the box. Pad <code>x</code> with zeros so that both terms have the length of <code>h * x</code>.</li>
+<li>Run <strong>Check</strong>: the guitar and the piano in each room.</li>
+</ol>
+<button type="button" class="q-next" data-next="q6-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q6-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q6-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="af6bfa57" class="cell your-turn" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> reverb(x, h, send):</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The dry x plus SEND times x played in the room h."""</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    wet <span class="op">=</span> ...   <span class="co"># your code</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    dry <span class="op">=</span> ...   <span class="co"># your code: x, padded with zeros to len(wet)</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> dry <span class="op">+</span> send <span class="op">*</span> wet</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: use <code>fftconvolve(x, h)</code> where you would write <code>np.convolve(x, h)</code>: same result, but the cathedral (10 s of <span class="math inline">\(h\)</span>) takes a fraction of a second instead of half a minute (how: <a href="handout.html#gf-fastconv">Going further</a>, not needed here).</p>
+<button type="button" class="q-next" data-next="q6-tab-validate">Next: Check →</button>
+</div>
+<div id="q6-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q6-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="0a52be5d" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, name <span class="kw">in</span> [(guitar, <span class="st">"guitar"</span>), (piano, <span class="st">"piano"</span>)]:</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> room, h <span class="kw">in</span> rooms.items():</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>        play(reverb(x, h <span class="op">/</span> np.sqrt(np.<span class="bu">sum</span>(h <span class="op">**</span> <span class="dv">2</span>)), <span class="fl">0.5</span>), sr<span class="op">=</span>fs, label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> in the room: </span><span class="sc">{</span>room<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>guitar in the room: synthetic tail</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/63ee53f403.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>guitar in the room: studio</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/fb5e03cfe0.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>guitar in the room: concert hall</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/91d757b655.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>guitar in the room: cathedral</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/ed08c565fd.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>piano in the room: synthetic tail</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/c343233f81.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>piano in the room: studio</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/a83ecc35bb.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>piano in the room: concert hall</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/124100ea45.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>piano in the room: cathedral</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/dc6d01b031.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li>The synthetic tail sounds like a box of noise behind the guitar; the real rooms sound like rooms.</li>
+<li>Studio: barely anything (a little body). Concert hall: the notes are bound together. Cathedral: each note rings long after the next one starts, and the melody blurs.</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> which room for a slow piano ballad, which for fast riffs? Does your ranking by ear follow the slopes of 2.2?</p>
+<button type="button" class="q-next" data-next="q6-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q6-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q6-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>Putting a dry sound in a room is one convolution with the room’s impulse response.</p>
+</div>
+</div>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — Feedback: the echo goes back in
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#feedback-the-output-goes-back-in">feedback</a>. <span class="math inline">\(y[n] = x[n] + g\,y[n - D]\)</span>: the output returns into the delay line.</p>
+<ol type="1">
+<li>Write <code>feedback_delay(x, D, g)</code> with a loop over <span class="math inline">\(n\)</span> (pad <code>x</code> with 4 s of zeros so the echoes can be heard).</li>
+<li>Feed it a click: plot <span class="math inline">\(h\)</span>, and check that the echoes are <span class="math inline">\(1, g, g^2, \dots\)</span> every <span class="math inline">\(D\)</span> samples. How many echoes until <span class="math inline">\(-60\)</span> dB with <span class="math inline">\(g = 0.6\)</span>?</li>
+<li>On the guitar: <span class="math inline">\(g = 0.6\)</span>, then 0.9, then <strong>once</strong> <span class="math inline">\(g = 1.05\)</span>, volume very low (<code>play</code> rescales every sound to full scale: look at the peak level printed before you listen). The loop gain must be below 1.</li>
+<li>Is this box a convolution? With which <span class="math inline">\(h\)</span>, and why does <code>np.convolve</code> struggle with it?</li>
+</ol>
+</div>
+</details>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — Chorus and flanger: a moving delay
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#gf-chorus">chorus and flanger</a>. The delay moves slowly, driven by a <em>low-frequency oscillator</em> (LFO): <span class="math display">\[
+y[n] = x[n] + g\, x\big(n - D[n]\big), \qquad D[n] = \big(\text{TIME} + \text{DEPTH} \cdot \sin(2\pi\, \text{RATE}\; n/f_s)\big)\, f_s.
+\]</span> <span class="math inline">\(D[n]\)</span> is not a whole number of samples: <code>np.interp(n - D, n, x)</code> reads <span class="math inline">\(x\)</span> between two samples (linear interpolation, <span class="math inline">\(n\)</span> = <code>np.arange(len(x))</code>).</p>
+<ol type="1">
+<li>Write <code>moving_delay(x, time_s, depth_s, rate_hz, g)</code> (three lines).</li>
+<li>Flanger: TIME 2 ms, DEPTH 1.5 ms, RATE 0.25 Hz, <span class="math inline">\(g = 0.8\)</span>. Chorus: TIME 20 ms, DEPTH 1 ms, RATE 0.6 Hz, <span class="math inline">\(g = 0.7\)</span>. Compare with the lecture’s sounds.</li>
+<li>Is a chorus time-invariant? Send it a click at 0 s and at 1 s.</li>
+</ol>
+</div>
+</details>
+</section>
+</section>
+<section id="ex3" class="level1">
+<h1>Exercise 3: Build your own amplifier</h1>
+<div class="ex-meta">
+<span class="minutes">40 min</span>
+</div>
+<p>Lecture: <a href="handout.html#why-does-a-guitar-need-an-amplifier">why a guitar needs an amplifier</a>, <a href="handout.html#gain-between-noise-and-clipping">GAIN</a>, <a href="handout.html#the-tone-stack-an-eq">the tone stack: an EQ</a>, <a href="handout.html#master-louder-not-different">MASTER</a>, <a href="handout.html#the-cabinet-an-eq-you-cannot-turn">the cabinet</a>, <a href="handout.html#convolution-any-input-the-same-h">convolution, and the DFT of <span class="math inline">\(h\)</span></a>.</p>
+<p>You now have every piece of a guitar amplifier but one: build it, with less help than before. It is entirely numerical: four functions, chained <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>.</p>
+<div class="box">
+<p><span class="math display">\[
+x \;\xrightarrow{\ \text{GAIN}\ }\; \xrightarrow{\ \text{tone stack (BASS, MID, TREBLE)}\ }\; \xrightarrow{\ \text{MASTER}\ }\; \xrightarrow{\ \text{cabinet}\ }\; y
+\]</span></p>
+<ul>
+<li><strong>GAIN</strong> (the preamp): amplify, then clip. You wrote it in Exercise 1: soft clipping, <code>soft_clip(x, G)</code>.</li>
+<li><strong>Tone stack</strong>: an EQ with three knobs, in dB. Not seen in detail in the lecture: you write it in 3.1.</li>
+<li><strong>MASTER</strong> (the power amp): a gain after the clipping, the volume.</li>
+<li><strong>Cabinet</strong>: a fixed EQ, linear and time-invariant, so a convolution with its impulse response <span class="math inline">\(h_{\text{cab}}\)</span> (Exercise 2). Given in 3.2.</li>
+</ul>
+</div>
+<section id="the-tone-stack" class="level2">
+<h2 class="anchored" data-anchor-id="the-tone-stack">3.1 The tone stack</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q7" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q7-tab-context" aria-controls="q7-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q7-tab-todo" aria-controls="q7-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q7-tab-yourcode" aria-controls="q7-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q7-tab-validate" aria-controls="q7-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q7-tab-takehome" aria-controls="q7-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q7-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q7-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>The tone stack is an EQ with three knobs. Each band is a filter <span class="math inline">\(F\)</span> that keeps only its part of the spectrum (we specify the filters, <code>scipy.signal</code> designs them <span class="citation" data-cites="virtanen2020scipy">(<a href="#ref-virtanen2020scipy" role="doc-biblioref"><span class="nocase">Virtanen et al.</span> 2020</a>)</span>):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Knob</th>
+<th>Filter <span class="math inline">\(F\)</span></th>
+<th><code>scipy.signal</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BASS</td>
+<td>low-pass, 200 Hz</td>
+<td><code>butter(1, 200, "low", fs=fs)</code></td>
+</tr>
+<tr class="even">
+<td>MID</td>
+<td>band around 800 Hz, <span class="math inline">\(Q = 1\)</span></td>
+<td><code>iirpeak(800, 1.0, fs=fs)</code></td>
+</tr>
+<tr class="odd">
+<td>TREBLE</td>
+<td>high-pass, 2.5 kHz</td>
+<td><code>butter(1, 2500, "high", fs=fs)</code></td>
+</tr>
+</tbody>
+</table>
+<div class="box">
+<p>A knob set to <code>gain_db</code> adds the filtered copy to the signal <span class="citation" data-cites="zolzer2011dafx reiss2014audio">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2; <a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>)</span>: <span class="math display">\[
+y = x + (a - 1)\, F(x), \qquad a = 10^{\text{gain\_db}/20}.
+\]</span></p>
+</div>
+<p>In its band <span class="math inline">\(F(x) \approx x\)</span>, so <span class="math inline">\(y \approx a\,x\)</span>; outside, <span class="math inline">\(F(x) \approx 0\)</span>, so <span class="math inline">\(y \approx x\)</span>. At 0 dB, <span class="math inline">\(a = 1\)</span>: nothing changes. Lecture: <a href="handout.html#the-tone-stack-an-eq">the tone stack: an EQ</a>.</p>
+<button type="button" class="q-next" data-next="q7-tab-todo">Next: What to do →</button>
+</div>
+<div id="q7-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q7-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<ol type="1">
+<li>Write <code>tone_stack</code>: the three knobs, applied one after the other (BASS, then MID, then TREBLE).</li>
+<li>Run <strong>Check</strong>: it computes the frequency response of your tone stack (the DFT of its output for one click) and plays the guitar through it.</li>
+</ol>
+<button type="button" class="q-next" data-next="q7-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q7-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q7-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="7f6a5f2b" class="cell your-turn" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tone_stack(x, bass_db<span class="op">=</span><span class="fl">0.0</span>, mid_db<span class="op">=</span><span class="fl">0.0</span>, treble_db<span class="op">=</span><span class="fl">0.0</span>):</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The three knobs of the tone stack, in dB."""</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Hint: each <code>scipy</code> line gives a pair <code>(b, a)</code>, applied with <code>lfilter(b, a, x)</code> as TONE in 1.3; watch the name clash between the filter’s <code>a</code> and the knob’s gain.</p>
+<button type="button" class="q-next" data-next="q7-tab-validate">Next: Check →</button>
+</div>
+<div id="q7-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q7-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="0ac086c5" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> freq_response(h, n_fft<span class="op">=</span><span class="dv">8192</span>):</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Frequencies (Hz) and gain (dB) of a box, from its impulse response h (zeros added up to n_fft: more bins, same curve)."""</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.fft.rfftfreq(n_fft, <span class="dv">1</span> <span class="op">/</span> fs), <span class="dv">20</span> <span class="op">*</span> np.log10(np.<span class="bu">abs</span>(np.fft.rfft(h, n_fft)) <span class="op">+</span> <span class="fl">1e-12</span>)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>click <span class="op">=</span> np.zeros(<span class="dv">4096</span>)</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>click[<span class="dv">0</span>] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>f, H_ts <span class="op">=</span> freq_response(tone_stack(click, bass_db<span class="op">=</span><span class="dv">6</span>, mid_db<span class="op">=-</span><span class="dv">6</span>, treble_db<span class="op">=</span><span class="dv">9</span>))</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">3</span>))</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>ax.semilogx(f[<span class="dv">1</span>:], H_ts[<span class="dv">1</span>:])</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>ax.plot([<span class="dv">50</span>, <span class="dv">800</span>, <span class="dv">12000</span>], [<span class="dv">6</span>, <span class="op">-</span><span class="dv">6</span>, <span class="dv">9</span>], <span class="st">"s"</span>, label<span class="op">=</span><span class="st">"knob settings"</span>)</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"your tone stack: BASS +6, MID -6, TREBLE +9 dB"</span>)<span class="op">;</span> ax.legend()</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">20</span>, <span class="dv">20000</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="dv">12</span>, <span class="dv">12</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"frequency (Hz)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"gain (dB)"</span>)<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f0 <span class="kw">in</span> [<span class="dv">50</span>, <span class="dv">800</span>, <span class="dv">12000</span>]:</span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"at </span><span class="sc">{</span>f0<span class="sc">:5d}</span><span class="ss"> Hz: </span><span class="sc">{</span>H_ts[np.argmin(np.<span class="bu">abs</span>(f <span class="op">-</span> f0))]<span class="sc">:+.1f}</span><span class="ss"> dB"</span>)</span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>play([guitar, same_rms(tone_stack(guitar, <span class="dv">6</span>, <span class="op">-</span><span class="dv">6</span>, <span class="dv">9</span>), guitar)], sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-24-output-1.png" width="746" height="305" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>at    50 Hz: +5.8 dB
+at   800 Hz: -3.2 dB
+at 12000 Hz: +8.9 dB
+guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/3abcf91ebf.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<p>About <span class="math inline">\(+5.8\)</span> dB at 50 Hz and <span class="math inline">\(+8.9\)</span> dB at 12 kHz, as set, but only <span class="math inline">\(-3.2\)</span> dB at 800 Hz: the bands overlap, and at 800 Hz BASS and TREBLE still add about 0.7 and 2.1 dB.</p>
+</div>
+<button type="button" class="q-next" data-next="q7-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q7-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q7-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>An EQ is a sum of filtered copies. Its knobs are not independent: the bands overlap.</p>
+</div>
+</div>
+</section>
+<section id="chain-the-four-blocks" class="level2">
+<h2 class="anchored" data-anchor-id="chain-the-four-blocks">3.2 Chain the four blocks</h2>
+<div class="ex-meta">
+<span class="mode implement">Implement</span>
+</div>
+<div id="q8" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q8-tab-context" aria-controls="q8-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q8-tab-todo" aria-controls="q8-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q8-tab-yourcode" aria-controls="q8-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q8-tab-validate" aria-controls="q8-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q8-tab-takehome" aria-controls="q8-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q8-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q8-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>The last block, the cabinet, is given: its impulse response (illustrative, not a real cabinet), 1024 samples, 23 ms, and its frequency response.</p>
+<div id="95244435" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cabinet_ir(n<span class="op">=</span><span class="dv">1024</span>):</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Impulse response of an illustrative cabinet: falls below 80 Hz, bump near 120 Hz, peak near 2.5 kHz, falls fast above 5 kHz."""</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    f1 <span class="op">=</span> np.maximum(np.fft.rfftfreq(n, <span class="dv">1</span> <span class="op">/</span> fs), <span class="dv">1</span>)</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    gain_db <span class="op">=</span> (<span class="op">-</span><span class="dv">12</span> <span class="op">*</span> np.log2(np.maximum(<span class="dv">80</span> <span class="op">/</span> f1, <span class="dv">1</span>)) <span class="op">+</span> <span class="dv">4</span> <span class="op">*</span> np.exp(<span class="op">-</span><span class="fl">0.5</span> <span class="op">*</span> (np.log2(f1 <span class="op">/</span> <span class="dv">120</span>) <span class="op">/</span> <span class="fl">0.3</span>) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>               <span class="op">+</span> <span class="dv">4</span> <span class="op">*</span> np.exp(<span class="op">-</span><span class="fl">0.5</span> <span class="op">*</span> (np.log2(f1 <span class="op">/</span> <span class="dv">2500</span>) <span class="op">/</span> <span class="fl">0.4</span>) <span class="op">**</span> <span class="dv">2</span>) <span class="op">-</span> <span class="dv">30</span> <span class="op">*</span> np.log2(np.maximum(f1 <span class="op">/</span> <span class="dv">5000</span>, <span class="dv">1</span>)))</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.roll(np.fft.irfft(<span class="dv">10</span> <span class="op">**</span> (gain_db <span class="op">/</span> <span class="dv">20</span>), n), n <span class="op">//</span> <span class="dv">2</span>) <span class="op">*</span> np.hanning(n)</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>h_cab <span class="op">=</span> cabinet_ir()</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>f, H_cab <span class="op">=</span> freq_response(h_cab)</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">3</span>))</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>ax.semilogx(f[<span class="dv">1</span>:], H_cab[<span class="dv">1</span>:] <span class="op">-</span> H_cab.<span class="bu">max</span>())</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"the cabinet"</span>)<span class="op">;</span> ax.set_xlim(<span class="dv">20</span>, <span class="dv">20000</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="dv">40</span>, <span class="dv">3</span>)</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"frequency (Hz)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"gain (dB)"</span>)<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-25-output-1.png" width="746" height="305" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="check">
+<p>Falling below about 80 Hz, a bump near 120 Hz, a peak near 2.5 kHz, a steep fall above 5 kHz: the cabinet keeps the guitar’s range and removes the fizz above it.</p>
+</div>
+<button type="button" class="q-next" data-next="q8-tab-todo">Next: What to do →</button>
+</div>
+<div id="q8-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q8-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<p>Write <code>amplifier</code>, with less help than before. Ideas, not code:</p>
+<ol type="1">
+<li>the order is the one of the box above, and it matters: GAIN <em>before</em> the tone stack, MASTER <em>after</em> the clipping;</li>
+<li>the cabinet is a convolution (<code>np.convolve</code> is fast enough for its 1024 samples); keep the first <code>len(x)</code> samples, so the output lasts as long as the input;</li>
+<li><code>cabinet=False</code> skips the cabinet, to hear what it does.</li>
+</ol>
+<p>Then run <strong>Check</strong>. A guitar enters an amplifier well below full scale: it uses <code>0.5 * guitar</code>.</p>
+<button type="button" class="q-next" data-next="q8-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q8-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q8-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="b2eea20d" class="cell your-turn" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> amplifier(x, gain, bass<span class="op">=</span><span class="fl">0.0</span>, mid<span class="op">=</span><span class="fl">0.0</span>, treble<span class="op">=</span><span class="fl">0.0</span>, master<span class="op">=</span><span class="fl">1.0</span>, cabinet<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Your guitar amplifier."""</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
+</div>
+<div id="q8-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q8-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="3d6635da" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>amp_x <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> guitar</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>clean <span class="op">=</span> amplifier(amp_x, <span class="fl">1.5</span>, bass<span class="op">=</span><span class="dv">2</span>, treble<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>crunch <span class="op">=</span> amplifier(amp_x, <span class="dv">10</span>, bass<span class="op">=</span><span class="dv">2</span>, treble<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>play([guitar, same_rms(clean, guitar), same_rms(crunch, guitar)], sr<span class="op">=</span>fs,</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>     label<span class="op">=</span><span class="st">"dry, clean (GAIN 1.5), crunch (GAIN 10): same loudness"</span>)</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>play([same_rms(amplifier(amp_x, <span class="dv">10</span>, cabinet<span class="op">=</span><span class="va">False</span>), guitar), same_rms(amplifier(amp_x, <span class="dv">10</span>), guitar)], sr<span class="op">=</span>fs,</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>     label<span class="op">=</span><span class="st">"crunch without, then with the cabinet"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dry, clean (GAIN 1.5), crunch (GAIN 10): same loudness</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/aed8b853a4.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>crunch without, then with the cabinet</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/8b3e792cf1.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Clean:</strong> rounder and less harsh than dry (the lecture’s <code>amp_clean</code>).</li>
+<li><strong>Crunch:</strong> a distorted guitar (the lecture’s <code>amp_gain_high</code>).</li>
+<li><strong>Cabinet:</strong> without it the crunch fizzes; with it the top is tamed.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q8-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q8-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q8-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>An amplifier is four functions chained: two linear boxes around a clipping, so the order matters.</p>
+</div>
+</div>
+</section>
+<section id="play-your-amplifier" class="level2">
+<h2 class="anchored" data-anchor-id="play-your-amplifier">3.3 Play your amplifier</h2>
+<div class="ex-meta">
+<span class="mode compare">Compare</span>
+</div>
+<div id="q9" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q9-tab-context" aria-controls="q9-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q9-tab-todo" aria-controls="q9-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q9-tab-yourcode" aria-controls="q9-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q9-tab-validate" aria-controls="q9-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q9-tab-takehome" aria-controls="q9-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q9-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q9-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>Your amplifier is complete: use it to test what the lecture said about its knobs. Lecture: <a href="handout.html#gain-between-noise-and-clipping">GAIN</a>, <a href="handout.html#master-louder-not-different">MASTER</a>.</p>
+<button type="button" class="q-next" data-next="q9-tab-todo">Next: What to do →</button>
+</div>
+<div id="q9-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q9-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<p>Answer each question with sounds or a printed number of your choice:</p>
+<ol type="1">
+<li>Find a setting you like for the guitar, then for the piano. Why do pianists rarely play through a guitar amplifier?</li>
+<li>MASTER makes the sound louder, not different; GAIN changes it. Show it in code: two sounds that differ only by a gain become equal once scaled to the same peak (<code>np.allclose</code>).</li>
+<li>Swap the tone stack and GAIN in your chain (BASS <span class="math inline">\(+12\)</span> dB, GAIN 10). Same sound? Why would the order not matter with only gains and filters?</li>
+</ol>
+<button type="button" class="q-next" data-next="q9-tab-yourcode">Next: Your code →</button>
+</div>
+<div id="q9-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q9-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<div id="56c8c17c" class="cell your-turn" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<button type="button" class="q-next" data-next="q9-tab-validate">Next: Check →</button>
+</div>
+<div id="q9-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q9-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>For comparison, GAIN from 1 to 30 at the same loudness:</p>
+<div id="60bc0648" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>play([same_rms(amplifier(amp_x, g), guitar) <span class="cf">for</span> g <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">10</span>, <span class="dv">30</span>]], sr<span class="op">=</span>fs,</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>     label<span class="op">=</span><span class="st">"for comparison: GAIN 1, 3, 10, 30 at the same loudness"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>for comparison: GAIN 1, 3, 10, 30 at the same loudness</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+
+                <audio controls="controls">
+                    <source src="lab_players/a1ca88ded0.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+              
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong>Pianists:</strong> the amplifier is made for one guitar line. A piano plays many notes at once over a much wider range: clipped together, they create sums and differences of their frequencies (1.2), rough even at low GAIN; and the cabinet removes what the piano has below 80 Hz (its lowest notes, down to 27.5 Hz) and above 5 kHz (the brilliance of its attacks). A keyboard amplifier is clean, with a flat response.</li>
+<li><strong>MASTER 1 vs 0.5:</strong> same shape (<code>True</code>); <strong>GAIN 10 vs 5:</strong> not (<code>False</code>). MASTER scales an already clipped signal; GAIN pushes the signal further into the curve.</li>
+<li><strong>Swapped:</strong> the boosted bass is clipped too: a muddier, heavier sound. With only linear, time-invariant boxes the order would not matter; the clipping between them makes it matter.</li>
+</ul>
+</div>
+<button type="button" class="q-next" data-next="q9-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q9-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q9-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>GAIN changes the sound, MASTER only its loudness. Around a non-linear block, the order of the boxes matters.</p>
+</div>
+</div>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — A compressor (hard)
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#the-knobs-of-a-compressor">the knobs of a compressor</a>, <a href="handout.html#attack-and-release-how-fast">ATTACK and RELEASE</a>. A compressor computes the level <span class="math inline">\(L[n] = 20\log_{10}|x[n]|\)</span> (dB), and above a THRESHOLD <span class="math inline">\(T\)</span> divides the excess by a RATIO <span class="math inline">\(R\)</span> <span class="citation" data-cites="giannoulis2012digital">(<a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>: <span class="math display">\[
+g_c[n] = \begin{cases} 0 &amp; L[n] \le T \\ -(L[n] - T)\,(1 - 1/R) &amp; L[n] &gt; T \end{cases} \ \text{(dB)}, \qquad
+g[n] = \alpha\, g[n-1] + (1 - \alpha)\, g_c[n], \quad \alpha = \e^{-1/(\tau f_s)},
+\]</span> with <span class="math inline">\(\tau\)</span> = ATTACK when <span class="math inline">\(g_c[n] &lt; g[n-1]\)</span> (the gain goes down), RELEASE otherwise. Output: <span class="math inline">\(x[n]\cdot 10^{(g[n] + \text{MAKE-UP})/20}\)</span>.</p>
+<ol type="1">
+<li>Write <code>compressor(x, T, R, attack_ms, release_ms)</code> (the static curve vectorised, then a loop for <span class="math inline">\(g\)</span>).</li>
+<li>On the drums (<code>drums_dry.flac</code> in <code>lab3-data/</code>, scaled to an RMS of <span class="math inline">\(-32\)</span> dBFS as in the band): <span class="math inline">\(T = -45\)</span> dB, <span class="math inline">\(R = 8\)</span>, RELEASE 100 ms, ATTACK 1 ms then 30 ms. Plot <span class="math inline">\(g\)</span> (dB) under the waveform around the snare at 0.69 s; compare with the lecture’s figure. Listen at the same loudness: which one punches?</li>
+<li>On the guitar, strong and fast: <span class="math inline">\(T = -60\)</span> dB, <span class="math inline">\(R = 50\)</span>, 0.5 ms, 40 ms. Listen at the same loudness: what happens to the decays, and to the short silences between the first chords? Add a noise gate before it (below <span class="math inline">\(-44\)</span> dBFS over 10 ms, turn the sound down by 40 dB) and listen again.</li>
+<li>Show it is not time-invariant: the same soft note, alone and 50 ms after a loud one.</li>
+</ol>
+</div>
+</details>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — A small mix: PAN, FADER and the bus
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#pan-place-each-track-in-space">PAN</a>, <a href="handout.html#the-bus-adds-the-channels">the bus</a>, <a href="handout.html#gf-pan">pan laws</a>. The bass and drums of the lecture: <code>bass_dry.flac</code> and <code>drums_dry.flac</code>, in <code>lab3-data/</code>.</p>
+<ol type="1">
+<li>Constant-power PAN, <span class="math inline">\(p\)</span> from <span class="math inline">\(-1\)</span> to <span class="math inline">\(1\)</span>: <span class="math inline">\(a_L = \cos\big((p+1)\pi/4\big)\)</span>, <span class="math inline">\(a_R = \sin\big((p+1)\pi/4\big)\)</span>. Write <code>pan(x, p)</code>, returning an array of shape <code>(n, 2)</code> (<code>play</code> is mono: listen with <code>sf.write("mix.wav", mix, fs)</code>).</li>
+<li>Mix your crunch guitar (left, <span class="math inline">\(-0.6\)</span>), the bass (centre) and the drums (slightly right), each with a FADER in dB: <span class="math inline">\(\text{mix} = \sum_i a_i\, \text{pan}(x_i, p_i)\)</span>.</li>
+<li>Raise every fader by 6 dB: print the peak of the bus. Above 1, clip it at full scale (S2) and listen. How much headroom did the first mix have?</li>
+<li>Send the whole mix to your favourite room with <code>reverb</code> (one send for all, as on a desk).</li>
+</ol>
+</div>
+</details>
+</section>
+</section>
+<section id="wrap-up" class="level1 slack">
+<h1 class="slack">Wrap-up</h1>
+<div class="ex-meta">
+<span class="minutes">25 min</span>
+</div>
+<p>Buffer time: finish, listen again, or try an extension. Then answer in one sentence each and check with the <a href="handout.html#five-things-to-remember">written course</a>.</p>
+<ol type="1">
+<li>Hard and soft clipping at the same GAIN: which harmonics appear, and which curve gives the stronger high ones? Why could no EQ create them?</li>
+<li>A delay of 375 ms at 44.1 kHz: what is <span class="math inline">\(D\)</span>, and what is the impulse response of the one-echo pedal?</li>
+<li>Why did the room responses need resampling, and why does the cathedral blur a fast riff?</li>
+<li>Your amplifier: which knob changes the sound and which only its loudness? Why does the order of the blocks matter?</li>
+</ol>
+<p><em>Next time (S4):</em> we stop changing sounds and start measuring them: the pitch of a note, its onsets, the tempo, and how to know whether an estimate is right.</p>
+</section>
+<section id="references" class="level1 unnumbered">
+<h1 class="unnumbered">References</h1>
+<p>Guitar: Guitar-TECHS <span class="citation" data-cites="pedroza2025guitartechs">(<a href="#ref-pedroza2025guitartechs" role="doc-biblioref">Pedroza et al. 2025</a>)</span>, player 3, <code>directinput_07.wav</code>, 0 to 8 s, recorded straight from the guitar (direct input), <strong>CC BY 4.0</strong>. Drums (extensions): a drum part played over the guitar for the course (<code>sessions/s3_pedalboard/sounds/drums_dry.wav</code>). Bass (extensions): a synthesised placeholder (<code>sessions/s3_pedalboard/sounds/make_sounds.py</code>, CC0). Piano: MAPS, <code>MAPS_MUS-schuim-1_ENSTDkCl</code>, 0.3 to 10.3 s <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>, <strong>CC BY-NC-SA 2.0 FR</strong>. Room impulse responses (omnidirectional channel W of the B-format files, unchanged otherwise), OpenAIR library, Audiolab, University of York <span class="citation" data-cites="murphy2010openair">(<a href="#ref-murphy2010openair" role="doc-biblioref">Murphy and Shelley 2010</a>)</span>, each <strong>CC BY 4.0</strong>: Genesis 6 Studio, live room (<code>snare_ir</code>; Daniel Johnston, Panagiotis Kompotis, 2017); Jack Lyons Concert Hall (<code>lp1</code>; Alexander Duffell, Zhong Li, Aishwarya Sridhar, 2017); York Minster (Damian T. Murphy, 2006). Cabinet: illustrative, given as <code>cabinet_ir()</code> (same as <code>make_sounds.py</code>). Every other sound: your code.</p>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-emiya2010maps" class="csl-entry" role="listitem">
+Emiya, Valentin, Nancy Bertin, Bertrand David, and Roland Badeau. 2010. <em><span>MAPS</span> – a Piano Database for Multipitch Estimation and Automatic Transcription of Music</em>. T<span>é</span>l<span>é</span>com ParisTech.
+</div>
+<div id="ref-giannoulis2012digital" class="csl-entry" role="listitem">
+Giannoulis, Dimitrios, Michael Massberg, and Joshua D. Reiss. 2012. <span>“Digital Dynamic Range Compressor Design – a Tutorial and Analysis.”</span> <em>Journal of the Audio Engineering Society</em> 60 (6): 399–408.
+</div>
+<div id="ref-kuttruff2009room" class="csl-entry" role="listitem">
+Kuttruff, Heinrich. 2009. <em>Room Acoustics</em>. 5th ed. Spon Press.
+</div>
+<div id="ref-murphy2010openair" class="csl-entry" role="listitem">
+Murphy, Damian T., and Simon Shelley. 2010. <span>“<span>OpenAIR</span>: An Interactive Auralization Web Resource and Database.”</span> <em>Audio Engineering Society Convention 129</em>.
+</div>
+<div id="ref-oppenheim2010discrete" class="csl-entry" role="listitem">
+Oppenheim, Alan V., and Ronald W. Schafer. 2010. <em>Discrete-Time Signal Processing</em>. 3rd ed. Pearson.
+</div>
+<div id="ref-pakarinen2009review" class="csl-entry" role="listitem">
+Pakarinen, Jyri, and David T. Yeh. 2009. <span>“A Review of Digital Techniques for Modeling Vacuum-Tube Guitar Amplifiers.”</span> <em>Computer Music Journal</em> 33 (2): 85–100.
+</div>
+<div id="ref-pedroza2025guitartechs" class="csl-entry" role="listitem">
+Pedroza, Hegel, Wallace Abreu, Ryan M. Corey, and Iran R. Roman. 2025. <em><span>Guitar-TECHS</span>: An Electric Guitar Dataset Covering Techniques, Musical Excerpts, Chords and Scales Using a Diverse Array of Hardware</em>. arXiv:2501.03720.
+</div>
+<div id="ref-reiss2014audio" class="csl-entry" role="listitem">
+Reiss, Joshua D., and Andrew P. McPherson. 2014. <em>Audio Effects: Theory, Implementation and Application</em>. CRC Press.
+</div>
+<div id="ref-virtanen2020scipy" class="csl-entry" role="listitem">
+<span class="nocase">Virtanen, Pauli et al.</span> 2020. <span>“<span>SciPy</span> 1.0: Fundamental Algorithms for Scientific Computing in <span>Python</span>.”</span> <em>Nature Methods</em> 17: 261–72.
+</div>
+<div id="ref-yeh2009digital" class="csl-entry" role="listitem">
+Yeh, David Te-Mao. 2009. <span>“Digital Implementation of Musical Distortion Circuits by Analysis and Simulation.”</span> PhD thesis, Stanford University. <a href="https://ccrma.stanford.edu/~dtyeh/papers/DavidYehThesisdoublesided.pdf">https://ccrma.stanford.edu/~dtyeh/papers/DavidYehThesisdoublesided.pdf</a>.
+</div>
+<div id="ref-zolzer2011dafx" class="csl-entry" role="listitem">
+Zölzer, Udo, ed. 2011. <em><span>DAFX</span>: Digital Audio Effects</em>. 2nd ed. Wiley.
+</div>
+</div>
+
+
+<script>
+document.querySelectorAll(".question").forEach(function (q) {
+  var tabs = Array.prototype.slice.call(q.querySelectorAll(":scope > .q-tabs > .q-tab"));
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var j = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+      if (j !== null && tabs[j]) { e.preventDefault(); show(tabs[j], true); }
+    });
+  });
+  q.querySelectorAll(".q-next").forEach(function (b) {
+    b.addEventListener("click", function () {
+      show(document.getElementById(b.dataset.next), true);
+      if (q.getBoundingClientRect().top < 0) q.scrollIntoView({behavior: "smooth"});
+    });
+  });
+  q.classList.add("js");
+  show(tabs[0]);
+});
+</script>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/brain\.bzh\/music-signal-processing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Axel Marmoret, IMT Atlantique</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Building notes by stacking pure fifths (Pythagorean construction): note n has frequency
+     f0 · (3/2)^n, folded into one octave [f0, 2 f0) by dividing by 2 as often as needed.
+     Position on the circle = size in cents above C, 1200 log2(ratio), one turn = one octave.
+     Twelve fifths land 23.46 cents above the starting note: the Pythagorean comma.
+     Loy (2006), Musimathics vol. 1. Used in S1, part 4. f0 = C4 = 261.63 Hz.
+     Audio: each step plays the previous note (folded into C4–C5) with a pure fifth above it (×3/2, not folded),
+     so every step sounds like the same interval; after 12 fifths,
+     C and B♯ are played together: they beat about 3.6 times per second. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stacking fifths</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ .ks { display: flex; gap: 6px; flex-wrap: wrap; }
+ .ks button { min-width: 86px; line-height: 1.15; }
+ .plots { display: flex; gap: 12px; }
+ .plots canvas { width: 50%; height: 300px; }
+ .wrap { display: flex; gap: 16px; align-items: flex-start; }
+ #c { width: 360px; height: 360px; flex: none; }
+ table { border-collapse: collapse; font-size: 15px; }
+ td, th { padding: 2px 10px; border-bottom: 1px solid #eee; text-align: right; }
+ td:first-child, th:first-child { text-align: left; }
+ tr.new { background: #fff3e8; font-weight: 600; }
+</style></head><body>
+<div class="row">
+ <button id="next">+ Add a fifth (×3/2)</button>
+ <button id="auto" class="alt">▶ Add all twelve</button>
+ <button id="stop" class="alt">■ Stop sound</button>
+ <button id="reset" class="alt">Reset</button>
+ <div>Fifths stacked: <span class="out" id="n">0</span> / 12</div>
+</div>
+<div class="wrap">
+ <canvas id="c" width="860" height="860"></canvas>
+ <div><table id="tab"></table><div id="msg" style="margin-top:8px;font-size:16px"></div></div>
+</div>
+<div class="try">Try: add fifths one by one and listen: each step is the same pure fifth, from the previous note to the new one. The second fifth gives D, the fourth gives E. After twelve fifths you come back near C, but not exactly: listen to the two "C"s together.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d'), F0=261.63;
+const NAMES=['C','G','D','A','E','B','F♯','C♯','G♯','D♯','A♯','E♯','B♯'];
+const cents=n=>{let x=1200*n*Math.log2(1.5); return x-1200*Math.floor(x/1200);};
+let n=0, timer=null, stopT=null;
+const K=8, amp=k=>(k%2?1/k:0.3/k), G=0.5*liveNorm(Array.from({length:K},(_,i)=>amp(i+1)));
+const tone=f=>Array.from({length:K},(_,i)=>[f*(i+1),G*amp(i+1)]);
+function sound(freqs,dur){Live.set({partials:freqs.flatMap(tone)}); if(!Live.on) Live.start(); clearTimeout(stopT); stopT=setTimeout(()=>Live.stop(),dur*1000);}
+function draw(){
+ const W=c.width, cx=W/2, cy=W/2, R=W*0.36, P=ct=>[cx+R*Math.sin(ct/1200*2*Math.PI), cy-R*Math.cos(ct/1200*2*Math.PI)];
+ g.clearRect(0,0,W,W); g.strokeStyle='#ddd'; g.lineWidth=3; g.beginPath(); g.arc(cx,cy,R,0,7); g.stroke();
+ for(let s=0;s<12;s++){const [x,y]=P(100*s); g.fillStyle='#ccc'; g.beginPath(); g.arc(x,y,5,0,7); g.fill();}
+ g.strokeStyle='#00548a'; g.lineWidth=4; g.beginPath(); for(let i=0;i<=n;i++){const [x,y]=P(cents(i)); i?g.lineTo(x,y):g.moveTo(x,y);} g.stroke();
+ g.font='bold 30px system-ui'; g.textAlign='center'; g.textBaseline='middle';
+ for(let i=0;i<=n;i++){const ct=cents(i), [x,y]=P(ct), [lx,ly]=[cx+(R+48)*Math.sin(ct/1200*2*Math.PI), cy-(R+48)*Math.cos(ct/1200*2*Math.PI)];
+  g.fillStyle=i===n?'#d9480f':'#00548a'; g.beginPath(); g.arc(x,y,13,0,7); g.fill(); if(!(i===12)) {g.fillText(NAMES[i],lx,ly);} }
+ if(n===12){const [x,y]=P(cents(12)); g.fillStyle='#d9480f'; g.fillText('B♯',x+70,y-40);}
+ g.font='24px system-ui'; g.fillStyle='#555'; g.fillText('one turn = one octave (1200 cents)',cx,W-14);
+ g.textAlign='left'; g.textBaseline='alphabetic';
+ let h='<tr><th>fifths</th><th>note</th><th>ratio (folded)</th><th>cents above C</th></tr>';
+ for(let i=0;i<=n;i++){const ct=cents(i); h+=`<tr class="${i===n&&n>0?'new':''}"><td>${i}</td><td>${NAMES[i]}</td><td>${Math.pow(2,ct/1200).toFixed(4)}</td><td>${ct.toFixed(1)}</td></tr>`;}
+ $('tab').innerHTML=h; $('n').textContent=n;
+ $('msg').innerHTML=n===12?'<b>12 fifths: B♯ is 23.46 cents above C.</b> The circle does not close: this gap is the <b>Pythagorean comma</b>. Hear C and B♯ together: they beat.':
+  (n===2?'The fifth of the fifth: D (a whole tone above C).':(n===4?'Four fifths give E: the major third.':''));
+}
+function step(){ if(n>=12) return; n++; draw();
+ const f=ct=>F0*Math.pow(2,ct/1200);
+ if(n<12){const prev=f(cents(n-1)); sound([prev,prev*1.5],1.2);} else sound([F0,f(cents(12))],8);}
+$('next').onclick=step;
+$('auto').onclick=()=>{clearInterval(timer); if(n>=12){n=0; draw();} timer=setInterval(()=>{step(); if(n>=12) clearInterval(timer);},1300); step();};
+$('stop').onclick=()=>{clearInterval(timer); clearTimeout(stopT); Live.stop();};   // keeps the circle as it is
+$('reset').onclick=()=>{clearInterval(timer); n=0; Live.stop(); draw();};
+Live.label=()=>{};
+draw();
+</script></body></html>

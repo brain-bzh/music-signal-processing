@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Equal-loudness-level contours, ISO 226:2003 (eq. 1 and Table 1):
+     L_p = (10/α_f) lg A_f − L_U + 94 dB,
+     A_f = 4.47·10⁻³ (10^(0.025 L_N) − 1.15) + (0.4 · 10^((T_f + L_U)/10 − 9))^α_f.
+     Contours drawn for 20–80 phon (validity range of the standard above 4 kHz).
+     Computed at the 29 standard frequencies, interpolated linearly in log-frequency in between.
+     Suzuki & Takeshima (2004). Playback is NOT calibrated: "dB SPL" values assume that a 1 kHz tone
+     at the reference level plays at 60 dB SPL; real levels depend on your volume and speakers.
+     Used in S1, part 4. Live audio: Play/Stop; frequency and mode act while the tone plays. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equal-loudness contours</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ input[type=range] { width: 300px; }
+ canvas { cursor: crosshair; }
+</style></head><body>
+<div class="row">
+ <label>Frequency = <span class="out" id="fv"></span> Hz<br><input id="f" type="range" min="1.8" max="4.1" value="3" step="0.005"></label>
+ <button id="mode" class="alt">Level: same dB SPL (60 dB)</button>
+ <button id="play">▶ Play</button>
+ <div>Played level: <span class="out" id="lv"></span> dB SPL</div>
+</div>
+<canvas id="c" width="1200" height="310" style="height:310px"></canvas>
+<div class="try">Try: play at 1 kHz, then slide down to 100 Hz while it plays: same dB, much quieter. Switch to "follow the 60-phon contour": the level is raised at low frequencies and the loudness stays about the same. Headphones or good speakers: laptop speakers play almost nothing below 150 Hz.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');
+const FQ=[20,25,31.5,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300,8000,10000,12500];
+const AF=[0.532,0.506,0.480,0.455,0.432,0.409,0.387,0.367,0.349,0.330,0.315,0.301,0.288,0.276,0.267,0.259,0.253,0.250,0.246,0.244,0.243,0.243,0.243,0.242,0.242,0.245,0.254,0.271,0.301];
+const LU=[-31.6,-27.2,-23.0,-19.1,-15.9,-13.0,-10.3,-8.1,-6.2,-4.5,-3.1,-2.0,-1.1,-0.4,0.0,0.3,0.5,0.0,-2.7,-4.1,-1.0,1.7,2.5,1.2,-2.1,-7.1,-11.2,-10.7,-3.1];
+const TF=[78.5,68.7,59.5,51.1,44.0,37.5,31.5,26.5,22.1,17.9,14.4,11.4,8.6,6.2,4.4,3.0,2.2,2.4,3.5,1.7,-1.3,-4.2,-6.0,-5.4,-1.5,6.0,12.6,13.9,12.3];
+const lpAt=(i,LN)=>{const Af=4.47e-3*(Math.pow(10,0.025*LN)-1.15)+Math.pow(0.4*Math.pow(10,(TF[i]+LU[i])/10-9),AF[i]); return 10/AF[i]*Math.log10(Af)-LU[i]+94;};
+const lp=(f,LN)=>{const x=Math.log10(f); let i=0; while(i<FQ.length-2&&Math.log10(FQ[i+1])<x) i++;
+ const x0=Math.log10(FQ[i]), x1=Math.log10(FQ[i+1]), w=Math.max(0,Math.min(1,(x-x0)/(x1-x0))); return (1-w)*lpAt(i,LN)+w*lpAt(i+1,LN);};
+const REF=60, REF_AMP=0.5*Math.pow(10,-28/20);       // 60 dB SPL ↔ −34 dBFS: +28 dB headroom for the low frequencies
+let follow=false;
+const F=()=>Math.pow(10,+$('f').value);
+const fmin=20, fmax=12500, X=f=>60+(Math.log10(f)-Math.log10(fmin))/(Math.log10(fmax)-Math.log10(fmin))*(c.width-80), Y=L=>c.height-30-(L+10)/140*(c.height-50);
+function update(){
+ const f=F(), L=follow?lp(f,60):REF, W=c.width, H=c.height;
+ $('fv').textContent=f<1000?f.toFixed(0):(f/1000).toFixed(2)+' k'; $('lv').textContent=L.toFixed(1);
+ $('mode').textContent=follow?'Level: follow the 60-phon contour':'Level: same dB SPL (60 dB)'; $('mode').classList.toggle('sel',follow);
+ g.clearRect(0,0,W,H); g.font='15px system-ui';
+ g.strokeStyle='#eee'; g.fillStyle='#555';
+ for(const L of [0,20,40,60,80,100,120]){g.beginPath(); g.moveTo(60,Y(L)); g.lineTo(W-20,Y(L)); g.stroke(); g.fillText(L,25,Y(L)+5);}
+ for(const fr of [20,50,100,200,500,1000,2000,5000,10000]){g.beginPath(); g.moveTo(X(fr),Y(-10)); g.lineTo(X(fr),Y(130)); g.stroke(); g.fillText(fr>=1000?fr/1000+'k':fr,X(fr)-10,H-10);}
+ g.fillText('dB SPL',4,Y(130)+4); g.fillText('Hz',W-30,H-10);
+ [20,40,60,80].forEach(LN=>{g.strokeStyle=LN===60?'#d9480f':'#9bb7cc'; g.lineWidth=LN===60?3:1.5; g.beginPath();
+  for(let i=0;i<=400;i++){const fr=Math.pow(10,Math.log10(fmin)+i/400*(Math.log10(fmax)-Math.log10(fmin))), y=Y(lp(fr,LN)); i?g.lineTo(X(fr),y):g.moveTo(X(fr),y);} g.stroke();
+  g.fillStyle=LN===60?'#d9480f':'#6f93ad'; g.fillText(LN+' phon',X(1000)+4,Y(lp(1000,LN))-6);});
+ g.lineWidth=1; g.strokeStyle='#8a8f98'; g.setLineDash([6,5]); g.beginPath(); g.moveTo(X(fmin),Y(REF)); g.lineTo(X(fmax),Y(REF)); g.stroke(); g.setLineDash([]);
+ g.fillStyle='#1d1d1f'; g.beginPath(); g.arc(X(f),Y(L),9,0,7); g.fill();
+ g.font='17px system-ui'; g.fillStyle='#555'; g.fillText('equal-loudness contours (ISO 226:2003): every point of a curve sounds as loud as the curve\'s level at 1 kHz',70,22);
+ g.fillText(`this tone: ${L.toFixed(0)} dB SPL → loudness ≈ ${phon(f,L).toFixed(0)} phon`,X(f)+(f>2000?-330:14),Y(L)-14);
+ Live.set({partials:[[f,REF_AMP*Math.pow(10,(L-REF)/20)]]});}
+function phon(f,L){let lo=-10,hi=100; for(let k=0;k<40;k++){const m=(lo+hi)/2; if(lp(f,m)<L) lo=m; else hi=m;} return (lo+hi)/2;}
+c.onclick=e=>{const r=c.getBoundingClientRect(), x=(e.clientX-r.left)*c.width/r.width; const lf=Math.log10(fmin)+(x-60)/(c.width-80)*(Math.log10(fmax)-Math.log10(fmin)); $('f').value=Math.max(1.8,Math.min(4.1,lf)); update();};
+$('mode').onclick=()=>{follow=!follow; update();};
+Live.bind($('play'));
+$('f').oninput=update; update();
+</script></body></html>

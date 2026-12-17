@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S2 – Digitising sound – Music Signal Processing: Core Concepts and Algorithms</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="../../assets/mathjax2/MathJax.js?config=TeX-AMS_HTML-full" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo light-content">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Music Signal Processing: Core Concepts and Algorithms</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sessions">    
+        <li>
+    <a class="dropdown-item" href="../../sessions/s1_sound/handout.html">
+ <span class="dropdown-text">S1 — From sounds to notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s2_digital/handout.html">
+ <span class="dropdown-text">S2 — Digitising sound</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s3_pedalboard/handout.html">
+ <span class="dropdown-text">S3 — From the pedalboard to the mixing desk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s4_estimation/handout.html">
+ <span class="dropdown-text">S4 — Estimation and evaluation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s5_mir/handout.html">
+ <span class="dropdown-text">S5 — Music information retrieval</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../sessions/s0_intro/handout.html"> 
+<span class="menu-text">Course organisation</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../project.html">
+ <span class="dropdown-text">Instructions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/project/handout.html">
+ <span class="dropdown-text">Presentation (course and slides)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#from-a-signal-to-numbers" id="toc-from-a-signal-to-numbers" class="nav-link active" data-scroll-target="#from-a-signal-to-numbers"><span class="header-section-number">1</span> From a signal to numbers</a>
+  <ul class="collapse">
+  <li><a href="#a-signal-and-a-converter" id="toc-a-signal-and-a-converter" class="nav-link" data-scroll-target="#a-signal-and-a-converter"><span class="header-section-number">1.1</span> A signal and a converter</a></li>
+  <li><a href="#a-converter-sampling-and-quantisation" id="toc-a-converter-sampling-and-quantisation" class="nav-link" data-scroll-target="#a-converter-sampling-and-quantisation"><span class="header-section-number">1.2</span> A converter: sampling and quantisation</a></li>
+  </ul></li>
+  <li><a href="#sampling-how-often" id="toc-sampling-how-often" class="nav-link" data-scroll-target="#sampling-how-often"><span class="header-section-number">2</span> Sampling: how often?</a>
+  <ul class="collapse">
+  <li><a href="#what-happens-when-f_s-is-too-low" id="toc-what-happens-when-f_s-is-too-low" class="nav-link" data-scroll-target="#what-happens-when-f_s-is-too-low"><span class="header-section-number">2.1</span> What happens when <span class="math inline">\(f_s\)</span> is too low?</a></li>
+  <li><a href="#a-tone-above-f_s2-folds-back-aliasing" id="toc-a-tone-above-f_s2-folds-back-aliasing" class="nav-link" data-scroll-target="#a-tone-above-f_s2-folds-back-aliasing"><span class="header-section-number">2.2</span> A tone above <span class="math inline">\(f_s/2\)</span> folds back: aliasing</a></li>
+  <li><a href="#solution-an-anti-aliasing-filter" id="toc-solution-an-anti-aliasing-filter" class="nav-link" data-scroll-target="#solution-an-anti-aliasing-filter"><span class="header-section-number">2.3</span> Solution: an anti-aliasing filter</a></li>
+  </ul></li>
+  <li><a href="#quantisation-how-many-bits" id="toc-quantisation-how-many-bits" class="nav-link" data-scroll-target="#quantisation-how-many-bits"><span class="header-section-number">3</span> Quantisation: how many bits?</a>
+  <ul class="collapse">
+  <li><a href="#rounding-to-2b-levels-hear-the-bits" id="toc-rounding-to-2b-levels-hear-the-bits" class="nav-link" data-scroll-target="#rounding-to-2b-levels-hear-the-bits"><span class="header-section-number">3.1</span> Rounding to <span class="math inline">\(2^b\)</span> levels: hear the bits</a></li>
+  <li><a href="#one-more-bit-halves-the-error-6-db" id="toc-one-more-bit-halves-the-error-6-db" class="nav-link" data-scroll-target="#one-more-bit-halves-the-error-6-db"><span class="header-section-number">3.2</span> One more bit halves the error: +6 dB</a></li>
+  <li><a href="#too-loud-the-signal-is-clipped" id="toc-too-loud-the-signal-is-clipped" class="nav-link" data-scroll-target="#too-loud-the-signal-is-clipped"><span class="header-section-number">3.3</span> Too loud: the signal is clipped</a></li>
+  </ul></li>
+  <li><a href="#seeing-frequencies-the-dft" id="toc-seeing-frequencies-the-dft" class="nav-link" data-scroll-target="#seeing-frequencies-the-dft"><span class="header-section-number">4</span> Seeing frequencies: the DFT</a>
+  <ul class="collapse">
+  <li><a href="#we-have-the-numbers-where-are-the-notes" id="toc-we-have-the-numbers-where-are-the-notes" class="nav-link" data-scroll-target="#we-have-the-numbers-where-are-the-notes"><span class="header-section-number">4.1</span> We have the numbers: where are the notes?</a></li>
+  <li><a href="#which-sinusoids-sweep-a-probe" id="toc-which-sinusoids-sweep-a-probe" class="nav-link" data-scroll-target="#which-sinusoids-sweep-a-probe"><span class="header-section-number">4.2</span> Which sinusoids? Sweep a probe</a></li>
+  <li><a href="#from-cosine-probes-dct-to-the-dft" id="toc-from-cosine-probes-dct-to-the-dft" class="nav-link" data-scroll-target="#from-cosine-probes-dct-to-the-dft"><span class="header-section-number">4.3</span> From cosine probes (DCT) to the DFT</a></li>
+  <li><a href="#the-dft-all-the-probes-at-once" id="toc-the-dft-all-the-probes-at-once" class="nav-link" data-scroll-target="#the-dft-all-the-probes-at-once"><span class="header-section-number">4.4</span> The DFT: all the probes at once</a></li>
+  </ul></li>
+  <li><a href="#the-spectrogram" id="toc-the-spectrogram" class="nav-link" data-scroll-target="#the-spectrogram"><span class="header-section-number">5</span> The spectrogram</a>
+  <ul class="collapse">
+  <li><a href="#one-dft-has-no-notion-of-time" id="toc-one-dft-has-no-notion-of-time" class="nav-link" data-scroll-target="#one-dft-has-no-notion-of-time"><span class="header-section-number">5.1</span> One DFT has no notion of time</a></li>
+  <li><a href="#short-windows-one-after-the-other-frames-and-hop" id="toc-short-windows-one-after-the-other-frames-and-hop" class="nav-link" data-scroll-target="#short-windows-one-after-the-other-frames-and-hop"><span class="header-section-number">5.2</span> Short windows, one after the other: frames and hop</a></li>
+  <li><a href="#the-spectrogram-xm-k-as-an-image" id="toc-the-spectrogram-xm-k-as-an-image" class="nav-link" data-scroll-target="#the-spectrogram-xm-k-as-an-image"><span class="header-section-number">5.3</span> The spectrogram: <span class="math inline">\(|X(m, k)|\)</span> as an image</a></li>
+  <li><a href="#how-long-should-the-window-be" id="toc-how-long-should-the-window-be" class="nav-link" data-scroll-target="#how-long-should-the-window-be"><span class="header-section-number">5.4</span> How long should the window be?</a></li>
+  <li><a href="#time-or-frequency-never-both-sharp" id="toc-time-or-frequency-never-both-sharp" class="nav-link" data-scroll-target="#time-or-frequency-never-both-sharp"><span class="header-section-number">5.5</span> Time or frequency: never both sharp</a></li>
+  <li><a href="#many-other-time-frequency-representations-exist" id="toc-many-other-time-frequency-representations-exist" class="nav-link" data-scroll-target="#many-other-time-frequency-representations-exist"><span class="header-section-number">5.6</span> Many other time-frequency representations exist</a></li>
+  </ul></li>
+  <li><a href="#back-to-sound-inversion-and-phase" id="toc-back-to-sound-inversion-and-phase" class="nav-link" data-scroll-target="#back-to-sound-inversion-and-phase"><span class="header-section-number">6</span> Back to sound: inversion and phase</a>
+  <ul class="collapse">
+  <li><a href="#griffin-lim-time-frequency-and-back" id="toc-griffin-lim-time-frequency-and-back" class="nav-link" data-scroll-target="#griffin-lim-time-frequency-and-back"><span class="header-section-number">6.1</span> Griffin-Lim: time, frequency, and back</a></li>
+  </ul></li>
+  <li><a href="#take-home" id="toc-take-home" class="nav-link" data-scroll-target="#take-home"><span class="header-section-number">7</span> Take-home</a>
+  <ul class="collapse">
+  <li><a href="#five-things-to-remember" id="toc-five-things-to-remember" class="nav-link" data-scroll-target="#five-things-to-remember"><span class="header-section-number">7.1</span> Five things to remember</a></li>
+  <li><a href="#next-time-s3-from-the-pedalboard-to-the-mixing-desk" id="toc-next-time-s3-from-the-pedalboard-to-the-mixing-desk" class="nav-link" data-scroll-target="#next-time-s3-from-the-pedalboard-to-the-mixing-desk"><span class="header-section-number">7.2</span> Next time – S3: from the pedalboard to the mixing desk</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">8</span> References</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">S2 – Digitising sound</h1>
+<p class="subtitle lead">Sampling, quantisation, time-frequency</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="material-bar"><a class="btn" href="slides.html"><strong>Open the slides</strong><span>the slides shown in class for this session</span></a><a class="btn" href="lab.html"><strong>Open the lab</strong><span>the Python notebook of this session</span></a></div>
+<div class="staff"></div>
+<section id="from-a-signal-to-numbers" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="from-a-signal-to-numbers"><span class="header-section-number">1</span> From a signal to numbers</h2>
+<!-- part 1 — 4 min -->
+<!-- STORYLINE (validated by A. Marmoret, 2026-11-25; revised 2026-11-26, 2026-11-30 and 2026-12-09; checked against the slides on 2026-12-14; running example: Brahms, Hungarian Dance No. 5, US Army Strings, public domain)
+Part 1 - From a signal to numbers -> the simplest chain: analog signal, converter (ADC), digital signal;
+    the converter does two things: 2 x 2 matrix sampling x quantisation, after Mueller FMP 2.2.2   (4)
+  introduces: ADC, sampling and quantisation (names only)   requires: x(t) (S1)
+Part 2 - Sampling: how often? -> aliasing live demo, x[n] = x(nTs) (convenient lie -> Going further);
+    a 5 kHz and a 3 kHz tone share their samples at 8 kHz, f heard at fs - f (figure); anti-aliasing
+    filter (chirp at 44.1 kHz, at 8 kHz without and with filter, heard); on music: the running example
+    at 4.41 kHz with and without filter, and the aliases alone; recap: the sampling theorem (boxed)
+    and the chain so far                                                                      (15)
+  introduces: Ts, fs, aliasing, Nyquist frequency, anti-aliasing filter   requires: pure tone (S1)
+Part 3 - Quantisation: how many bits? -> 2^b levels, step Delta, hear the bits (live demo; dither as
+    a one-line note -> Going further); one more bit: +6 dB, SNR = 6.02 b + 1.76 dB, the running
+    example at 16, 8 and 4 bits; too loud: full scale, 0 dBFS, clipping creates odd harmonics (two
+    players); recap                                                                          (11.5)
+  introduces: b, Delta, SNR, full scale, dBFS, clipping     requires: dB, harmonics (S1)
+  (The preamp and its gain moved to S3 on 2026-11-30.)
+Part 4 - Seeing frequencies: the DFT -> we have the numbers: where are the notes? (40 ms of the
+    running example; meme slide); sweep a probe (live demo); from cosine probes (DCT) to the DFT: a
+    cosine probe misses a sine, sqrt(S_cos^2 + S_sin^2) does not depend on the phase, one complex
+    probe holds both; the DFT: equation, bins k fs/N, the frame's tone heard; recap             (14)
+  introduces: probe, DCT (named), N, k, X[k], bin           requires: sinusoids, harmonics (S1), fs (P2)
+Part 5 - The spectrogram -> one DFT has no notion of time (two signals, almost the same |DFT|; heard);
+    frames and hop: the STFT equation (window shapes as a one-line anecdote -> Going further); the
+    spectrogram of the running example; how long should the window be? (test signal heard); time or
+    frequency, never both (live demo; uncertainty principle boxed); many other representations (CQT,
+    chromagram, meme slide, -> S4); recap                                                     (17)
+  introduces: m, J, w[n], X(m, k), spectrogram, uncertainty principle   requires: DFT (P4)
+Part 6 - Back to sound: inversion and phase -> the spectrogram drops the phase; Griffin-Lim as a loop
+    between the signal and its STFT (figure); iterations: convergence plot, original, random phases,
+    10 and 100 iterations heard; recap                                                       (7.5)
+  introduces: phase, Griffin-Lim                             requires: STFT (P5)
+Take-home (5 bullets) + next time (S3)                                                        (3)
+Going further (hidden boxes in the part they extend; not exam): rebuilding x(t) from its samples
+  (ideal sum, what a DAC does, why 44.1 kHz); dither; clipping inside the computer also aliases; a
+  longer frame, narrower peaks; the DFT in practice (leakage, windows); two close partials (window
+  length, why zero-padding does not help); inverting the STFT (overlap-add, COLA; Going further only).
+Total: about 72 min (28 content slides incl. 2 memes and 6 recaps, 4 live demos, 23 sounds; COURSE.md
+  S2). Rates: about 2 min per slide with a figure, +0.5 min per sound, 4-5 min per live demo, 1 min per
+  recap. History: the first version (39 content slides) was about 90 min in class, trimmed on 2026-11-30.
+-->
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\j}{\mathrm{j}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\DFT}{\operatorname{DFT}}
+\]</span></p>
+</div>
+<section id="a-signal-and-a-converter" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="a-signal-and-a-converter"><span class="header-section-number">1.1</span> A signal and a converter</h3>
+<p>In S1, the sound was a continuous, analog signal <span class="math inline">\(x(t)\)</span>, but a computer can only store a finite list of numbers. This session builds, step by step, the chain that goes from one to the other.</p>
+<p>The sound arrives as an <em>analog</em> electric signal <span class="math inline">\(x(t)\)</span>: a voltage that follows the air pressure (left of the figure). A <em>converter</em> (ADC, <a href="https://en.wikipedia.org/wiki/Analog-to-digital_converter">analogue-to-digital converter</a>) turns this voltage into numbers. It measures the voltage at regular instants, thousands of times per second (sampling, part 2), and rounds each value to a number with a fixed number of bits (quantisation, part 3) <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. The output is a <em>digital</em> signal <span class="math inline">\(x[n]\)</span>: a list of numbers, drawn as dots (right of the figure).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/chain_1.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>The simplest chain: an analog signal, a converter, a digital signal <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The converter is a chip, in the sound card of a computer or a phone, or in the <em>audio interface</em> that musicians plug into a laptop.</p>
+<p>All the examples of this session use the same recording: an excerpt of Brahms’s <em>Hungarian Dance No.&nbsp;5</em>, played by the US Army Strings and in the public domain <span class="citation" data-cites="usarmystrings_brahms">(<a href="#ref-usarmystrings_brahms" role="doc-biblioref">US Army Strings, n.d.</a>)</span>. It is the example recording “brahms” of the Python library librosa <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>. The file was distributed as Ogg Vorbis, a perceptual coder (S1, <a href="../s1_sound/handout.html#gf-masking">Going further: masking and MP3</a>), which removed its content above about 16 kHz.</p>
+<div class="listen">
+<p>Running example: Brahms, <em>Hungarian Dance No.&nbsp;5</em>. <audio controls="" src="sounds/brahms_excerpt.flac"></audio></p>
+</div>
+</section>
+<section id="a-converter-sampling-and-quantisation" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="a-converter-sampling-and-quantisation"><span class="header-section-number">1.2</span> A converter: sampling and quantisation</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/adc_matrix.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption><strong>Sampling</strong>: how often to measure? (part 2). <strong>Quantisation</strong>: how many levels? (part 3). After <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The converter does two things, and the figure separates them: time on the horizontal axis, amplitude on the vertical axis <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2</a>)</span>.</p>
+<ul>
+<li>Top left, the <em>analogue</em> signal <span class="math inline">\(x(t)\)</span>: a value at every instant, and any real value.</li>
+<li>Top right, the <em>sampled</em> signal: one value every <span class="math inline">\(T_s\)</span> seconds, nothing in between. This is <em>sampling</em> (part 2).</li>
+<li>Bottom left, the <em>quantised</em> signal: each value is rounded to the nearest allowed level (dotted lines), so that it fits in a fixed number of bits. This is <em>quantisation</em> (part 3). This panel is a thought experiment: no converter quantises without sampling.</li>
+<li>Bottom right, the <em>digital</em> signal, sampled and quantised: a finite list of numbers, each from a finite set. This is what the computer stores.</li>
+</ul>
+<p>Each step loses information and raises a question. How often must the converter measure, so that the curve can be drawn back from the dots (part 2)? How many levels does it need, so that the rounding is not heard (part 3)?</p>
+<!-- part 2 — 15 min -->
+</section>
+</section>
+<section id="sampling-how-often" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sampling-how-often"><span class="header-section-number">2</span> Sampling: how often?</h2>
+<section id="what-happens-when-f_s-is-too-low" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="what-happens-when-f_s-is-too-low"><span class="header-section-number">2.1</span> What happens when <span class="math inline">\(f_s\)</span> is too low?</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/sampling.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Between two samples, the curve is not stored <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The converter measures <span class="math inline">\(x(t)\)</span> every <span class="math inline">\(T_s\)</span> seconds, the <em>sampling period</em>. The number of measurements per second is the <em>sampling rate</em> <span class="math inline">\(f_s = 1/T_s\)</span>, in hertz. The stored signal is the sequence of <em>samples</em> <span class="math inline">\(x[n] = x(nT_s)\)</span>, with <span class="math inline">\(n\)</span> an integer <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>. What happens between two samples is not stored. Can the curve still be recovered from the dots, and under which condition?</p>
+<iframe class="demo" src="../../demos/aliasing.html" style="height:345px">
+</iframe>
+<p><em>Try:</em> play the tone, then raise its frequency <span class="math inline">\(f\)</span> slowly while it plays. Below <span class="math inline">\(f_s/2\)</span>, the pitch goes up. Above <span class="math inline">\(f_s/2\)</span>, the pitch goes <em>down</em>, although <span class="math inline">\(f\)</span> keeps rising: the samples (black dots) also lie on a slower sinusoid (dashed), and that is the one the converter has stored.</p>
+<p>To be heard, the dots must be turned back into a voltage by a <em>digital-to-analogue converter</em> (DAC). The demo plays what a good DAC outputs: a smooth sine, at <span class="math inline">\(f\)</span> below <span class="math inline">\(f_s/2\)</span> and at the folded frequency above. This is a simplification: a real DAC builds a staircase and then smooths it, which matters near <span class="math inline">\(f_s/2\)</span> (<a href="#what-a-dac-really-does">What a DAC really does</a>, at the end of this part). This is also why, just below <span class="math inline">\(f_s/2\)</span>, the dots seem to swell and fade on the plot: the dots alone do not show the tone, the rebuilt sine does.</p>
+</section>
+<section id="a-tone-above-f_s2-folds-back-aliasing" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="a-tone-above-f_s2-folds-back-aliasing"><span class="header-section-number">2.2</span> A tone above <span class="math inline">\(f_s/2\)</span> folds back: aliasing</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/same_samples.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The converter cannot tell them apart <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The figure explains the demo. At <span class="math inline">\(f_s = 8\)</span> kHz, a 5 kHz tone (blue) and a 3 kHz tone (orange, dashed) pass through the same samples. Once sampled, nothing distinguishes them, and the lower one is played back.</p>
+<p>In general, for every integer <span class="math inline">\(k\)</span>, the tones at <span class="math inline">\(f\)</span> and <span class="math inline">\(f - k f_s\)</span> give the same samples:</p>
+<p><span class="math display">\[
+\cos\!\left(2\pi f n T_s\right) = \cos\!\left(2\pi (f - k f_s) n T_s + 2\pi k n\right) = \cos\!\left(2\pi (f - k f_s) n T_s\right),
+\]</span></p>
+<p>since <span class="math inline">\(f_s T_s = 1\)</span> and <span class="math inline">\(\cos\)</span> has period <span class="math inline">\(2\pi\)</span>. As <span class="math inline">\(\cos\)</span> is even, <span class="math inline">\(f\)</span> and <span class="math inline">\(-f\)</span> also give the same samples. Here, with <span class="math inline">\(k = 1\)</span>: <span class="math inline">\(\cos(2\pi \cdot 5000\, n T_s) = \cos(2\pi \cdot (-3000)\, n T_s) = \cos(2\pi \cdot 3000\, n T_s)\)</span>.</p>
+<p>You can hear it: a 5 kHz tone, the same tone sampled at 8 kHz, and a 3 kHz tone sampled at 8 kHz (1.5 s each, same level; 5 kHz is piercing). The last two files are identical, sample for sample.</p>
+<audio controls="" src="sounds/tone_5k.flac">
+</audio>
+<audio controls="" src="sounds/tone_5k_fs8k.flac">
+</audio>
+<audio controls="" src="sounds/tone_3k_fs8k.flac">
+</audio>
+<p>Among all the frequencies <span class="math inline">\(\pm f - k f_s\)</span> that share the same samples, exactly one lies between 0 and <span class="math inline">\(f_s/2\)</span>, and it is the one heard on playback:</p>
+<p><span class="math display">\[
+f_{\text{heard}} = \left| f - \operatorname{round}\!\left(\frac{f}{f_s}\right) f_s \right|.
+\]</span></p>
+<p>This is <a href="https://en.wikipedia.org/wiki/Aliasing"><em>aliasing</em></a>: a tone above <span class="math inline">\(f_s/2\)</span> takes the identity (the <em>alias</em>) of a lower tone <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/alias_folding.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Read it from the bottom: start at the frequency of the tone, go up to the blue line, then left: this is the frequency heard <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The figure has three zones, here for <span class="math inline">\(f_s = 8\)</span> kHz. Below <span class="math inline">\(f_s/2 = 4\)</span> kHz (green), the tone is heard as it is: <span class="math inline">\(f_{\text{heard}} = f\)</span>. Between <span class="math inline">\(f_s/2\)</span> and <span class="math inline">\(f_s\)</span> (orange), it is mirrored around <span class="math inline">\(f_s/2\)</span>: <span class="math inline">\(f_{\text{heard}} = f_s - f\)</span>, so 5 kHz is heard at <span class="math inline">\(8 - 5 = 3\)</span> kHz. Above <span class="math inline">\(f_s\)</span>, the pattern repeats every <span class="math inline">\(f_s\)</span>: 9 kHz is heard at <span class="math inline">\(9 - 8 = 1\)</span> kHz.</p>
+</section>
+<section id="solution-an-anti-aliasing-filter" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="solution-an-anti-aliasing-filter"><span class="header-section-number">2.3</span> Solution: an anti-aliasing filter</h3>
+<p>A real signal contains frequencies above <span class="math inline">\(f_s/2\)</span>, even inaudible ones. If they reach the converter, they fold back into the audible range, where nothing can separate them from the music. So a low-pass filter, the <em>anti-aliasing filter</em>, removes everything above <span class="math inline">\(f_s/2\)</span> before the converter <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
+<p>The three figures are spectrograms (frequency against time, defined in part 5) of a <em>chirp</em>: a sine whose frequency rises from 100 Hz to 8 kHz, at <span class="math inline">\(f_s = 44.1\)</span> kHz, then at <span class="math inline">\(f_s = 8\)</span> kHz without and with the filter.</p>
+<p><img src="figures/chirp_spec_44k.svg" class="img-fluid" style="width:100.0%"></p>
+<audio controls="" src="sounds/chirp_44k.flac">
+</audio>
+<p><img src="figures/chirp_spec_8k_nofilter.svg" class="img-fluid" style="width:100.0%"></p>
+<audio controls="" src="sounds/chirp_8k_nofilter.flac">
+</audio>
+<p><img src="figures/chirp_spec_8k_filter.svg" class="img-fluid" style="width:100.0%"></p>
+<audio controls="" src="sounds/chirp_8k_filter.flac">
+</audio>
+<p>At <span class="math inline">\(f_s = 44.1\)</span> kHz (first), the whole chirp is below <span class="math inline">\(f_s/2\)</span> and is heard rising to the end. At <span class="math inline">\(f_s = 8\)</span> kHz without filter (second), it folds back at <span class="math inline">\(f_s/2 = 4\)</span> kHz and is heard going down. At <span class="math inline">\(f_s = 8\)</span> kHz with the filter (third), it simply disappears above 4 kHz. A real filter cannot switch from “pass” to “stop” at once: around 4 kHz there is a <em>transition band</em>, where a little aliasing remains. The 8 kHz spectrograms show the stored samples, so nothing exists above 4 kHz (grey zone); the faint second tone heard just before 4 kHz is a limit of the DAC (<a href="#what-a-dac-really-does">What a DAC really does</a>).</p>
+<p>On music, aliasing does not sound like a falling chirp. Each partial above <span class="math inline">\(f_s/2\)</span> folds to a frequency with no harmonic relation to the notes: we hear harsh, inharmonic tones mixed with the music. The examples play the running example sampled at only 4410 Hz, with and without the filter, then what aliasing added.</p>
+<div class="listen">
+<p>The running example at <span class="math inline">\(f_s = 4410\)</span> Hz. <em>Convenient lie:</em> no real system samples this low; it makes aliasing easy to hear. With anti-aliasing filter: <audio controls="" src="sounds/brahms_4k_filter.flac"></audio> Without filter: <audio controls="" src="sounds/brahms_4k_nofilter.flac"></audio> What aliasing added (the difference of the two, amplified): <audio controls="" src="sounds/brahms_4k_aliases.flac"></audio></p>
+</div>
+<p>With the filter, the sound is dull (every partial above <span class="math inline">\(f_s/2 = 2205\)</span> Hz is gone), but it adds nothing that was not in the music. On this recording, the folded partials are about 16 dB weaker than the music, which partly hides them. The third example plays them alone, brought to the same loudness. The very low sampling rate makes the effect obvious.</p>
+<div class="box">
+<p><strong>Sampling theorem.</strong> If <span class="math inline">\(x(t)\)</span> contains no frequency at or above <span class="math inline">\(f_s/2\)</span> (the <strong>Nyquist frequency</strong>), the samples determine <span class="math inline">\(x(t)\)</span> exactly, with an ideal rebuild (<span class="math inline">\(\rightarrow\)</span> <em>Going further</em>) <span class="citation" data-cites="shannon1949communication nyquist1928certain">(<a href="#ref-shannon1949communication" role="doc-biblioref">Shannon 1949</a>; <a href="#ref-nyquist1928certain" role="doc-biblioref">Nyquist 1928</a>)</span>.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/chain_2.svg" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>The chain so far: above <span class="math inline">\(f_s/2\)</span>, tones fold back, so a low-pass filter removes them first.</figcaption>
+</figure>
+</div>
+<p>You have probably met the <a href="https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem">sampling theorem</a> (Nyquist–Shannon) in a signal-processing course. The demo shows that frequencies above <span class="math inline">\(f_s/2\)</span> are heard as lower ones. The theorem states the converse: if the signal contains no frequency at or above <span class="math inline">\(f_s/2\)</span>, no information is lost, and <span class="math inline">\(x(t)\)</span> can be rebuilt exactly from its samples <span class="citation" data-cites="shannon1949communication nyquist1928certain muller2021fmp">(<a href="#ref-shannon1949communication" role="doc-biblioref">Shannon 1949</a>; <a href="#ref-nyquist1928certain" role="doc-biblioref">Nyquist 1928</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>. <span class="math inline">\(f_s/2\)</span> is the <em>Nyquist frequency</em>.</p>
+<p>“Exactly” holds for the ideal rebuild, a sum of sinc functions (<a href="#what-a-dac-really-does">Going further</a>). A real DAC only approximates it, and works well only with a margin below <span class="math inline">\(f_s/2\)</span>. So real systems choose <span class="math inline">\(f_s\)</span> a little above twice the highest frequency they must keep. The audio CD uses <span class="math inline">\(f_s = 44.1\)</span> kHz <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. Its Nyquist frequency, 22.05 kHz, is above the upper limit of hearing (about 20 kHz for young listeners <span class="citation" data-cites="fastl2007psychoacoustics">(<a href="#ref-fastl2007psychoacoustics" role="doc-biblioref">Fastl and Zwicker 2007</a>)</span>), and the gap leaves room for the transition band of the anti-aliasing filter. Video and many studios use 48 kHz or more.</p>
+<p>Time is now discrete, but each sample is still a real number, with infinitely many possible values. The next part asks how many bits are needed to store it.</p>
+<details class="going-further" id="what-a-dac-really-does">
+<summary>
+<strong>Going further</strong> — Rebuilding <span class="math inline">\(x(t)\)</span> from its samples: the ideal sum, what a DAC does, and why 44.1 kHz
+</summary>
+<div class="going-further-body">
+<p><strong>The ideal rebuild.</strong> If <span class="math inline">\(x(t)\)</span> contains no frequency at or above <span class="math inline">\(f_s/2\)</span>, it is given by its samples <span class="citation" data-cites="shannon1949communication muller2021fmp">(<a href="#ref-shannon1949communication" role="doc-biblioref">Shannon 1949</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>:</p>
+<p><span class="math display">\[
+x(t) = \sum_{n \in \Z} x[n]\, \operatorname{sinc}\!\left(\frac{t - nT_s}{T_s}\right), \qquad \operatorname{sinc}(u) = \frac{\sin(\pi u)}{\pi u}.
+\]</span></p>
+<p>Each sinc is 1 at its own sample and 0 at every other sample, so the sum passes through all the samples. Between them, it is the only curve with no frequency at or above <span class="math inline">\(f_s/2\)</span>. In filter terms, it is an ideal low-pass filter with cut-off <span class="math inline">\(f_s/2\)</span>, applied to the samples <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>.</p>
+<p><strong>What a DAC does.</strong> An infinite sum cannot be computed, so a DAC works in two steps <span class="citation" data-cites="pohlmann2011principles oppenheim2010discrete">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>; <a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>. First, it holds each sample for <span class="math inline">\(T_s\)</span> seconds (<em>zero-order hold</em>): a staircase through the dots. The corners of the staircase add copies of the tone, called <em>images</em>, at <span class="math inline">\(f_s - f\)</span>, <span class="math inline">\(f_s + f\)</span>, <span class="math inline">\(2f_s - f\)</span>, … Second, an analogue low-pass <em>reconstruction filter</em> removes everything above <span class="math inline">\(f_s/2\)</span>, which leaves the tone at <span class="math inline">\(f\)</span>.</p>
+<p><strong>Why a margin is needed.</strong> The first image, at <span class="math inline">\(f_s - f\)</span>, has <span class="math inline">\(f/(f_s - f)\)</span> times the amplitude of the tone <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>. As <span class="math inline">\(f\)</span> approaches <span class="math inline">\(f_s/2\)</span>, the image gets both closer to the tone and almost as loud. No real filter can keep <span class="math inline">\(f\)</span> and remove a frequency so close to it, so the music must stay a little below <span class="math inline">\(f_s/2\)</span>: the CD keeps up to 20 kHz, with <span class="math inline">\(f_s/2 = 22.05\)</span> kHz <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
+<!-- TODO(Axel): the "Why 44.1 kHz" box was merged here (it was a separate Going further); check that you agree with the merge. -->
+<p><strong>Why 44.1 kHz.</strong> The exact value comes from the first digital audio recorders, which stored samples on video tape: 44.1 kHz gave a whole number of samples per video line in both the European and the American video formats <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
+<p><strong>Oversampling.</strong> An analogue filter that passes 20 kHz and stops 22.05 kHz is steep and hard to build. So modern converters <em>oversample</em>: they sample much faster than the final rate, so that a gentle analogue filter is enough, then filter and reduce the rate digitally, where steep filters are easy <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. DACs do the same in reverse: they compute extra samples between the dots digitally, which pushes the images far above the audible range <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/dac_staircase.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Left: a 1500 Hz tone sampled at 4 kHz, the staircase (orange) and the output of the filter (blue). Right: the spectrum of the staircase; the filter keeps only the green zone, below <span class="math inline">\(f_s/2\)</span> <span class="citation" data-cites="pohlmann2011principles oppenheim2010discrete">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>; <a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>.</figcaption>
+</figure>
+</div>
+<p><em>Hear it:</em> in the demo, the “Playback” button switches between “DAC” (both steps, as in class) and “Staircase” (step 1 alone). Set <span class="math inline">\(f = 1900\)</span> Hz with <span class="math inline">\(f_s = 4000\)</span> Hz and play the staircase: the image at 2100 Hz is almost as loud as the tone (<span class="math inline">\(1900/2100\)</span>) and only 200 Hz away, and the sound is rough.</p>
+<iframe class="demo" src="../../demos/aliasing.html?staircase" style="height:470px">
+</iframe>
+</div>
+</details>
+<!-- part 3 — 11 min -->
+</section>
+</section>
+<section id="quantisation-how-many-bits" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="quantisation-how-many-bits"><span class="header-section-number">3</span> Quantisation: how many bits?</h2>
+<section id="rounding-to-2b-levels-hear-the-bits" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="rounding-to-2b-levels-hear-the-bits"><span class="header-section-number">3.1</span> Rounding to <span class="math inline">\(2^b\)</span> levels: hear the bits</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/quantisation.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Quantisation with <span class="math inline">\(b = 3\)</span> bits, and the error <span class="math inline">\(Q(x) - x\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.2</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>With <span class="math inline">\(b\)</span> bits, a sample can take <span class="math inline">\(2^b\)</span> different values. The converter stores numbers in a fixed range, written <span class="math inline">\([-1, 1]\)</span>, whose maximum is called <em>full scale</em> (end of this part). A <em>uniform quantiser</em> cuts <span class="math inline">\([-1, 1)\)</span> into <span class="math inline">\(2^b\)</span> steps of size <span class="math inline">\(\Delta = 2/2^b\)</span> and rounds each sample to the nearest level, <span class="math inline">\(Q(x)\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.2</a>)</span>:</p>
+<p><span class="math display">\[
+Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor.
+\]</span></p>
+<p>The error <span class="math inline">\(e = Q(x) - x\)</span> always lies between <span class="math inline">\(-\Delta/2\)</span> and <span class="math inline">\(\Delta/2\)</span> (lower panel).</p>
+<p>For a large, busy signal such as music, the error jumps around in this interval without following the signal. It is then well modelled as a random noise, uniform on <span class="math inline">\([-\Delta/2, \Delta/2]\)</span> <span class="citation" data-cites="bennett1948spectra">(<a href="#ref-bennett1948spectra" role="doc-biblioref">Bennett 1948</a>)</span>, whose power is the mean of <span class="math inline">\(e^2\)</span>:</p>
+<p><span class="math display">\[
+\sigma_e^2 = \frac{1}{\Delta}\int_{-\Delta/2}^{\Delta/2} e^2 \, de = \frac{\Delta^2}{12}.
+\]</span></p>
+<!-- TODO(Axel): the formula for Q(x) (round to nearest, mid-tread) is new; check that it matches the demo and the lab (mid-tread vs mid-rise). -->
+<iframe class="demo" src="../../demos/quantisation.html" style="height:390px">
+</iframe>
+<p><em>Try:</em> the demo rounds a pure tone at half of full scale to <span class="math inline">\(b\)</span> bits; the error is drawn below, at the same scale as the tone. At 3 bits there are only 8 levels: the stored values form a coarse staircase, and the tone sounds buzzy. Add bits one by one while it plays: each bit doubles the number of levels and halves the error, and the buzz fades; around 10 bits, the error is too small to see. For a pure tone the error repeats with the tone and is heard as a buzz; for music it sounds like a hiss. Adding a tiny noise before rounding, called <em>dither</em>, turns the buzz of quiet passages into a faint, steady hiss <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span> (<a href="#gf-dither">Going further</a>).</p>
+<details class="going-further" id="gf-dither">
+<summary>
+<strong>Going further</strong> — Dither: what it is, and when to use it
+</summary>
+<div class="going-further-body">
+<p>For a quiet signal, only a few steps <span class="math inline">\(\Delta\)</span> high, the quantisation error is not noise-like: it follows the signal (for a tone, it is periodic, with harmonics of the tone) and sounds buzzy or granular. <a href="https://en.wikipedia.org/wiki/Dither"><em>Dither</em></a> is a small random noise added before rounding <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span>. With <em>TPDF dither</em> (the difference of two independent uniform noises, each one step <span class="math inline">\(\Delta\)</span> wide), the mean and power of the error no longer depend on the signal. The distortion becomes a steady hiss, at the price of a higher noise power, and details smaller than one step remain audible inside it <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span>.</p>
+<p><em>Try:</em> play the tone at 3 bits: it buzzes. Switch the dither on: the buzz becomes a hiss, and the tone remains.</p>
+<iframe class="demo" src="../../demos/quantisation.html?dither" style="height:440px">
+</iframe>
+<p>On music: the running example fades out from 0 to <span class="math inline">\(-36\)</span> dB, is quantised to 8 bits, then the fade is undone, so that the error grows as the music gets quieter. Without dither, the end sounds granular; with dither, the music stays clean and a steady hiss rises behind it.</p>
+<audio controls="" src="sounds/fade_8bit.flac">
+</audio>
+<p>Without dither. <audio controls="" src="sounds/fade_8bit_dither.flac"></audio> With dither.</p>
+<p><strong>When to use it.</strong> Whenever the number of bits is reduced, for example when a 24-bit studio recording becomes a 16-bit CD file <span class="citation" data-cites="lipshitz1992quantization pohlmann2011principles">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>; <a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. When recording at 24 bits, no dither is usually added: the analogue noise of the chain is already larger than one step, and acts as a natural dither <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
+</div>
+</details>
+</section>
+<section id="one-more-bit-halves-the-error-6-db" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="one-more-bit-halves-the-error-6-db"><span class="header-section-number">3.2</span> One more bit halves the error: +6 dB</h3>
+<p>Each extra bit doubles the number of levels, so it halves <span class="math inline">\(\Delta\)</span> and the error. Halving an amplitude lowers its level by <span class="math inline">\(20\log_{10}2 \approx 6.02\)</span> dB (S1): each extra bit makes the quantisation noise about 6 dB quieter.</p>
+<p>The <em>signal-to-noise ratio</em> (SNR) compares the power of the signal to the power of the noise, in decibels. For a sine of amplitude 1 (full scale), the power is <span class="math inline">\(1/2\)</span>; with <span class="math inline">\(\Delta = 2/2^b\)</span>, the noise power is <span class="math inline">\(\Delta^2/12 = 1/(3 \cdot 2^{2b})\)</span>. So</p>
+<p><span class="math display">\[
+\mathrm{SNR} = 10\log_{10}\frac{1/2}{\Delta^2/12} = 10\log_{10}\!\left(\frac{3}{2}\, 2^{2b}\right) = 20\, b \log_{10} 2 + 10\log_{10}\frac{3}{2} \approx 6.02\, b + 1.76 \ \text{dB}.
+\]</span></p>
+<p>The term <span class="math inline">\(6.02\,b\)</span> is the 6 dB per bit; the constant 1.76 dB comes from the shapes of the signal (a sine) and of the error (uniform) <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/snr_bits.svg" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Measured on a sine of amplitude 1 (dots) and predicted (line) <span class="citation" data-cites="bennett1948spectra pohlmann2011principles">(<a href="#ref-bennett1948spectra" role="doc-biblioref">Bennett 1948</a>; <a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The dots of the figure are measured on a full-scale sine quantised with <span class="math inline">\(b = 2, \dots, 24\)</span> bits; they fall on the line. At 16 bits (the CD), the SNR is about 98 dB. On the running example, 8 bits leave a hiss behind the music, and 4 bits a loud, rough noise.</p>
+<div class="listen">
+<p>16 bits (CD): <audio controls="" src="sounds/brahms_excerpt.flac"></audio></p>
+</div>
+<div class="listen">
+<p>8 bits: <audio controls="" src="sounds/brahms_8bit.flac"></audio></p>
+</div>
+<div class="listen">
+<p>4 bits: <audio controls="" src="sounds/brahms_4bit.flac"></audio></p>
+</div>
+<p>This is the best case: a signal below full scale loses SNR, since the noise stays the same while the signal is weaker (the demo tone, at half of full scale, loses about 6 dB). To find the number of bits for a target SNR, invert the formula: <span class="math inline">\(b \geq (\mathrm{SNR} - 1.76)/6.02\)</span>.</p>
+</section>
+<section id="too-loud-the-signal-is-clipped" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="too-loud-the-signal-is-clipped"><span class="header-section-number">3.3</span> Too loud: the signal is clipped</h3>
+<p>The converter maps a fixed range of voltages to a fixed range of numbers, <span class="math inline">\([-1, 1]\)</span>. The largest value is <em>full scale</em>, and levels inside the computer are measured relative to it, in <em>dBFS</em> (decibels relative to full scale). With the decibel of S1 and the reference <span class="math inline">\(A_0 = 1\)</span>, a sample value <span class="math inline">\(x\)</span> has the level</p>
+<p><span class="math display">\[
+L = 20\log_{10}|x|\ \text{dBFS}.
+\]</span></p>
+<p>Full scale is 0 dBFS, and every other level is negative: half of full scale is <span class="math inline">\(-6\)</span> dBFS, a tenth is <span class="math inline">\(-20\)</span> dBFS.</p>
+<p>A voltage beyond full scale cannot be stored: the converter stores <span class="math inline">\(\pm 1\)</span> instead, and the tops of the waveform are cut flat. This is <em>clipping</em> <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>:</p>
+<p><span class="math display">\[
+y[n] = \max\!\big(-1, \min(1, x[n])\big).
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/clipping.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Twice full scale: the tops are cut, new odd harmonics <span class="math inline">\(3f, 5f, \dots\)</span> appear.</figcaption>
+</figure>
+</div>
+<div class="listen">
+440 Hz, clean, then clipped (same loudness):
+<table class="pairs">
+<tbody><tr>
+<td>
+clean
+</td>
+<td>
+<audio controls="" src="sounds/sine_clean.flac">
+</audio>
+</td>
+<td>
+clipped
+</td>
+<td>
+<audio controls="" src="sounds/sine_clipped.flac">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<p>A clipped sine is no longer a sine: its spectrum gains new harmonics, here the odd ones <span class="math inline">\(3f, 5f, 7f, \dots\)</span>, because the clipping is symmetric. These harmonics were not in the sound, and they are heard as a harsh distortion. Clipping cannot be undone, since the values above full scale were never stored.</p>
+<details class="going-further" id="gf-clipping">
+<summary>
+<strong>Going further</strong> — Clipping inside the computer also aliases
+</summary>
+<div class="going-further-body">
+<p>Clipping also happens inside the computer, when a digital signal is amplified and limited to <span class="math inline">\([-1, 1]\)</span>. The new harmonics are then created in the sampled signal, and those above <span class="math inline">\(f_s/2\)</span> fold back (part 2) to frequencies that are not harmonics of the note. For the clipped 440 Hz sine above, at <span class="math inline">\(f_s = 44.1\)</span> kHz, the 101st harmonic (44 440 Hz) folds back to <span class="math inline">\(44\,440 - 44\,100 = 340\)</span> Hz, about 80 dB below the fundamental: weak, but present. Overdrive effects (S3) face the same problem.</p>
+</div>
+</details>
+<div class="box">
+<p>Each extra bit halves the error: about 6 dB more SNR. Above full scale, the signal is clipped.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/chain_3.svg" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>The full chain: the converter samples every <span class="math inline">\(1/f_s\)</span> seconds, then rounds each sample to <span class="math inline">\(b\)</span> bits.</figcaption>
+</figure>
+</div>
+<p>Quantisation adds an error of power <span class="math inline">\(\Delta^2/12\)</span>; each extra bit halves the error and lowers it by about 6 dB, up to <span class="math inline">\(6.02\,b + 1.76\)</span> dB for a full-scale sine (98 dB at 16 bits). A CD stores 44 100 samples per second, of 16 bits, on two channels: about 1411 kbit/s. Above full scale, the signal is clipped, which adds harmonics that cannot be removed. We now hold a list of numbers; the next part shows how to see the harmonics of S1 in it.</p>
+<!-- part 4 — 14 min -->
+</section>
+</section>
+<section id="seeing-frequencies-the-dft" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="seeing-frequencies-the-dft"><span class="header-section-number">4</span> Seeing frequencies: the DFT</h2>
+<section id="we-have-the-numbers-where-are-the-notes" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="we-have-the-numbers-where-are-the-notes"><span class="header-section-number">4.1</span> We have the numbers: where are the notes?</h3>
+<p>Parts 1 to 3 turned the signal into a list of numbers <span class="math inline">\(x[n]\)</span>, with nothing audible lost. Every program works with this list, but it describes music poorly. In S1, sounds were described by their frequencies: the pitch by <span class="math inline">\(f_0\)</span>, the timbre by the amplitudes of the harmonics <span class="math inline">\(k f_0\)</span>, a chord by several combs at once.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/numbers_to_frequencies.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>40 ms of the running example.</figcaption>
+</figure>
+</div>
+<p>The figure shows 40 ms of the running example: several notes and dozens of harmonics are in these numbers, and none can be read from the waveform. Most tasks of this course need these frequencies: pitch and onsets (S4), effects (S3), separation and transcription (S5). The tool that turns numbers into frequencies is the discrete Fourier transform (DFT), built in this part.</p>
+</section>
+<section id="which-sinusoids-sweep-a-probe" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="which-sinusoids-sweep-a-probe"><span class="header-section-number">4.2</span> Which sinusoids? Sweep a probe</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/dft_frame.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>A frame of a tone with three partials (the same tone in the demo of this part).</figcaption>
+</figure>
+</div>
+<p>A periodic sound is a sum of harmonics (S1), each with its own frequency, amplitude and phase. After sampling and quantisation, all we hold is a <em>frame</em> of <span class="math inline">\(N\)</span> numbers <span class="math inline">\(x[0], \dots, x[N-1]\)</span>. The figure shows one: 400 samples (50 ms at <span class="math inline">\(f_s = 8\)</span> kHz) of a tone made of three cosines at 220, 440 and 660 Hz. The waveform does not tell which sinusoids it contains; the DFT does. You have probably met its equation in a signal-processing course; this part rebuilds it from one idea <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/dft_idea.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Left: the probe matches a partial; right: it does not <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The idea: compare the frame with a <em>probe</em>, a sinusoid at a chosen frequency <span class="math inline">\(f\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>)</span>. Multiply them sample by sample, and add the products:</p>
+<p><span class="math display">\[
+S_{\cos}(f) = \frac{2}{N} \sum_{n=0}^{N-1} x[n] \cos\!\left(2\pi f \frac{n}{f_s}\right).
+\]</span></p>
+<p>If the frame contains a sinusoid at <span class="math inline">\(f\)</span>, the two rise and fall together: the products are mostly positive (green), and the sum is large. On the left, the probe at 220 Hz matches the first partial, and <span class="math inline">\(S_{\cos} = 1.00\)</span>, exactly its amplitude. If the frame contains nothing at <span class="math inline">\(f\)</span>, the products are positive about as often as negative, and the sum is small: on the right, the probe at 300 Hz gives 0. Repeating this for many probe frequencies gives the amplitude of each frequency in the frame: its spectrum.</p>
+<iframe class="demo" src="../../demos/dft-probe.html" style="height:425px">
+</iframe>
+<p><em>Try:</em> the demo uses the same frame and 31 probe cosines from 0 to 1100 Hz, in steps of 36.7 Hz (so that 220, 440 and 660 Hz are among them). Move the probe step by step; each probe leaves a bar on the right. Three peaks stand out, at 220, 440 and 660 Hz, with heights close to 1, 0.5 and 0.3, the amplitudes of the partials. Switch the probe tone on to hear the probe with the frame.</p>
+<p>The bars between the peaks are small, but not 0: the products almost cancel, not exactly. This comes from the finite frame. Over an infinitely long signal, the products of two cosines of different frequencies average out exactly (the Fourier transform of a continuous signal). Over <span class="math inline">\(N\)</span> samples, they cancel exactly only if the frame holds a whole number of periods of both frequencies. The probe at 300 Hz of the figure is such a case (in 50 ms: 11, 22 and 33 periods for the partials, 15 for the probe), and so are 0, 880 and 1100 Hz in the demo: their bars are exactly 0. The DFT probes only such frequencies, the <em>bins</em> (below); a real partial almost never falls on a bin, and its peak spreads (<a href="#gf-leakage">Going further: leakage</a>).</p>
+<details class="going-further" id="gf-frame-length">
+<summary>
+<strong>Going further</strong> — A longer frame, narrower peaks
+</summary>
+<div class="going-further-body">
+<p>Away from a partial, the remainder of the sum does not grow with the frame, while the sum for a matching probe grows like <span class="math inline">\(N/2\)</span>: relative to it, the remainder shrinks as <span class="math inline">\(N\)</span> grows. With a frame of <span class="math inline">\(T_w\)</span> seconds, each peak is about <span class="math inline">\(2/T_w\)</span> Hz wide: 40 Hz for the 50 ms frame of the demo, 400 Hz for 5 ms, 13 Hz for 150 ms <span class="citation" data-cites="harris1978windows">(<a href="#ref-harris1978windows" role="doc-biblioref">Harris 1978</a>)</span>. For an infinite frame, the peaks become single lines: the Fourier transform of an endless signal. Part 5 comes back to this trade-off: a long frame is sharp in frequency, but not in time.</p>
+</div>
+</details>
+</section>
+<section id="from-cosine-probes-dct-to-the-dft" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="from-cosine-probes-dct-to-the-dft"><span class="header-section-number">4.3</span> From cosine probes (DCT) to the DFT</h3>
+<p>The demo works because its three partials are cosines, but a partial can have any phase. Shift the 440 Hz partial by a quarter period, so that it becomes a sine. The cosine probe at 440 Hz now gives 0 (left): the products are positive as often as negative, although the frequency is there. A sine probe at the same frequency finds it (right):</p>
+<p><span class="math display">\[
+S_{\sin}(f) = \frac{2}{N} \sum_{n=0}^{N-1} x[n] \sin\!\left(2\pi f \frac{n}{f_s}\right).
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/dft_phase.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>If the 440 Hz partial is a sine, the cosine probe gives 0 and the sine probe finds it <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>For a partial <span class="math inline">\(a\cos(2\pi f t + \varphi)\)</span>, the cosine probe gives about <span class="math inline">\(a\cos\varphi\)</span> and the sine probe about <span class="math inline">\(-a\sin\varphi\)</span>. So <span class="math inline">\(\sqrt{S_{\cos}^2 + S_{\sin}^2} \approx a\)</span>, whatever the phase, and the ratio <span class="math inline">\(S_{\sin}/S_{\cos}\)</span> gives the phase <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>)</span>.</p>
+<p>A cosine-only transform exists: the <em>discrete cosine transform</em> (DCT), used in MP3 and in the MFCCs of S4, and it loses no information <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>. But its coefficients depend on the phase of each partial, so a spectrogram built on it would flicker when a note starts slightly earlier or later. With both probes, the amplitude does not depend on the phase, and the phase is kept (part 6 needs it to play a spectrogram back). Euler’s formula, <span class="math inline">\(\e^{-\j\theta} = \cos\theta - \j\sin\theta\)</span>, packs both probes into one complex number: its real part is the cosine probe, its imaginary part minus the sine probe.</p>
+<!-- TODO(Axel): the normalisation 2/N in X_cos(f), X_sin(f) is added to match "divided by N/2" in the old text and the bar heights of the demo; check against dft-probe.html. -->
+</section>
+<section id="the-dft-all-the-probes-at-once" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="the-dft-all-the-probes-at-once"><span class="header-section-number">4.4</span> The DFT: all the probes at once</h3>
+<p>The DFT computes the cosine and sine sums for a whole set of probes at once, packed in one complex exponential <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.4</a>)</span>:</p>
+<p><span class="math display">\[
+X[k] = \sum_{n=0}^{N-1} x[n]\, \e^{-2\pi \j k n / N}.
+\]</span></p>
+<p>With Euler’s formula,</p>
+<p><span class="math display">\[
+X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_{\text{cosine probe}} - \j \underbrace{\sum_{n=0}^{N-1} x[n] \sin\!\left(\frac{2\pi k n}{N}\right)}_{\text{sine probe}}.
+\]</span></p>
+<p><span class="math inline">\(|X[k]|\)</span> is the amplitude found by probe <span class="math inline">\(k\)</span> (a partial of amplitude <span class="math inline">\(a\)</span> on a bin gives <span class="math inline">\(|X[k]| = aN/2\)</span>), and the angle of <span class="math inline">\(X[k]\)</span> is its phase.</p>
+<p>Probe <span class="math inline">\(k\)</span> makes <span class="math inline">\(k\)</span> full cycles over the frame, so its frequency is <span class="math inline">\(f_k = k f_s/N\)</span> Hz. These frequencies are the <em>bins</em>, spaced <span class="math inline">\(f_s/N\)</span> Hz apart. The frame lasts <span class="math inline">\(T_w = N/f_s\)</span> seconds, so the spacing is also <span class="math inline">\(1/T_w\)</span>: our 50 ms frame has a bin every 20 Hz; a longer frame has a finer grid.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/dft_bins_zoom.svg" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>The DFT of the frame of the demo: one bin every <span class="math inline">\(f_s/N = 20\)</span> Hz <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.4</a>)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>The frame’s tone: three peaks, three partials. <audio controls="" src="sounds/dft_three_partials.flac"></audio></p>
+</div>
+<p>There are <span class="math inline">\(N\)</span> bins, but only those up to <span class="math inline">\(f_s/2\)</span> are new: the bins above mirror those below (the aliasing of part 2, seen from the other side).</p>
+<p><img src="figures/dft_bins.svg" class="img-fluid" style="width:90.0%" alt="|X[k]| for all the N bins, up to f_s (Müller 2021, sec. 2.4)."> The DFT loses nothing: the <em>inverse DFT</em> gives the frame back,</p>
+<p><span class="math display">\[
+x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X[k]\, \e^{2\pi \j k n / N}.
+\]</span></p>
+<p>The <em>fast Fourier transform</em> (FFT) computes all the <span class="math inline">\(X[k]\)</span> in about <span class="math inline">\(N \log_2 N\)</span> operations instead of <span class="math inline">\(N^2\)</span>; <code>numpy.fft</code> uses it <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.4</a>)</span>. What happens when a partial falls between two bins, and why frames are multiplied by a window, is in <a href="#gf-leakage">Going further: leakage and windows</a>. For a visual introduction, see the 3Blue1Brown video <a href="https://www.youtube.com/watch?v=spUNpyF58BY">But what is the Fourier Transform?</a> and the <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C2/C2.html">FMP notebooks, chapter 2</a>.</p>
+<details class="going-further" id="gf-leakage">
+<summary>
+<strong>Going further</strong> — The DFT in practice: leakage and windows
+</summary>
+<div class="going-further-body">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/leakage.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>A sine on a bin gives one peak; between two bins, its energy <strong>leaks</strong> into every bin <span class="citation" data-cites="harris1978windows">(<a href="#ref-harris1978windows" role="doc-biblioref">Harris 1978</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>A sine exactly on a bin gives a single non-zero coefficient (left). Halfway between two bins, its energy spreads over every bin (right): this is <em>leakage</em> <span class="citation" data-cites="harris1978windows">(<a href="#ref-harris1978windows" role="doc-biblioref">Harris 1978</a>)</span>. The DFT treats the frame as one period of a periodic signal; if the frame does not hold a whole number of periods, the repeated frame jumps at its edges, and a jump contains all frequencies. Real partials almost never fall on a bin, so leakage is the rule.</p>
+<p>To reduce it, the frame is multiplied by a <a href="https://en.wikipedia.org/wiki/Window_function"><em>window</em></a> <span class="math inline">\(w[n]\)</span> that goes smoothly to 0 at both ends. No window at all is the <em>rectangular</em> window, <span class="math inline">\(w[n] = 1\)</span>; the most common smooth one is the <em>Hann</em> window, <span class="math inline">\(w[n] = \frac{1}{2} - \frac{1}{2}\cos(2\pi n/N)\)</span>. A window turns a sine into a <em>main lobe</em> at its frequency, surrounded by <em>side lobes</em> (figure below): the side lobes are the leakage. The highest side lobe is 13 dB below the peak for the rectangular window, 31 dB for Hann. The price is a main lobe twice as wide: 4 bins for Hann, 2 for the rectangular window <span class="citation" data-cites="harris1978windows">(<a href="#ref-harris1978windows" role="doc-biblioref">Harris 1978</a>)</span>. No window is best for everything.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/windows.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Hann: side lobes at <span class="math inline">\(-31\)</span> dB instead of <span class="math inline">\(-13\)</span> dB, and a main lobe twice as wide <span class="citation" data-cites="harris1978windows">(<a href="#ref-harris1978windows" role="doc-biblioref">Harris 1978</a>)</span>.</figcaption>
+</figure>
+</div>
+</div>
+</details>
+<div class="box">
+<p>The DFT measures how much of each bin frequency <span class="math inline">\(k f_s/N\)</span> the frame contains.</p>
+</div>
+<p>The DFT compares the frame with a cosine and a sine probe at each bin frequency <span class="math inline">\(k f_s/N\)</span>: <span class="math inline">\(|X[k]|\)</span> is the amplitude of that frequency, its angle the phase. The bins are <span class="math inline">\(1/T_w\)</span> Hz apart, up to <span class="math inline">\(f_s/2\)</span>. One DFT gives one spectrum for the whole frame: which frequencies are present, not when. Music changes over time, so the next part follows the spectrum in time.</p>
+<!-- part 5 — 17 min -->
+</section>
+</section>
+<section id="the-spectrogram" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="the-spectrogram"><span class="header-section-number">5</span> The spectrogram</h2>
+<section id="one-dft-has-no-notion-of-time" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="one-dft-has-no-notion-of-time"><span class="header-section-number">5.1</span> One DFT has no notion of time</h3>
+<p>One DFT gives one spectrum for a whole frame, which does not say <em>when</em> each frequency is present <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1.4</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/stft_motivation.svg" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Two different signals, almost the same <span class="math inline">\(|\)</span>DFT<span class="math inline">\(|\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1.4</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The figure compares two signals of 10 s: a sinusoid at 1 Hz for 5 s then one at 5 Hz for 5 s; and the sum of both sinusoids during the whole 10 s, at half amplitude. They look and sound very different, yet the magnitudes of their DFTs (middle) are almost the same: two peaks of the same height, at 1 and 5 Hz. The time information is not lost (the DFT can be inverted), but it hides in the phases, where we cannot read it. Likewise, a melody and a chord made of the same two notes give almost the same magnitude spectrum:</p>
+<div class="listen">
+<p>Two notes, in turn: <audio controls="" src="sounds/notes_one_after_the_other.flac"></audio> Together: <audio controls="" src="sounds/notes_together.flac"></audio></p>
+</div>
+<p>To follow the music in time, we cut the signal into short windows, in which the notes are steady, and take the DFT of each. This is the <em>short-time Fourier transform</em> (STFT) <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1.4</a>)</span>. Its magnitude, drawn as an image, is the <em>spectrogram</em>: it shows which frequencies are present, and when.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/stft_motivation_spec.svg" class="img-fluid figure-img" style="width:40.0%"></p>
+<figcaption>The <strong>STFT</strong> of the two signals: a DFT on each short window.</figcaption>
+</figure>
+</div>
+</section>
+<section id="short-windows-one-after-the-other-frames-and-hop" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="short-windows-one-after-the-other-frames-and-hop"><span class="header-section-number">5.2</span> Short windows, one after the other: frames and hop</h3>
+<p>The STFT cuts the signal into overlapping frames of <span class="math inline">\(N\)</span> samples and takes the DFT of each <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1.4</a>, §2.5.3)</span>. Frame <span class="math inline">\(m\)</span> starts at sample <span class="math inline">\(mJ\)</span>, where the <em>hop size</em> <span class="math inline">\(J\)</span> is the distance between two frames. Each frame is multiplied by a <em>window</em> <span class="math inline">\(w[n]\)</span>, a smooth bump that goes to 0 at both ends (the coloured curves), so that it is not cut abruptly.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/stft_frames.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Frame <span class="math inline">\(m\)</span> starts at sample <span class="math inline">\(mJ\)</span>; consecutive windows overlap <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1.4</a>, §2.5.3)</span>.</figcaption>
+</figure>
+</div>
+<p>The shape of the window changes the spectrum (<a href="#gf-leakage">Going further: leakage and windows</a>, in part 4); the most common is the Hann window. The STFT of frame <span class="math inline">\(m\)</span> is</p>
+<p><span class="math display">\[
+X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}:
+\]</span></p>
+<p>a complex number for each frame <span class="math inline">\(m\)</span> and bin <span class="math inline">\(k\)</span>, at time and frequency</p>
+<p><span class="math display">\[
+t_m = \frac{mJ}{f_s}\ \text{s}, \qquad f_k = \frac{k f_s}{N}\ \text{Hz}.
+\]</span></p>
+<p>The hop is usually a fraction of the window length, for example <span class="math inline">\(J = N/4\)</span>, so that consecutive frames overlap and no event falls between two frames.</p>
+</section>
+<section id="the-spectrogram-xm-k-as-an-image" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="the-spectrogram-xm-k-as-an-image"><span class="header-section-number">5.3</span> The spectrogram: <span class="math inline">\(|X(m, k)|\)</span> as an image</h3>
+<p>The <a href="https://en.wikipedia.org/wiki/Spectrogram"><em>spectrogram</em></a> is the magnitude <span class="math inline">\(|X(m, k)|\)</span> of the STFT drawn as an image: time horizontally, frequency vertically, level in dB as a colour <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1.4</a>)</span>. The level is usually <span class="math inline">\(20\log_{10}|X(m,k)|\)</span>, so that quiet harmonics stay visible next to loud ones.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/spectrogram_brahms.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The running example: Hann window of 93 ms, hop 12 ms, level in dB <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>The running example: find the notes, and the harmonics of S1 above each of them. <audio controls="" src="sounds/brahms_excerpt.flac"></audio></p>
+</div>
+<p>On the running example, each note appears as a stack of horizontal lines: its fundamental and its harmonics, the harmonic comb of S1. The lines wave slightly up and down: the vibrato of the string players. Note onsets appear as vertical edges, where the pattern of lines changes.</p>
+</section>
+<section id="how-long-should-the-window-be" class="level3" data-number="5.4">
+<h3 data-number="5.4" class="anchored" data-anchor-id="how-long-should-the-window-be"><span class="header-section-number">5.4</span> How long should the window be?</h3>
+<p>A spectrogram must show <em>when</em> things happen (onsets, clicks) and <em>which</em> frequencies are present (notes, close partials). Both depend on the window length <span class="math inline">\(T_w\)</span>. The bins are <span class="math inline">\(1/T_w\)</span> Hz apart (part 4): a long window gives a fine grid, on which two close notes fall in different bins; a short window gives a coarse grid, where they merge. But each frame describes its whole window at once: a long window smears a click over its whole length. The test signal has two steady notes, A4 and C♯5 (440 and 554 Hz, 114 Hz apart), and a short click every 250 ms: we would like to see two thin horizontal lines and sharp vertical clicks.</p>
+<div class="listen">
+<p>Two notes, A4 and C♯5, and a click every 250 ms (clicks are loud): <audio controls="" src="sounds/tf_test_signal.flac"></audio></p>
+</div>
+</section>
+<section id="time-or-frequency-never-both-sharp" class="level3" data-number="5.5">
+<h3 data-number="5.5" class="anchored" data-anchor-id="time-or-frequency-never-both-sharp"><span class="header-section-number">5.5</span> Time or frequency: never both sharp</h3>
+<p>The demo draws the spectrogram of the test signal, with a window length you choose.</p>
+<iframe class="demo" src="../../demos/stft-tradeoff.html" style="height:350px">
+</iframe>
+<p><em>Try:</em> play the test signal, then set a window of about 10 ms: every click is a sharp vertical line, but the two notes merge into one wide band. Lengthen the window to 200 ms: the two notes become two thin lines, but each click is smeared over the window. No window length gives both.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/tf_tradeoff.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption><span class="math inline">\(\sigma_t\)</span>, <span class="math inline">\(\sigma_f\)</span>: spreads of the window in time and in frequency; equality for a Gaussian window <span class="citation" data-cites="gabor1946theory">(<a href="#ref-gabor1946theory" role="doc-biblioref">Gabor 1946</a>)</span>. Same signal as the demo.</figcaption>
+</figure>
+</div>
+<p>This is a general limit. Let <span class="math inline">\(\sigma_t\)</span> be the spread (standard deviation) of a window in time, and <span class="math inline">\(\sigma_f\)</span> the spread of its spectrum in frequency.</p>
+<div class="box">
+<p><strong>Uncertainty principle.</strong> For any window, <span class="math inline">\(\sigma_t\, \sigma_f \geq 1/(4\pi)\)</span>, with equality for a Gaussian window <span class="citation" data-cites="gabor1946theory">(<a href="#ref-gabor1946theory" role="doc-biblioref">Gabor 1946</a>)</span>.</p>
+</div>
+<p>This <em>uncertainty principle</em> is a hard limit: a window short in time is wide in frequency, and the reverse. Choosing a window length means choosing which detail to keep: short windows for onsets and rhythm, long windows for close partials and pitch. You make this choice again in S4, for each estimation task.</p>
+<details class="going-further" id="gf-two-partials">
+<summary>
+<strong>Going further</strong> — Two close partials: how long a window, and why zero-padding does not help
+</summary>
+<div class="going-further-body">
+<p>Two partials are clearly separated when their main lobes do not overlap: their distance must be at least one main-lobe width, 2 bins (rectangular) or 4 bins (Hann), with a bin <span class="math inline">\(1/T_w\)</span> Hz wide <span class="citation" data-cites="smith2011sasp">(<a href="#ref-smith2011sasp" role="doc-biblioref">Smith 2011, sec. 5.5</a>)</span>:</p>
+<p><span class="math display">\[
+T_w \geq \frac{2}{|f_2 - f_1|}\ \text{(rectangular)}, \qquad T_w \geq \frac{4}{|f_2 - f_1|}\ \text{(Hann)}.
+\]</span></p>
+<p>For example, two partials 10 Hz apart need a Hann window of at least 0.4 s. The condition is conservative: in clean conditions, slightly shorter windows already show two peaks.</p>
+<iframe class="demo" src="../../demos/dft-window.html" style="height:470px">
+</iframe>
+<p><em>Try:</em> the demo analyses two partials at 440 and 460 Hz. With a Hann window of 50 ms there is one peak; lengthen it to about 200 ms and two peaks appear. Then set the second partial to <span class="math inline">\(-40\)</span> dB: Hann still shows it, while the rectangular window hides it under the side lobes of the first. (The curve is the spectrum on a dense frequency grid; the dots are the DFT bins.)</p>
+<p><em>Zero-padding</em> appends zeros to the windowed frame before the DFT. It adds bins, but they sample the same curve more densely: it never separates two peaks. In the figure, a 50 ms frame zero-padded 16 times still shows one peak; only the 400 ms window shows two.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/zeropad.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Two partials 10 Hz apart. Zero-padding <span class="math inline">\(\times 16\)</span> (curve) adds bins, and the 50 ms window still shows one peak; 400 ms shows two <span class="citation" data-cites="smith2011sasp">(<a href="#ref-smith2011sasp" role="doc-biblioref">Smith 2011, sec. 5.5</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>Zero-padding helps to locate a peak, not to resolve two.</p>
+</div>
+</details>
+</section>
+<section id="many-other-time-frequency-representations-exist" class="level3" data-number="5.6">
+<h3 data-number="5.6" class="anchored" data-anchor-id="many-other-time-frequency-representations-exist"><span class="header-section-number">5.6</span> Many other time-frequency representations exist</h3>
+<p>The STFT spaces its bins evenly in hertz, while notes are spaced evenly in log-frequency (S1): in a low octave many notes share a few bins, while in a high octave one note spreads over many bins. Many time-frequency representations have been designed for music; the figure shows two of them.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/cqt_chroma.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Constant-Q transform (one row per semitone) and chromagram (12 pitch classes) of the running example <span class="citation" data-cites="brown1991calculation muller2021fmp">(<a href="#ref-brown1991calculation" role="doc-biblioref">Brown 1991</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.1</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The <em>constant-Q transform</em> (CQT) uses log-spaced bins, for example one per semitone <span class="citation" data-cites="brown1991calculation">(<a href="#ref-brown1991calculation" role="doc-biblioref">Brown 1991</a>)</span>. The <em>chromagram</em> adds up the octaves of each of the 12 pitch classes: it shows which notes are played, regardless of the octave <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.1</a>)</span>. Both are taught in S4.</p>
+<div class="box">
+<p>The spectrogram shows the signal in time and in frequency at once.</p>
+<p>But it also requires a choice of window: short for sharp onsets, long for sharp partials. It cannot do both at the same time.</p>
+</div>
+<p>The STFT takes the DFT of overlapping windowed frames; the spectrogram is its magnitude. Its picture depends on the window: short for sharp onsets, long for sharp partials, never both (uncertainty principle). Many methods modify a spectrogram (S5) and then need a sound back: can we return to a signal from <span class="math inline">\(|X(m, k)|\)</span> alone?</p>
+<!-- part 6 — 7 min -->
+</section>
+</section>
+<section id="back-to-sound-inversion-and-phase" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="back-to-sound-inversion-and-phase"><span class="header-section-number">6</span> Back to sound: inversion and phase</h2>
+<section id="griffin-lim-time-frequency-and-back" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="griffin-lim-time-frequency-and-back"><span class="header-section-number">6.1</span> Griffin-Lim: time, frequency, and back</h3>
+<p>Each STFT coefficient is a complex number, with a magnitude and a phase: <span class="math inline">\(X(m, k) = |X(m, k)|\, \e^{\j\varphi(m, k)}\)</span>. With both, the STFT inverts exactly: the inverse DFT of each frame, added back at its position, gives the signal back (<em>overlap-add</em>, <a href="#gf-cola">Going further</a>). The spectrogram keeps the magnitudes only. In the example “random phases” (below), we kept the magnitudes of the running example, drew every phase at random, and inverted the STFT. The notes and their timbre are still recognisable, but the sound is smeared and reverberant, “phasey”. In S1, the phase of a single pure tone was not audible; here, the phases also say how consecutive, overlapping frames line up, and random phases make them add up incoherently.</p>
+<details class="going-further" id="gf-cola">
+<summary>
+<strong>Going further</strong> — Inverting the STFT: overlap-add and COLA
+</summary>
+<div class="going-further-body">
+<p>The inverse DFT of frame <span class="math inline">\(m\)</span> gives back the windowed frame <span class="math inline">\(x[n + mJ]\,w[n]\)</span>. Adding all frames at their positions (<em>overlap-add</em>) gives <span class="math inline">\(x[n] \sum_m w[n - mJ]\)</span> <span class="citation" data-cites="allen1977unified">(<a href="#ref-allen1977unified" role="doc-biblioref">Allen and Rabiner 1977</a>)</span>. This is <span class="math inline">\(x[n]\)</span> if the shifted windows sum to 1 at every sample (any constant works, after rescaling): the <em>constant overlap-add</em> (COLA) condition <span class="citation" data-cites="smith2011sasp">(<a href="#ref-smith2011sasp" role="doc-biblioref">Smith 2011</a>)</span>,</p>
+<p><span class="math display">\[
+\sum_m w[n - mJ] = 1 \quad \text{for all } n.
+\]</span></p>
+<p>The Hann window satisfies it at hop <span class="math inline">\(N/2\)</span> and <span class="math inline">\(N/4\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/cola.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Hann windows sum to a constant at hop <span class="math inline">\(N/2\)</span> (and <span class="math inline">\(N/4\)</span>), and ripple at <span class="math inline">\(3N/4\)</span> <span class="citation" data-cites="allen1977unified smith2011sasp">(<a href="#ref-allen1977unified" role="doc-biblioref">Allen and Rabiner 1977</a>; <a href="#ref-smith2011sasp" role="doc-biblioref">Smith 2011</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>On the running example (Hann, 2048 samples), hop <span class="math inline">\(N/2\)</span> gives the signal back to about <span class="math inline">\(10^{-16}\)</span>, the precision of the computer. At hop <span class="math inline">\(3N/4\)</span> the sum ripples between 0.3 and 1 at <span class="math inline">\(f_s/J \approx 29\)</span> Hz, and the music flutters.</p>
+<div class="listen">
+<p>Hop <span class="math inline">\(N/2\)</span>: <audio controls="" src="sounds/ola_hop_half.flac"></audio> Hop <span class="math inline">\(3N/4\)</span>: <audio controls="" src="sounds/ola_hop_three_quarters.flac"></audio></p>
+</div>
+<p>Griffin-Lim uses this inversion at each iteration.</p>
+</div>
+</details>
+<p>Most arrays of complex numbers are not the STFT of any signal: overlapping frames share samples, so they must agree with each other <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 8.1.2</a>)</span>. The <em>Griffin-Lim algorithm</em> looks for a signal whose STFT magnitude is as close as possible to the target <span class="math inline">\(|X(m, k)|\)</span> <span class="citation" data-cites="griffin1984signal">(<a href="#ref-griffin1984signal" role="doc-biblioref">Griffin and Lim 1984</a>)</span>. It starts from the target magnitudes with random phases <span class="math inline">\(\varphi^{(0)}\)</span>, and repeats two steps:</p>
+<ol type="1">
+<li>go to the time domain: <span class="math inline">\(x^{(i)} = \mathrm{ISTFT}\big(|X|\, \e^{\j\varphi^{(i)}}\big)\)</span>, by overlap-add;</li>
+<li>come back to the STFT, keep its phase, and put back the target magnitudes: <span class="math inline">\(\varphi^{(i+1)} = \angle\, \mathrm{STFT}\big(x^{(i)}\big)\)</span>.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/griffin_lim_loop.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Each iteration goes to the STFT and back; only the phase changes.</figcaption>
+</figure>
+</div>
+<p>Each iteration cannot increase the distance between the magnitudes <span class="citation" data-cites="griffin1984signal">(<a href="#ref-griffin1984signal" role="doc-biblioref">Griffin and Lim 1984</a>)</span>: on our example it falls from <span class="math inline">\(-4\)</span> dB to about <span class="math inline">\(-22\)</span> dB after 100 iterations.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/griffin_lim.svg" class="img-fluid figure-img" style="width:55.0%"></p>
+<figcaption>Magnitude error along the iterations.</figcaption>
+</figure>
+</div>
+<p>After 10 iterations the sound is still smeared; after 100 it is much closer to the original, with some smearing left: the phase is estimated, not recovered.</p>
+<div class="listen">
+<table class="pairs">
+<tbody><tr>
+<td>
+original
+</td>
+<td>
+<audio controls="" src="sounds/brahms_excerpt.flac">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+random phases
+</td>
+<td>
+<audio controls="" src="sounds/magnitude_random_phase.flac">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+10 iterations
+</td>
+<td>
+<audio controls="" src="sounds/griffin_lim_10.flac">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+100 iterations
+</td>
+<td>
+<audio controls="" src="sounds/griffin_lim_100.flac">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<p>In the lab, you hear random phases, then Griffin-Lim (<code>librosa</code>) after 10 and 100 iterations.</p>
+<div class="box">
+<p>Without its phase, a spectrogram cannot be played back exactly.</p>
+</div>
+<p>With its phase, the STFT inverts exactly. With the magnitude alone, the phase must be estimated, for example by Griffin-Lim, and audible artefacts remain. A spectrogram is a very useful picture of a sound, but it is not the sound itself.</p>
+<!-- take-home + next time — 3 min -->
+</section>
+</section>
+<section id="take-home" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="take-home"><span class="header-section-number">7</span> Take-home</h2>
+<section id="five-things-to-remember" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="five-things-to-remember"><span class="header-section-number">7.1</span> Five things to remember</h3>
+<ol type="1">
+<li>Filter, then sample above twice the highest frequency: otherwise, tones fold back (<strong>aliasing</strong>).</li>
+<li>Each extra bit: about 6 dB more <strong>SNR</strong>.</li>
+<li>Above full scale, the signal is <strong>clipped</strong>: new harmonics, which cannot be removed.</li>
+<li>The <strong>DFT</strong> compares a frame with probe sinusoids; the <strong>STFT</strong> repeats it on short windows: sharp in time or in frequency, never both.</li>
+<li>A spectrogram drops the phase: the sound can only be estimated (<strong>Griffin-Lim</strong>).</li>
+</ol>
+<p>These five statements summarise the session. The lab implements them: aliasing and quantisation, the DFT of a frame and the window length, an STFT from scratch, and the phase, heard.</p>
+</section>
+<section id="next-time-s3-from-the-pedalboard-to-the-mixing-desk" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="next-time-s3-from-the-pedalboard-to-the-mixing-desk"><span class="header-section-number">7.2</span> Next time – S3: from the pedalboard to the mixing desk</h3>
+<p>Session 3 follows one guitar track from the instrument to the finished mix, in the order a guitarist meets the blocks: the guitar amplifier (gain, equaliser, cabinet), the effect pedals (distortion, delay, compressor), one channel of a mixing desk (reverb send, pan, fader), and the bus that adds all the tracks. For most of these blocks, feeding a single click and recording the output tells you everything the block will ever do: this recording is the <em>impulse response</em>, applied by <em>convolution</em>. Two blocks escape this rule, the distortion and the compressor. The amplifier starts with the GAIN of its preamp, which places the signal between the noise of the chain and the clipping seen today.</p>
+</section>
+</section>
+<section id="references" class="level2 smaller scrollable unlisted" data-number="8">
+<h2 class="smaller scrollable unlisted anchored" data-number="8" data-anchor-id="references"><span class="header-section-number">8</span> References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-allen1977unified" class="csl-entry" role="listitem">
+Allen, Jont B., and Lawrence R. Rabiner. 1977. <span>“A Unified Approach to Short-Time <span>Fourier</span> Analysis and Synthesis.”</span> <em>Proceedings of the IEEE</em> 65 (11): 1558–64.
+</div>
+<div id="ref-bennett1948spectra" class="csl-entry" role="listitem">
+Bennett, William R. 1948. <span>“Spectra of Quantized Signals.”</span> <em>The Bell System Technical Journal</em> 27 (3): 446–72.
+</div>
+<div id="ref-brown1991calculation" class="csl-entry" role="listitem">
+Brown, Judith C. 1991. <span>“Calculation of a Constant <span>Q</span> Spectral Transform.”</span> <em>The Journal of the Acoustical Society of America</em> 89 (1): 425–34.
+</div>
+<div id="ref-fastl2007psychoacoustics" class="csl-entry" role="listitem">
+Fastl, Hugo, and Eberhard Zwicker. 2007. <em>Psychoacoustics: Facts and Models</em>. 3rd ed. Springer.
+</div>
+<div id="ref-gabor1946theory" class="csl-entry" role="listitem">
+Gabor, Dennis. 1946. <span>“Theory of Communication.”</span> <em>Journal of the Institution of Electrical Engineers, Part III: Radio and Communication Engineering</em> 93 (26): 429–57.
+</div>
+<div id="ref-griffin1984signal" class="csl-entry" role="listitem">
+Griffin, Daniel W., and Jae S. Lim. 1984. <span>“Signal Estimation from Modified Short-Time <span>Fourier</span> Transform.”</span> <em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em> 32 (2): 236–43. <a href="https://doi.org/10.1109/TASSP.1984.1164317">https://doi.org/10.1109/TASSP.1984.1164317</a>.
+</div>
+<div id="ref-harris1978windows" class="csl-entry" role="listitem">
+Harris, Fredric J. 1978. <span>“On the Use of Windows for Harmonic Analysis with the Discrete <span>Fourier</span> Transform.”</span> <em>Proceedings of the IEEE</em> 66 (1): 51–83. <a href="https://doi.org/10.1109/PROC.1978.10837">https://doi.org/10.1109/PROC.1978.10837</a>.
+</div>
+<div id="ref-lipshitz1992quantization" class="csl-entry" role="listitem">
+Lipshitz, Stanley P., Robert A. Wannamaker, and John Vanderkooy. 1992. <span>“Quantization and Dither: A Theoretical Survey.”</span> <em>Journal of the Audio Engineering Society</em> 40 (5): 355–75.
+</div>
+<div id="ref-mcfee2015librosa" class="csl-entry" role="listitem">
+McFee, Brian, Colin Raffel, Dawen Liang, et al. 2015. <span>“Librosa: Audio and Music Signal Analysis in <span>Python</span>.”</span> <em>Proceedings of the 14th Python in Science Conference (SciPy)</em>, 18–25. <a href="https://doi.org/10.25080/Majora-7b98e3ed-003">https://doi.org/10.25080/Majora-7b98e3ed-003</a>.
+</div>
+<div id="ref-muller2021fmp" class="csl-entry" role="listitem">
+Müller, Meinard. 2021. <em>Fundamentals of Music Processing: Using <span>Python</span> and <span>Jupyter</span> Notebooks</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-3-030-69808-9">https://doi.org/10.1007/978-3-030-69808-9</a>.
+</div>
+<div id="ref-nyquist1928certain" class="csl-entry" role="listitem">
+Nyquist, Harry. 1928. <span>“Certain Topics in Telegraph Transmission Theory.”</span> <em>Transactions of the American Institute of Electrical Engineers</em> 47 (2): 617–44.
+</div>
+<div id="ref-oppenheim2010discrete" class="csl-entry" role="listitem">
+Oppenheim, Alan V., and Ronald W. Schafer. 2010. <em>Discrete-Time Signal Processing</em>. 3rd ed. Pearson.
+</div>
+<div id="ref-pohlmann2011principles" class="csl-entry" role="listitem">
+Pohlmann, Ken C. 2011. <em>Principles of Digital Audio</em>. 6th ed. McGraw-Hill.
+</div>
+<div id="ref-shannon1949communication" class="csl-entry" role="listitem">
+Shannon, Claude E. 1949. <span>“Communication in the Presence of Noise.”</span> <em>Proceedings of the IRE</em> 37 (1): 10–21. <a href="https://doi.org/10.1109/JRPROC.1949.232969">https://doi.org/10.1109/JRPROC.1949.232969</a>.
+</div>
+<div id="ref-smith2011sasp" class="csl-entry" role="listitem">
+Smith, III, Julius O. 2011. <em>Spectral Audio Signal Processing</em>. W3K Publishing. <a href="https://ccrma.stanford.edu/~jos/sasp/">https://ccrma.stanford.edu/~jos/sasp/</a>.
+</div>
+<div id="ref-usarmystrings_brahms" class="csl-entry" role="listitem">
+US Army Strings. n.d. <em>Johannes Brahms, Hungarian Dance No. 5 in f-Sharp Minor, <span>WoO</span> 1 (Arr. For String Orchestra)</em>. Musopen, public domain (CC PDM 1.0); excerpt distributed as the librosa example <span>“brahms.”</span> <a href="https://musopen.org/music/43805-hungarian-dance-no-5-in-f-sharp-minor-woo-1-string-orchestra-arr/">https://musopen.org/music/43805-hungarian-dance-no-5-in-f-sharp-minor-woo-1-string-orchestra-arr/</a>.
+</div>
+</div>
+
+
+<script>
+(function () {
+  function fit(f) {
+    try {
+      var d = f.contentDocument; if (!d || !d.body) return;
+      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
+    } catch (e) { /* cross-origin: keep the height set in the source */ }
+  }
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    f.addEventListener('load', function () {
+      fit(f);
+      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
+    });
+    fit(f);
+  });
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var d = el.closest('details'), opened = false;
+    while (d) { if (!d.open) { d.open = true; opened = true; } d = d.parentElement && d.parentElement.closest('details'); }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openTarget);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname) setTimeout(openTarget, 0);
+  });
+  openTarget();
+})();
+</script>
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/brain\.bzh\/music-signal-processing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Axel Marmoret, IMT Atlantique</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

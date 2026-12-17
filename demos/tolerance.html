@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Tolerance of an onset evaluation (S4, part "Is the estimate good?", slide "Every task has its
+     tolerance"): five reference onsets and five estimated onsets (the example of figures/matching.svg
+     of S4); an estimate is correct if it is within ±tolerance of a reference onset, each reference
+     matched with one estimate at most (closest pairs first), as mir_eval.onset (Raffel et al. 2014;
+     the usual tolerance is ±50 ms, Bello et al. 2005). The matching is the shared core
+     demos/_onset-core.js (OnsetCore.evaluate).
+     Audio: the reference onsets as a low tick on the left, the estimates as a high tick on the right,
+     played once (louder ticks, 2026-12-08). Level not calibrated. Stops when reveal.js leaves the slide ("slide:stop"). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tolerance: when is an estimate correct?</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 26px; margin-bottom: 6px; }
+ input[type=range] { width: 320px; }
+ .try { margin-top: 4px; }
+ #score { font-size: 16px; }
+</style></head><body>
+<div class="row">
+ <label>tolerance = ± <span class="out" id="tv"></span> ms<br><input id="t" type="range" min="0" max="250" value="50" step="5"></label>
+ <button id="play">▶ Play</button>
+ <span id="score" class="out"></span>
+</div>
+<canvas id="c" width="1200" height="230" style="height:230px"></canvas>
+<div class="try">Try: move the tolerance from 0 to 250 ms. Which estimates become correct, and when does an estimate start to "steal" a reference it should not?</div>
+<script src="_onset-core.js"></script>
+<script>
+const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
+const REF = [0.30, 0.80, 1.30, 1.80, 2.30], EST = [0.32, 0.86, 1.10, 1.76, 2.62], T = 2.8, SR = 44100;
+function draw() {
+  const tol = +$('t').value / 1000, ev = OnsetCore.evaluate(REF, EST, tol);
+  $('tv').textContent = Math.round(tol * 1000);
+  const W = c.width, H = c.height, X = t => 110 + t / T * (W - 130), yR = 60, yE = 160;
+  g.clearRect(0, 0, W, H); g.font = '18px system-ui';
+  g.fillStyle = '#d9480f'; g.fillText('reference', 6, yR + 6); g.fillStyle = '#00548a'; g.fillText('estimate', 6, yE + 6);
+  REF.forEach(r => { g.fillStyle = 'rgba(0,84,138,0.12)'; g.fillRect(X(r - tol), yR - 35, X(r + tol) - X(r - tol), yE - yR + 70);
+    g.strokeStyle = '#d9480f'; g.lineWidth = 4; g.beginPath(); g.moveTo(X(r), yR - 30); g.lineTo(X(r), yR + 30); g.stroke(); });
+  EST.forEach((e, j) => { const ok = ev.estHit.has(j); g.strokeStyle = ok ? '#2b8a3e' : '#c92a2a'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(X(e), yE - 30); g.lineTo(X(e), yE + 30); g.stroke();
+    g.fillStyle = ok ? '#2b8a3e' : '#c92a2a'; g.fillText(ok ? '✓' : '✗', X(e) - 6, yE + 52); });
+  g.fillStyle = '#555'; g.font = '16px system-ui'; for (let t = 0; t <= T; t += 0.5) g.fillText(t.toFixed(1) + ' s', X(t) - 14, H - 4);
+  $('score').textContent = `correct estimates: ${ev.tp} / ${EST.length}`;
+}
+const A = { ctx: null, src: null, on: false,
+  start() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SR });
+    this.ctx.resume(); const n = Math.round(T * SR), b = this.ctx.createBuffer(2, n, SR), L = b.getChannelData(0), R = b.getChannelData(1);
+    const tick = (ch, t, f) => { const i0 = Math.round(t * SR); for (let k = 0; k < 0.06 * SR && i0 + k < n; k++) ch[i0 + k] += 0.9 * Math.exp(-k / (0.015 * SR)) * Math.sin(2 * Math.PI * f * k / SR); };
+    REF.forEach(t => tick(L, t, 900)); EST.forEach(t => tick(R, t, 2900));
+    this.src = this.ctx.createBufferSource(); this.src.buffer = b; const src = this.src; src.onended = () => { if (this.src === src) { this.on = false; this.label(); } }; src.connect(this.ctx.destination); src.start(); this.on = true; this.label(); },
+  stop() { if (!this.on) return; try { this.src.stop(); } catch (e) {} this.on = false; this.label(); },
+  label() { $('play').textContent = this.on ? '■ Stop' : '▶ Play'; $('play').classList.toggle('on', this.on); } };
+$('play').onclick = () => A.on ? A.stop() : A.start();
+$('t').oninput = draw;
+window.addEventListener('message', e => { if (e.data === 'slide:stop') A.stop(); });
+window.addEventListener('pagehide', () => A.stop());
+draw(); A.label();
+</script></body></html>

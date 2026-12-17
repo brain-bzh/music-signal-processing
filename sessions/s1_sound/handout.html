@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S1 – From sounds to notes – Music Signal Processing: Core Concepts and Algorithms</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="../../assets/mathjax2/MathJax.js?config=TeX-AMS_HTML-full" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo light-content">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Music Signal Processing: Core Concepts and Algorithms</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sessions">    
+        <li>
+    <a class="dropdown-item" href="../../sessions/s1_sound/handout.html">
+ <span class="dropdown-text">S1 — From sounds to notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s2_digital/handout.html">
+ <span class="dropdown-text">S2 — Digitising sound</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s3_pedalboard/handout.html">
+ <span class="dropdown-text">S3 — From the pedalboard to the mixing desk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s4_estimation/handout.html">
+ <span class="dropdown-text">S4 — Estimation and evaluation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s5_mir/handout.html">
+ <span class="dropdown-text">S5 — Music information retrieval</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../sessions/s0_intro/handout.html"> 
+<span class="menu-text">Course organisation</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../project.html">
+ <span class="dropdown-text">Instructions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/project/handout.html">
+ <span class="dropdown-text">Presentation (course and slides)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-is-a-sound" id="toc-what-is-a-sound" class="nav-link active" data-scroll-target="#what-is-a-sound"><span class="header-section-number">1</span> What is a sound?</a>
+  <ul class="collapse">
+  <li><a href="#a-sound-is-a-pressure-wave" id="toc-a-sound-is-a-pressure-wave" class="nav-link" data-scroll-target="#a-sound-is-a-pressure-wave"><span class="header-section-number">1.1</span> A sound is a pressure wave</a></li>
+  <li><a href="#a-pure-tone-and-its-three-parameters" id="toc-a-pure-tone-and-its-three-parameters" class="nav-link" data-scroll-target="#a-pure-tone-and-its-three-parameters"><span class="header-section-number">1.2</span> A pure tone and its three parameters</a></li>
+  </ul></li>
+  <li><a href="#what-is-timbre" id="toc-what-is-timbre" class="nav-link" data-scroll-target="#what-is-timbre"><span class="header-section-number">2</span> What is timbre?</a>
+  <ul class="collapse">
+  <li><a href="#fourier-and-the-harmonic-series" id="toc-fourier-and-the-harmonic-series" class="nav-link" data-scroll-target="#fourier-and-the-harmonic-series"><span class="header-section-number">2.1</span> Fourier and the harmonic series</a></li>
+  <li><a href="#same-comb-different-amplitudes-clarinet-vs-trumpet" id="toc-same-comb-different-amplitudes-clarinet-vs-trumpet" class="nav-link" data-scroll-target="#same-comb-different-amplitudes-clarinet-vs-trumpet"><span class="header-section-number">2.2</span> Same comb, different amplitudes: clarinet vs trumpet</a></li>
+  <li><a href="#amplitude-is-not-fixed-it-evolves-with-time" id="toc-amplitude-is-not-fixed-it-evolves-with-time" class="nav-link" data-scroll-target="#amplitude-is-not-fixed-it-evolves-with-time"><span class="header-section-number">2.3</span> Amplitude is not fixed: it evolves with time!</a></li>
+  <li><a href="#timbre-is-defined-as-the-instrument-specific-part" id="toc-timbre-is-defined-as-the-instrument-specific-part" class="nav-link" data-scroll-target="#timbre-is-defined-as-the-instrument-specific-part"><span class="header-section-number">2.4</span> Timbre is defined as the instrument-specific part</a></li>
+  </ul></li>
+  <li><a href="#what-does-the-ear-actually-measure" id="toc-what-does-the-ear-actually-measure" class="nav-link" data-scroll-target="#what-does-the-ear-actually-measure"><span class="header-section-number">3</span> What does the ear actually measure?</a>
+  <ul class="collapse">
+  <li><a href="#the-ear-separates-frequencies" id="toc-the-ear-separates-frequencies" class="nav-link" data-scroll-target="#the-ear-separates-frequencies"><span class="header-section-number">3.1</span> The ear separates frequencies</a></li>
+  <li><a href="#the-ear-compares-levels-by-ratios-decibels" id="toc-the-ear-compares-levels-by-ratios-decibels" class="nav-link" data-scroll-target="#the-ear-compares-levels-by-ratios-decibels"><span class="header-section-number">3.2</span> The ear compares levels by ratios: decibels</a></li>
+  <li><a href="#same-db-same-loudness" id="toc-same-db-same-loudness" class="nav-link" data-scroll-target="#same-db-same-loudness"><span class="header-section-number">3.3</span> Same dB, same loudness?</a></li>
+  <li><a href="#equal-frequency-ratios-sound-like-equal-pitch-steps" id="toc-equal-frequency-ratios-sound-like-equal-pitch-steps" class="nav-link" data-scroll-target="#equal-frequency-ratios-sound-like-equal-pitch-steps"><span class="header-section-number">3.4</span> Equal frequency ratios sound like equal pitch steps</a></li>
+  </ul></li>
+  <li><a href="#why-12-notes" id="toc-why-12-notes" class="nav-link" data-scroll-target="#why-12-notes"><span class="header-section-number">4</span> Why 12 notes?</a>
+  <ul class="collapse">
+  <li><a href="#why-do-some-intervals-sound-smooth" id="toc-why-do-some-intervals-sound-smooth" class="nav-link" data-scroll-target="#why-do-some-intervals-sound-smooth"><span class="header-section-number">4.1</span> Why do some intervals sound smooth?</a></li>
+  <li><a href="#lets-build-notes-by-stacking-fifths" id="toc-lets-build-notes-by-stacking-fifths" class="nav-link" data-scroll-target="#lets-build-notes-by-stacking-fifths"><span class="header-section-number">4.2</span> Let’s build notes by stacking fifths</a></li>
+  <li><a href="#twelve-fifths-almost-make-seven-octaves" id="toc-twelve-fifths-almost-make-seven-octaves" class="nav-link" data-scroll-target="#twelve-fifths-almost-make-seven-octaves"><span class="header-section-number">4.3</span> Twelve fifths almost make seven octaves</a></li>
+  <li><a href="#where-to-put-the-comma" id="toc-where-to-put-the-comma" class="nav-link" data-scroll-target="#where-to-put-the-comma"><span class="header-section-number">4.4</span> Where to put the comma?</a></li>
+  <li><a href="#why-12-notes-because-of-the-fifth" id="toc-why-12-notes-because-of-the-fifth" class="nav-link" data-scroll-target="#why-12-notes-because-of-the-fifth"><span class="header-section-number">4.5</span> Why 12 notes? Because of the fifth</a></li>
+  <li><a href="#beyond-12-notes-per-octave" id="toc-beyond-12-notes-per-octave" class="nav-link" data-scroll-target="#beyond-12-notes-per-octave"><span class="header-section-number">4.6</span> Beyond 12 notes per octave</a></li>
+  </ul></li>
+  <li><a href="#from-a-frequency-to-a-symbol-midi" id="toc-from-a-frequency-to-a-symbol-midi" class="nav-link" data-scroll-target="#from-a-frequency-to-a-symbol-midi"><span class="header-section-number">5</span> From a frequency to a symbol: MIDI</a>
+  <ul class="collapse">
+  <li><a href="#midi-numbers-the-piano-keys" id="toc-midi-numbers-the-piano-keys" class="nav-link" data-scroll-target="#midi-numbers-the-piano-keys"><span class="header-section-number">5.1</span> MIDI numbers the piano keys</a></li>
+  <li><a href="#what-a-midi-file-contains" id="toc-what-a-midi-file-contains" class="nav-link" data-scroll-target="#what-a-midi-file-contains"><span class="header-section-number">5.2</span> What a MIDI file contains</a></li>
+  </ul></li>
+  <li><a href="#take-home" id="toc-take-home" class="nav-link" data-scroll-target="#take-home"><span class="header-section-number">6</span> Take-home</a>
+  <ul class="collapse">
+  <li><a href="#four-things-to-remember" id="toc-four-things-to-remember" class="nav-link" data-scroll-target="#four-things-to-remember"><span class="header-section-number">6.1</span> Four things to remember</a></li>
+  <li><a href="#next-time-s2-digitising-sound" id="toc-next-time-s2-digitising-sound" class="nav-link" data-scroll-target="#next-time-s2-digitising-sound"><span class="header-section-number">6.2</span> Next time – S2: digitising sound</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">7</span> References</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">S1 – From sounds to notes</h1>
+<p class="subtitle lead">Specifics of music audio signals</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="material-bar"><a class="btn" href="slides.html"><strong>Open the slides</strong><span>the slides shown in class for this session</span></a><a class="btn" href="lab.html"><strong>Open the lab</strong><span>the Python notebook of this session</span></a></div>
+<div class="staff"></div>
+<section id="what-is-a-sound" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="what-is-a-sound"><span class="header-section-number">1</span> What is a sound?</h2>
+<!-- part 1 — 9 min -->
+<!-- STORYLINE (validated by A. Marmoret, 2026-11-12; revised 2026-11-24, 2026-11-30 and 2026-12-09; checked against the slides on 2026-12-14. No hook; each part ends on a recap or an opening.)
+Part 1 - What is a sound? -> a pressure wave, picked up as x(t); the pure tone x(t) = A cos(2 pi f t + phi)
+    on the live demo; two opposite tones cancel (three players); notes are not pure tones (three A4s),
+    yet share a pitch                                                                          (9)
+  introduces: x(t), A, f, phi, superposition                requires: -
+Part 2 - What is timbre? -> Fourier and the harmonic series (equation on the live demo); same comb,
+    different amplitudes: clarinet vs trumpet (figure, two players); the temporal envelope (ADSR; no
+    envelope vs struck, heard); timbre is neither pitch nor loudness                            (10)
+  introduces: f0, k, a_k, envelope, ADSR                    requires: superposition (P1)
+Part 3 - What does the ear actually measure? -> the cochlea separates frequencies (uncoiled cochlea);
+    decibels (equation; six -6 dB steps heard); same dB, same loudness? (equal-loudness demo, phon);
+    equal ratios sound like equal pitch steps (heard); recap: the ear works with ratios         (12)
+  introduces: cochlea, L (dB), phon, octave                 requires: f, A (P1)
+Part 4 - Why 12 notes? -> smooth intervals share harmonics (fifth vs tritone heard; Pythagoras);
+    stacking fifths (live demo); twelve fifths almost make seven octaves (comma heard, cents);
+    where to put the comma: Pythagorean, well, equal temperament (figure, the 12 fifths heard in
+    each); hear the compromise (thirds, live demo); why 12: the best fifth for N equal notes (10, 12,
+    pure heard; 31 for thirds); beyond 12 notes per octave (24, 5, 53; heard)                   (22)
+  introduces: interval, fifth, circle of fifths, cents, Pythagorean comma, temperament, 12-TET
+  requires: harmonics (P2), log pitch (P3)
+Part 5 - From a frequency to a symbol: MIDI -> MIDI numbers the piano keys (keyboard figure, then
+    p = 69 + 12 log2(f/440)); what a MIDI file contains (note on/off, velocity, channel, time; mido,
+    pretty_midi -> lab); piano roll: a score without sound (live demo)                          (8)
+  introduces: p, note on/off, velocity, piano roll          requires: log pitch (P3), 12-TET (P4)
+Take-home (4 bullets) + next time (S2)                                                         (3)
+Going further (hidden boxes in the part they extend; not exam): does pitch depend on loudness?;
+  beats; is a piano string harmonic? (inharmonicity); the spectral envelope (formants, vowel demo);
+  masking and MP3; roughness and critical bands; other tunings (meantone, Bach's well-tempered keyboard).
+Total: about 65.5 min + course organisation 6 min = about 71.5 min (25 content slides, 6 live demos;
+  COURSE.md S1). History: 33 content slides (~85-90 min) cut to 24 on 2026-11-30, cochlea slide added
+  on 2026-12-09.
+-->
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\j}{\mathrm{j}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\DFT}{\operatorname{DFT}}
+\]</span></p>
+</div>
+<section id="a-sound-is-a-pressure-wave" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="a-sound-is-a-pressure-wave"><span class="header-section-number">1.1</span> A sound is a pressure wave</h3>
+<p>A vibrating object (a string, a reed, a loudspeaker cone) pushes and pulls the air around it. These small changes of air pressure travel as a wave to our ears. A microphone turns them into an electrical signal <span class="math inline">\(x(t)\)</span>: the pressure deviation at time <span class="math inline">\(t\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>. In a <a href="https://en.wikipedia.org/wiki/Microphone#Dynamic_microphone">dynamic microphone</a>, for example, the air moves a membrane; a coil attached to it moves in a magnetic field, which induces a voltage. Everything in this course starts from such a signal. The simplest one is a pure tone.</p>
+<div class="listen">
+<p>The simplest sound: a pure tone at 440 Hz. <audio controls="" src="sounds/a4_sine.flac"></audio></p>
+</div>
+</section>
+<section id="a-pure-tone-and-its-three-parameters" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="a-pure-tone-and-its-three-parameters"><span class="header-section-number">1.2</span> A pure tone and its three parameters</h3>
+<p>A pure tone is a sinusoid,</p>
+<p><span class="math display">\[
+x(t) = A \cos\left(2\pi f t + \varphi\right),
+\]</span></p>
+<p>with three parameters:</p>
+<ul>
+<li>the <em>amplitude</em> <span class="math inline">\(A\)</span>: the size of the pressure swing;</li>
+<li>the <em>frequency</em> <span class="math inline">\(f\)</span>, in hertz (Hz): the number of cycles per second; the <em>period</em> <span class="math inline">\(T = 1/f\)</span> is the duration of one cycle;</li>
+<li>the <em>phase</em> <span class="math inline">\(\varphi\)</span>, in radians: where the wave is in its cycle at <span class="math inline">\(t = 0\)</span>.</li>
+</ul>
+<p>The cosine repeats every <span class="math inline">\(2\pi\)</span>, so <span class="math inline">\(2\pi f t\)</span> makes one full turn every <span class="math inline">\(1/f\)</span> seconds. A tone at 440 Hz repeats every <span class="math inline">\(T \approx 2.27\)</span> ms.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/pure_tone.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>A pure tone, with <span class="math inline">\(A\)</span> the amplitude, <span class="math inline">\(f\)</span> the oscillation frequency (period <span class="math inline">\(T = 1/f\)</span>), and <span class="math inline">\(\varphi\)</span> the phase.</figcaption>
+</figure>
+</div>
+<p>The demo plays <span class="math inline">\(x(t)\)</span> with the three parameters on sliders.</p>
+<iframe class="demo" src="../../demos/pure-tone.html" style="height:350px">
+</iframe>
+<p><em>Try:</em> play the tone, move only the phase slider, and play again. The curve shifts but the sound stays the same: the phase of a single pure tone is not audible. Changing <span class="math inline">\(f\)</span> changes the pitch; changing <span class="math inline">\(A\)</span> changes the loudness. The phase matters when two waves are added (below).</p>
+<p>Some listeners hear the tone get slightly higher when <span class="math inline">\(A\)</span> is lowered, although <span class="math inline">\(f\)</span> is fixed: pitch depends a little on level (<a href="#gf-pitch-level">Going further</a>).</p>
+<details class="going-further" id="gf-pitch-level">
+<summary>
+<strong>Going further</strong> — Does pitch depend on loudness?
+</summary>
+<div class="going-further-body">
+<p>A little. For long pure tones, <span class="citation" data-cites="stevens1935relation">Stevens (<a href="#ref-stevens1935relation" role="doc-biblioref">1935</a>)</span> found that tones below about 1 kHz sound lower when louder, and tones above about 2 kHz sound higher. Later work found that the effect is small on average and varies a lot between listeners <span class="citation" data-cites="terhardt1974pitch">(<a href="#ref-terhardt1974pitch" role="doc-biblioref">Terhardt 1974</a>)</span>. Frequency is the main cue for pitch; level is a weak second one.</p>
+</div>
+</details>
+<p>Sounds add: when two sources play together, the signal at the ear is the sum <span class="math inline">\(x_1(t) + x_2(t)\)</span>. Since <span class="math inline">\(\cos(a + \pi) = -\cos a\)</span>, a tone and the same tone with <span class="math inline">\(\varphi = \pi\)</span> are exactly opposite signals, and <strong>their sum is silence</strong>:</p>
+<p><span class="math display">\[
+\cos(2\pi f t) + \cos(2\pi f t + \pi) = 0
+\]</span></p>
+<div class="listen">
+<p>440 Hz with <span class="math inline">\(\varphi = 0\)</span>: <audio controls="" src="sounds/opposite_phase_0.flac"></audio> 440 Hz with <span class="math inline">\(\varphi = \pi\)</span>: <audio controls="" src="sounds/opposite_phase_pi.flac"></audio> Both together: <audio controls="" src="sounds/opposite_phases_sum.flac"></audio></p>
+</div>
+<p><a href="https://en.wikipedia.org/wiki/Active_noise_control">Noise-cancelling headphones</a> use this principle: they play the opposite of the noise picked up by a microphone.</p>
+<p>Real notes are not pure tones. The three sounds below are the same note, A4, on three synthesised instruments: they differ from a pure tone and from each other.</p>
+<div class="listen">
+<p>The note A4 on three synthesised instruments. Clarinet-like: <audio controls="" src="sounds/a4_clarinet.flac"></audio> Trumpet-like: <audio controls="" src="sounds/a4_trumpet.flac"></audio> Piano-like: <audio controls="" src="sounds/a4_piano.flac"></audio></p>
+</div>
+<p>Yet a musician hears the same note, at the same pitch, in all three. What do they share, and what differs? Part 2 answers: a musical note is a sum of pure tones with a specific pattern, the harmonic series.</p>
+<p>When two pure tones of close frequencies are added, the loudness swells and fades: see <a href="#gf-beats">Going further</a>.</p>
+<details class="going-further" id="gf-beats">
+<summary>
+<strong>Going further</strong> — Two close tones: beats, a tuning tool
+</summary>
+<div class="going-further-body">
+<p>Take two pure tones of close frequencies <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span> (equal amplitudes, zero phase). With <span class="math inline">\(\cos a + \cos b = 2\cos\frac{a-b}{2}\cos\frac{a+b}{2}\)</span>, their sum is a tone at the mean frequency times a slow envelope:</p>
+<p><span class="math display">\[
+\cos(2\pi f_1 t) + \cos(2\pi f_2 t) = \underbrace{2\cos\!\big(\pi (f_1 - f_2)\, t\big)}_{\text{slow envelope}}\;\underbrace{\cos\!\big(\pi (f_1+f_2)\, t\big)}_{\text{tone at the mean frequency}}
+\]</span></p>
+<p>The envelope <span class="math inline">\(2|\cos(\pi(f_1-f_2)t)|\)</span> peaks <span class="math inline">\(|f_1 - f_2|\)</span> times per second, so the loudness swells at that rate: these are <em>beats</em> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.3.3</a>)</span>. 440 and 443 Hz give 3 beats per second.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/beats.svg" class="img-fluid figure-img"></p>
+<figcaption>440 Hz + 443 Hz <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.3.3</a>)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>440 Hz + 443 Hz: how many swells per second? <audio controls="" src="sounds/beats_440_443.flac"></audio></p>
+</div>
+<iframe class="demo" src="../../demos/beats.html" style="height:470px">
+</iframe>
+<p><em>Try:</em> move <span class="math inline">\(f_2\)</span> towards 440 Hz: the beats slow down, and stop when the two frequencies are equal. Musicians tune by ear this way: they play the reference and the string together, and turn the peg until the beats stop. The recording simulates it: a 440 Hz reference and a tone gliding from 446 Hz to 440 Hz.</p>
+<audio controls="" src="sounds/tuning_glide.flac">
+</audio>
+</div>
+</details>
+<!-- part 2 — 10 min -->
+</section>
+</section>
+<section id="what-is-timbre" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="what-is-timbre"><span class="header-section-number">2</span> What is timbre?</h2>
+<section id="fourier-and-the-harmonic-series" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="fourier-and-the-harmonic-series"><span class="header-section-number">2.1</span> Fourier and the harmonic series</h3>
+<p>A <em>periodic</em> sound repeats itself every <span class="math inline">\(T_0\)</span> seconds; its <strong>fundamental frequency</strong> is <span class="math inline">\(f_0 = 1/T_0\)</span>. By Fourier’s theorem, it is a sum of pure tones at the integer multiples <span class="math inline">\(k f_0\)</span> of the fundamental, the <em>harmonics</em> (or partials), <span class="math inline">\(k = 1, 2, \dots\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>:</p>
+<p><span class="math display">\[
+x(t) = \sum_{k=1}^{K} a_k \cos\!\left(2\pi k f_0 t + \varphi_k\right)
+\]</span></p>
+<p>Why only multiples of <span class="math inline">\(f_0\)</span>? Harmonic <span class="math inline">\(k\)</span> makes exactly <span class="math inline">\(k\)</span> cycles in <span class="math inline">\(T_0\)</span>, so every term, and thus the sum, repeats every <span class="math inline">\(T_0\)</span>. Each harmonic has its own amplitude <span class="math inline">\(a_k\)</span> and phase <span class="math inline">\(\varphi_k\)</span>; <span class="math inline">\(K\)</span> is the number of harmonics kept (in theory it can be infinite). The list of amplitudes <span class="math inline">\(a_k\)</span>, drawn against frequency, is the <em>spectrum</em> of the sound. <span class="math inline">\(f_0\)</span> sets the pitch; the shape of the spectrum is a large part of the <em>timbre</em>. The phases <span class="math inline">\(\varphi_k\)</span> have a much weaker effect on what we hear than the amplitudes. For a visual introduction, see the 3Blue1Brown video <a href="https://www.youtube.com/watch?v=r6sGWTCMz2k">But what is a Fourier series?</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/harmonic_sum.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Adding harmonics <span class="math inline">\(k f_0\)</span> with amplitudes <span class="math inline">\(a_k\)</span> builds the waveform (left); the list of <span class="math inline">\(a_k\)</span> is the spectrum (right) <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>.</figcaption>
+</figure>
+</div>
+<iframe class="demo" src="../../demos/harmonics.html" style="height:510px">
+</iframe>
+<p><em>Try:</em> the demo fixes <span class="math inline">\(f_0 = 220\)</span> Hz and <span class="math inline">\(a_k = 1/k\)</span> (an illustrative choice). Start with the first harmonic alone, then switch on the next ones while the sound plays. The waveform changes shape and the sound gets brighter, but the period, and so the pitch, stays the same.</p>
+</section>
+<section id="same-comb-different-amplitudes-clarinet-vs-trumpet" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="same-comb-different-amplitudes-clarinet-vs-trumpet"><span class="header-section-number">2.2</span> Same comb, different amplitudes: clarinet vs trumpet</h3>
+<p>A clarinet and a trumpet playing A4 share the comb <span class="math inline">\(k f_0\)</span>, with <span class="math inline">\(f_0 = 440\)</span> Hz: hence the same pitch. They differ by their amplitudes <span class="math inline">\(a_k\)</span>. In its low register, a clarinet acts like a tube closed at one end, and its odd harmonics dominate <span class="citation" data-cites="fletcher1998physics">(<a href="#ref-fletcher1998physics" role="doc-biblioref">Fletcher and Rossing 1998</a>)</span>. The <a href="https://newt.phys.unsw.edu.au/music/clarinet/">UNSW clarinet acoustics pages</a> show measured spectra of real clarinet notes. Our clarinet-like sound keeps only odd <span class="math inline">\(k\)</span>, with <span class="math inline">\(a_k = 1/k\)</span>. Our trumpet-like sound uses all harmonics, strongest around the 3rd to 5th: it sounds brighter.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/spectra.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Same <span class="math inline">\(f_0\)</span> = 440 Hz, three spectra. Low-register clarinet: odd harmonics dominate <span class="citation" data-cites="fletcher1998physics">(<a href="#ref-fletcher1998physics" role="doc-biblioref">Fletcher and Rossing 1998</a>)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+Without envelope:
+<table class="pairs">
+<tbody><tr>
+<td>
+clarinet-like
+</td>
+<td>
+<audio controls="" src="sounds/static_clarinet.flac">
+</audio>
+</td>
+<td>
+trumpet-like
+</td>
+<td>
+<audio controls="" src="sounds/static_trumpet.flac">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<p>Most instruments have harmonic spectra because of how they are built: a string or a column of air vibrates at integer multiples of one frequency. Not every instrument is harmonic. Piano strings are stiff, which pushes the upper partials slightly above <span class="math inline">\(k f_0\)</span>: this is <em>inharmonicity</em> (<a href="#gf-inharmonicity">Going further</a>). Drums, cymbals and bells vibrate as membranes, bars or plates, whose natural frequencies are not integer multiples of a fundamental: their spectra are <em>inharmonic</em>. Cymbals spread their energy so widely that they sound close to noise <span class="citation" data-cites="fletcher1998physics">(<a href="#ref-fletcher1998physics" role="doc-biblioref">Fletcher and Rossing 1998</a>)</span>.</p>
+<iframe class="demo" src="../../demos/additive-synth.html" style="height:440px">
+</iframe>
+<p><em>Try:</em> the demo keeps <span class="math inline">\(f_0 = 220\)</span> Hz and shapes the amplitudes with three controls: the brightness <span class="math inline">\(\alpha\)</span> (with <span class="math inline">\(a_k = k^{-\alpha}\)</span>, a small <span class="math inline">\(\alpha\)</span> keeps the high harmonics strong), the weight of the even harmonics, and the number of harmonics. Start from the clarinet-like preset and raise the even harmonics while it plays: the hollow sound fills in. Then lower <span class="math inline">\(\alpha\)</span>: the sound gets brighter. The pitch never changes, only the timbre. Summing harmonics with chosen amplitudes is <em>additive synthesis</em>, which you implement in the lab.</p>
+<details class="going-further" id="gf-inharmonicity">
+<summary>
+<strong>Going further</strong> — Is a piano string harmonic?
+</summary>
+<div class="going-further-body">
+<p><span class="math display">\[
+f_k = k f_0 \sqrt{1 + B k^2}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/inharmonicity.svg" class="img-fluid figure-img"></p>
+<figcaption>Partials climb above <span class="math inline">\(k f_0\)</span> as <span class="math inline">\(k\)</span> grows <span class="citation" data-cites="fletcher1964stiff">(<a href="#ref-fletcher1964stiff" role="doc-biblioref">Fletcher 1964</a>)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>A2, ideal string (<span class="math inline">\(B = 0\)</span>): <audio controls="" src="sounds/inharmonicity_A2_ideal.flac"></audio> A2, stiff string (<span class="math inline">\(B = 10^{-4}\)</span>, illustrative): <audio controls="" src="sounds/inharmonicity_A2_stiff.flac"></audio></p>
+</div>
+<p>A piano string is a stiff steel wire, and its stiffness raises each partial above <span class="math inline">\(k f_0\)</span>, more so for high <span class="math inline">\(k\)</span>. In Fletcher’s model above, the <em>inharmonicity coefficient</em> <span class="math inline">\(B\)</span> depends on the material and size of the string; <span class="math inline">\(B = 0\)</span> gives back the harmonic comb <span class="citation" data-cites="fletcher1964stiff">(<a href="#ref-fletcher1964stiff" role="doc-biblioref">Fletcher 1964</a>)</span>. For small <span class="math inline">\(B k^2\)</span>, <span class="math inline">\(f_k \approx k f_0 \left(1 + \tfrac{1}{2} B k^2\right)\)</span>: the shift from <span class="math inline">\(k f_0\)</span> grows like <span class="math inline">\(k^3\)</span>. The figure shows the deviation in cents (part 4: 100 cents is one semitone). The sound uses <span class="math inline">\(B = 10^{-4}\)</span>, an illustrative value. On real pianos <span class="math inline">\(B\)</span> grows towards the treble; Fletcher measured up to 0.024 on the highest note of an upright piano <span class="citation" data-cites="fletcher1964stiff">(<a href="#ref-fletcher1964stiff" role="doc-biblioref">Fletcher 1964</a>)</span>.</p>
+</div>
+</details>
+</section>
+<section id="amplitude-is-not-fixed-it-evolves-with-time" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="amplitude-is-not-fixed-it-evolves-with-time"><span class="header-section-number">2.3</span> Amplitude is not fixed: it evolves with time!</h3>
+<p>The amplitude of a real note is not constant. The smooth curve that follows the amplitude of a note over time is its <em>(temporal) envelope</em> <span class="math inline">\(e(t)\)</span>. A note is then a sum of harmonics multiplied by this envelope:</p>
+<p><span class="math display">\[
+x(t) = e(t) \sum_{k=1}^{K} a_k \cos\!\left(2\pi k f_0 t + \varphi_k\right).
+\]</span></p>
+<p>The simplest model of <span class="math inline">\(e(t)\)</span> is the <a href="https://en.wikipedia.org/wiki/Envelope_(music)"><em>ADSR envelope</em></a> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>:</p>
+<ul>
+<li><em>Attack</em>: the sound rises;</li>
+<li><em>Decay</em>: it falls;</li>
+<li><em>Sustain</em>: it stays at a constant level while the key is held;</li>
+<li><em>Release</em>: it fades out once the key is released.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/adsr.svg" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Attack, Decay, Sustain, Release <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>Bowed and blown instruments have slow attacks and a sustain. Struck and plucked instruments (piano, guitar) have a very fast attack and no sustain: the sound only decays. The two example sounds share the same spectrum and differ only by their envelope: the first sounds like an electronic beep, the second like a struck instrument.</p>
+<div class="listen">
+<p>Same spectrum, no envelope: <audio controls="" src="sounds/adsr_none.flac"></audio> Same spectrum, struck-like envelope: <audio controls="" src="sounds/adsr_struck.flac"></audio></p>
+</div>
+<!-- TODO(Axel): check that the product e(t) * sum(...) matches the notation of the lab. -->
+<iframe class="demo" src="../../demos/adsr.html" style="height:450px">
+</iframe>
+<p><em>Try:</em> each click on Play plays one note as drawn (key held for 1 s, then released). Set a long attack and full sustain (a bowed or blown note), then a very short attack and no sustain (a struck note). In the lab you add an ADSR envelope to your additive synthesiser.</p>
+</section>
+<section id="timbre-is-defined-as-the-instrument-specific-part" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="timbre-is-defined-as-the-instrument-specific-part"><span class="header-section-number">2.4</span> Timbre is defined as the instrument-specific part</h3>
+<p>Timbre is what distinguishes two sounds of the same pitch and the same loudness <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>. A clarinet, a trumpet and a piano playing A4 share <span class="math inline">\(f_0 = 440\)</span> Hz. They differ by the amplitudes <span class="math inline">\(a_k\)</span> of their harmonics and by their temporal envelope (ADSR); the piano adds a slight inharmonicity. The harmonic amplitudes of a voice or an instrument body follow a smooth <em>spectral envelope</em>, with peaks called formants (<a href="#gf-formants">Going further</a>). Pitch and loudness come from <span class="math inline">\(f_0\)</span> and <span class="math inline">\(A\)</span>, through the ear: the next part studies how.</p>
+<details class="going-further" id="gf-formants">
+<summary>
+<strong>Going further</strong> — The spectral envelope: what makes an “a” an “a”
+</summary>
+<div class="going-further-body">
+<p>ADSR is an envelope over time: it says <em>when</em> the sound is loud. The <em>spectral envelope</em> <span class="math inline">\(|H(f)|\)</span> is an envelope over frequency: the smooth curve through the harmonic amplitudes, which says <em>which harmonics</em> are loud.</p>
+<p>In the voice, the vocal folds produce a harmonic comb (the <em>source</em>), and the vocal tract filters it with a few resonances, the <em>formants</em> <span class="math inline">\(F_1, F_2, F_3, \dots\)</span> If the source harmonics all had the same amplitude, the comb would simply sample the envelope: <span class="math inline">\(a_k = |H(k f_0)|\)</span>. Moving the mouth moves the formants and changes the vowel; changing the pitch slides the comb under a fixed envelope. This is why we recognise a vowel at any pitch.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/formants.svg" class="img-fluid figure-img"></p>
+<figcaption>Vowel /a/: the spectral envelope (orange) stays, the comb (blue) moves with <span class="math inline">\(f_0\)</span> <span class="citation" data-cites="peterson1952vowels">(<a href="#ref-peterson1952vowels" role="doc-biblioref">Peterson and Barney 1952</a>)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+Same pitch, three vowels:
+<table class="pairs">
+<tbody><tr>
+<td>
+/a/
+</td>
+<td>
+<audio controls="" src="sounds/vowel_a.flac">
+</audio>
+</td>
+<td>
+/i/
+</td>
+<td>
+<audio controls="" src="sounds/vowel_i.flac">
+</audio>
+</td>
+<td>
+/u/
+</td>
+<td>
+<audio controls="" src="sounds/vowel_u.flac">
+</audio>
+</td>
+</tr>
+</tbody></table>
+Vowel /a/ at two pitches:
+<table class="pairs">
+<tbody><tr>
+<td>
+110 Hz
+</td>
+<td>
+<audio controls="" src="sounds/vowel_a_110.flac">
+</audio>
+</td>
+<td>
+220 Hz
+</td>
+<td>
+<audio controls="" src="sounds/vowel_a_220.flac">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<p>Instrument bodies (a violin’s box, a guitar’s soundboard) shape the spectrum in the same way (<a href="https://en.wikipedia.org/wiki/Source%E2%80%93filter_model">source–filter model</a>). Our vowels use the average formants measured on male speakers by <span class="citation" data-cites="peterson1952vowels">Peterson and Barney (<a href="#ref-peterson1952vowels" role="doc-biblioref">1952</a>)</span> (for /a/, <span class="math inline">\(F_1 \approx 730\)</span> Hz and <span class="math inline">\(F_2 \approx 1090\)</span> Hz); the shape of the resonances is illustrative.</p>
+<iframe class="demo" src="../../demos/formants.html" style="height:470px">
+</iframe>
+<p><em>Try:</em> play /a/ and, while it plays, lower <span class="math inline">\(F_1\)</span> and raise <span class="math inline">\(F_2\)</span> (sliders, or click in the vowel chart): /a/ turns into /i/. Switch the vocal-tract filter off: only the buzzing source remains, the same for every vowel. Switch it on again and move <span class="math inline">\(f_0\)</span>: the comb slides under a fixed envelope, and the vowel stays.</p>
+</div>
+</details>
+<!-- part 3 — 12 min -->
+</section>
+</section>
+<section id="what-does-the-ear-actually-measure" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="what-does-the-ear-actually-measure"><span class="header-section-number">3</span> What does the ear actually measure?</h2>
+<section id="the-ear-separates-frequencies" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="the-ear-separates-frequencies"><span class="header-section-number">3.1</span> The ear separates frequencies</h3>
+<div class="side-figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/cochlea_photo.png" class="img-fluid figure-img"></p>
+<figcaption>The cochlea, partly uncoiled, with the frequency of each place. Image: cidpusa.org (licence unknown), via <span class="citation" data-cites="huyck_cochlea">Huyck (<a href="#ref-huyck_cochlea" role="doc-biblioref">n.d.</a>)</span>.</figcaption>
+</figure>
+</div>
+</div>
+<p>The ear has three parts <span class="citation" data-cites="fastl2007psychoacoustics wiki_cochlea">(<a href="#ref-fastl2007psychoacoustics" role="doc-biblioref">Fastl and Zwicker 2007</a>; <a href="#ref-wiki_cochlea" role="doc-biblioref">Wikipedia contributors, n.d.</a>)</span>. The outer ear guides the pressure wave to the eardrum. In the middle ear, three small bones (the ossicles) carry the vibration of the eardrum to the inner ear. The inner ear contains the <em>cochlea</em>, a fluid-filled tube coiled like a snail shell.</p>
+<p>Along the cochlea runs the <em>basilar membrane</em>. It is narrow and stiff at the base (near the middle ear), wide and flexible at the apex. So each place resonates at its own frequency: high frequencies near the base, low ones near the apex. The image shows the cochlea partly uncoiled, with the frequency of each place: from 20 kHz near the oval window (where the sound enters) to about 200 Hz at the apex <span class="citation" data-cites="huyck_cochlea">(<a href="#ref-huyck_cochlea" role="doc-biblioref">Huyck, n.d.</a>)</span>. A pure tone makes one place vibrate most; a note excites one place per harmonic (orange dots in the figure below, for A4). Hair cells turn this motion into nerve signals. The brain thus receives, roughly, the energy at each frequency: the ear acts like a bank of filters, a kind of Fourier analysis.</p>
+<p>The map from place to frequency is the <em>Greenwood function</em> <span class="citation" data-cites="greenwood1990cochlear">(<a href="#ref-greenwood1990cochlear" role="doc-biblioref">Greenwood 1990</a>)</span>:</p>
+<p><span class="math display">\[
+F(x) = 165.4\,\left(10^{2.1 x} - 0.88\right)\ \text{Hz},
+\]</span></p>
+<p>with <span class="math inline">\(x\)</span> the relative position along the membrane, from the apex (<span class="math inline">\(x = 0\)</span>) to the base (<span class="math inline">\(x = 1\)</span>). Above about 500 Hz it is close to logarithmic: each octave takes roughly the same length of membrane. This is one reason why the ear works with frequency <em>ratios</em>, the topic of this part.</p>
+<!-- TODO(Axel): the slide says 200 Hz at the tip (from the image), but the Greenwood function gives F(0) = 165.4 * 0.12 ≈ 20 Hz at the apex, the usual lower limit of hearing. Check which value to keep on the slide. -->
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/cochlea.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>The cochlea, unrolled: each place of the basilar membrane responds to one frequency, after the Greenwood function <span class="citation" data-cites="greenwood1990cochlear">(<a href="#ref-greenwood1990cochlear" role="doc-biblioref">Greenwood 1990</a>)</span>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-ear-compares-levels-by-ratios-decibels" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="the-ear-compares-levels-by-ratios-decibels"><span class="header-section-number">3.2</span> The ear compares levels by ratios: decibels</h3>
+<p>The ear handles pressures over a huge range, and it is sensitive to <em>relative</em> changes: halving the amplitude sounds like the same step for a loud sound and for a quiet one. So levels are measured on a logarithmic scale, the <em>decibel</em> <span class="citation" data-cites="muller2021fmp fastl2007psychoacoustics">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>; <a href="#ref-fastl2007psychoacoustics" role="doc-biblioref">Fastl and Zwicker 2007</a>)</span>:</p>
+<p><span class="math display">\[
+L = 20 \log_{10}\frac{A}{A_0}\ \text{dB}
+\]</span></p>
+<p>with <span class="math inline">\(A_0\)</span> a reference amplitude. Doubling the amplitude adds <span class="math inline">\(20\log_{10}2 \approx 6.02\)</span> dB; multiplying it by 10 adds 20 dB. In the example, each step lowers the level by 6 dB, and the steps sound roughly equal.</p>
+<div class="listen">
+<p>A 1 kHz tone, six steps of <span class="math inline">\(-6\)</span> dB (each step halves the amplitude): do the steps sound equal? <audio controls="" src="sounds/db_steps_1k.flac"></audio></p>
+</div>
+<p>The power of a sound is proportional to its squared amplitude, <span class="math inline">\(P \propto A^2\)</span>. In terms of power, the same level reads <span class="math inline">\(L = 10\log_{10}(P/P_0)\)</span>: the factor 20 becomes 10 because <span class="math inline">\(\log_{10} A^2 = 2\log_{10} A\)</span>.</p>
+<p>With the reference pressure <span class="math inline">\(A_0 = 20\ \mu\)</span>Pa, the level is called <em>dB SPL</em> (sound pressure level); 0 dB SPL is close to the quietest audible 1 kHz tone <span class="citation" data-cites="terhardt1979calculating">(<a href="#ref-terhardt1979calculating" role="doc-biblioref">Terhardt 1979</a>)</span>. A pain threshold around 130 dB SPL means a ratio of about <span class="math inline">\(10^{6.5}\)</span> in amplitude between the loudest and quietest sounds we can bear (<a href="https://en.wikipedia.org/wiki/Sound_pressure">Wikipedia: Sound pressure level</a>).</p>
+<!-- TODO(Axel): new sentence on the pain threshold (130 dB SPL), sourced to Wikipedia only; keep, cite a textbook, or delete. -->
+</section>
+<section id="same-db-same-loudness" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="same-db-same-loudness"><span class="header-section-number">3.3</span> Same dB, same loudness?</h3>
+<p>The decibel measures pressure in the same way at every frequency, but the ear is not equally sensitive at all frequencies. An <em>equal-loudness contour</em> joins the pure tones that listeners judge as loud as a 1 kHz tone at a given level. The <em>loudness level</em> of a tone, in <em>phon</em>, is the dB SPL of the equally loud 1 kHz tone: every point of the 60-phon curve sounds as loud as a 1 kHz tone at 60 dB SPL. The ISO 226:2003 contours come from measurements on young listeners with normal hearing <span class="citation" data-cites="iso2003equal suzuki2004equal">(<a href="#ref-iso2003equal" role="doc-biblioref">International Organization for Standardization 2003</a>; <a href="#ref-suzuki2004equal" role="doc-biblioref">Suzuki and Takeshima 2004</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/equal_loudness.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Equal-loudness contours, ISO 226:2003 <span class="citation" data-cites="iso2003equal">(<a href="#ref-iso2003equal" role="doc-biblioref">International Organization for Standardization 2003</a>)</span>. Figure from Wikipedia, “Equal-loudness contour” (Wikimedia Commons, file <code>Lindos1.svg</code>). At 100 Hz, about 79 dB SPL are needed to sound as loud as 60 dB SPL at 1 kHz.</figcaption>
+</figure>
+</div>
+<p>Three lessons:</p>
+<ul>
+<li>The ear is most sensitive between about 2 and 5 kHz, where the curves dip.</li>
+<li>It is much less sensitive at low frequencies: at 60 phon, a 100 Hz tone needs about 19 dB more than a 1 kHz tone.</li>
+<li>The curves get closer together at low frequencies: there, a small change in dB is a large change in loudness. This is why the bass seems to fade first when the volume is turned down.</li>
+</ul>
+<p>The demo plays a pure tone on these contours.</p>
+<iframe class="demo" src="../../demos/equal-loudness.html" style="height:400px">
+</iframe>
+<p><em>Try:</em> play a 1 kHz tone and slide down to 100 Hz while it plays: the level stays at 60 dB SPL, and the tone gets much quieter. Then switch to “follow the 60-phon contour”: the level rises at low frequencies, and the loudness stays about constant. The playback level is not calibrated, and laptop speakers reproduce almost nothing below about 150 Hz: use headphones or good speakers.</p>
+</section>
+<section id="equal-frequency-ratios-sound-like-equal-pitch-steps" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="equal-frequency-ratios-sound-like-equal-pitch-steps"><span class="header-section-number">3.4</span> Equal frequency ratios sound like equal pitch steps</h3>
+<p>Both sequences below go from 100 Hz to 1000 Hz in six steps.</p>
+<div class="listen">
+<p>100 <span class="math inline">\(\rightarrow\)</span> 1000 Hz, <strong>+150 Hz</strong> per step <audio controls="" src="sounds/steps_linear_hz.flac"></audio></p>
+</div>
+<div class="listen">
+<p>100 <span class="math inline">\(\rightarrow\)</span> 1000 Hz, <span class="math inline">\(\times 10^{1/6}\)</span> per step <audio controls="" src="sounds/steps_equal_ratio.flac"></audio></p>
+</div>
+<p>In the first, each step adds 150 Hz: the first steps sound large, the last ones small. In the second, each step multiplies the frequency by <span class="math inline">\(10^{1/6} \approx 1.47\)</span>: all steps sound equal. So perceived pitch follows the <em>logarithm</em> of frequency <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>. On a <span class="math inline">\(\log_2\)</span> axis, multiplying <span class="math inline">\(f\)</span> by 2 always adds 1: <span class="math inline">\(\log_2(2f) = \log_2 f + 1\)</span>. This is the octave: two notes an octave apart have frequencies in ratio 2, whether 110 <span class="math inline">\(\rightarrow\)</span> 220 Hz or 1760 <span class="math inline">\(\rightarrow\)</span> 3520 Hz. This logarithm comes back in parts 4 and 5.</p>
+<p>The ear measures level and pitch by ratios: doubling the amplitude always adds about 6 dB, and doubling the frequency always raises the pitch by one octave. Loudness also depends on frequency (equal-loudness contours). How a loud sound can hide a quieter one, and how MP3 uses it, is in <a href="#gf-masking">Going further</a> below. Pitch varies continuously along this logarithmic axis, and yet Western music keeps only 12 notes per octave.</p>
+<details class="going-further" id="gf-masking">
+<summary>
+<strong>Going further</strong> — Masking, and how MP3 uses it
+</summary>
+<div class="going-further-body">
+<p>A loud sound raises the hearing threshold at nearby frequencies: this is <em>simultaneous masking</em> <span class="citation" data-cites="fastl2007psychoacoustics">(<a href="#ref-fastl2007psychoacoustics" role="doc-biblioref">Fastl and Zwicker 2007</a>)</span>. A 1 kHz masker hides a much quieter probe at 1.1 kHz, which falls in the same <em>critical band</em> (the band of frequencies the inner ear analyses together, about 160 Hz wide at 1 kHz; see <a href="#gf-roughness">When do two tones become rough?</a>, in part 4). At 3 kHz the same probe is audible again: masking spreads further up in frequency than down.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/masking.svg" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Below the orange curve, nothing is heard.</figcaption>
+</figure>
+</div>
+<p>The threshold in the demo is schematic: its lower part is the threshold in quiet of <span class="citation" data-cites="terhardt1979calculating">Terhardt (<a href="#ref-terhardt1979calculating" role="doc-biblioref">1979</a>)</span>; the masking slopes are illustrative.</p>
+<iframe class="demo" src="../../demos/masking.html" style="height:480px">
+</iframe>
+<p><em>Try:</em> play the masker with the probe at 1.1 kHz, then the probe alone, then move the probe to 3 kHz.</p>
+<audio controls="" src="sounds/masking_probe_alone.flac">
+</audio>
+<p>Probe alone (very quiet on purpose). <audio controls="" src="sounds/masking_near.flac"></audio> Masker + probe at 1.1 kHz. <audio controls="" src="sounds/masking_far.flac"></audio> Masker + probe at 3 kHz.</p>
+<p>Perceptual coders such as MP3 and AAC exploit masking <span class="citation" data-cites="painter2000perceptual brandenburg1999mp3">(<a href="#ref-painter2000perceptual" role="doc-biblioref">Painter and Spanias 2000</a>; <a href="#ref-brandenburg1999mp3" role="doc-biblioref">Brandenburg 1999</a>)</span>. The coder splits the signal into frequency bands, estimates at each instant the masking threshold of the music itself, and spends bits only where the coding error would be audible. A CD stores 44 100 samples per second, of 16 bits, on two channels: <span class="math inline">\(44\,100 \times 16 \times 2 \approx 1411\)</span> kbit/s. An MP3 at 128 kbit/s, a common rate, is about 11 times smaller.</p>
+</div>
+</details>
+<!-- part 4 — 22 min -->
+</section>
+</section>
+<section id="why-12-notes" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="why-12-notes"><span class="header-section-number">4</span> Why 12 notes?</h2>
+<section id="why-do-some-intervals-sound-smooth" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="why-do-some-intervals-sound-smooth"><span class="header-section-number">4.1</span> Why do some intervals sound smooth?</h3>
+<p>The oldest tuning theory of Europe is attributed to Pythagoras (6th century BC). In the legend, he studied the <em>monochord</em>, a single string stretched over a movable bridge <span class="citation" data-cites="loy2006musimathics">(<a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>. String lengths in ratio 2:1 sound an octave apart, 3:2 a fifth, 4:3 a fourth, and these pairs sound smooth together. The frequency of a string is inversely proportional to its vibrating length <span class="citation" data-cites="fletcher1998physics">(<a href="#ref-fletcher1998physics" role="doc-biblioref">Fletcher and Rossing 1998</a>)</span>, so these length ratios are frequency ratios.</p>
+<p>Part 2 explains why. Two harmonic notes played together overlap their combs of partials. If their fundamentals are in a ratio of small integers, many partials coincide exactly and the others are far apart; if not, many partials fall close to each other (figure). For the fifth, <span class="math inline">\(f_2 = \tfrac{3}{2} f_1\)</span>, so harmonic <span class="math inline">\(2k\)</span> of the upper note, <span class="math inline">\(2k \cdot \tfrac{3}{2} f_1 = 3k f_1\)</span>, is exactly harmonic <span class="math inline">\(3k\)</span> of the lower note. The partials of the tritone (45/32) almost never align, and many fall close to each other.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/shared_harmonics.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Harmonics of A3, of its fifth and of its tritone.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>Fifth (3/2), aligned: <audio controls="" src="sounds/interval_fifth.flac"></audio> Tritone (45/32), not aligned: <audio controls="" src="sounds/interval_tritone.flac"></audio></p>
+</div>
+<p>Two pure tones a few tens of hertz apart sound <em>rough</em>: a fast, harsh fluttering (<a href="#gf-roughness">Going further</a>). This is the classical explanation of consonance <span class="citation" data-cites="plomp1965tonal loy2006musimathics">(<a href="#ref-plomp1965tonal" role="doc-biblioref">Plomp and Levelt 1965</a>; <a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>; see also <a href="https://en.wikipedia.org/wiki/Consonance_and_dissonance">Consonance and dissonance</a> on Wikipedia. The octave (2/1) is the smoothest interval, then the fifth (3/2), the fourth (4/3), the major third (5/4), and so on.</p>
+<p>These are the ratios between neighbouring harmonics, as the table shows for the harmonics of C. Harmonics 4, 5 and 6 together, C–E–G, form the major chord.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Harmonic</th>
+<th><span class="math inline">\(\times 1\)</span></th>
+<th><span class="math inline">\(\times 2\)</span></th>
+<th><span class="math inline">\(\times 3\)</span></th>
+<th><span class="math inline">\(\times 4\)</span></th>
+<th><span class="math inline">\(\times 5\)</span></th>
+<th><span class="math inline">\(\times 6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Note</td>
+<td>C</td>
+<td>C</td>
+<td>G</td>
+<td>C</td>
+<td>E</td>
+<td>G</td>
+</tr>
+<tr class="even">
+<td>Interval from previous</td>
+<td></td>
+<td>octave (2/1)</td>
+<td>fifth (3/2)</td>
+<td>fourth (4/3)</td>
+<td>major third (5/4)</td>
+<td>minor third (6/5)</td>
+</tr>
+</tbody>
+</table>
+<details class="going-further" id="gf-roughness">
+<summary>
+<strong>Going further</strong> — When do two tones become rough?
+</summary>
+<div class="going-further-body">
+<p>4 Hz apart, we hear beats (<a href="#gf-beats">Two close tones</a>, part 1); 30 Hz apart, the beats are too fast to follow and the sound is <em>rough</em>; 200 Hz apart, we hear two smooth, separate tones.</p>
+<div class="listen">
+<p>500 Hz + 504 Hz: <audio controls="" src="sounds/roughness_500_504.flac"></audio> 500 Hz + 530 Hz: <audio controls="" src="sounds/roughness_500_530.flac"></audio> 500 Hz + 700 Hz: <audio controls="" src="sounds/roughness_500_700.flac"></audio></p>
+</div>
+<p>The inner ear acts like a bank of overlapping band-pass filters. The width of one filter is the <em>critical bandwidth</em>, and two tones sound rough when they fall in the same band <span class="citation" data-cites="fastl2007psychoacoustics">(<a href="#ref-fastl2007psychoacoustics" role="doc-biblioref">Fastl and Zwicker 2007</a>)</span>. <span class="citation" data-cites="zwicker1980analytical">Zwicker and Terhardt (<a href="#ref-zwicker1980analytical" role="doc-biblioref">1980</a>)</span> approximate it by</p>
+<p><span class="math display">\[
+\mathrm{CB}(F) \approx 25 + 75\,\left(1 + 1.4 F^2\right)^{0.69}\ \text{Hz},
+\]</span></p>
+<p>with <span class="math inline">\(F\)</span> the centre frequency in kHz. At 500 Hz this gives about 117 Hz: 530 Hz is rough against 500 Hz, and 700 Hz is not. Roughness between partials is a key ingredient of dissonance <span class="citation" data-cites="plomp1965tonal">(<a href="#ref-plomp1965tonal" role="doc-biblioref">Plomp and Levelt 1965</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/critical_bands.svg" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Critical bandwidth vs frequency <span class="citation" data-cites="zwicker1980analytical">(<a href="#ref-zwicker1980analytical" role="doc-biblioref">Zwicker and Terhardt 1980</a>)</span>, compared with a semitone and a major third.</figcaption>
+</figure>
+</div>
+</div>
+</details>
+</section>
+<section id="lets-build-notes-by-stacking-fifths" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="lets-build-notes-by-stacking-fifths"><span class="header-section-number">4.2</span> Let’s build notes by stacking fifths</h3>
+<p>The Pythagorean idea: build every note from the simplest ratio after the octave. Go up a fifth (<span class="math inline">\(\times 3/2\)</span>), and come back down by octaves (<span class="math inline">\(\times 1/2\)</span>) to stay within one octave. The note reached after <span class="math inline">\(n\)</span> fifths from C is</p>
+<p><span class="math display">\[
+f_n = f_C \left(\tfrac{3}{2}\right)^{n} 2^{-m_n},
+\]</span></p>
+<p>with <span class="math inline">\(m_n\)</span> the number of octaves that brings it back between <span class="math inline">\(f_C\)</span> and <span class="math inline">\(2 f_C\)</span>. Starting from C, the first fifth gives G; the second gives D, a whole tone above C (<span class="math inline">\(9/8\)</span>); then come A, E (the major third, after four fifths), B, F<span class="math inline">\(\sharp\)</span>, and so on. This is <em>Pythagorean tuning</em>, the tuning theory of medieval Europe <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>.</p>
+<p>The demo draws each note on a circle where one turn is one octave: a note sits at its size in cents above C (one turn is 1200 cents; cents are defined below). Each fifth moves the point a bit more than half a turn, and twelve fifths visit twelve different notes before coming back near C. This is the <a href="https://en.wikipedia.org/wiki/Circle_of_fifths"><strong>circle of fifths</strong></a>, which musicians use to organise keys.</p>
+<iframe class="demo" src="../../demos/fifths-stack.html" style="height:440px">
+</iframe>
+<p><em>Try:</em> add the fifths one by one and listen to each new pair of notes. After twelve fifths the demo plays C and the last note, B<span class="math inline">\(\sharp\)</span>, together: almost the same note, but not exactly.</p>
+</section>
+<section id="twelve-fifths-almost-make-seven-octaves" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="twelve-fifths-almost-make-seven-octaves"><span class="header-section-number">4.3</span> Twelve fifths almost make seven octaves</h3>
+<p>Twelve fifths come close to seven octaves, with a small error: <span class="math inline">\((3/2)^{12} = 129.746\dots\)</span> while <span class="math inline">\(2^7 = 128\)</span>. Their ratio is the <a href="https://en.wikipedia.org/wiki/Pythagorean_comma"><em>Pythagorean comma</em></a> <span class="citation" data-cites="loy2006musimathics">(<a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>:</p>
+<p><span class="math display">\[
+\left(\tfrac{3}{2}\right)^{12} \Big/\, 2^{7} = \frac{531441}{524288} \approx 1.0136 \quad \text{(the Pythagorean comma)}
+\]</span></p>
+<p>A chain of pure fifths never closes the circle, because a power of 3 is never a power of 2. The example plays A3 (220 Hz), the A3 reached by 12 fifths (folded down by 7 octaves), and both together: they beat about 3 times per second (<span class="math inline">\(220 \times 0.0136 \approx 3\)</span> Hz).</p>
+<div class="listen">
+<table class="pairs">
+<tbody><tr>
+<td>
+A3
+</td>
+<td>
+<audio controls="" src="sounds/comma_A3_alone.flac">
+</audio>
+</td>
+<td>
+A3 by 12 fifths
+</td>
+<td>
+<audio controls="" src="sounds/comma_A3_12fifths.flac">
+</audio>
+</td>
+<td>
+both
+</td>
+<td>
+<audio controls="" src="sounds/comma_A3_both.flac">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fifths_stack.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>12 fifths overshoot 7 octaves by a small gap: the Pythagorean comma <span class="citation" data-cites="loy2006musimathics">(<a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>Since pitch follows <span class="math inline">\(\log f\)</span> (part 3), intervals are best measured on a logarithmic scale. The <em>cent</em> divides the octave into 1200 equal steps; the interval between <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span> measures <span class="math inline">\(c = 1200\log_2(f_2/f_1)\)</span> cents <span class="citation" data-cites="muller2021fmp loy2006musimathics">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>; <a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>. An octave is 1200 cents, and the comma is <span class="math inline">\(1200 \log_2(531441/524288) \approx 23.46\)</span> cents, almost a quarter of a semitone. A difference of a few cents is heard as beats when the two notes play together, as in the comma example.</p>
+</section>
+<section id="where-to-put-the-comma" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="where-to-put-the-comma"><span class="header-section-number">4.4</span> Where to put the comma?</h3>
+<section id="pythagorean-tuning-the-comma-in-one-fifth" class="level4" data-number="4.4.1">
+<h4 data-number="4.4.1" class="anchored" data-anchor-id="pythagorean-tuning-the-comma-in-one-fifth"><span class="header-section-number">4.4.1</span> Pythagorean tuning: the comma in one fifth</h4>
+<p>Twelve pure fifths do not close the circle, so a keyboard with twelve keys per octave cannot have twelve pure fifths: the comma has to go somewhere. Pythagorean tuning keeps eleven fifths pure and puts the whole comma in the twelfth. On most keyboards the chain of fifths runs from E<span class="math inline">\(\flat\)</span> to G<span class="math inline">\(\sharp\)</span>, so the leftover fifth is G<span class="math inline">\(\sharp\)</span>–E<span class="math inline">\(\flat\)</span>. It is 23.46 cents narrower than 3/2 and beats so fast that musicians called it the <em>wolf</em> <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>.</p>
+<p>Pythagorean tuning has a second weak point: its thirds. In the stacking demo, E came after four fifths: up four fifths and down two octaves gives <span class="math inline">\((3/2)^4/4 = 81/64\)</span> (407.8 cents). The harmonic series gives another major third, <span class="math inline">\(5/4\)</span> (386.3 cents), between harmonics 4 and 5. The two differ by <span class="math inline">\(81/80\)</span>, about 21.5 cents: the <em>syntonic comma</em> <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>. The Pythagorean third beats fast, as the examples show. Medieval music, built on this tuning, counted only the octave, the fifth and the fourth as perfect consonances <span class="citation" data-cites="loy2006musimathics">(<a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>. When Renaissance music started to rely on thirds, musicians invented tunings with purer thirds, such as meantone (<a href="#gf-tunings">Going further</a>, below).</p>
+<div class="listen">
+<p>A pure fifth, C–G: <audio controls="" src="sounds/pyth_fifth_pure.flac"></audio> The wolf fifth, G<span class="math inline">\(\sharp\)</span>–E<span class="math inline">\(\flat\)</span>: <audio controls="" src="sounds/pyth_fifth_wolf.flac"></audio> Third of the harmonic series, 5/4: <audio controls="" src="sounds/third_just.flac"></audio> Pythagorean third, 81/64: <audio controls="" src="sounds/third_pyth.flac"></audio></p>
+</div>
+</section>
+<section id="equal-temperament-the-comma-spread-over-all-12-fifths" class="level4" data-number="4.4.2">
+<h4 data-number="4.4.2" class="anchored" data-anchor-id="equal-temperament-the-comma-spread-over-all-12-fifths"><span class="header-section-number">4.4.2</span> Equal temperament: the comma spread over all 12 fifths</h4>
+<p><span class="math display">\[
+\text{semitone} = 2^{1/12} \approx 1.05946 \quad (100 \text{ cents})
+\]</span></p>
+<p><a href="https://en.wikipedia.org/wiki/12_equal_temperament">Twelve-tone equal temperament</a> (12-TET) divides the octave into 12 equal semitones of ratio <span class="math inline">\(2^{1/12}\)</span>, so the circle of fifths closes exactly. The note <span class="math inline">\(n\)</span> semitones above A4 has frequency <span class="math inline">\(f = 440 \cdot 2^{n/12}\)</span> Hz. Each fifth is about 1.96 cents narrower than 3/2: the comma is spread evenly over the twelve fifths (<span class="math inline">\(12 \times 1.96 \approx 23.46\)</span>) <span class="citation" data-cites="loy2006musimathics">(<a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>. The other intervals move too: the major third <span class="math inline">\(2^{4/12}\)</span> is 13.69 cents wider than 5/4, the minor third 15.64 cents narrower than 6/5 (figure). In exchange, every key sounds the same: music can modulate freely, and fixed-pitch instruments (piano, guitar frets) work in all keys.</p>
+<p>The Chinese prince Zhu Zaiyu published an accurate calculation of the twelve equal semitones in 1584; the Flemish mathematician Simon Stevin defined them independently in 1585 or later. Pianos adopted equal temperament only gradually, during the 19th and early 20th centuries <span class="citation" data-cites="duffin2007equal">(<a href="#ref-duffin2007equal" role="doc-biblioref">Duffin 2007</a>)</span>. Today it is the tuning of most Western music.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/et_deviation.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>Every 12-TET interval is slightly off its pure ratio <span class="citation" data-cites="loy2006musimathics">(<a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="in-between-well-temperament" class="level4" data-number="4.4.3">
+<h4 data-number="4.4.3" class="anchored" data-anchor-id="in-between-well-temperament"><span class="header-section-number">4.4.3</span> In between: well temperament</h4>
+<p>Pythagorean tuning and equal temperament are two extremes: the whole comma in one fifth, or the comma spread equally over the twelve. <em>Well temperaments</em> lie in between: they spread the comma over a few fifths and keep the others pure. In Werckmeister’s third temperament (1691), the fifths C–G, G–D, D–A and B–F<span class="math inline">\(\sharp\)</span> are each narrowed by a quarter of the comma, and the other eight are pure <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>. There is no wolf, so every key can be played, but the keys differ: the thirds of C major are close to pure, those of remote keys such as F<span class="math inline">\(\sharp\)</span> major are wider and rougher. Each key has its own colour.</p>
+<p>The figure compares where the three tunings put the comma, and the three recordings play the twelve fifths of the circle in turn.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/temperament_fifths.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>How three tunings spread the comma over the 12 fifths of the circle <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>The 12 fifths, one after the other. Pythagorean: <audio controls="" src="sounds/circle_pythagorean.flac"></audio> Well temperament (Werckmeister III): <audio controls="" src="sounds/circle_werckmeister.flac"></audio> Equal temperament: <audio controls="" src="sounds/circle_et.flac"></audio></p>
+</div>
+<p>Pythagorean: eleven fifths are smooth and one howls (the ninth, G<span class="math inline">\(\sharp\)</span>–E<span class="math inline">\(\flat\)</span>). Werckmeister III: four fifths beat slightly, none howls. Equal temperament: all twelve beat very slightly, all in the same way.</p>
+<p>The demo plays one interval on A3 = 220 Hz in three tunings. For each tuning, its table gives the ratio of the interval, the frequency of the upper note, the size in cents, and the difference from the pure (just) interval.</p>
+<iframe class="demo" src="../../demos/tuning.html" style="height:270px">
+</iframe>
+<p><em>Try:</em> play the major third and switch between the three tunings while it plays. The just third (5/4) is smooth, the 12-TET third beats slowly, the Pythagorean third (81/64) beats faster. The fifth is almost the same in just and 12-TET tuning.</p>
+<p>12-TET is the best tuning for no single interval: its fifths are slightly narrow, its thirds clearly wide, and only the octave is pure. What it gives is that each interval has the same size on every note, so every key sounds the same.</p>
+<div class="listen">
+<p>Fifth on A3, just (3/2): <audio controls="" src="sounds/fifth_just_A3.flac"></audio> Fifth on A3, 12-TET (<span class="math inline">\(2^{7/12}\)</span>): <audio controls="" src="sounds/fifth_et_A3.flac"></audio></p>
+</div>
+<details class="going-further" id="gf-tunings">
+<summary>
+<strong>Going further</strong> — Other tunings: meantone, and Bach’s well-tempered keyboard
+</summary>
+<div class="going-further-body">
+<p>From the Renaissance on, polyphony relied more and more on thirds, and musicians wanted them pure <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>. Zarlino (1558) gave the theory of <em>just intonation</em>, built on the ratios 5/4 and 6/5 as well as 3/2 <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>. Just intonation cannot be fixed on a keyboard for every key: in a just C major scale, D = 9/8 and A = 5/3, so the fifth D–A is <span class="math inline">\(40/27\)</span> (680.4 cents), a syntonic comma too narrow.</p>
+<p>The solution was to <em>temper</em> the fifths: to mistune them slightly, on purpose. In <a href="https://en.wikipedia.org/wiki/Quarter-comma_meantone"><em>quarter-comma meantone</em></a>, described by Pietro Aron in 1523, every fifth is narrowed by a quarter of the syntonic comma <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>:</p>
+<p><span class="math display">\[
+\text{meantone fifth} = \tfrac{3}{2}\left(\tfrac{80}{81}\right)^{1/4} \approx 696.6\ \text{cents}.
+\]</span></p>
+<p>Four such fifths, minus two octaves, then give exactly the pure third:</p>
+<p><span class="math display">\[
+\left(\tfrac{3}{2}\right)^4 \cdot \tfrac{80}{81} \cdot \tfrac{1}{4} = \tfrac{81}{64} \cdot \tfrac{80}{81} = \tfrac{5}{4},
+\]</span></p>
+<p>so the major thirds C–E, F–A and G–B are pure. The price: eleven narrowed fifths leave <span class="math inline">\(8400 - 11 \times 696.6 = 737.6\)</span> cents for the twelfth (usually G<span class="math inline">\(\sharp\)</span>–E<span class="math inline">\(\flat\)</span>), about 36 cents too wide. This new <em>wolf</em> howls, and keys that need it, such as A<span class="math inline">\(\flat\)</span> major, are unusable. Meantone also has no enharmonic equivalence: G<span class="math inline">\(\sharp\)</span> and A<span class="math inline">\(\flat\)</span> are different notes, which is why some keyboards of the time had split black keys <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>. Meantone was the standard keyboard tuning for about two centuries; Renaissance and early Baroque keyboard music (Byrd, Frescobaldi) stays in the “near” keys, where it sounds very sweet <span class="citation" data-cites="barbour1951tuning duffin2007equal">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>; <a href="#ref-duffin2007equal" role="doc-biblioref">Duffin 2007</a>)</span>.</p>
+<div class="listen">
+<p>Meantone, C major (pure third): <audio controls="" src="sounds/meantone_C_major.flac"></audio> Meantone, A<span class="math inline">\(\flat\)</span> major (it uses the wolf fifth): <audio controls="" src="sounds/meantone_Ab_major.flac"></audio></p>
+</div>
+<iframe class="demo" src="../../demos/temperaments.html" style="height:470px">
+</iframe>
+<p><em>Try:</em> choose quarter-comma meantone and press “Walk the circle of fifths”: the major chord on each note of the circle plays in turn, and the chords that use the wolf howl. In Werckmeister III every chord is usable, the remote keys rougher than C major; in 12-TET every chord sounds the same. The circle shows the deviation of each fifth from 3/2 and, in grey, of each major third from 5/4.</p>
+<p>Werckmeister and Bach play two different roles in this story. Andreas Werckmeister (1645–1706), an organist and theorist, published in 1691 several recipes to make every key of a keyboard usable <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>; his third one is the example above. Johann Sebastian Bach (1685–1750) published no tuning: he wrote music that needs one. The first book of his <em>Well-Tempered Clavier</em> (1722) has a prelude and a fugue in each of the 24 major and minor keys <span class="citation" data-cites="lehman2005bach">(<a href="#ref-lehman2005bach" role="doc-biblioref">Lehman 2005</a>)</span>, which rules out any tuning with a wolf. “Well tempered” does not mean “equally tempered”: every key is usable and keeps its own colour. Which well temperament Bach used is still debated <span class="citation" data-cites="lehman2005bach lindley2006bach">(<a href="#ref-lehman2005bach" role="doc-biblioref">Lehman 2005</a>; <a href="#ref-lindley2006bach" role="doc-biblioref">Lindley and Ortgies 2006</a>)</span>.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="why-12-notes-because-of-the-fifth" class="level3" data-number="4.5">
+<h3 data-number="4.5" class="anchored" data-anchor-id="why-12-notes-because-of-the-fifth"><span class="header-section-number">4.5</span> Why 12 notes? Because of the fifth</h3>
+<p>With <span class="math inline">\(N\)</span> equal notes per octave, each step multiplies the frequency by <span class="math inline">\(2^{1/N}\)</span>, so <span class="math inline">\(m\)</span> steps multiply it by <span class="math inline">\(2^{m/N}\)</span>. For each <span class="math inline">\(N\)</span>, we look for the <span class="math inline">\(m\)</span> that gives the ratio closest to a fifth, <span class="math inline">\(3/2 = 1.5\)</span> <span class="citation" data-cites="benson2006music">(<a href="#ref-benson2006music" role="doc-biblioref">Benson 2006</a>)</span>. With 12 notes, <span class="math inline">\(m = 7\)</span> gives <span class="math inline">\(2^{7/12} = 1.4983\)</span>, very close to 1.5. With 10 notes, the best is <span class="math inline">\(2^{6/10} = 1.5157\)</span>, clearly too wide (20 notes do no better: <span class="math inline">\(2^{12/20}\)</span> is the same ratio). The examples play these fifths on A3: with 10 notes the fifth beats fast; with 12 notes it is very close to pure.</p>
+<div class="listen">
+<p>10 notes, <span class="math inline">\(2^{6/10}\)</span>: <audio controls="" src="sounds/fifth_10tet.flac"></audio> 12 notes, <span class="math inline">\(2^{7/12}\)</span>: <audio controls="" src="sounds/fifth_12tet.flac"></audio> Pure, <span class="math inline">\(3/2\)</span>: <audio controls="" src="sounds/fifth_pure.flac"></audio></p>
+</div>
+<p>The figure shows the best ratio for every <span class="math inline">\(N\)</span> from 5 to 24: 12 is the smallest <span class="math inline">\(N\)</span> with a fifth this close (24 contains the 12 notes; 17 and 22 are fairly good too).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/edo_errors.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>For each number <span class="math inline">\(N\)</span> of equal notes per octave, the ratio <span class="math inline">\(2^{m/N}\)</span> closest to a fifth <span class="citation" data-cites="benson2006music">(<a href="#ref-benson2006music" role="doc-biblioref">Benson 2006</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>Taking <span class="math inline">\(\log_2\)</span> of both sides turns the condition into a fraction:</p>
+<p><span class="math display">\[
+2^{m/N} \approx \tfrac{3}{2} \quad\Longleftrightarrow\quad \frac{m}{N} \approx \log_2\tfrac{3}{2} = 0.58496\ldots
+\]</span></p>
+<p>We need a fraction close to <span class="math inline">\(0.58496\)</span>, such as <span class="math inline">\(7/12 = 0.5833\)</span>. The best fractions come from the <a href="https://en.wikipedia.org/wiki/Continued_fraction">continued fraction</a> of <span class="math inline">\(\log_2(3/2)\)</span>: 1/2, 3/5, 7/12, 24/41, 31/53, … <span class="citation" data-cites="benson2006music">(<a href="#ref-benson2006music" role="doc-biblioref">Benson 2006</a>)</span>. To beat 12, one needs at least 29 notes; 41 and 53 notes give even closer fifths, at the price of 41 or 53 keys per octave. Since <span class="math inline">\(\log_2(3/2)\)</span> is irrational, no <span class="math inline">\(N\)</span> gives an exactly pure fifth: this is the Pythagorean comma again.</p>
+<p>So 12 is not a law of nature: it answers one question, “which small number of equal notes gives good fifths?”. Another priority gives another answer. For pure major thirds (<span class="math inline">\(5/4 = 1.25\)</span>), 12 is a poor choice: <span class="math inline">\(2^{4/12} = 1.2599\)</span>. With 19 notes, <span class="math inline">\(2^{6/19} = 1.2447\)</span>; with 31 notes, <span class="math inline">\(2^{10/31} = 1.2506\)</span>, almost exactly 5/4, while the fifth stays good (<span class="math inline">\(2^{18/31} = 1.4955\)</span>). Huygens proposed the 31-note division in the 17th century; it is close to meantone (<a href="#gf-tunings">Going further</a>) <span class="citation" data-cites="benson2006music">(<a href="#ref-benson2006music" role="doc-biblioref">Benson 2006</a>)</span>. Other traditions, with other priorities, use other divisions of the octave (next section).</p>
+</section>
+<section id="beyond-12-notes-per-octave" class="level3" data-number="4.6">
+<h3 data-number="4.6" class="anchored" data-anchor-id="beyond-12-notes-per-octave"><span class="header-section-number">4.6</span> Beyond 12 notes per octave</h3>
+<p>Twelve notes per octave are a Western choice; many traditions divide the octave differently. Intervals smaller than the semitone are called <em>microtones</em>.</p>
+<p>In modern Arab music theory, the octave is divided into 24 quarter tones (50 cents each in the equal version, 24-TET) <span class="citation" data-cites="touma1996music">(<a href="#ref-touma1996music" role="doc-biblioref">Touma 1996</a>)</span>. A scale (<em>maqam</em>) uses 7 of these 24 pitches. Its characteristic step is the three-quarter tone (about 150 cents), which has no equivalent in 12-TET. Maqam Rast has an E and a B half-flat, between the E<span class="math inline">\(\flat\)</span> and the E of the piano. The 24-TET values are a theoretical grid: performers inflect these notes according to the maqam and the oral tradition <span class="citation" data-cites="touma1996music">(<a href="#ref-touma1996music" role="doc-biblioref">Touma 1996</a>)</span>.</p>
+<p>In Turkish art music (<em>makam</em>), theory divides the whole tone into 9 <em>commas</em>, about 53 steps per octave <span class="citation" data-cites="signell1977makam">(<a href="#ref-signell1977makam" role="doc-biblioref">Signell 1977</a>)</span>: the 53 of the previous section, which gives an almost pure fifth.</p>
+<p>The gamelan orchestras of Java use two scales: <em>slendro</em>, with 5 notes per octave in nearly equal steps, and <em>pelog</em>, with 7 unequal steps. Each gamelan has its own tuning, with no fixed reference. Its metal instruments have inharmonic spectra (part 2), and <span class="citation" data-cites="sethares2005tuning">Sethares (<a href="#ref-sethares2005tuning" role="doc-biblioref">2005</a>)</span> relates these scales to the spectra of the instruments, as this part relates Western intervals to harmonic spectra.</p>
+<p>The three examples use a harmonic tone and idealised equal steps: the major scale in 12-TET, Rast in 24-TET (E and B at 350 and 1050 cents above C), and a slendro of 5 equal steps of 240 cents.</p>
+<div class="listen">
+<p>Western major scale, 12 notes per octave: <audio controls="" src="sounds/scale_major_12tet.flac"></audio> Arab maqam Rast, on a grid of 24 quarter tones: <audio controls="" src="sounds/scale_rast_24tet.flac"></audio> Javanese slendro, 5 notes per octave: <audio controls="" src="sounds/scale_slendro_5tet.flac"></audio></p>
+</div>
+<p>MIDI note numbers (next part) are built on the 12-TET grid; other tunings need extra messages such as <em>pitch bend</em>, which shifts a note by a fraction of a semitone <span class="citation" data-cites="mma1996midi">(<a href="#ref-mma1996midi" role="doc-biblioref">MIDI Manufacturers Association 1996</a>)</span>.</p>
+<!-- part 5 — 8 min -->
+</section>
+</section>
+<section id="from-a-frequency-to-a-symbol-midi" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="from-a-frequency-to-a-symbol-midi"><span class="header-section-number">5</span> From a frequency to a symbol: MIDI</h2>
+<section id="midi-numbers-the-piano-keys" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="midi-numbers-the-piano-keys"><span class="header-section-number">5.1</span> MIDI numbers the piano keys</h3>
+<p>A computer needs a number for each note. The <a href="https://en.wikipedia.org/wiki/MIDI">MIDI</a> 1.0 standard numbers the notes of 12-TET with integers <span class="math inline">\(p\)</span> from 0 to 127, the <em>note numbers</em> <span class="citation" data-cites="mma1996midi muller2021fmp">(<a href="#ref-mma1996midi" role="doc-biblioref">MIDI Manufacturers Association 1996</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.2</a>)</span>. The rule follows the piano keyboard: each key, white or black, is one semitone above the previous one and gets the next number. The reference is A4 = 440 Hz = note 69; middle C (C4), nine keys below A4, is note 60.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/midi_keyboard.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>MIDI note numbers <span class="math inline">\(p\)</span> on a keyboard <span class="citation" data-cites="mma1996midi">(<a href="#ref-mma1996midi" role="doc-biblioref">MIDI Manufacturers Association 1996</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>To go from a frequency to a note number, count semitones. A frequency <span class="math inline">\(f\)</span> lies <span class="math inline">\(\log_2(f/440)\)</span> octaves above A4, that is <span class="math inline">\(12\log_2(f/440)\)</span> semitones (the cents formula of part 4 with <span class="math inline">\(f_1 = 440\)</span> Hz, divided by 100). Adding 69 gives</p>
+<p><span class="math display">\[
+p = 69 + 12 \log_2\frac{f}{440} \qquad\Longleftrightarrow\qquad f = 440 \cdot 2^{(p-69)/12}.
+\]</span></p>
+<p>Examples: 880 Hz is one octave above A4, so <span class="math inline">\(p = 69 + 12 = 81\)</span> (A5); 261.63 Hz gives <span class="math inline">\(p = 60.00\)</span> (C4). A frequency between two keys gives a non-integer <span class="math inline">\(p\)</span>: 445 Hz gives <span class="math inline">\(p \approx 69.20\)</span>, 20 cents above A4; rounding <span class="math inline">\(p\)</span> gives the nearest key. A4, 440 Hz and 69 are three names for the same note: for musicians, physicists and computers.</p>
+</section>
+<section id="what-a-midi-file-contains" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="what-a-midi-file-contains"><span class="header-section-number">5.2</span> What a MIDI file contains</h3>
+<p>A MIDI file (or a live MIDI stream from a keyboard) is a list of time-stamped <em>messages</em> <span class="citation" data-cites="mma1996midi">(<a href="#ref-mma1996midi" role="doc-biblioref">MIDI Manufacturers Association 1996</a>)</span>. The two essential ones are <em>note on</em> (start note <span class="math inline">\(p\)</span> on a channel, with a <em>velocity</em>: how hard the key was struck, 0–127) and <em>note off</em>.</p>
+<table class="caption-top table">
+<caption>MIDI 1.0 messages <span class="citation" data-cites="mma1996midi">(<a href="#ref-mma1996midi" role="doc-biblioref">MIDI Manufacturers Association 1996</a>)</span></caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Message</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>note on</strong></td>
+<td>channel (1–16), note number <span class="math inline">\(p\)</span> (0–127), velocity (0–127)</td>
+</tr>
+<tr class="even">
+<td><strong>note off</strong></td>
+<td>channel, note number <span class="math inline">\(p\)</span></td>
+</tr>
+<tr class="odd">
+<td>+ time</td>
+<td>when each message happens</td>
+</tr>
+</tbody>
+</table>
+<p>The 16 channels let one stream drive several instruments. MIDI says <em>what</em> to play and <em>when</em>, like a score, but not how it sounds. In the lab you read MIDI files with the Python libraries <code>mido</code> and <code>pretty_midi</code>.</p>
+<p>Drawing each note as a bar (height <span class="math inline">\(p\)</span>; start and length from its note-on and note-off times) gives the <em>piano roll</em>, the most common picture of symbolic music <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.2</a>)</span>. The vertical axis is a log-frequency axis with one row per semitone.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/piano_roll.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Opening of the “Ode to Joy” (Beethoven): one bar per note, height = <span class="math inline">\(p\)</span>, length = duration <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.2</a>)</span>.</figcaption>
+</figure>
+</div>
+<iframe class="demo" src="../../demos/midi-piano-roll.html" style="height:415px">
+</iframe>
+<p><em>Try:</em> click a note to read its number and frequency; transpose by 12 semitones and check that every frequency doubles. Then change the synthesiser: the MIDI data stay the same and the sound changes. MIDI carries pitch, timing and velocity; the sound comes from a synthesiser or a sampled instrument (a “virtual instrument”, or VST plug-in, in music software). In the lab you read a MIDI file, convert each <span class="math inline">\(p\)</span> to <span class="math inline">\(f\)</span>, and render it with your own additive synthesiser.</p>
+<audio controls="" src="sounds/ode_to_joy_midi.flac">
+</audio>
+<p>The melody rendered from its MIDI note numbers by additive synthesis.</p>
+<!-- part 6 — take-home + next time — 3 min -->
+</section>
+</section>
+<section id="take-home" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="take-home"><span class="header-section-number">6</span> Take-home</h2>
+<section id="four-things-to-remember" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="four-things-to-remember"><span class="header-section-number">6.1</span> Four things to remember</h3>
+<ol type="1">
+<li>A periodic sound = harmonics <span class="math inline">\(k f_0\)</span>: <strong>pitch</strong> from <span class="math inline">\(f_0\)</span>, <strong>timbre</strong> from the <span class="math inline">\(a_k\)</span> and the envelope.</li>
+<li>The ear hears <strong>ratios</strong>: dB for level, <span class="math inline">\(\log f\)</span> for pitch. Loudness depends on frequency (<strong>phon</strong>).</li>
+<li>12 pure fifths <span class="math inline">\(\neq\)</span> 7 octaves (comma, <strong>23.46 cents</strong>). Every tuning hides it somewhere: in one fifth (Pythagorean), in a few fifths (well temperament, Bach’s time), in all twelve equally (<strong>12-TET</strong>).</li>
+<li><span class="math inline">\(p = 69 + 12\log_2(f/440)\)</span>: MIDI numbers the log-frequency grid. It stores pitch and time, and <strong>no timbre</strong>.</li>
+</ol>
+<p>These four statements summarise the session. The lab implements them: additive synthesis with an ADSR envelope, the comma in cents, and MIDI to sound; an extension builds other divisions of the octave.</p>
+</section>
+<section id="next-time-s2-digitising-sound" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="next-time-s2-digitising-sound"><span class="header-section-number">6.2</span> Next time – S2: digitising sound</h3>
+<p>In this session the signal <span class="math inline">\(x(t)\)</span> was a continuous function of time, but a computer can only store a finite list of numbers. Session 2 asks how often the signal must be measured (sampling), with how many bits (quantisation), and what is lost on the way. It also shows how to see the harmonics of part 2 in a real recording, frame by frame (the spectrogram).</p>
+</section>
+</section>
+<section id="references" class="level2 smaller scrollable unlisted" data-number="7">
+<h2 class="smaller scrollable unlisted anchored" data-number="7" data-anchor-id="references"><span class="header-section-number">7</span> References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-barbour1951tuning" class="csl-entry" role="listitem">
+Barbour, J. Murray. 1951. <em>Tuning and Temperament: A Historical Survey</em>. Michigan State College Press.
+</div>
+<div id="ref-benson2006music" class="csl-entry" role="listitem">
+Benson, David J. 2006. <em>Music: A Mathematical Offering</em>. Cambridge University Press.
+</div>
+<div id="ref-brandenburg1999mp3" class="csl-entry" role="listitem">
+Brandenburg, Karlheinz. 1999. <span>“<span>MP3</span> and <span>AAC</span> Explained.”</span> <em>Proceedings of the AES 17th International Conference on High-Quality Audio Coding</em> (Florence, Italy).
+</div>
+<div id="ref-duffin2007equal" class="csl-entry" role="listitem">
+Duffin, Ross W. 2007. <em>How Equal Temperament Ruined Harmony (and Why You Should Care)</em>. W. W. Norton.
+</div>
+<div id="ref-fastl2007psychoacoustics" class="csl-entry" role="listitem">
+Fastl, Hugo, and Eberhard Zwicker. 2007. <em>Psychoacoustics: Facts and Models</em>. 3rd ed. Springer.
+</div>
+<div id="ref-fletcher1964stiff" class="csl-entry" role="listitem">
+Fletcher, Harvey. 1964. <span>“Normal Vibration Frequencies of a Stiff Piano String.”</span> <em>The Journal of the Acoustical Society of America</em> 36 (1): 203–9.
+</div>
+<div id="ref-fletcher1998physics" class="csl-entry" role="listitem">
+Fletcher, Neville H., and Thomas D. Rossing. 1998. <em>The Physics of Musical Instruments</em>. 2nd ed. Springer.
+</div>
+<div id="ref-greenwood1990cochlear" class="csl-entry" role="listitem">
+Greenwood, Donald D. 1990. <span>“A Cochlear Frequency-Position Function for Several Species—29 Years Later.”</span> <em>The Journal of the Acoustical Society of America</em> 87 (6): 2592–605. <a href="https://doi.org/10.1121/1.399052">https://doi.org/10.1121/1.399052</a>.
+</div>
+<div id="ref-huyck_cochlea" class="csl-entry" role="listitem">
+Huyck, Chris. n.d. <em>The Cochlea, Uncoiled to Show the Frequency Map of the Basilar Membrane</em>. Image shown by C. Huyck (Middlesex University), <a href="https://www.cwa.mdx.ac.uk/chris/talks/nesy12/cochlea.html" class="uri">https://www.cwa.mdx.ac.uk/chris/talks/nesy12/cochlea.html</a>, credited there to cidpusa.org; licence unknown.
+</div>
+<div id="ref-iso2003equal" class="csl-entry" role="listitem">
+International Organization for Standardization. 2003. <em><span>ISO</span> 226:2003 Acoustics — Normal Equal-Loudness-Level Contours</em>. 2nd ed. ISO.
+</div>
+<div id="ref-lehman2005bach" class="csl-entry" role="listitem">
+Lehman, Bradley. 2005. <span>“Bach’s Extraordinary Temperament: Our <span>Rosetta</span> Stone—1.”</span> <em>Early Music</em> 33 (1): 3–23. <a href="https://doi.org/10.1093/em/cah037">https://doi.org/10.1093/em/cah037</a>.
+</div>
+<div id="ref-lindley2006bach" class="csl-entry" role="listitem">
+Lindley, Mark, and Ibo Ortgies. 2006. <span>“Bach-Style Keyboard Tuning.”</span> <em>Early Music</em> 34 (4): 613–23.
+</div>
+<div id="ref-loy2006musimathics" class="csl-entry" role="listitem">
+Loy, Gareth. 2006. <em>Musimathics: The Mathematical Foundations of Music</em>. Vol. 1. MIT Press.
+</div>
+<div id="ref-mma1996midi" class="csl-entry" role="listitem">
+MIDI Manufacturers Association. 1996. <em>The Complete <span>MIDI</span> 1.0 Detailed Specification</em>. MIDI Manufacturers Association.
+</div>
+<div id="ref-muller2021fmp" class="csl-entry" role="listitem">
+Müller, Meinard. 2021. <em>Fundamentals of Music Processing: Using <span>Python</span> and <span>Jupyter</span> Notebooks</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-3-030-69808-9">https://doi.org/10.1007/978-3-030-69808-9</a>.
+</div>
+<div id="ref-painter2000perceptual" class="csl-entry" role="listitem">
+Painter, Ted, and Andreas Spanias. 2000. <span>“Perceptual Coding of Digital Audio.”</span> <em>Proceedings of the IEEE</em> 88 (4): 451–515.
+</div>
+<div id="ref-peterson1952vowels" class="csl-entry" role="listitem">
+Peterson, Gordon E., and Harold L. Barney. 1952. <span>“Control Methods Used in a Study of the Vowels.”</span> <em>The Journal of the Acoustical Society of America</em> 24 (2): 175–84.
+</div>
+<div id="ref-plomp1965tonal" class="csl-entry" role="listitem">
+Plomp, Reinier, and Willem J. M. Levelt. 1965. <span>“Tonal Consonance and Critical Bandwidth.”</span> <em>The Journal of the Acoustical Society of America</em> 38 (4): 548–60.
+</div>
+<div id="ref-sethares2005tuning" class="csl-entry" role="listitem">
+Sethares, William A. 2005. <em>Tuning, Timbre, Spectrum, Scale</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/b138848">https://doi.org/10.1007/b138848</a>.
+</div>
+<div id="ref-signell1977makam" class="csl-entry" role="listitem">
+Signell, Karl L. 1977. <em>Makam: Modal Practice in <span>Turkish</span> Art Music</em>. Asian Music Publications.
+</div>
+<div id="ref-stevens1935relation" class="csl-entry" role="listitem">
+Stevens, S. S. 1935. <span>“The Relation of Pitch to Intensity.”</span> <em>The Journal of the Acoustical Society of America</em> 6 (3): 150–54.
+</div>
+<div id="ref-suzuki2004equal" class="csl-entry" role="listitem">
+Suzuki, Yôiti, and Hisashi Takeshima. 2004. <span>“Equal-Loudness-Level Contours for Pure Tones.”</span> <em>The Journal of the Acoustical Society of America</em> 116 (2): 918–33.
+</div>
+<div id="ref-terhardt1974pitch" class="csl-entry" role="listitem">
+Terhardt, Ernst. 1974. <span>“Pitch of Pure Tones: Its Relation to Intensity.”</span> In <em>Facts and Models in Hearing</em>, edited by Eberhard Zwicker and Ernst Terhardt. Springer.
+</div>
+<div id="ref-terhardt1979calculating" class="csl-entry" role="listitem">
+Terhardt, Ernst. 1979. <span>“Calculating Virtual Pitch.”</span> <em>Hearing Research</em> 1 (2): 155–82.
+</div>
+<div id="ref-touma1996music" class="csl-entry" role="listitem">
+Touma, Habib Hassan. 1996. <em>The Music of the Arabs</em>. New expanded. Translated by Laurie Schwartz. Amadeus Press.
+</div>
+<div id="ref-wiki_cochlea" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d. <em>Cochlea</em>. <a href="https://en.wikipedia.org/wiki/Cochlea">https://en.wikipedia.org/wiki/Cochlea</a>.
+</div>
+<div id="ref-zwicker1980analytical" class="csl-entry" role="listitem">
+Zwicker, Eberhard, and Ernst Terhardt. 1980. <span>“Analytical Expressions for Critical-Band Rate and Critical Bandwidth as a Function of Frequency.”</span> <em>The Journal of the Acoustical Society of America</em> 68 (5): 1523–25.
+</div>
+</div>
+
+
+<script>
+(function () {
+  function fit(f) {
+    try {
+      var d = f.contentDocument; if (!d || !d.body) return;
+      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
+    } catch (e) { /* cross-origin: keep the height set in the source */ }
+  }
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    f.addEventListener('load', function () {
+      fit(f);
+      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
+    });
+    fit(f);
+  });
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var d = el.closest('details'), opened = false;
+    while (d) { if (!d.open) { d.open = true; opened = true; } d = d.parentElement && d.parentElement.closest('details'); }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openTarget);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname) setTimeout(openTarget, 0);
+  });
+  openTarget();
+})();
+</script>
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/brain\.bzh\/music-signal-processing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Axel Marmoret, IMT Atlantique</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

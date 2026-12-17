@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
+
+  <meta name="author" content="Axel Marmoret">
+  <title>Music Signal Processing: Core Concepts and Algorithms – S3 – From the pedalboard to the mixing desk</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-3ececdd7e36aa8c11086ea336f693da9.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">S3 – From the pedalboard to the mixing desk</h1>
+  <p class="subtitle">Impulse response, convolution, feedback</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Axel Marmoret
+</div>
+</div>
+</div>
+
+</section><section id="TOC">
+<nav role="doc-toc"> 
+<h2 id="toc-title">Outline</h2>
+<ul>
+<li><a href="#/from-the-guitar-to-the-mix" id="/toc-from-the-guitar-to-the-mix">From the guitar to the mix</a></li>
+<li><a href="#/the-guitar-amplifier" id="/toc-the-guitar-amplifier">The guitar amplifier</a></li>
+<li><a href="#/effect-pedals" id="/toc-effect-pedals">Effect pedals</a></li>
+<li><a href="#/the-mixing-desk" id="/toc-the-mixing-desk">The mixing desk</a></li>
+<li><a href="#/take-home" id="/toc-take-home">Take-home</a></li>
+</ul>
+</nav>
+</section>
+<section>
+<section id="from-the-guitar-to-the-mix" class="title-slide slide level1 center">
+<h1>From the guitar to the mix</h1>
+<!-- part 1 — 3.5 min -->
+<!-- STORYLINE (validated by A. Marmoret, 2026-12-07, seventh version; checked against the slides on 2026-12-14.
+     Follow one guitar track from the instrument to the mix in the order a guitarist meets the blocks:
+     the guitar alone, the amplifier, the pedals placed before it, the mixing desk. Two ideas carry the
+     session: the impulse response with convolution, and feedback; clipping and the compressor are the
+     exceptions.)
+Part 1 - From the guitar to the mix -> the path of a guitar track (plain figure); the guitar alone:
+    photo, dry guitar (waveform, heard); pickups named, not studied                              (3)
+  introduces: path, dry signal, pickup                       requires: x[n], fs (S2)
+Part 2 - The guitar amplifier -> why does a guitar need an amplifier? (photo; tens of mV vs tens of V,
+    +52 dB; its four blocks and the microphone); GAIN: between noise and clipping (three sounds;
+    clipping recalled from S2), headroom; the tone stack is an EQ, frequency response (live demo);
+    MASTER: louder, not different (two sounds at the same loudness); the cabinet: a fixed EQ (curve,
+    without and with, heard; photo); recap                                                    (15.5)
+  introduces: preamp, GAIN, headroom, EQ, frequency response, band, power amp, MASTER, cabinet
+  requires: dB (S1), full scale, clipping (S2)
+Part 3 - Effect pedals -> the pedalboard (photo; the studied pedals as fragments).                (41)
+    Distortion (14): clipping can be an effect (Link Wray, context, not exam); hard clipping
+    (equation, sine and guitar heard); soft clipping (equation, heard); clipping creates new
+    frequencies (live demo); TONE, a low-pass (live demo); recap.
+    Delay (13.5): one echo (equation, heard); one click in, two clicks out (live demo); feedback
+    (equation, live demo, loop-gain box); convolution: any input, the same h (live demo; FIR / IIR as
+    a one-line anecdote -> course text; the DFT of h = frequency response, i.e. convolution in time
+    = multiplication in frequency, same anecdote line; owner 2026-12-16: no slide of its own, recalled
+    in the course text only, with the tone stack and the cabinet as convolutions); recap.
+    Compressor (12): why compress? soft notes get lost (heard); a caricature (heard); its knobs
+    (static curve); ATTACK and RELEASE (pumping heard; a musical tool); it depends on the past; recap.
+  introduces: pedal, hard and soft clipping, low-pass, delay D, impulse response h, convolution,
+    H = DFT of h, linear, time-invariant, feedback, loop gain, threshold, ratio, attack, release, make-up
+  requires: GAIN, frequency response (P2), harmonics (S1)
+Part 4 - The mixing desk -> one channel per microphone (figure; dry vs through its channel); send the
+    guitar to a room (one slide: the room is linear and time-invariant, its impulse response, the
+    reverb as a convolution with SEND; live demo: a click or the guitar sent to three recorded rooms, level in dB); PAN (seen
+    from above, heard); the bus adds the channels (live demo, clipping); recap (the whole mix heard) (14)
+  introduces: channel, room impulse response, SEND, PAN, FADER, bus
+  requires: convolution (P3), GAIN, EQ (P2), compressor (P3)
+Take-home (5 bullets) + next time (S4)                                                         (3)
+Course text only: the full list of pedals and desk controls; a gain as the simplest convolution
+  (aside); the three-clicks argument; why clipping has no impulse response; the EQ knob formula, scipy
+  and measurement; FIR / IIR; the compressor demo and the drum punch; the three room impulse
+  responses; pre-delay.
+Going further boxes: the third knob of an overdrive and aliasing; linearity, time invariance and the
+  convolution sum; amp simulators and the cabinet; chorus and flanger; a real compressor; measuring an
+  impulse response with a sine sweep; reverberation time (RT60); Sabine's formula; fast convolution;
+  pan laws; mastering; the other blocks on the path.
+Estimated: about 70.5 min of material (29 content slides, 6 live demos), about 74.5 min in class
+  (COURSE.md S3, with two candidate cuts).
+-->
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\j}{\mathrm{j}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\DFT}{\operatorname{DFT}}
+\]</span></p>
+</div>
+</section>
+<section id="the-path-of-a-guitar-track" class="slide level2">
+<h2>The path of a guitar track</h2>
+
+<img data-src="figures/overview_1.svg" width="1000" class="r-stretch"></section>
+<section id="the-guitar-alone-a-dry-sound" class="slide level2">
+<h2>The guitar alone: a dry sound</h2>
+<div class="columns">
+<div class="column" style="width:22%;">
+<p><img data-src="figures/guitar_photo.jpg" height="440"></p>
+</div><div class="column" style="width:78%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/guitar_dry.svg" style="width:100.0%"></p>
+<figcaption>An electric guitar, straight from its cable: the <strong>dry</strong> signal <span class="math inline">\(x[n]\)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>The guitar alone, dry: <audio controls="" src="sounds/guitar_dry.mp3"></audio></p>
+</div>
+</div></div>
+<div class="note">
+<p><em>Convenient lie:</em> the guitar’s own “microphones”, its <strong>pickups</strong>, already shape this sound; we do not study them here.</p>
+<p>Photo: Ghyomogen, CC BY-SA 4.0, Wikimedia Commons <span class="citation" data-cites="ghyomogen2023ampeg">(<a href="#/references" role="doc-biblioref" onclick="">Ghyomogen 2023</a>)</span>. Sound: Guitar-TECHS, CC BY 4.0 <span class="citation" data-cites="pedroza2025guitartechs">(<a href="#/references" role="doc-biblioref" onclick="">Pedroza et al. 2025</a>)</span>.</p>
+</div>
+<!-- part 2 — 16.5 min -->
+</section></section>
+<section>
+<section id="the-guitar-amplifier" class="title-slide slide level1 center">
+<h1>The guitar amplifier</h1>
+
+</section>
+<section id="why-does-a-guitar-need-an-amplifier" class="slide level2">
+<h2>Why does a guitar need an amplifier?</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/amp_photo.jpg" style="width:80.0%"></p>
+<figcaption>Heads on cabinets, and combos. Photo: S. Calyso, CC BY-SA 3.0, Wikimedia Commons <span class="citation" data-cites="calyso2012cowtown">(<a href="#/references" role="doc-biblioref" onclick="">Calyso 2012</a>)</span>.</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:60%;">
+<p>A guitar pickup gives <strong>tens of millivolts</strong> <span class="citation" data-cites="elliott2021pickup">(<a href="#/references" role="doc-biblioref" onclick="">Elliott 2021</a>)</span>; a loudspeaker needs <strong>tens of volts</strong>.</p>
+<p>So the <strong>amplifier</strong> multiplies the signal by about 400 (<span class="math inline">\(+52\)</span> dB), in four blocks:</p>
+</div></div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/amp.svg" style="width:70.0%"></p>
+<figcaption>The guitar amplifier, then a microphone towards the mixing desk <span class="citation" data-cites="pakarinen2009review">(<a href="#/references" role="doc-biblioref" onclick="">Pakarinen and Yeh 2009</a>)</span>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="gain-between-noise-and-clipping" class="slide level2">
+<h2>GAIN: between noise and clipping</h2>
+
+<img data-src="figures/gain_staging.svg" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">Too low: the noise comes up. Too high: <strong>clipping</strong> (as in S2), for good. Right: peaks a few dB below 0 dBFS, the <strong>headroom</strong>.</p><div class="columns">
+<div class="column" style="width:33%;">
+<div class="listen">
+<p>Too low <audio controls="" src="sounds/gain_too_low.mp3"></audio></p>
+</div>
+</div><div class="column" style="width:33%;">
+<div class="listen">
+<p>Right <audio controls="" src="sounds/gain_right.mp3"></audio></p>
+</div>
+</div><div class="column" style="width:33%;">
+<div class="listen">
+<p>Too high <audio controls="" src="sounds/gain_too_high.mp3"></audio></p>
+</div>
+</div></div>
+</section>
+<section id="the-tone-stack-an-eq" class="slide level2">
+<h2>The tone stack: an EQ</h2>
+<p>The tone stack (BASS, MID, TREBLE) is an <strong>equaliser (EQ)</strong>: it raises or lowers bands of frequencies. Its gain at each frequency is its <strong>frequency response</strong>. Drag each band:</p>
+<iframe class="demo" src="../../demos/eq-pedal.html" style="height:405px">
+</iframe>
+</section>
+<section id="master-louder-not-different" class="slide level2">
+<h2>MASTER: louder, not different</h2>
+<p>The <strong>power amp</strong> drives the loudspeaker; <strong>MASTER</strong> sets the volume. GAIN acts <strong>before</strong> the clipping, MASTER <strong>after</strong>: only GAIN changes the sound.</p>
+<div class="listen">
+<p>Same loudness: GAIN low, MASTER high; then GAIN high, MASTER low: <audio controls="" src="sounds/amp_clean.mp3"></audio> <audio controls="" src="sounds/amp_gain_high.mp3"></audio></p>
+</div>
+<div class="note">
+<p><em>Convenient lie:</em> pushed hard, the power amplifier and the loudspeaker distort too (<span class="math inline">\(\rightarrow\)</span> course text).</p>
+</div>
+</section>
+<section id="the-cabinet-an-eq-you-cannot-turn" class="slide level2">
+<h2>The cabinet: an EQ you cannot turn</h2>
+<p>The loudspeaker in its <strong>cabinet</strong> colours the sound: it acts as a <strong>fixed EQ</strong>.</p>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/cabinet_response.svg" style="width:100.0%"></p>
+<figcaption>One illustrative cabinet, not a measurement.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>Without, then with the cabinet: <audio controls="" src="sounds/cab_off.mp3"></audio> <audio controls="" src="sounds/amp_clean.mp3"></audio></p>
+</div>
+</div><div class="column" style="width:42%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/cabinet_photo.jpg" style="width:100.0%"></p>
+<figcaption>Cabinets on stage. Photo: Jaakonam, CC BY-SA 3.0, Wikimedia Commons <span class="citation" data-cites="jaakonam2008marshall">(<a href="#/references" role="doc-biblioref" onclick="">Jaakonam 2008</a>)</span>.</figcaption>
+</figure>
+</div>
+</div></div>
+</section>
+<section id="an-amplifier-two-gains-and-two-eqs" class="slide level2 continued">
+<h2>An amplifier: two gains and two EQs</h2>
+<div class="box">
+<p>A guitar amplifier: GAIN (the preamp, between noise and clipping), an EQ (the tone stack), MASTER (the power amplifier, the volume), and a cabinet (a fixed EQ).</p>
+</div>
+
+<img data-src="figures/amp.svg" style="width:100.0%" class="r-stretch"><p>Turned up too high, the preamp clips. Guitarists do it on purpose.</p>
+<!-- part 3 — 41 min (distortion 15, delay 14, compressor 12) -->
+</section></section>
+<section>
+<section id="effect-pedals" class="title-slide slide level1 center">
+<h1>Effect pedals</h1>
+
+</section>
+<section id="before-the-amplifier-pedals" class="slide level2">
+<h2>Before the amplifier: pedals</h2>
+<div class="r-stack">
+<p><img data-src="figures/pedalboard_photo.jpg" class="fragment fade-out" data-fragment-index="1" height="470"></p>
+<p><img data-src="figures/pedal_path_1.svg" class="fragment" data-fragment-index="1" width="1000"></p>
+<p><img data-src="figures/pedal_path_2.svg" class="fragment" data-fragment-index="2" width="1000"></p>
+</div>
+<div class="note">
+<p>Photo: M. Morel, CC BY 2.0, Wikimedia Commons <span class="citation" data-cites="morel2007pedalboard">(<a href="#/references" role="doc-biblioref" onclick="">Morel 2007</a>)</span>.</p>
+</div>
+</section>
+<section id="clipping-can-be-an-effect-distortion" class="slide level2">
+<h2>Clipping can be an effect! Distortion</h2>
+<p>Pushed too far, the amplifier <strong>distorts</strong> the waveform: a defect in a recording, a <strong>sound</strong> for a guitarist.</p>
+<p>1958: Link Wray was not happy with the sound of his amplifier when recording <em>Rumble</em>, so he <strong>pierced holes in its loudspeaker</strong> to add distortion <span class="citation" data-cites="npr2005wray">(<a href="#/references" role="doc-biblioref" onclick="">NPR 2005</a>)</span>.</p>
+<div class="listen">
+<p>The amplifier of part 2, GAIN turned up: <audio controls="" src="sounds/amp_gain_high.mp3"></audio></p>
+</div>
+<div class="note">
+<p><em>Anecdote:</em> history, not exam material. The recording (Link Wray &amp; His Ray Men, <em>Rumble</em>, 1958) is not reproduced here: listen to it on a streaming service.</p>
+</div>
+</section>
+<section id="hard-clipping-the-peaks-cut-flat" class="slide level2">
+<h2>Hard clipping: the peaks cut flat</h2>
+<p>Pedals distort on purpose. The simplest way: a <em>distortion</em> pedal turns GAIN up, then <strong>clips</strong> at full scale (S2): <span class="math display">\[
+y[n] = \max\big(-1,\ \min(1,\ G\,x[n])\big)
+\]</span></p>
+
+<img data-src="figures/clip_hard.svg" style="width:88.0%" class="r-stretch quarto-figure-center"><p class="caption">Amplify by GAIN <span class="math inline">\(G\)</span>, then clip at <span class="math inline">\(\pm 1\)</span>: flat tops, sharp corners <span class="citation" data-cites="reiss2014audio">(<a href="#/references" role="doc-biblioref" onclick="">Reiss and McPherson 2014</a>, ch.&nbsp;7)</span>.</p><div class="columns">
+<div class="column" style="width:50%;">
+<div class="listen">
+<p>Sine 220 Hz, <span class="math inline">\(G = 2\)</span> <audio controls="" src="sounds/clip_hard_sine.flac"></audio></p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="listen">
+<p>Guitar, <span class="math inline">\(G = 10\)</span> <audio controls="" src="sounds/clip_hard_guitar.mp3"></audio></p>
+</div>
+</div></div>
+</section>
+<section id="soft-clipping-the-corners-rounded" class="slide level2">
+<h2>Soft clipping: the corners rounded</h2>
+<p>An <em>overdrive</em> pedal bends the curve smoothly instead: <span class="math display">\[
+y[n] = \tanh(G\,x[n]) / \tanh(G)
+\]</span></p>
+
+<img data-src="figures/clip_soft.svg" style="width:88.0%" class="r-stretch quarto-figure-center"><p class="caption">Same <span class="math inline">\(G\)</span>: rounded corners, weaker high harmonics, a warmer sound <span class="citation" data-cites="zolzer2011dafx">(<a href="#/references" role="doc-biblioref" onclick="">Zölzer 2011</a>, ch.&nbsp;4)</span>.</p><div class="columns">
+<div class="column" style="width:50%;">
+<div class="listen">
+<p>Sine 220 Hz, <span class="math inline">\(G = 2\)</span> <audio controls="" src="sounds/clip_soft_sine.flac"></audio></p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="listen">
+<p>Guitar, <span class="math inline">\(G = 10\)</span> <audio controls="" src="sounds/clip_soft_guitar.mp3"></audio></p>
+</div>
+</div></div>
+</section>
+<section id="clipping-creates-new-frequencies" class="slide level2">
+<h2>Clipping creates new frequencies</h2>
+<iframe class="demo" src="../../demos/overdrive.html" style="height:385px">
+</iframe>
+<p><em>Let’s see:</em> the sine, Hard: raise GAIN. Then switch to Soft at the same GAIN. Then the guitar.</p>
+</section>
+<section id="tone-a-low-pass-after-the-clipping" class="slide level2">
+<h2>TONE: a low-pass after the clipping</h2>
+<p>Most overdrive pedals have a second knob, TONE: a <strong>low-pass</strong> filter, which turns the highest frequencies down <span class="citation" data-cites="yeh2009digital">(<a href="#/references" role="doc-biblioref" onclick="">Yeh 2009, sec. 2.4</a>)</span>:</p>
+<iframe class="demo" src="../../demos/tone.html" style="height:385px">
+</iframe>
+</section>
+<section id="overdrive-distortion-fuzz-all-clipping" class="slide level2 continued">
+<h2>Overdrive, distortion, fuzz: all clipping</h2>
+<div class="box">
+<p>Overdrive, distortion, fuzz: one process, clipping, soft (overdrive) or hard (distortion, fuzz). It creates harmonics: not linear.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/overview_r3.svg" class="quarto-figure quarto-figure-center" style="width:46.0%"></p>
+</figure>
+</div>
+<p>Clipping changes each sample on its own. The next pedal works on time: the delay.</p>
+<!-- part 3, the delay — 14 min -->
+</section>
+<section id="one-echo-the-delay-pedal" class="slide level2">
+<h2>One echo: the delay pedal</h2>
+<p>It adds a copy of the signal, <span class="math inline">\(D\)</span> samples later, <span class="math inline">\(g\)</span> times smaller: <span class="math display">\[
+y[n] = x[n] + g\, x[n - D]
+\]</span></p>
+<div class="listen">
+<p>TIME <span class="math inline">\(= D/f_s = 375\)</span> ms, MIX <span class="math inline">\(= g = 0.6\)</span> <span class="citation" data-cites="zolzer2011dafx">(<a href="#/references" role="doc-biblioref" onclick="">Zölzer 2011</a>, ch.&nbsp;2)</span>: <audio controls="" src="sounds/delay_guitar.mp3"></audio></p>
+</div>
+</section>
+<section id="one-click-in-two-clicks-out" class="slide level2 continued">
+<h2>One click in, two clicks out</h2>
+<iframe class="demo" src="../../demos/delay-pedal.html" style="height:305px">
+</iframe>
+<p><em>Let’s see:</em> switch to the click: one click in, two clicks out, 375 ms apart.</p>
+</section>
+<section id="feedback-the-output-goes-back-in" class="slide level2">
+<h2>Feedback: the output goes back in</h2>
+<p>Real delay pedals feed the <strong>output</strong> back in, with a FEEDBACK knob <span class="math inline">\(g\)</span>: <span class="math inline">\(\;y[n] = x[n] + g\, y[n - D]\)</span></p>
+<iframe class="demo" src="../../demos/delay-pedal.html?feedback" style="height:305px">
+</iframe>
+<div class="box">
+<p>Each trip around the loop multiplies the echo by <span class="math inline">\(g\)</span>, the <strong>loop gain</strong>: it must be below 1.</p>
+</div>
+</section>
+<section id="convolution-any-input-the-same-h" class="slide level2">
+<h2>Convolution: any input, the same <span class="math inline">\(h\)</span></h2>
+<p>One click in gives the <strong>impulse response</strong> <span class="math inline">\(h\)</span>. If the box is <strong>linear</strong> and <strong>time-invariant</strong>, each sample <span class="math inline">\(x[k]\)</span> launches a copy of <span class="math inline">\(h\)</span>: <span class="math display">\[
+y[n] = \sum_k x[k]\, h[n-k] = (h * x)[n] \qquad \text{(convolution)}
+\]</span></p>
+<iframe class="demo" src="../../demos/convolution.html" style="height:255px">
+</iframe>
+<div class="note">
+<p><em>Additional info:</em> with a loop, <span class="math inline">\(h\)</span> never ends (IIR), without, it ends (FIR). Convolution in time is multiplication in frequency: the DFT of <span class="math inline">\(h\)</span> is the box’s EQ curve (<span class="math inline">\(\rightarrow\)</span> course text).</p>
+</div>
+</section>
+<section id="one-click-describes-any-linear-box" class="slide level2 continued">
+<h2>One click describes any linear box</h2>
+<div class="box">
+<p>A linear, time-invariant box is described by its <strong>impulse response</strong> <span class="math inline">\(h\)</span>, its output for one click: for any input, <span class="math inline">\(y = h * x\)</span>. With feedback, <span class="math inline">\(h\)</span> never ends: the loop gain must stay below 1.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/overview_r4.svg" class="quarto-figure quarto-figure-center" style="width:46.0%"></p>
+</figure>
+</div>
+<p>One studied pedal is left: the compressor.</p>
+<!-- part 3, the compressor — 12 min -->
+</section>
+<section id="why-compress-soft-notes-get-lost" class="slide level2">
+<h2>Why compress? Soft notes get lost</h2>
+
+<img data-src="figures/comp_problem.svg" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">The level of the guitar against the rest of a busy band (from 2.8 s: a held chord, melody notes on top), without and with a compressor on the guitar (illustrative settings).</p><div class="columns">
+<div class="column" style="width:50%;">
+<div class="listen">
+<p>The guitar in the band <audio controls="" src="sounds/comp_uneven_mix.mp3"></audio></p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="listen">
+<p>With a compressor <audio controls="" src="sounds/comp_even_mix.mp3"></audio></p>
+</div>
+</div></div>
+<p><em>Ask yourself:</em> why not simply turn MASTER up?</p>
+</section>
+<section id="a-compressor-caricatured" class="slide level2">
+<h2>A compressor, caricatured</h2>
+<p>A strong compressor turns every loud note down, then turns everything back up: soft and loud notes come out at almost <strong>the same level</strong>.</p>
+
+<img data-src="figures/comp_caricature.svg" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">The guitar without (left) and with a strong compressor (right), at the same loudness (caricatural settings).</p><div class="columns">
+<div class="column" style="width:50%;">
+<div class="listen">
+<p>Off <audio controls="" src="sounds/comp_uneven.mp3"></audio></p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="listen">
+<p>Strong compressor <audio controls="" src="sounds/comp_squash.mp3"></audio></p>
+</div>
+</div></div>
+</section>
+<section id="the-knobs-of-a-compressor" class="slide level2">
+<h2>The knobs of a compressor</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/comp_curve.svg" style="width:100.0%"></p>
+<figcaption>Above THRESHOLD <span class="math inline">\(T\)</span>, the output level grows <span class="math inline">\(R\)</span> times slower (RATIO <span class="math inline">\(R{:}1\)</span>) <span class="citation" data-cites="giannoulis2012digital">(<a href="#/references" role="doc-biblioref" onclick="">Giannoulis et al. 2012</a>)</span>.</figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:50%;">
+<ul>
+<li><strong>THRESHOLD</strong> <span class="math inline">\(T\)</span>: below it, nothing happens.</li>
+<li><strong>RATIO</strong> <span class="math inline">\(R\)</span>: above <span class="math inline">\(T\)</span>, the level grows <span class="math inline">\(R\)</span> times slower.</li>
+<li><strong>ATTACK</strong>, <strong>RELEASE</strong>: how fast the gain goes down, then back up.</li>
+<li><strong>MAKE-UP</strong>: turns the whole output back up.</li>
+</ul>
+</div></div>
+</section>
+<section id="attack-and-release-how-fast" class="slide level2">
+<h2>ATTACK and RELEASE: how fast?</h2>
+
+<img data-src="figures/comp_time.svg" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">One snare hit through a compressor: the gain turns down fast or slowly (ATTACK), then comes back slowly (RELEASE) <span class="citation" data-cites="giannoulis2012digital">(<a href="#/references" role="doc-biblioref" onclick="">Giannoulis et al. 2012</a>)</span>.</p><div class="columns">
+<div class="column" style="width:33%;">
+<div class="listen">
+<p>Drums, off <audio controls="" src="sounds/drums_comp_off.mp3"></audio></p>
+</div>
+</div><div class="column" style="width:33%;">
+<div class="listen">
+<p>Slow ATTACK: <strong>punch</strong> <audio controls="" src="sounds/drums_comp_punch.mp3"></audio></p>
+</div>
+</div><div class="column" style="width:33%;">
+<div class="listen">
+<p>Fast ATTACK, short RELEASE: <strong>pumps</strong> <audio controls="" src="sounds/drums_comp_squash.mp3"></audio></p>
+</div>
+</div></div>
+<p>A compressor also <strong>changes the sound</strong>: musicians use it for its colour, not only to even out levels. Setting one well is not simple.</p>
+</section>
+<section id="a-compressor-depends-on-the-past" class="slide level2">
+<h2>A compressor depends on the past</h2>
+
+<img data-src="figures/comp_not_ti.svg" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">The same quiet note, alone (left) and after a loud chord (right).</p><div class="box">
+<p>The compressor’s gain depends on what came before: neither linear nor time-invariant.</p>
+</div>
+</section>
+<section id="a-compressors-gain-follows-the-level" class="slide level2 continued">
+<h2>A compressor’s gain follows the level</h2>
+<div class="box">
+<p>A compressor turns down what exceeds a threshold (RATIO, ATTACK, RELEASE), then turns everything back up: its gain follows the level. Neither linear nor time-invariant.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="figures/overview_r5.svg" class="quarto-figure quarto-figure-center" style="width:46.0%"></p>
+</figure>
+</div>
+<p>The studied pedals are done. The microphone in front of the amplifier now feeds the mixing desk.</p>
+<!-- part 4 — 14 min -->
+</section></section>
+<section>
+<section id="the-mixing-desk" class="title-slide slide level1 center">
+<h1>The mixing desk</h1>
+
+</section>
+<section id="one-channel-per-microphone" class="slide level2">
+<h2>One channel per microphone</h2>
+
+<img data-src="figures/channels.svg" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">Every microphone gets its own channel, with the same blocks; the bus adds them all <span class="citation" data-cites="zolzer2011dafx self2014small">(<a href="#/references" role="doc-biblioref" onclick="">Zölzer 2011</a>; <a href="#/references" role="doc-biblioref" onclick="">Self 2014</a>)</span>.</p><div class="columns">
+<div class="column" style="width:50%;">
+<div class="listen">
+<p>The guitar alone <audio controls="" src="sounds/guitar_dry.mp3"></audio></p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="listen">
+<p>Through its channel <audio controls="" src="sounds/channel_on.mp3"></audio></p>
+</div>
+</div></div>
+</section>
+<section id="send-the-guitar-to-a-room" class="slide level2">
+<h2>Send the guitar to a room</h2>
+<p>A room is linear and time-invariant: one click gives <span class="math inline">\(h_{\text{room}}\)</span>. The reverb <strong>convolves</strong>: <span class="math inline">\(\; y = x + \text{SEND} \cdot (h_{\text{room}} * x)\)</span>.</p>
+<iframe class="demo" src="../../demos/room-send.html" style="height:325px">
+</iframe>
+<div class="note">
+<p>Three recorded rooms <span class="citation" data-cites="murphy2010openair">(<a href="#/references" role="doc-biblioref" onclick="">Murphy and Shelley 2010</a>)</span>.</p>
+<p><em>Ask yourself:</em> which room for a ballad, which one for fast riffs?</p>
+</div>
+</section>
+<section id="pan-place-each-track-in-space" class="slide level2">
+<h2>PAN: place each track in space</h2>
+
+<img data-src="figures/pan_head.svg" style="width:72.0%" class="r-stretch quarto-figure-center"><p class="caption">Seen from above: PAN places each track between the two loudspeakers, with two gains (headphones or two loudspeakers) <span class="citation" data-cites="zolzer2011dafx">(<a href="#/references" role="doc-biblioref" onclick="">Zölzer 2011</a>, ch.&nbsp;5)</span>.</p><div class="columns">
+<div class="column" style="width:33%;">
+<div class="listen">
+<p>All in the centre <audio controls="" src="sounds/mix_centre.flac"></audio></p>
+</div>
+</div><div class="column" style="width:33%;">
+<div class="listen">
+<p>Guitar left, drums right <audio controls="" src="sounds/mix_spread.flac"></audio></p>
+</div>
+</div><div class="column" style="width:33%;">
+<div class="listen">
+<p>Guitar moving left to right <audio controls="" src="sounds/pan_sweep.flac"></audio></p>
+</div>
+</div></div>
+</section>
+<section id="the-bus-adds-the-channels" class="slide level2">
+<h2>The bus adds the channels</h2>
+<p>FADER: one gain per track. The bus sums: <span class="math inline">\(\; \text{mix}[n] = a_1 x_1[n] + a_2 x_2[n] + a_3 x_3[n]\)</span></p>
+<iframe class="demo" src="../../demos/mixer.html" style="height:335px">
+</iframe>
+<p><em>Let’s see:</em> each fader down and back; then all three at <span class="math inline">\(+10\)</span> dB.</p>
+</section>
+<section id="the-whole-mix-block-by-block" class="slide level2 continued">
+<h2>The whole mix, block by block</h2>
+<div class="box">
+<p>Every microphone gets a channel: GAIN, EQ and a compressor (as on the guitar), a send to a room (a convolution), PAN and FADER (gains); the bus sums them.</p>
+</div>
+
+<img data-src="figures/overview_r6.svg" style="width:80.0%" class="r-stretch"><div class="listen">
+<p>The whole mix again: can you name every block you hear? <audio controls="" src="sounds/chain_full.mp3"></audio></p>
+</div>
+<!-- take-home + next time — 3 min -->
+</section></section>
+<section>
+<section id="take-home" class="title-slide slide level1 center">
+<h1>Take-home</h1>
+
+</section>
+<section id="five-things-to-remember" class="slide level2">
+<h2>Five things to remember</h2>
+<ol type="1">
+<li>An amplifier: <strong>GAIN</strong> between noise and clipping; an <strong>EQ</strong> and a cabinet, whose <strong>frequency response</strong> predicts the sound.</li>
+<li><strong>Clipping</strong> on purpose, hard or soft, creates <strong>harmonics</strong>: not linear.</li>
+<li>A linear, time-invariant box is described by its <strong>impulse response</strong> <span class="math inline">\(h\)</span>: for any input, <span class="math inline">\(y = h * x\)</span> (<strong>convolution</strong>).</li>
+<li><strong>Feedback</strong> makes <span class="math inline">\(h\)</span> endless: the loop gain must be below 1.</li>
+<li>The <strong>compressor</strong> evens out notes (not linear). On the desk, a <strong>room</strong> is a convolution; <strong>PAN</strong>, <strong>FADER</strong> and <strong>bus</strong> are gains and a sum.</li>
+</ol>
+</section>
+<section id="next-time-s4-estimation" class="slide level2">
+<h2>Next time – S4: estimation</h2>
+<ul>
+<li>So far, we changed sounds. Next: measure what is in them, the pitch, the onsets, the tempo.</li>
+<li>How do we know that an estimate is right? Metrics, tolerances and baselines.</li>
+<li>The CQT and the chromagram of S2 come back.</li>
+</ul>
+</section></section>
+<section id="references" class="title-slide slide level1 smaller scrollable unlisted">
+<h1>References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-calyso2012cowtown" class="csl-entry" role="listitem">
+Calyso, Salvador. 2012. <em>Interior <span>Cowtown Guitars</span> (Photograph <span>JesseNabers-6.JPG</span>, Cropped as <span class="nocase">JesseNabers-6_crop.jpg</span>)</em>. Wikimedia Commons, CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:JesseNabers-6_crop.jpg">https://commons.wikimedia.org/wiki/File:JesseNabers-6_crop.jpg</a>.
+</div>
+<div id="ref-elliott2021pickup" class="csl-entry" role="listitem">
+Elliott, Rod. 2021. <em>Guitar and Bass Pickup Output Voltages</em>. Elliott Sound Products, article. <a href="https://www.sound-au.com/articles/guitar-voltage.htm">https://www.sound-au.com/articles/guitar-voltage.htm</a>.
+</div>
+<div id="ref-ghyomogen2023ampeg" class="csl-entry" role="listitem">
+Ghyomogen. 2023. <em>Ampeg <span>AMG1</span> Amber Burst (Photograph <span class="nocase">Ampeg_AMG1_Amber_Burst_1.jpg</span>)</em>. Wikimedia Commons, CC BY-SA 4.0; used in the French Wikipedia article <span>“Ampeg AMG1.”</span> <a href="https://commons.wikimedia.org/wiki/File:Ampeg_AMG1_Amber_Burst_1.jpg">https://commons.wikimedia.org/wiki/File:Ampeg_AMG1_Amber_Burst_1.jpg</a>.
+</div>
+<div id="ref-giannoulis2012digital" class="csl-entry" role="listitem">
+Giannoulis, Dimitrios, Michael Massberg, and Joshua D. Reiss. 2012. <span>“Digital Dynamic Range Compressor Design – a Tutorial and Analysis.”</span> <em>Journal of the Audio Engineering Society</em> 60 (6): 399–408.
+</div>
+<div id="ref-jaakonam2008marshall" class="csl-entry" role="listitem">
+Jaakonam. 2008. <em>A 3 x 6 Stack of <span>Marshall</span> Guitar Cabinets, <span>Tuska</span> Open Air 2008 (Photograph <span class="nocase">MarshallStack_Slayer.jpg</span>)</em>. Wikimedia Commons, CC BY-SA 3.0; used in the English Wikipedia article <span>“Guitar speaker.”</span> <a href="https://commons.wikimedia.org/wiki/File:MarshallStack_Slayer.jpg">https://commons.wikimedia.org/wiki/File:MarshallStack_Slayer.jpg</a>.
+</div>
+<div id="ref-morel2007pedalboard" class="csl-entry" role="listitem">
+Morel, Michael. 2007. <em>Pedalboard (Photograph <span class="nocase">Pedalboard (995939579).jpg</span>, with Its Owner’s Description of the Chain)</em>. Wikimedia Commons, from Flickr, CC BY 2.0. <a href="https://commons.wikimedia.org/wiki/File:Pedalboard_(995939579).jpg">https://commons.wikimedia.org/wiki/File:Pedalboard_(995939579).jpg</a>.
+</div>
+<div id="ref-murphy2010openair" class="csl-entry" role="listitem">
+Murphy, Damian T., and Simon Shelley. 2010. <span>“<span>OpenAIR</span>: An Interactive Auralization Web Resource and Database.”</span> <em>Audio Engineering Society Convention 129</em>.
+</div>
+<div id="ref-npr2005wray" class="csl-entry" role="listitem">
+NPR. 2005. <em>Remembering Guitarist <span>Link Wray</span></em>. <a href="https://www.npr.org/2005/11/23/5024749/remembering-guitarist-link-wray">https://www.npr.org/2005/11/23/5024749/remembering-guitarist-link-wray</a>.
+</div>
+<div id="ref-pakarinen2009review" class="csl-entry" role="listitem">
+Pakarinen, Jyri, and David T. Yeh. 2009. <span>“A Review of Digital Techniques for Modeling Vacuum-Tube Guitar Amplifiers.”</span> <em>Computer Music Journal</em> 33 (2): 85–100.
+</div>
+<div id="ref-pedroza2025guitartechs" class="csl-entry" role="listitem">
+Pedroza, Hegel, Wallace Abreu, Ryan M. Corey, and Iran R. Roman. 2025. <em><span>Guitar-TECHS</span>: An Electric Guitar Dataset Covering Techniques, Musical Excerpts, Chords and Scales Using a Diverse Array of Hardware</em>. arXiv:2501.03720.
+</div>
+<div id="ref-reiss2014audio" class="csl-entry" role="listitem">
+Reiss, Joshua D., and Andrew P. McPherson. 2014. <em>Audio Effects: Theory, Implementation and Application</em>. CRC Press.
+</div>
+<div id="ref-self2014small" class="csl-entry" role="listitem">
+Self, Douglas. 2014. <em>Small Signal Audio Design</em>. 2nd ed. Focal Press.
+</div>
+<div id="ref-yeh2009digital" class="csl-entry" role="listitem">
+Yeh, David Te-Mao. 2009. <span>“Digital Implementation of Musical Distortion Circuits by Analysis and Simulation.”</span> PhD thesis, Stanford University. <a href="https://ccrma.stanford.edu/~dtyeh/papers/DavidYehThesisdoublesided.pdf">https://ccrma.stanford.edu/~dtyeh/papers/DavidYehThesisdoublesided.pdf</a>.
+</div>
+<div id="ref-zolzer2011dafx" class="csl-entry" role="listitem">
+Zölzer, Udo, ed. 2011. <em><span>DAFX</span>: Digital Audio Effects</em>. 2nd ed. Wiley.
+</div>
+</div>
+
+
+<script>
+(function () {
+  function hide(f) {
+    try { f.contentDocument.querySelectorAll('.try').forEach(function (e) { e.style.display = 'none'; }); }
+    catch (e) { /* cross-origin: leave it */ }
+  }
+  document.querySelectorAll('.reveal iframe').forEach(function (f) {
+    f.addEventListener('load', function () { hide(f); });
+    hide(f);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var t = document.getElementById('title-slide');
+  if (t && !t.querySelector('.title-logo')) {
+    t.insertAdjacentHTML('beforeend',
+      '<img class="title-logo" src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique">');
+  }
+})();
+</script>
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: '../../assets/mathjax2/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/brain\.bzh\/music-signal-processing\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

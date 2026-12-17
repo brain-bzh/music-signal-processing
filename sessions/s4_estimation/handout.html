@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S4 – Estimation and evaluation – Music Signal Processing: Core Concepts and Algorithms</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="../../assets/mathjax2/MathJax.js?config=TeX-AMS_HTML-full" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo light-content">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Music Signal Processing: Core Concepts and Algorithms</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sessions">    
+        <li>
+    <a class="dropdown-item" href="../../sessions/s1_sound/handout.html">
+ <span class="dropdown-text">S1 — From sounds to notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s2_digital/handout.html">
+ <span class="dropdown-text">S2 — Digitising sound</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s3_pedalboard/handout.html">
+ <span class="dropdown-text">S3 — From the pedalboard to the mixing desk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s4_estimation/handout.html">
+ <span class="dropdown-text">S4 — Estimation and evaluation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s5_mir/handout.html">
+ <span class="dropdown-text">S5 — Music information retrieval</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../sessions/s0_intro/handout.html"> 
+<span class="menu-text">Course organisation</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../project.html">
+ <span class="dropdown-text">Instructions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/project/handout.html">
+ <span class="dropdown-text">Presentation (course and slides)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#representations-for-music" id="toc-representations-for-music" class="nav-link active" data-scroll-target="#representations-for-music"><span class="header-section-number">1</span> Representations for music</a>
+  <ul class="collapse">
+  <li><a href="#the-stft-grid-is-linear-while-notes-are-not" id="toc-the-stft-grid-is-linear-while-notes-are-not" class="nav-link" data-scroll-target="#the-stft-grid-is-linear-while-notes-are-not"><span class="header-section-number">1.1</span> The STFT grid is linear, while notes are not</a></li>
+  <li><a href="#pitch-perception-is-not-linear-mel-scale" id="toc-pitch-perception-is-not-linear-mel-scale" class="nav-link" data-scroll-target="#pitch-perception-is-not-linear-mel-scale"><span class="header-section-number">1.2</span> Pitch perception is not linear: Mel scale</a></li>
+  <li><a href="#the-cqt-one-bin-per-note" id="toc-the-cqt-one-bin-per-note" class="nav-link" data-scroll-target="#the-cqt-one-bin-per-note"><span class="header-section-number">1.3</span> The CQT: one bin per note</a></li>
+  <li><a href="#why-low-notes-need-long-windows" id="toc-why-low-notes-need-long-windows" class="nav-link" data-scroll-target="#why-low-notes-need-long-windows"><span class="header-section-number">1.4</span> Why? Low notes need long windows</a></li>
+  <li><a href="#fold-the-octaves-the-chromagram" id="toc-fold-the-octaves-the-chromagram" class="nav-link" data-scroll-target="#fold-the-octaves-the-chromagram"><span class="header-section-number">1.5</span> Fold the octaves: the chromagram</a></li>
+  </ul></li>
+  <li><a href="#from-sound-and-spectrograms-to-annotations" id="toc-from-sound-and-spectrograms-to-annotations" class="nav-link" data-scroll-target="#from-sound-and-spectrograms-to-annotations"><span class="header-section-number">2</span> From sound and spectrograms to annotations</a>
+  <ul class="collapse">
+  <li><a href="#now-we-measure-sounds" id="toc-now-we-measure-sounds" class="nav-link" data-scroll-target="#now-we-measure-sounds"><span class="header-section-number">2.1</span> Now we measure sounds</a></li>
+  </ul></li>
+  <li><a href="#pitch" id="toc-pitch" class="nav-link" data-scroll-target="#pitch"><span class="header-section-number">3</span> Pitch</a>
+  <ul class="collapse">
+  <li><a href="#easy-right-just-keep-the-highest-peak" id="toc-easy-right-just-keep-the-highest-peak" class="nav-link" data-scroll-target="#easy-right-just-keep-the-highest-peak"><span class="header-section-number">3.1</span> Easy, right? Just keep the highest peak!</a></li>
+  <li><a href="#hmm-well-more-complicated" id="toc-hmm-well-more-complicated" class="nav-link" data-scroll-target="#hmm-well-more-complicated"><span class="header-section-number">3.2</span> Hmm… well, more complicated</a></li>
+  <li><a href="#measure-the-period-autocorrelation" id="toc-measure-the-period-autocorrelation" class="nav-link" data-scroll-target="#measure-the-period-autocorrelation"><span class="header-section-number">3.3</span> Measure the period: autocorrelation</a></li>
+  <li><a href="#octave-errors-yin-takes-the-first-dip" id="toc-octave-errors-yin-takes-the-first-dip" class="nav-link" data-scroll-target="#octave-errors-yin-takes-the-first-dip"><span class="header-section-number">3.4</span> Octave errors: YIN takes the first dip</a></li>
+  <li><a href="#what-about-chords" id="toc-what-about-chords" class="nav-link" data-scroll-target="#what-about-chords"><span class="header-section-number">3.5</span> What about chords?</a></li>
+  <li><a href="#chords-is-it-an-f_0-or-a-harmonic" id="toc-chords-is-it-an-f_0-or-a-harmonic" class="nav-link" data-scroll-target="#chords-is-it-an-f_0-or-a-harmonic"><span class="header-section-number">3.6</span> Chords: is it an <span class="math inline">\(f_0\)</span> or a harmonic?</a></li>
+  </ul></li>
+  <li><a href="#onsets" id="toc-onsets" class="nav-link" data-scroll-target="#onsets"><span class="header-section-number">4</span> Onsets</a>
+  <ul class="collapse">
+  <li><a href="#where-does-a-note-start-not-the-energy" id="toc-where-does-a-note-start-not-the-energy" class="nav-link" data-scroll-target="#where-does-a-note-start-not-the-energy"><span class="header-section-number">4.1</span> Where does a note start? Not the energy</a></li>
+  <li><a href="#new-frequencies-appear-spectral-flux" id="toc-new-frequencies-appear-spectral-flux" class="nav-link" data-scroll-target="#new-frequencies-appear-spectral-flux"><span class="header-section-number">4.2</span> New frequencies appear: spectral flux</a></li>
+  <li><a href="#peak-picking-where-is-the-threshold" id="toc-peak-picking-where-is-the-threshold" class="nav-link" data-scroll-target="#peak-picking-where-is-the-threshold"><span class="header-section-number">4.3</span> Peak picking: where is the threshold?</a></li>
+  </ul></li>
+  <li><a href="#tempo" id="toc-tempo" class="nav-link" data-scroll-target="#tempo"><span class="header-section-number">5</span> Tempo</a>
+  <ul class="collapse">
+  <li><a href="#what-is-the-tempo" id="toc-what-is-the-tempo" class="nav-link" data-scroll-target="#what-is-the-tempo"><span class="header-section-number">5.1</span> What is the tempo?</a></li>
+  <li><a href="#find-the-period-autocorrelation-of-the-flux" id="toc-find-the-period-autocorrelation-of-the-flux" class="nav-link" data-scroll-target="#find-the-period-autocorrelation-of-the-flux"><span class="header-section-number">5.2</span> Find the period: autocorrelation of the flux</a></li>
+  <li><a href="#twice-as-fast-half-as-fast" id="toc-twice-as-fast-half-as-fast" class="nav-link" data-scroll-target="#twice-as-fast-half-as-fast"><span class="header-section-number">5.3</span> Twice as fast, half as fast?</a></li>
+  </ul></li>
+  <li><a href="#is-the-estimate-good" id="toc-is-the-estimate-good" class="nav-link" data-scroll-target="#is-the-estimate-good"><span class="header-section-number">6</span> Is the estimate good?</a>
+  <ul class="collapse">
+  <li><a href="#every-task-has-its-tolerance" id="toc-every-task-has-its-tolerance" class="nav-link" data-scroll-target="#every-task-has-its-tolerance"><span class="header-section-number">6.1</span> Every task has its tolerance</a></li>
+  <li><a href="#precision-recall-f" id="toc-precision-recall-f" class="nav-link" data-scroll-target="#precision-recall-f"><span class="header-section-number">6.2</span> Precision, recall, F</a></li>
+  <li><a href="#precision-or-recall" id="toc-precision-or-recall" class="nav-link" data-scroll-target="#precision-or-recall"><span class="header-section-number">6.3</span> Precision or recall?</a></li>
+  <li><a href="#a-score-needs-a-baseline" id="toc-a-score-needs-a-baseline" class="nav-link" data-scroll-target="#a-score-needs-a-baseline"><span class="header-section-number">6.4</span> A score needs a baseline</a></li>
+  <li><a href="#do-not-tune-on-the-pieces-you-report-on" id="toc-do-not-tune-on-the-pieces-you-report-on" class="nav-link" data-scroll-target="#do-not-tune-on-the-pieces-you-report-on"><span class="header-section-number">6.5</span> Do not tune on the pieces you report on</a></li>
+  </ul></li>
+  <li><a href="#take-home" id="toc-take-home" class="nav-link" data-scroll-target="#take-home"><span class="header-section-number">7</span> Take-home</a>
+  <ul class="collapse">
+  <li><a href="#five-things-to-remember" id="toc-five-things-to-remember" class="nav-link" data-scroll-target="#five-things-to-remember"><span class="header-section-number">7.1</span> Five things to remember</a></li>
+  <li><a href="#next-time-s5-mir" id="toc-next-time-s5-mir" class="nav-link" data-scroll-target="#next-time-s5-mir"><span class="header-section-number">7.2</span> Next time – S5: MIR</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">8</span> References</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">S4 – Estimation and evaluation</h1>
+<p class="subtitle lead">Pitch, onsets, tempo, and how to know if they are right</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="material-bar"><a class="btn" href="slides.html"><strong>Open the slides</strong><span>the slides shown in class for this session</span></a><a class="btn" href="lab.html"><strong>Open the lab</strong><span>the Python notebook of this session</span></a></div>
+<div class="staff"></div>
+<section id="representations-for-music" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="representations-for-music"><span class="header-section-number">1</span> Representations for music</h2>
+<!-- part 1 — 11.5 min -->
+<!-- STORYLINE (first version 2026-12-07; revised 2026-12-08 and 2026-12-09 (representations first); checked against the slides on 2026-12-14.
+     Mel, CQT and chroma are named first, then used where needed. Evaluation is the last part, after the
+     three tasks, so that it does not interrupt them (owner, 2026-12-07). The GTZAN story is in S5.)
+Part 1 - Representations for music -> the STFT grid is linear, the notes are not (spectrogram of the
+    piano, heard); the mel scale (formula, filters, mel spectrogram: STFT bins added in bands, one window);
+    the CQT: one bin per note, one window per bin (not a mel spectrogram); why? low notes need long
+    windows (E2/F2 vs E6/F6 heard; uncertainty recalled from S2; Q about 17); the chromagram (fold the
+    octaves); recap                                                                          (11.5)
+  introduces: mel(f), mel spectrogram, CQT, Q, chromagram, pitch class
+  requires: STFT, uncertainty (S2); log f (S1)
+  (Two examples only for the whole session, owner 2026-12-16: the MAPS piano, then the song for the tempo.)
+Part 2 - From sound and spectrograms to annotations -> now we measure sounds: the piano and its
+    ground truth (notes and onsets, from the MIDI file that played it)                         (2.5)
+  introduces: estimate, annotation, ground truth             requires: piano roll, MIDI (S1)
+Part 3 - Pitch -> f0, easy, right? Just keep the highest peak (tuner photo; f0 = 1/T0, harmonics recalled
+    from S1; on D5 of the piano the highest peak is f0); hmm... more complicated (a synthesised guitar E3,
+    sounds/guitar_E3.wav, the tuner example: the highest peak is 2 f0; the pure tone heard);
+    measure the period: autocorrelation (equation, live demo on that E3); octave errors: YIN takes the first dip (end of a
+    synthesised A3 into E3, sounds/guitar_A3_E3.wav: the autocorrelation picks 2 T0; d, d', threshold 0.1); what about chords? (the piano continued into its
+    chords, heard; YIN on the CQT: one pitch per frame); chords: an f0 or a harmonic? (G4 and G5 of
+    the opening chord; synthesised G4 and G4 + G5 heard; YIN returns G4; multi-pitch estimation -> S5);
+    recap                                                                                     (17.5)
+  introduces: f0 estimate, T0, lag, r[tau], octave error, d, d', multi-pitch (named)
+  requires: f0, harmonics, cents (S1); DFT (S2); CQT (P1)
+Part 4 - Onsets -> where does a note start? not the energy (three fragments: the waveform; the log
+    energy and its rises; the detections, half of the onsets missed, heard); spectral
+    flux on the log-mel spectrogram (equation); peak picking: where is the threshold? (live demo,
+    ticks heard); recap                                                                        (10)
+  introduces: onset, spectral flux nu, threshold delta       requires: ADSR (S1); mel (P1)
+Part 5 - Tempo -> what is the tempo? (the song heard; its log-mel spectrogram and spectral flux with
+    the beat grid: one beat every 0.665 s = 90 BPM; added 2026-12-16, owner: tempo was not introduced on
+    the slides); find the period: autocorrelation of the spectral flux (Hop Along, "Sister Cities":
+    highest peak at 90 BPM, but 45 and 180 BPM almost as high; librosa says 120); twice as fast, half
+    as fast? (beeps at 90 and 180 BPM heard; listeners disagree); recap                          (8.5)
+  introduces: beat, tempo, BPM, tempo octave error  requires: autocorrelation (P3), flux (P4)
+Part 6 - Is the estimate good? -> every task has its tolerance (50 cents, 50 ms, 4 %; tolerance demo;
+    Acc1/Acc2 for tempo); P, R, F (worked example); precision or recall? (demo ?eval on the piano in a
+    hall; PR curve, AUC); a score needs a baseline (table, two players); do not tune on the pieces you
+    report on (train / test; more in S5); recap                                               (17)
+  introduces: tolerance, raw pitch accuracy (handout), Acc1, Acc2, TP, FP, FN, P, R, F, PR curve, AUC,
+    baseline, train, test
+  requires: pitch (P3), onsets and the onset demo (P4), tempo (P5)
+Take-home (5 bullets) + next time (S5)                                                         (3)
+Going further boxes: many other features (MFCC, Tonnetz, spectral descriptors); two other pitch
+  estimators: HPS and the cepstrum; from the tempo to the beats: dynamic programming, and the tempogram.
+Estimated (slide by slide, S2 rates): about 70 min of material (30 content slides incl. 5 recaps, 3
+  live demos, one shown twice; COURSE.md S4; +2.5 min on 2026-12-16 for "What is the tempo?"; +1 min
+  on 2026-12-16 for the pitch rework: two f0 slides and "What about chords?" in, the pitch-track slide out).
+-->
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\j}{\mathrm{j}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\DFT}{\operatorname{DFT}}
+\]</span></p>
+</div>
+<p>Sessions 1 to 3 built sounds and changed them. This session goes the other way: from a recording, we <strong>estimate</strong> what is in it (which notes, when, how fast), and we ask how good the estimate is. First, we need pictures of the sound that suit music: this part adapts the spectrogram of S2 to the notes.</p>
+<section id="the-stft-grid-is-linear-while-notes-are-not" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="the-stft-grid-is-linear-while-notes-are-not"><span class="header-section-number">1.1</span> The STFT grid is linear, while notes are not</h3>
+<p>The STFT of S2 spaces its bins evenly in hertz: here every <span class="math inline">\(f_s/N = 44100/4096 \approx 10.8\)</span> Hz. Notes are spaced evenly in <em>log</em>-frequency: each semitone multiplies the frequency by <span class="math inline">\(2^{1/12}\)</span> (S1). So the twelve semitones of the low octave G2–G3 (98 to 196 Hz) share about 9 bins, while those of G4–G5 (392 to 784 Hz) share about 36.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/stft_linear.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Spectrogram (S2) of the piano, linear frequency axis. The low octave G2–G3 spans 98 Hz, the octave G4–G5 spans 392 Hz <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.5</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The recording is a real piano, used all session: an opening chord of four G (G1, G2, G4, G5), then a melody of single notes (from the MAPS dataset, part 2 <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>).</p>
+<div class="listen">
+<p>The piano of this session <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>: <audio controls="" src="sounds/piano_maps.mp3"></audio></p>
+</div>
+<p>The spectrogram spends most of its rows on high frequencies, where notes are far apart, and too few on low ones.</p>
+<p>Two fixes follow, and they are two different features, not two versions of one:</p>
+<ul>
+<li>the <strong>mel spectrogram</strong> keeps the STFT, with its single window, and regroups its bins into bands that follow the ear;</li>
+<li>the <strong>constant-Q transform</strong> (CQT) is a different transform, with one bin per semitone and one window length per bin.</li>
+</ul>
+<p>Both bend the frequency axis towards a log scale, so their pictures look alike; they are computed differently and serve different tasks. The chromagram, last, is computed from the CQT.</p>
+</section>
+<section id="pitch-perception-is-not-linear-mel-scale" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="pitch-perception-is-not-linear-mel-scale"><span class="header-section-number">1.2</span> Pitch perception is not linear: Mel scale</h3>
+<p>The <a href="https://en.wikipedia.org/wiki/Mel_scale"><em>mel</em> scale</a> comes from listening experiments: listeners adjusted a tone until it sounded half as high as another, and the resulting scale is close to linear below about 1 kHz and logarithmic above <span class="citation" data-cites="stevens1937scale">(<a href="#ref-stevens1937scale" role="doc-biblioref">Stevens et al. 1937</a>)</span>. The formula used in this course maps 1000 Hz to 1000 mel <span class="citation" data-cites="oshaughnessy1987speech">(<a href="#ref-oshaughnessy1987speech" role="doc-biblioref">O’Shaughnessy 1987</a>)</span>:</p>
+<p><span class="math display">\[
+\mathrm{mel}(f) = 2595 \log_{10}\left(1 + \frac{f}{700}\right);
+\]</span></p>
+<p>libraries also offer a variant that is exactly linear below 1 kHz <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>.</p>
+<p>A <strong>mel spectrogram</strong> groups the STFT bins into bands: triangular filters <span class="math inline">\(T_b[k]\)</span> whose centres are evenly spaced in mel (left), narrow at low frequencies and wide at high ones. Each band adds up the energy of the bins under its triangle:</p>
+<p><span class="math display">\[
+M[m, b] = \sum_{k} T_b[k]\, |X(m, k)|^2,
+\]</span></p>
+<p>so 2049 bins become, for example, 80 bands (right, displayed in log scale, see below).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/mel.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Left: triangular filters, evenly spaced in mel. Right: the <strong>log-mel spectrogram</strong> of the piano <span class="citation" data-cites="stevens1937scale oshaughnessy1987speech mcfee2015librosa">(<a href="#ref-stevens1937scale" role="doc-biblioref">Stevens et al. 1937</a>; <a href="#ref-oshaughnessy1987speech" role="doc-biblioref">O’Shaughnessy 1987</a>; <a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The mel spectrogram is computed <em>from</em> an STFT: it inherits its single window, hence its single time–frequency trade-off, and cannot separate two low notes that the STFT already mixes in one bin. Its bands follow perception, not notes: they are not one per semitone, and the mel scale is nearly linear below 1 kHz, where most fundamentals lie.</p>
+<p>A mel spectrogram is generally displayed, and used, in log scale: the magnitudes are compressed by a logarithm, <span class="math inline">\(Y = \log(1 + \gamma |X|)\)</span> with a constant <span class="math inline">\(\gamma\)</span> (100 for the onset detector of part 4; larger in the figure, for display), for the same reason as the decibels of S1: the ear compares levels by ratios, and the log shows soft and loud details at once <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.1</a>)</span>. The log-mel spectrogram is the input of the onset detector (part 4) and of most audio models of S5.</p>
+</section>
+<section id="the-cqt-one-bin-per-note" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="the-cqt-one-bin-per-note"><span class="header-section-number">1.3</span> The CQT: one bin per note</h3>
+<p>The <a href="https://en.wikipedia.org/wiki/Constant-Q_transform"><strong>constant-Q transform</strong></a> (CQT) does not start from the STFT: it computes one coefficient per note. Its centre frequencies are geometrically spaced, <span class="math inline">\(f_k = f_{\min} 2^{k/b}\)</span>, with <span class="math inline">\(b\)</span> bins per octave (<span class="math inline">\(b = 12\)</span>: one per semitone) <span class="citation" data-cites="brown1991calculation">(<a href="#ref-brown1991calculation" role="doc-biblioref">Brown 1991</a>)</span>. To stay one semitone wide, the bandwidth <span class="math inline">\(f_{k+1} - f_k\)</span> of bin <span class="math inline">\(k\)</span> grows with its frequency. A narrow band needs a long window (S2: frequency resolution <span class="math inline">\(\approx\)</span> 1 / window length), so the CQT uses a <strong>long window for the low bins and a short one for the high bins</strong> (next section explains why this is right). In a simplified form, bin <span class="math inline">\(k\)</span> compares the signal with a windowed complex exponential at <span class="math inline">\(f_k\)</span>, of length <span class="math inline">\(N_k\)</span>:</p>
+<p><span class="math display">\[
+X_{\text{CQT}}(m, k) = \frac{1}{N_k}\sum_{n=0}^{N_k - 1} x[n + mJ]\, w_k[n]\, \e^{-2\pi \j f_k n / f_s}, \qquad N_k = Q\,\frac{f_s}{f_k}.
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/cqt.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Left: the cells of an STFT and of a CQT, both on a linear frequency axis (schematic). Right: the <strong>CQT</strong> of the piano, one row per semitone <span class="citation" data-cites="brown1991calculation schorkhuber2010constant">(<a href="#ref-brown1991calculation" role="doc-biblioref">Brown 1991</a>; <a href="#ref-schorkhuber2010constant" role="doc-biblioref">Schörkhuber and Klapuri 2010</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The schematic (left) draws both tilings of the time–frequency plane on the same linear axis. The STFT uses the same cell everywhere; the CQT uses wide, flat cells at low frequencies (sharp in frequency, blurred in time) and tall, narrow cells at high frequencies (sharp in time). All cells have the same area: the uncertainty principle of S2 fixes the product of duration and bandwidth, not the shape.</p>
+<p>Mel or CQT? The mel spectrogram adds up STFT bins in bands chosen by perception, with one window for all; the CQT has one bin per note, each with its own window. The CQT is the natural input when the notes matter (pitch, chords, chromagram); the mel spectrogram when the sound as heard matters (onsets, most models of S5). On the CQT of the piano, each note sits on one row, and the harmonics of a note keep the same pattern of rows whatever the note: one semitone up moves the whole pattern up one row. Fast implementations compute the CQT octave by octave from FFTs <span class="citation" data-cites="schorkhuber2010constant">(<a href="#ref-schorkhuber2010constant" role="doc-biblioref">Schörkhuber and Klapuri 2010</a>)</span>; we use <code>librosa.cqt</code> <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>.</p>
+<!-- TODO(Axel): the simplified CQT formula is new (Brown 1991 form, normalised by N_k); check that it is not too much for the course text. -->
+<p><strong>Wavelets, in short.</strong> The CQT belongs to a larger family, the <em>wavelet transforms</em>: a signal is compared with copies of one short oscillating function, the <em>wavelet</em>, stretched for low frequencies and compressed for high ones, so that every copy contains the same number of oscillations. Wavelets are used far beyond music (image compression in JPEG 2000, transient analysis); their theory is beyond this course. See the Wikipedia article <span class="citation" data-cites="wiki_wavelet">(<a href="#ref-wiki_wavelet" role="doc-biblioref">Wikipedia contributors, n.d.-b</a>)</span> for a first contact, and the textbook by Mallat <span class="citation" data-cites="mallat2009wavelet">(<a href="#ref-mallat2009wavelet" role="doc-biblioref">Mallat 2009</a>)</span> for a full treatment.</p>
+</section>
+<section id="why-low-notes-need-long-windows" class="level3" data-number="1.4">
+<h3 data-number="1.4" class="anchored" data-anchor-id="why-low-notes-need-long-windows"><span class="header-section-number">1.4</span> Why? Low notes need long windows</h3>
+<p>A spectrogram must tell neighbouring notes apart, and the difficulty depends on the height.</p>
+<p>At low frequencies, a sinusoid oscillates slowly: in a short window, it completes only a few periods, and two close frequencies look the same. E2 (82.4 Hz) and F2 (87.3 Hz), a semitone apart, differ by only 4.9 Hz: they start in phase and drift one full period apart after <span class="math inline">\(1/4.9 \approx 204\)</span> ms, about 17 periods. To separate them, a window must be long: precise in frequency, but blurred in time.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/cqt_motivation.svg" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Two neighbouring semitones drift one period apart after about 17 periods: 204 ms for E2 and F2, 13 ms for E6 and F6.</figcaption>
+</figure>
+</div>
+<p>The ear does separate them, because it compares pitches by ratios (S1).</p>
+<p>At high frequencies it is the reverse. E6 (1318.5 Hz) and F6 (1396.9 Hz) are 78.4 Hz apart and drift one period apart after only 13 ms: again about 17 periods, of a much faster oscillation. A short window suffices, and a coarser precision in hertz is acceptable, since the smallest frequency difference the ear notices grows with frequency <span class="citation" data-cites="fastl2007psychoacoustics">(<a href="#ref-fastl2007psychoacoustics" role="doc-biblioref">Fastl and Zwicker 2007</a>)</span>. A short window is also precise in time, which suits the sharp attacks of high notes.</p>
+<div class="listen">
+E2 and F2, then E6 and F6:
+<table class="pairs">
+<tbody><tr>
+<td>
+E2
+</td>
+<td>
+<audio controls="" src="sounds/note_E2.flac">
+</audio>
+</td>
+<td>
+F2
+</td>
+<td>
+<audio controls="" src="sounds/note_F2.flac">
+</audio>
+</td>
+</tr>
+<tr>
+<td>
+E6
+</td>
+<td>
+<audio controls="" src="sounds/note_E6.flac">
+</audio>
+</td>
+<td>
+F6
+</td>
+<td>
+<audio controls="" src="sounds/note_F6.flac">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<p>Both precisions at once are impossible (uncertainty principle of S2, <span class="math inline">\(\sigma_t\, \sigma_f \geq 1/(4\pi)\)</span> <span class="citation" data-cites="gabor1946theory">(<a href="#ref-gabor1946theory" role="doc-biblioref">Gabor 1946</a>)</span>). The STFT makes the same trade-off everywhere: a window long enough for E2 blurs the high attacks, and one short enough for them cannot separate E2 from F2. The better rule: give each frequency a window holding the same number of periods. This is the rule of the CQT.</p>
+<p>The number of periods is the constant of “constant Q”. The <em>quality factor</em> <span class="math inline">\(Q = f_k / (f_{k+1} - f_k)\)</span>, borrowed from filters, is the same for every bin. A window of bin <span class="math inline">\(k\)</span> lasts about <span class="math inline">\(1/(f_{k+1} - f_k) = Q/f_k\)</span> seconds: exactly <span class="math inline">\(Q\)</span> periods of its own frequency. With one bin per semitone, <span class="math inline">\(f_{k+1} - f_k = f_k (2^{1/12} - 1)\)</span>, so</p>
+<p><span class="math display">\[
+Q = \frac{1}{2^{1/12} - 1} \approx 17,
+\]</span></p>
+<p>the 17 periods of the figure: about 0.2 s for E2 (82 Hz), 0.03 s for E5 (659 Hz). The CQT does not escape the uncertainty principle: it chooses a different compromise for each frequency.</p>
+</section>
+<section id="fold-the-octaves-the-chromagram" class="level3" data-number="1.5">
+<h3 data-number="1.5" class="anchored" data-anchor-id="fold-the-octaves-the-chromagram"><span class="header-section-number">1.5</span> Fold the octaves: the chromagram</h3>
+<p>Musicians often care about <em>which notes</em> are played, not their octave: C major is C, E and G, low or high. The <a href="https://en.wikipedia.org/wiki/Chroma_feature"><strong>chromagram</strong></a> keeps exactly this: for each frame <span class="math inline">\(m\)</span>, it adds the energy of all the CQT bins of the same <em>pitch class</em> <span class="math inline">\(c\)</span> (C, C<span class="math inline">\(\sharp\)</span>, …, B), over every octave <span class="math inline">\(o\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.1</a>)</span>:</p>
+<p><span class="math display">\[
+\chi[m, c] = \sum_{o} |X_{\text{CQT}}(m,\; 12\,o + c)|^2.
+\]</span></p>
+<p>Each frame becomes 12 numbers, often normalised so that their maximum is 1.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/chroma.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption><strong>Chromagram</strong> of the piano: the energy of all the octaves of each of the 12 pitch classes, frame by frame <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.1</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>On the piano, the opening chord lights a single row, G: its four notes G1, G2, G4 and G5 are one pitch class in four octaves. Then each note of the melody lights its own row (B, C, D, E<span class="math inline">\(\flat\)</span>, A). The neighbouring rows are not quite white (F<span class="math inline">\(\sharp\)</span> and G<span class="math inline">\(\sharp\)</span> around the chord): the CQT bins leak a little into their neighbours, and a chromagram also counts harmonics (the third harmonic of G is a D).</p>
+<p>The chromagram describes harmony (chord recognition, key estimation) and changes little with the instrument or the recording. This makes it the standard feature to align two versions of a piece (S5) or to detect cover songs <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.1</a>, §7.3)</span>; see also the <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C3/C3.html">FMP notebooks, chapter 3</a>.</p>
+<details class="going-further" id="gf-features">
+<summary>
+<strong>Going further</strong> — Many other features
+</summary>
+<div class="going-further-body">
+<p>The mel spectrogram, the CQT and the chromagram are three of the many <em>features</em> computed from a signal. Each keeps what a task needs and drops the rest; a few classical ones follow, to recognise them in papers and libraries.</p>
+<p><strong>MFCC.</strong> The <em>mel-frequency cepstral coefficients</em> were long the standard description of timbre, in speech and then in music (instruments, genre, similarity) <span class="citation" data-cites="davis1980comparison">(<a href="#ref-davis1980comparison" role="doc-biblioref">Davis and Mermelstein 1980</a>)</span>. They are computed frame by frame:</p>
+<ol type="1">
+<li>the magnitude spectrum of the frame (STFT, S2);</li>
+<li>the mel bands (above);</li>
+<li>the logarithm of each band;</li>
+<li>a discrete cosine transform (DCT) along the bands, keeping the first coefficients (often 13).</li>
+</ol>
+<p>The logarithm turns the product of a source (the harmonics) and a filter (the spectral envelope, S1, Going further on formants) into a sum. The first DCT coefficients keep the slow variations of this sum along frequency: the spectral envelope, not the fine harmonic structure. So MFCC describe <em>how</em> an instrument sounds, not <em>which</em> note it plays. They are often completed by their frame-to-frame differences (<em>delta</em> coefficients).</p>
+<p><strong>Tonnetz.</strong> The <em>Tonnetz</em> features project a chroma vector onto three circles (fifths, minor thirds, major thirds) to describe harmonic relations; their changes mark chord changes <span class="citation" data-cites="harte2006detecting">(<a href="#ref-harte2006detecting" role="doc-biblioref">Harte et al. 2006</a>)</span>.</p>
+<p><strong>Spectral descriptors.</strong> A few numbers summarise each frame: the <em>spectral centroid</em> (the centre of mass of the spectrum, <span class="math inline">\(\sum_k f_k |X[k]| / \sum_k |X[k]|\)</span>) follows the “brightness” of a sound; the <em>spectral flatness</em> measures how noise-like it is (1 for white noise, near 0 for a few sinusoids).</p>
+<p><strong>Rhythm features.</strong> The <em>tempogram</em> (tempo part) is a time–tempo picture: the idea of the spectrogram, applied to rhythm <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.2</a>)</span>.</p>
+<p>All of them are available in <code>librosa</code> <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>. In S5, representations learned from data replace these hand-designed ones for many tasks.</p>
+</div>
+</details>
+<div class="box">
+<p>Music-oriented representations bend the frequency axis to the ear (mel) or to the notes (CQT, chromagram).</p>
+</div>
+<p>The STFT spaces its bins evenly in hertz, while the ear and the notes work in log-frequency. The mel spectrogram groups the bins into perceptual bands; the CQT computes one bin per semitone, with long windows for low notes and short ones for high notes; the chromagram adds the octaves of each pitch class. With these pictures a human reads the notes; the next part asks what a computer should extract from them, and how to know whether it is right.</p>
+<!-- part 2 — 2.5 min -->
+</section>
+</section>
+<section id="from-sound-and-spectrograms-to-annotations" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="from-sound-and-spectrograms-to-annotations"><span class="header-section-number">2</span> From sound and spectrograms to annotations</h2>
+<section id="now-we-measure-sounds" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="now-we-measure-sounds"><span class="header-section-number">2.1</span> Now we measure sounds</h3>
+<p>With the pictures of part 1, a human reads the notes. A computer must <strong>estimate</strong> what the recording contains, as annotations. We ask the three questions a musician asks first: <em>which note</em> (pitch), <em>when does each note start</em> (onsets), and <em>how fast</em> (tempo).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/annotations.svg" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>The piano and its <strong>ground truth</strong>: the onsets and the notes, from the MIDI file that played it <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The figure shows the <strong>ground truth</strong> (or <em>annotation</em>) of the piano: the notes as a piano roll (S1), and their onsets. For a real recording, the ground truth is usually written by hand, which takes time and is never perfect <span class="citation" data-cites="leveau2004methodology">(<a href="#ref-leveau2004methodology" role="doc-biblioref">Leveau et al. 2004</a>)</span>. This piano needed no annotator: it comes from the MAPS dataset, recorded on a Disklavier, a real piano whose keys are driven by a MIDI file (S1) <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>. That MIDI file is the ground truth, note by note. It is still not perfect: it says when a key is released, not when the string stops sounding.</p>
+<p>The whole session uses two recordings: this piano (representations, pitch, onsets, evaluation; its continuation for the chords), and 8 s of a song with drums for the tempo.</p>
+<p>Comparing an estimate with the ground truth, with a metric, a tolerance and a baseline, is called <strong>evaluation</strong>: the core of this session.</p>
+<!-- part 3 — 16.5 min -->
+</section>
+</section>
+<section id="pitch" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="pitch"><span class="header-section-number">3</span> Pitch</h2>
+<section id="easy-right-just-keep-the-highest-peak" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="easy-right-just-keep-the-highest-peak"><span class="header-section-number">3.1</span> Easy, right? Just keep the highest peak!</h3>
+<div class="side-figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/tuner_photo.jpg" class="img-fluid figure-img"></p>
+<figcaption>A standard tuner and a clip-on tuner. Photo: Trude Bergheim Mikkelsen, CC BY-SA 4.0, Wikimedia Commons <span class="citation" data-cites="trudebm_tuner">(<a href="#ref-trudebm_tuner" role="doc-biblioref">Bergheim Mikkelsen, n.d.</a>)</span>.</figcaption>
+</figure>
+</div>
+</div>
+<p>A tuner listens to one string and shows which note it plays, and how many cents (S1) away it is. It must find the <strong>fundamental frequency</strong> <span class="math inline">\(f_0\)</span> of the note (S1); the note and its deviation then follow from the MIDI formula of S1, <span class="math inline">\(p = 69 + 12 \log_2(f_0/440)\)</span>. This is <a href="https://en.wikipedia.org/wiki/Pitch_detection_algorithm"><em>pitch estimation</em></a> (or <em><span class="math inline">\(f_0\)</span> estimation</em>), frame by frame: the simplest estimation problem, one note played alone.</p>
+<p>Recall S1: a harmonic note is (almost) periodic, its waveform repeats every period <span class="math inline">\(T_0\)</span>, and its spectrum is made of harmonics at the multiples of <span class="math inline">\(f_0 = 1/T_0\)</span>. The fundamental is the lowest of them, and often the strongest.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/spectrum_f0.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>One frame (93 ms) of the note D5 of the piano (left: four periods) and its DFT (right). The highest peak is the fundamental.</figcaption>
+</figure>
+</div>
+<p>A first idea follows: the frequency of the highest DFT peak (S2). On a frame of the note D5 of the piano (<span class="math inline">\(f_0 = 587.3\)</span> Hz), it works: the fundamental is 17 dB above the second harmonic, and the highest peak is at 587 Hz.</p>
+</section>
+<section id="hmm-well-more-complicated" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="hmm-well-more-complicated"><span class="header-section-number">3.2</span> Hmm… well, more complicated</h3>
+<p>On one frame of the note E3 of a synthesised guitar (<span class="math inline">\(f_0 = 164.8\)</span> Hz), the first idea fails: the second and third harmonics are stronger than the fundamental, and the highest peak is at 328 Hz, <span class="math inline">\(2 f_0\)</span>: one octave too high.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/spectrum_peak.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>One frame of the note E3 (left) and its DFT (right), on a synthesised guitar. The fundamental is not the strongest harmonic.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>A pure tone at the highest peak, 328 Hz: an octave too high. <audio controls="" src="sounds/peak_tone.flac"></audio></p>
+</div>
+<p>This is common: on a guitar, the amplitude of each harmonic depends on where the string is plucked and where the pickup sits, and on many instruments the fundamental is weak. Even the piano hesitates: on its C5, the fundamental and the second harmonic stay within a few decibels of each other. On a small loudspeaker the fundamental can even be missing, and we still hear the pitch at <span class="math inline">\(f_0\)</span>. An estimator must use the whole harmonic pattern, or equivalently the period, which all the harmonics share.</p>
+</section>
+<section id="measure-the-period-autocorrelation" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="measure-the-period-autocorrelation"><span class="header-section-number">3.3</span> Measure the period: autocorrelation</h3>
+<p>A harmonic note is (almost) periodic: its waveform repeats every period <span class="math inline">\(T_0\)</span>, and its harmonics sit at the multiples of <span class="math inline">\(f_0 = 1/T_0\)</span> (S1). In the demo, the E3 of the guitar (the note of the previous section) repeats every <span class="math inline">\(T_0 = 6.07\)</span> ms, so <span class="math inline">\(f_0 = 164.8\)</span> Hz.</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Autocorrelation"><strong>autocorrelation</strong></a> measures how much a frame resembles a copy of itself shifted by <span class="math inline">\(\tau\)</span> samples, the <em>lag</em> (sum over the samples where both are defined) <span class="citation" data-cites="rabiner1977use wiki_autocorrelation">(<a href="#ref-rabiner1977use" role="doc-biblioref">Rabiner 1977</a>; <a href="#ref-wiki_autocorrelation" role="doc-biblioref">Wikipedia contributors, n.d.-a</a>)</span>:</p>
+<p><span class="math display">\[
+r[\tau] = \sum_{n} \underbrace{x[n]}_{\text{the note}} \times \underbrace{x[n + \tau]}_{\text{its copy, } \tau \text{ later (the lag)}}.
+\]</span></p>
+<p>At <span class="math inline">\(\tau = 0\)</span>, <span class="math inline">\(r[0]\)</span> is the energy of the frame, the largest possible value. When <span class="math inline">\(\tau\)</span> equals the period (in samples, <span class="math inline">\(T_0 f_s\)</span>), the copy lines up again, the products are positive everywhere, and <span class="math inline">\(r\)</span> peaks. The same happens at <span class="math inline">\(2T_0\)</span>, <span class="math inline">\(3T_0\)</span>, …: every harmonic repeats after <span class="math inline">\(T_0\)</span>, so the autocorrelation finds the shared period, whichever harmonic is strongest. The estimate is</p>
+<p><span class="math display">\[
+\hat f_0 = \frac{f_s}{\tau^\star}, \qquad \tau^\star = \arg\max_{\tau_{\min} \le \tau \le \tau_{\max}} r[\tau],
+\]</span></p>
+<p>searched between the shortest and longest expected periods (here 1 to 20 ms). In practice, <span class="math inline">\(r\)</span> is computed with two FFTs: it is the inverse DFT of <span class="math inline">\(|X[k]|^2\)</span>, with enough zero-padding <span class="citation" data-cites="rabiner1977use wiki_autocorrelation">(<a href="#ref-rabiner1977use" role="doc-biblioref">Rabiner 1977</a>; <a href="#ref-wiki_autocorrelation" role="doc-biblioref">Wikipedia contributors, n.d.-a</a>)</span>.</p>
+<p>On the E3 frame, where the highest DFT peak was <span class="math inline">\(2f_0\)</span>, the autocorrelation peaks at <span class="math inline">\(T_0\)</span>: the right note.</p>
+<iframe class="demo" src="../../demos/autocorrelation.html" style="height:355px">
+</iframe>
+<p><em>Try:</em> drag the lag slowly from 0 to 20 ms, with the guitar, then the sine: the copy lines up with the note at <span class="math inline">\(T_0 \approx 6.07\)</span> ms, where <span class="math inline">\(r\)</span> has its first peak, and again at <span class="math inline">\(2T_0\)</span> and <span class="math inline">\(3T_0\)</span>.</p>
+</section>
+<section id="octave-errors-yin-takes-the-first-dip" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="octave-errors-yin-takes-the-first-dip"><span class="header-section-number">3.4</span> Octave errors: YIN takes the first dip</h3>
+<p><strong>Octave errors.</strong> Every multiple of the period is also a period, so the autocorrelation peaks at <span class="math inline">\(T_0\)</span>, <span class="math inline">\(2T_0\)</span>, <span class="math inline">\(3T_0\)</span>, … with similar heights. On the E3 frame of the demo they reach 0.90, 0.80 and 0.70 of <span class="math inline">\(r[0]\)</span> (the sum over a finite frame has fewer terms at larger lags), and <span class="math inline">\(T_0\)</span> wins. But a small change decides: at a note change, with noise, or with a changing amplitude, the peak at <span class="math inline">\(2T_0\)</span> can win, and the estimate is an octave too <em>low</em>. The figure shows such a frame, at the end of A3 (220 Hz), whose last 14 ms already contain the next note, E3. The peak at <span class="math inline">\(T_0\)</span> (4.5 ms) reaches 0.38 of <span class="math inline">\(r[0]\)</span>, the one at <span class="math inline">\(2T_0\)</span> (9.1 ms) 0.41: the autocorrelation returns 110 Hz, A2.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/acf_vs_yin.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>One frame of a synthesised guitar at the end of A3 (220 Hz), just before the next note, E3. Left: the highest peak of the autocorrelation is at <span class="math inline">\(2T_0\)</span>, an octave too low. Right: YIN’s first dip below the threshold is at <span class="math inline">\(T_0\)</span> <span class="citation" data-cites="decheveigne2002yin">(<a href="#ref-decheveigne2002yin" role="doc-biblioref"><span class="nocase">de Cheveigné and Kawahara</span> 2002</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>This <strong>octave error</strong> is the typical error of pitch estimators <span class="citation" data-cites="decheveigne2002yin">(<a href="#ref-decheveigne2002yin" role="doc-biblioref"><span class="nocase">de Cheveigné and Kawahara</span> 2002</a>)</span>.</p>
+<p><strong>YIN</strong> <span class="citation" data-cites="decheveigne2002yin">(<a href="#ref-decheveigne2002yin" role="doc-biblioref"><span class="nocase">de Cheveigné and Kawahara</span> 2002</a>)</span> keeps the idea of the autocorrelation and changes three details:</p>
+<p><span class="math display">\[
+d[\tau] = \sum_n \big(\underbrace{x[n] - x[n+\tau]}_{\text{note minus its copy}}\big)^2, \qquad
+d'[\tau] = \frac{d[\tau]}{\underbrace{\tfrac{1}{\tau} \sum_{j=1}^{\tau} d[j]}_{\text{mean of } d \text{ before } \tau}}.
+\]</span></p>
+<ol type="1">
+<li>A <em>difference</em> instead of a product: <span class="math inline">\(d[\tau]\)</span> is 0 when the copy matches exactly, so the period is a <em>dip</em> of <span class="math inline">\(d\)</span>. Expanding the square shows that <span class="math inline">\(d\)</span> is built from <span class="math inline">\(r\)</span>: <span class="math inline">\(d[\tau] = \sum_n x[n]^2 + \sum_n x[n+\tau]^2 - 2\,r[\tau] \approx 2\,(r[0] - r[\tau])\)</span> when the energy of the frame is steady.</li>
+<li>A <em>normalisation</em> by the mean of <span class="math inline">\(d\)</span> over the smaller lags, <span class="math inline">\(d'\)</span>, with <span class="math inline">\(d'[0] = 1\)</span>. Without it, <span class="math inline">\(d[0] = 0\)</span> is always a dip, unrelated to the period; <span class="math inline">\(d'\)</span> starts at 1 and stays near 1 until the first real dip.</li>
+<li>The <strong>first</strong> dip below a threshold (here 0.1), not the deepest. On a clean frame, the dips at <span class="math inline">\(2T_0\)</span> and <span class="math inline">\(3T_0\)</span> are as deep as at <span class="math inline">\(T_0\)</span>, but come later. On the frame of the figure, <span class="math inline">\(d'\)</span> dips almost to 0 at <span class="math inline">\(T_0\)</span>, and YIN returns 220 Hz, the right note.</li>
+</ol>
+<p>If no dip goes below the threshold, the frame is probably not periodic (silence, noise, a chord): YIN says so, and returns the deepest dip as a guess. This pitch-or-no-pitch decision is called <em>voicing</em>. The paper adds a parabolic interpolation around the dip, for a lag between two samples (used here), and a search in neighbouring frames <span class="citation" data-cites="decheveigne2002yin">(<a href="#ref-decheveigne2002yin" role="doc-biblioref"><span class="nocase">de Cheveigné and Kawahara</span> 2002</a>)</span>.</p>
+<details class="going-further" id="gf-other-pitch">
+<summary>
+<strong>Going further</strong> — Two other pitch estimators: HPS and the cepstrum
+</summary>
+<div class="going-further-body">
+<p>Two other classical estimators work on the spectrum and use the whole harmonic pattern.</p>
+<p>The <em>harmonic product spectrum</em> (HPS) multiplies the magnitude spectrum with copies of itself compressed by 2, 3, 4, …:</p>
+<p><span class="math display">\[
+\mathrm{HPS}(f) = \prod_{k=1}^{K} |X(k f)|.
+\]</span></p>
+<p>At <span class="math inline">\(f = f_0\)</span>, the copies align the harmonics <span class="math inline">\(f_0, 2f_0, 3f_0, \dots\)</span> and the product is large; at <span class="math inline">\(f = 2f_0\)</span>, every missing odd harmonic makes it small <span class="citation" data-cites="schroeder1968period">(<a href="#ref-schroeder1968period" role="doc-biblioref">Schroeder 1968</a>)</span>. It has its own octave errors, mostly an octave too low when the even harmonics are strong.</p>
+<p>The <em>cepstrum</em> is the inverse Fourier transform of the log magnitude spectrum <span class="citation" data-cites="noll1967cepstrum">(<a href="#ref-noll1967cepstrum" role="doc-biblioref">Noll 1967</a>)</span>. The log turns the product of a source (a comb of harmonics) and a filter (the spectral envelope, S1) into a sum; in the cepstrum, the envelope gives small “quefrencies” and the regular comb gives a peak at the quefrency <span class="math inline">\(T_0\)</span>. With mel bands and a cosine transform, the same idea gives the MFCC (<a href="#gf-features">Going further: many other features</a>).</p>
+</div>
+</details>
+</section>
+<section id="what-about-chords" class="level3" data-number="3.5">
+<h3 data-number="3.5" class="anchored" data-anchor-id="what-about-chords"><span class="header-section-number">3.5</span> What about chords?</h3>
+<p>So far, one note sounded at a time. The piece goes on: after the melody, the piano plays chords of three or four notes (above a bass line around G3).</p>
+<div class="listen">
+<p>The piano, continued into its chords: <audio controls="" src="sounds/piano_chords.mp3"></audio></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/chords_yin.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>The piano, continued (8.3 to 16.5 s of the piece): its CQT, the notes of the MIDI file (white boxes), and YIN every 10 ms (blue dots, where voiced) <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>On the single notes, YIN (with the same settings, down to 40 Hz) follows the melody: right in 93 % of the frames. On the chords, it marks 57 % of the frames unvoiced, and where it gives a pitch, it is mostly a G: the bass note G3, or one or two octaves below it. It is not a bug: a chord is still roughly periodic, with a long period shared by its notes, and YIN finds that period. But the question has changed: not <em>which</em> <span class="math inline">\(f_0\)</span>, but <em>how many</em>, and which ones.</p>
+</section>
+<section id="chords-is-it-an-f_0-or-a-harmonic" class="level3" data-number="3.6">
+<h3 data-number="3.6" class="anchored" data-anchor-id="chords-is-it-an-f_0-or-a-harmonic"><span class="header-section-number">3.6</span> Chords: is it an <span class="math inline">\(f_0\)</span> or a harmonic?</h3>
+<p>The autocorrelation and YIN look for <em>one</em> period per frame: they assume one note at a time. In a chord, the partials of several notes mix in the same spectrum.</p>
+<p>The chord that opens the piano piece is made only of octaves of G (G1, G2, G4 and G5 in its MIDI file). Take G4 (392 Hz) and G5 (784 Hz), one octave apart: every harmonic of G5 (<span class="math inline">\(784, 1568, 2352, \dots\)</span> Hz) is also an even harmonic of G4 (figure).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/chord_overlap.svg" class="img-fluid figure-img" style="width:75.0%"></p>
+<figcaption>Two notes of the opening chord <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The peak at 784 Hz (red circle) is both the fundamental of G5 and the second harmonic of G4: a peak alone cannot say which note it belongs to.</p>
+<div class="box">
+<p>In a chord, an <span class="math inline">\(f_0\)</span> can hide in the harmonics of a lower note.</p>
+</div>
+<p>This gives two problems.</p>
+<ul>
+<li><p><em>A single-<span class="math inline">\(f_0\)</span> estimator fails on chords.</em> G4 + G5 is still periodic, with the period of G4: YIN (librosa) returns G4 (392 Hz) on both synthesised examples, with no sign that a note is missing. Listen: adding G5 makes G4 brighter more than it adds a note, because G5 only reinforces partials that G4 already has. The piano chord does the same with four notes:</p>
+<div class="listen">
+<p>Synthesised G4, then G4 + G5, then the piano chord: <audio controls="" src="sounds/g4_alone.flac"></audio> <audio controls="" src="sounds/g4_g5.flac"></audio> <audio controls="" src="sounds/chord_piano.mp3"></audio></p>
+</div></li>
+<li><p><em>Deciding whether a frequency is an <span class="math inline">\(f_0\)</span> or a partial is hard.</em> The peak at 784 Hz could be G5, or only a louder second harmonic of G4. Only the pattern of all the peaks, and how harmonics usually decrease, can decide.</p></li>
+</ul>
+<p>This is not rare: in most chords, harmonics of a low note coincide with or come close to partials of higher notes (the third harmonic of C is a G, the fifth an E). <em>Multi-pitch estimation</em> must decide how to share each peak between the notes. A note is likely present when its comb explains peaks that no other note explains; a note an octave above another explains no such peak, so octaves are the hardest case. Classical methods remove one comb after another, or decompose the spectrogram into note templates (NMF, S5); learned models are the state of the art (S5). MAPS was built precisely to evaluate such methods on the piano <span class="citation" data-cites="emiya2010maps">(<a href="#ref-emiya2010maps" role="doc-biblioref">Emiya et al. 2010</a>)</span>. When only the pitch classes matter, the chromagram of part 1 already gives them (here, G alone), which is often what a musician wants (chord recognition).</p>
+<div class="box">
+<p>A pitch estimator looks for the period shared by all the harmonics; its typical error is an octave.</p>
+</div>
+<p>A pitch estimator looks for the period shared by all the harmonics, not for the strongest harmonic. The autocorrelation peaks at every multiple of the period; YIN uses a normalised difference and takes the first dip below a threshold, which removes most octave errors and decides whether a frame has a pitch. A pitch track is evaluated frame by frame, within a tolerance in cents (last part). These estimators assume one note at a time; the next part asks when each note starts.</p>
+<!-- part 4 — 10 min -->
+</section>
+</section>
+<section id="onsets" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="onsets"><span class="header-section-number">4</span> Onsets</h2>
+<section id="where-does-a-note-start-not-the-energy" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="where-does-a-note-start-not-the-energy"><span class="header-section-number">4.1</span> Where does a note start? Not the energy</h3>
+<p>An <a href="https://en.wikipedia.org/wiki/Onset_(audio)"><strong>onset</strong></a> is the instant a note starts: the beginning of its attack (S1, ADSR) <span class="citation" data-cites="bello2005tutorial">(<a href="#ref-bello2005tutorial" role="doc-biblioref">Bello et al. 2005</a>)</span>. Onsets give the rhythm, cut a recording into notes for transcription, and feed the tempo estimator (part 5).</p>
+<p>First idea: a note adds energy, so look where the energy rises. The figure computes the energy (RMS) <span class="math inline">\(e[m]\)</span> of the piano excerpt in frames of 2048 samples every 10 ms, and keeps the positive part of the frame-to-frame difference of its logarithm:</p>
+<p><span class="math display">\[
+\nu_E[m] = \max\big(0,\; \log e[m] - \log e[m-1]\big).
+\]</span></p>
+<p>This is a <em>novelty curve</em>: large where something new happens <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.1</a>)</span>. Its peaks (picked as described two sections below) find the chord and the louder notes, but miss 10 of the 20 onsets: soft notes and short ornaments that follow a note still ringing.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/onsets_energy_3.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>The piano with its energy (top) and the rises of the log energy (bottom). Half of the onsets are <strong>missed</strong>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>The piano, with a tick at each detected rise of energy: <audio controls="" src="sounds/onsets_energy.mp3"></audio></p>
+</div>
+<p>The new note adds less energy than the previous one loses, so the total hardly rises, although the ear hears a new note clearly.</p>
+</section>
+<section id="new-frequencies-appear-spectral-flux" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="new-frequencies-appear-spectral-flux"><span class="header-section-number">4.2</span> New frequencies appear: spectral flux</h3>
+<p>The ear detects a new note because new frequencies appear, even when the total energy does not rise. The <strong>spectral flux</strong> measures exactly this <span class="citation" data-cites="bello2005tutorial muller2021fmp">(<a href="#ref-bello2005tutorial" role="doc-biblioref">Bello et al. 2005</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.1</a>)</span>: for each frame <span class="math inline">\(m\)</span>, it compares each band <span class="math inline">\(k\)</span> of the log-mel spectrogram <span class="math inline">\(Y\)</span> (part 1, top of the figure) with the previous frame, keeps only the increases, <span class="math inline">\(\max(0, Y[m,k] - Y[m-1,k])\)</span>, and adds them over all the bands (bottom of the figure):</p>
+<p><span class="math display">\[
+\nu[m] = \sum_{k} \max\big(0,\; Y[m, k] - Y[m-1, k]\big).
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/onsets_flux.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Top: the log-mel spectrogram <span class="math inline">\(Y\)</span> of the piano (part 1); at each new note, new bands light up. Bottom: the <strong>spectral flux</strong> has a peak at almost every onset.</figcaption>
+</figure>
+</div>
+<p>Read the figure column by column: where a column is brighter than the one before it, a note has started, and the flux has a peak. A short E$$5 after a D5 (at 5.26 s) lights new bands, its harmonics, and the flux peaks, even while the energy of the piano still decreases. The flux finds 18 of the 20 onsets (threshold of the next section); it misses the first note of the melody, played as the opening chord is released, and a short ornament just after.</p>
+<p>Each ingredient has a reason:</p>
+<ul>
+<li>the mel bands group the bins as the ear does, and smooth out fluctuations of single bins;</li>
+<li>the log compression (part 1) makes a soft note count almost as much as a loud one;</li>
+<li>keeping only increases ignores the decay of previous notes, which is not an onset;</li>
+<li>dividing by the maximum lets the threshold lie between 0 and 1.</li>
+</ul>
+<p>See also the <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C6/C6.html">FMP notebooks, chapter 6</a>, on onsets and tempo.</p>
+</section>
+<section id="peak-picking-where-is-the-threshold" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="peak-picking-where-is-the-threshold"><span class="header-section-number">4.3</span> Peak picking: where is the threshold?</h3>
+<p>The novelty curve is not yet a list of onsets: we must decide which peaks are onsets. A common rule keeps a local maximum <span class="math inline">\(m\)</span> if it exceeds a <em>moving average</em> of the curve plus a threshold <span class="math inline">\(\delta\)</span> <span class="citation" data-cites="bello2005tutorial muller2021fmp">(<a href="#ref-bello2005tutorial" role="doc-biblioref">Bello et al. 2005</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.1</a>)</span>:</p>
+<p><span class="math display">\[
+\nu[m] &gt; \frac{1}{2W + 1} \sum_{j=-W}^{W} \nu[m + j] + \delta,
+\]</span></p>
+<p>with <span class="math inline">\(W\)</span> frames on each side (<span class="math inline">\(\pm 0.1\)</span> s here), and merges peaks closer than 50 ms. The moving average adapts to the context: in a loud, busy passage, a peak must stand out more.</p>
+<p>The threshold <span class="math inline">\(\delta\)</span> is a choice. Too low, small bumps become onsets: at <span class="math inline">\(\delta = 0.02\)</span>, 13 false onsets, most in the ringing chord. Too high, soft notes are missed: at <span class="math inline">\(\delta = 0.3\)</span>, only 4 of the 20 onsets remain. We keep <span class="math inline">\(\delta = 0.1\)</span>: 18 onsets found, 1 false onset.</p>
+<iframe class="demo" src="../../demos/onset-picking.html" style="height:390px">
+</iframe>
+<p><em>Try:</em> play the piano and lower <span class="math inline">\(\delta\)</span> to 0.02: extra ticks appear in the ringing chord. Raise it to 0.3: the soft notes lose their tick.</p>
+<div class="box">
+<p>An onset is where new frequencies appear: spectral flux, then peak picking.</p>
+</div>
+<p>A note starts where new frequencies appear, which the energy misses when a soft note follows a loud one. The spectral flux adds the increases of the log-mel spectrogram from frame to frame, and peak picking above a moving average plus a threshold turns it into a list of onsets: 18 of 20 on the piano, with <span class="math inline">\(\delta = 0.1\)</span>. The onsets of a band come back regularly, at the tempo, which the next part estimates.</p>
+<!-- part 5 — 8.5 min -->
+</section>
+</section>
+<section id="tempo" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="tempo"><span class="header-section-number">5</span> Tempo</h2>
+<section id="what-is-the-tempo" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="what-is-the-tempo"><span class="header-section-number">5.1</span> What is the tempo?</h3>
+<p>When we tap our foot along a song, we tap the <strong>beats</strong>: a regular pulse, the “1, 2, 3, 4” of the musicians. The <a href="https://en.wikipedia.org/wiki/Tempo"><strong>tempo</strong></a> is the rate of the beats, counted in <em>beats per minute</em> (BPM): a beat every <span class="math inline">\(T\)</span> seconds is a tempo of <span class="math inline">\(60/T\)</span> BPM. At 120 BPM, a beat every 0.5 s; “Sister Cities” is at 90 BPM, a beat every 0.665 s (beats tracked on the drum stem of the whole song, steady at 90 BPM, and checked by tapping).</p>
+<div class="listen">
+<p>Hop Along, “Sister Cities” <span class="citation" data-cites="hopalong2013sistercities">(<a href="#ref-hopalong2013sistercities" role="doc-biblioref">Hop Along 2013</a>)</span>. Tap along! <audio controls="" src="sounds/hop_along.mp3"></audio></p>
+</div>
+<p>How can a program find the beats? The figure computes the log-mel spectrogram of the song (part 1) and its spectral flux, exactly as for the piano in part 4.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/tempo_beats.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>The song: its log-mel spectrogram (top) and its <strong>spectral flux</strong> (bottom, part 4), with the beats you tap (orange).</figcaption>
+</figure>
+</div>
+<p>In a song with drums, every drum hit and every new chord lights many bands at once, so the flux has a peak at each of them. These peaks are not random: the largest fall on the beats (the drums), and smaller ones between them (every half and quarter of a beat). The flux is therefore roughly <em>periodic</em>, and its period is linked to the tempo. (Any curve that rises at onsets, like the energy rise or the spectral flux of part 4, is called a <em>novelty curve</em>; we use the spectral flux.) The tempo estimator looks for this period: next section.</p>
+</section>
+<section id="find-the-period-autocorrelation-of-the-flux" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="find-the-period-autocorrelation-of-the-flux"><span class="header-section-number">5.2</span> Find the period: autocorrelation of the flux</h3>
+<p>Finding the period of a curve is a problem we have already solved: the autocorrelation of part 3. For the pitch, we shifted the <em>waveform</em> by a lag of a few milliseconds and looked for the lag where it lines up with itself, the period <span class="math inline">\(T_0\)</span>. For the tempo, we shift the <em>spectral flux</em> <span class="math inline">\(\nu\)</span> by a lag of tenths of a second instead, and look for the lag where its peaks line up with themselves <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.2</a>)</span>:</p>
+<p><span class="math display">\[
+r[\tau] = \sum_m \nu[m] \times \nu[m + \tau].
+\]</span></p>
+<p>A peak at lag <span class="math inline">\(\tau\)</span> seconds means a pattern of onsets that repeats every <span class="math inline">\(\tau\)</span> seconds, that is a tempo of <span class="math inline">\(60/\tau\)</span> BPM.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/tempo_acf.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The spectral flux of the song (left) and its <strong>autocorrelation</strong> (right): the flux compared with itself, shifted by a lag <span class="math inline">\(\tau\)</span>, as for the pitch in part 3 <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.2</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>On the 8 s of “Sister Cities”, the three highest peaks of the autocorrelation are at 0.66, 1.33 and 0.33 s (heights 0.56, 0.49 and 0.46): 91, 45 and 182 BPM. The highest peak is the tempo of the song (90 BPM, previous section): here, the estimate is right. But it wins by little. A pattern that repeats every beat also repeats every two beats (45 BPM), and the onsets between the beats repeat every half beat (180 BPM). The autocorrelation gives a period, not a position: it cannot say where the beats are (that is beat tracking, Going further below). A slightly different excerpt, or a slightly different flux, and the highest peak moves to half or twice the tempo: the octave error of part 3, now on the rhythm. (The smaller peaks, every 0.17 s, come from onsets on the quarter beats.)</p>
+</section>
+<section id="twice-as-fast-half-as-fast" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="twice-as-fast-half-as-fast"><span class="header-section-number">5.3</span> Twice as fast, half as fast?</h3>
+<p>Which tempo is right, 90 or 180 BPM? The examples add a beep to the song at each rate.</p>
+<div class="listen">
+<p>The song with a beep at 90 BPM, then at 180 BPM: <audio controls="" src="sounds/song_clicks_90.mp3"></audio> <audio controls="" src="sounds/song_clicks_180.mp3"></audio></p>
+</div>
+<p>Both beeps fit: 90 BPM beeps on every beat, 180 BPM also halfway between beats. 45 BPM, a beep every other beat, would fit too (the third peak of the autocorrelation): the factor 2 goes both ways. Which one is “the” tempo is partly perceptual: when many listeners tap along, the two most common rates are often a factor 2 apart <span class="citation" data-cites="mckinney2007evaluation">(<a href="#ref-mckinney2007evaluation" role="doc-biblioref">McKinney et al. 2007</a>)</span>. Some datasets annotate both tempi, each with the share of listeners who chose it <span class="citation" data-cites="mckinney2007evaluation">(<a href="#ref-mckinney2007evaluation" role="doc-biblioref">McKinney et al. 2007</a>)</span>. Whether 180 or 45 BPM counts as an error is a question of evaluation (last part).</p>
+<details class="going-further" id="gf-beats">
+<summary>
+<strong>Going further</strong> — From the tempo to the beats: dynamic programming, and the tempogram
+</summary>
+<div class="going-further-body">
+<p>The tempo says how often the beats come, not where. <em>Beat tracking</em> places each beat; a classic method uses <strong>dynamic programming</strong> <span class="citation" data-cites="ellis2007beat">(<a href="#ref-ellis2007beat" role="doc-biblioref">Ellis 2007</a>)</span>. Given the novelty curve <span class="math inline">\(\nu\)</span> and a target beat period <span class="math inline">\(\hat\tau\)</span> (from the tempo), it chooses the beat times <span class="math inline">\(t_1, t_2, \dots\)</span> that maximise the novelty at the beats minus a penalty each time two consecutive beats are not exactly one period apart:</p>
+<p><span class="math display">\[
+\sum_i \nu(t_i) - \alpha \sum_i \left(\log \frac{t_{i} - t_{i-1}}{\hat\tau}\right)^2.
+\]</span></p>
+<p>Trying every sequence would take too long. Dynamic programming computes, for every frame <span class="math inline">\(t\)</span>, the best score <span class="math inline">\(\mathrm{best}(t)\)</span> of a sequence ending with a beat at <span class="math inline">\(t\)</span>, from the earlier frames,</p>
+<p><span class="math display">\[
+\mathrm{best}(t) = \nu(t) + \max_{t'} \left[ \mathrm{best}(t') - \alpha \left(\log \frac{t - t'}{\hat\tau}\right)^2 \right],
+\]</span></p>
+<p>then traces back the choices from the best last beat. The same idea, a best path computed step by step and traced back, aligns two recordings in S5 (dynamic time warping).</p>
+<p>The <em>tempogram</em> repeats the tempo estimate on short windows of the novelty curve (a few seconds) and stacks the results: a time–tempo picture, like a spectrogram of the rhythm, which shows tempo changes <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 6.2</a>)</span>.</p>
+</div>
+</details>
+<div class="box">
+<p>The tempo is the period of the spectral flux: the autocorrelation again, with octave errors again.</p>
+</div>
+<p>The tempo is the rate of the beats, in BPM. The drums and chords of a song make its spectral flux roughly periodic, and the tempo is estimated as the period of this novelty curve, found with the same autocorrelation as the pitch, and with the same typical error: a factor 2, on which listeners themselves often disagree. With three estimators (pitch, onsets, tempo), the last part asks how to know whether their answers are good.</p>
+<!-- part 6 — 17 min -->
+</section>
+</section>
+<section id="is-the-estimate-good" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="is-the-estimate-good"><span class="header-section-number">6</span> Is the estimate good?</h2>
+<section id="every-task-has-its-tolerance" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="every-task-has-its-tolerance"><span class="header-section-number">6.1</span> Every task has its tolerance</h3>
+<p>To judge an estimate, we compare it with the ground truth, and decide how close is close enough: every task has a <strong>tolerance</strong>, part of its metric.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Correct if</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>pitch</td>
+<td>within <span class="math inline">\(\pm 50\)</span> cents</td>
+<td>share of correct frames (raw pitch accuracy) <span class="citation" data-cites="salamon2014melody">(<a href="#ref-salamon2014melody" role="doc-biblioref">Salamon et al. 2014</a>)</span></td>
+</tr>
+<tr class="even">
+<td>onsets</td>
+<td>within <span class="math inline">\(\pm 50\)</span> ms</td>
+<td>precision, recall, F (next sections) <span class="citation" data-cites="bello2005tutorial raffel2014mireval">(<a href="#ref-bello2005tutorial" role="doc-biblioref">Bello et al. 2005</a>; <a href="#ref-raffel2014mireval" role="doc-biblioref">Raffel et al. 2014</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>tempo</td>
+<td>within <span class="math inline">\(\pm 4\)</span> %</td>
+<td>share of correct pieces <span class="citation" data-cites="gouyon2006experimental">(<a href="#ref-gouyon2006experimental" role="doc-biblioref">Gouyon et al. 2006</a>)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The demo shows five reference onsets and five estimates: an estimate is correct when it falls in the shaded window of a reference, and each reference validates one estimate only. With a tolerance of 0, no estimate is correct; at <span class="math inline">\(\pm 50\)</span> ms, two are; with a huge tolerance, almost every estimate is correct, even far from any note, and the score says nothing. <iframe class="demo" src="../../demos/tolerance.html" style="height:315px"></iframe></p>
+<p><em>Try:</em> move the tolerance from 0 to 250 ms and watch which estimates turn green; press Play to hear the references (low tick, left) and the estimates (high tick, right).</p>
+<p>Tempo has a second score, because listeners often disagree by a factor 2 <span class="citation" data-cites="mckinney2007evaluation">(<a href="#ref-mckinney2007evaluation" role="doc-biblioref">McKinney et al. 2007</a>)</span>:</p>
+<ul>
+<li><em>Accuracy 1</em>: correct if within 4 % of the reference tempo;</li>
+<li><em>Accuracy 2</em>: also correct within 4 % of twice, three times, half or a third of the reference (the “octave errors” of tempo).</li>
+</ul>
+<p>For the song, an estimate of 180 or 45 BPM would be correct with Accuracy 2, wrong with Accuracy 1; reporting both says how many errors are octave errors. On 8 s of music, the estimate is fragile anyway: the peaks at 45 and 180 BPM are only 0.07 and 0.10 below the first. Tempo estimators also usually favour tempi around 120 BPM, the most common <span class="citation" data-cites="ellis2007beat">(<a href="#ref-ellis2007beat" role="doc-biblioref">Ellis 2007</a>)</span>: on this excerpt, <code>librosa.feature.tempo</code>, which does, answers 120 BPM, a ratio of 4/3, wrong even for Accuracy 2 (lab).</p>
+<p>For the pitch, a frame is correct if the estimate is within 50 cents (half a semitone, S1) of the ground truth. The share of correct frames among the frames that have a ground-truth pitch is the <strong>raw pitch accuracy</strong> <span class="citation" data-cites="salamon2014melody raffel2014mireval">(<a href="#ref-salamon2014melody" role="doc-biblioref">Salamon et al. 2014</a>; <a href="#ref-raffel2014mireval" role="doc-biblioref">Raffel et al. 2014</a>)</span>:</p>
+<p><span class="math display">\[
+\mathrm{RPA} = \frac{1}{|V|} \sum_{m \in V} \mathbb{1}\!\left[\, \left|1200 \log_2 \frac{\hat f_0[m]}{f_0[m]}\right| \le 50 \right],
+\]</span></p>
+<p>with <span class="math inline">\(V\)</span> the frames that have a ground-truth pitch and <span class="math inline">\(\mathbb{1}[\cdot]\)</span> equal to 1 if the condition holds, 0 otherwise. The tolerance is part of the metric: 10 cents measures tuning accuracy, 50 cents only whether the note is right.</p>
+<p>A score always comes with its tolerance: “95 % within 50 cents”, “F = 0.97 at <span class="math inline">\(\pm 50\)</span> ms”, never a number alone. The rest of this part studies the onsets in detail, because counting events raises questions shared by the other tasks.</p>
+</section>
+<section id="precision-recall-f" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="precision-recall-f"><span class="header-section-number">6.2</span> Precision, recall, F</h3>
+<p>An estimated onset is never exactly on a reference: the detector works with 10 ms frames, and annotators disagree by a few tens of milliseconds <span class="citation" data-cites="leveau2004methodology">(<a href="#ref-leveau2004methodology" role="doc-biblioref">Leveau et al. 2004</a>)</span>. So an estimate counts as correct within a <strong>tolerance</strong>, usually <span class="math inline">\(\pm 50\)</span> ms, and each reference matches at most one estimate, and vice versa <span class="citation" data-cites="bello2005tutorial raffel2014mireval">(<a href="#ref-bello2005tutorial" role="doc-biblioref">Bello et al. 2005</a>; <a href="#ref-raffel2014mireval" role="doc-biblioref">Raffel et al. 2014</a>)</span>. Three counts follow:</p>
+<ul>
+<li>a <strong>true positive</strong> (TP): an estimate matched with a reference;</li>
+<li>a <strong>false positive</strong> (FP): an estimate matched with nothing (a false alarm);</li>
+<li>a <strong>false negative</strong> (FN): a reference matched with nothing (a missed onset).</li>
+</ul>
+<p>The <strong>precision</strong> <span class="math inline">\(P\)</span> is the share of estimates that are right; the <strong>recall</strong> <span class="math inline">\(R\)</span> the share of references found (<a href="https://en.wikipedia.org/wiki/Precision_and_recall">Precision and recall</a> on Wikipedia). Each alone is easy to cheat: an estimate every 10 ms has <span class="math inline">\(R = 1\)</span>, a single safe estimate <span class="math inline">\(P = 1\)</span>. The <strong>F-measure</strong>, their harmonic mean, is high only when both are:</p>
+<p><span class="math display">\[
+P = \frac{TP}{TP + FP}, \qquad R = \frac{TP}{TP + FN}, \qquad F = \frac{2PR}{P + R}.
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/matching.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Each reference onset can match <strong>one</strong> estimate within <span class="math inline">\(\pm 50\)</span> ms <span class="citation" data-cites="raffel2014mireval">(<a href="#ref-raffel2014mireval" role="doc-biblioref">Raffel et al. 2014</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>In the figure, the estimate at 0.86 s is 60 ms after a reference, outside the tolerance: it is a false positive <em>and</em> the reference a false negative. With TP = 2, FP = 3 and FN = 3, <span class="math inline">\(P = R = F = 0.4\)</span>. The library <a href="https://craffel.github.io/mir_eval/"><code>mir_eval</code></a> implements these metrics and those of other MIR tasks; use it to compare your results with published ones <span class="citation" data-cites="raffel2014mireval">(<a href="#ref-raffel2014mireval" role="doc-biblioref">Raffel et al. 2014</a>)</span>.</p>
+</section>
+<section id="precision-or-recall" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="precision-or-recall"><span class="header-section-number">6.3</span> Precision or recall?</h3>
+<p>The demo now evaluates the detector on a harder recording: another passage of the piano piece (chords and a bass line, 6 s, 15 onsets), in the simulated hall of S3, with noise 20 dB below the music (hall and noise are a placeholder; the onsets are exact). Reverberation smears the attacks and noise adds bumps to the flux: no threshold is good everywhere.</p>
+<iframe class="demo" src="../../demos/onset-picking.html?eval" style="height:390px">
+</iframe>
+<ul>
+<li><span class="math inline">\(\delta = 0\)</span>: 14 of 15 onsets found, with 57 false positives (<span class="math inline">\(P = 0.20\)</span>, <span class="math inline">\(R = 0.93\)</span>).</li>
+<li><span class="math inline">\(\delta = 0.05\)</span>: <span class="math inline">\(P = 0.52\)</span>, <span class="math inline">\(R = 0.80\)</span>, <span class="math inline">\(F = 0.63\)</span>.</li>
+<li><span class="math inline">\(\delta = 0.08\)</span>: almost every detection is right, but half the onsets are missed (<span class="math inline">\(P = 0.88\)</span>, <span class="math inline">\(R = 0.47\)</span>, <span class="math inline">\(F = 0.61\)</span>).</li>
+</ul>
+<p>Raising the threshold trades recall for precision. F is one compromise, but an application may prefer one side: a drum transcriber corrected by hand may prefer a high recall, an automatic system a high precision. Plotting <span class="math inline">\(P\)</span> against <span class="math inline">\(R\)</span> for every threshold gives the <em>precision–recall curve</em> (right of the demo), a better description than one number. Its area, the <strong>AUC</strong>, summarises it for all thresholds at once: 1 for a perfect detector. We compute it as the <em>average precision</em>: the recall axis is cut into the steps reached by the thresholds, each weighted by the best precision reached at that recall or beyond:</p>
+<p><span class="math display">\[
+\mathrm{AP} = \sum_{i} (R_i - R_{i-1})\, \max_{j \ge i} P_j.
+\]</span></p>
+<p>The piano in a hall has an AUC of 0.65, the piano of the onset part 0.95: the AUC ranks the recordings by difficulty, with no threshold to choose.</p>
+<p>The demo also draws peaks dropped by the 50 ms merging rule as grey triangles: at <span class="math inline">\(\delta = 0.05\)</span>, four bumps that the reverberation adds just after an attack. The rule has a cost when two notes really start less than 50 ms apart: one is missed.</p>
+<p><em>Try:</em> move <span class="math inline">\(\delta\)</span> from 0 to 0.2 on the piano in a hall and watch the dot move along the curve; then compare the AUC of the two recordings.</p>
+<!-- TODO(Axel): the AP formula is new; check that it matches the computation of the demo (interpolated precision, "at that recall or beyond"). -->
+</section>
+<section id="a-score-needs-a-baseline" class="level3" data-number="6.4">
+<h3 data-number="6.4" class="anchored" data-anchor-id="a-score-needs-a-baseline"><span class="header-section-number">6.4</span> A score needs a baseline</h3>
+<p>Is <span class="math inline">\(F = 0.92\)</span> good? A number alone does not say: it must be compared with a <strong>baseline</strong>, a simple method any useful detector should beat. Two baselines that ignore the music are already informative. Twenty random onsets (the right number, itself extra information) reach <span class="math inline">\(F = 0.18\)</span> on average over 1000 draws. An onset every 100 ms reaches <span class="math inline">\(F = 0.33\)</span>: with <span class="math inline">\(\pm 50\)</span> ms, such a grid is close to every reference (<span class="math inline">\(R = 1\)</span>, <span class="math inline">\(P = 0.20\)</span>). On a denser recording (a band with drums), the same grid scores much higher: a high F can come from the data and the tolerance alone. A third baseline looks at the music in the simplest way: the energy novelty of part 4, <span class="math inline">\(F = 0.67\)</span>. The spectral flux, at 0.92, is clearly above all three.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Detector (piano, <span class="math inline">\(\pm 50\)</span> ms)</th>
+<th style="text-align: right;">P</th>
+<th style="text-align: right;">R</th>
+<th style="text-align: right;">F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>random onsets (20, averaged)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0.18</td>
+</tr>
+<tr class="even">
+<td>an onset every 100 ms</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.33</td>
+</tr>
+<tr class="odd">
+<td>energy (part 4)</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr class="even">
+<td>spectral flux, <span class="math inline">\(\delta = 0.1\)</span></td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;"><strong>0.92</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="listen">
+The energy detector, then the spectral flux, with a tick at each detected onset:
+<table class="pairs">
+<tbody><tr>
+<td>
+energy
+</td>
+<td>
+<audio controls="" src="sounds/onsets_energy.mp3">
+</audio>
+</td>
+<td>
+spectral flux
+</td>
+<td>
+<audio controls="" src="sounds/onsets_flux.mp3">
+</audio>
+</td>
+</tr>
+</tbody></table>
+</div>
+<p>Baselines depend on the data and the metric, so a result is always reported with one, in a project as anywhere else.</p>
+</section>
+<section id="do-not-tune-on-the-pieces-you-report-on" class="level3" data-number="6.5">
+<h3 data-number="6.5" class="anchored" data-anchor-id="do-not-tune-on-the-pieces-you-report-on"><span class="header-section-number">6.5</span> Do not tune on the pieces you report on</h3>
+<p>A detector has parameters (here <span class="math inline">\(\delta\)</span>; in general also window lengths, numbers of bands, …), and choosing them is part of building it. The recordings used to choose them are the <strong>train</strong> recordings (<em>training set</em>); those used to report the score are the <strong>test</strong> recordings (<em>test set</em>), never used for any choice.</p>
+<p>On the train recording (the piano of the onset part), F is best (0.95) for <span class="math inline">\(\delta\)</span> from 0.11 to 0.14; we take 0.12. On the test recording (the piano in a hall), this gives <span class="math inline">\(F = 0.32\)</span>: the score we report.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/train_test.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>F against the threshold <span class="math inline">\(\delta\)</span>, on the train recording (the piano) and on the test recording (another passage of the piece, in a hall).</figcaption>
+</figure>
+</div>
+<p>Choosing <span class="math inline">\(\delta\)</span> on the test recording itself would give <span class="math inline">\(F = 0.65\)</span> (at <span class="math inline">\(\delta = 0.06\)</span>): an optimistic number, which measures how well the threshold fits <em>this</em> recording, not how the detector does on unseen ones. The gap also shows that the train recording was not representative: a dry, close piano says little about the same piano in a reverberant, noisy hall. In practice, train and test sets are large and drawn from the same kind of music, so that the test score estimates the score on new recordings.</p>
+<p>With learned models (S5), which have millions of parameters, this rule is central; S5 also shows how the trap can hide in a dataset, when test and training sets share recordings or artists.</p>
+<div class="box">
+<p>A score means something only with its tolerance, a baseline, and data not used for tuning.</p>
+</div>
+<p>Every estimate is compared with the ground truth within a tolerance that belongs to the metric: 50 cents, 50 ms, 4 % (with or without octave errors). An onset detector is evaluated by matching estimates with references, counting TP, FP and FN, and computing <span class="math inline">\(P\)</span>, <span class="math inline">\(R\)</span> and <span class="math inline">\(F\)</span>; its threshold trades one for the other. A score is compared with a baseline; parameters are chosen on train recordings, and the score is reported on test recordings never used for any choice.</p>
+<!-- take-home + next time — 3 min -->
+</section>
+</section>
+<section id="take-home" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="take-home"><span class="header-section-number">7</span> Take-home</h2>
+<section id="five-things-to-remember" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="five-things-to-remember"><span class="header-section-number">7.1</span> Five things to remember</h3>
+<ol type="1">
+<li>Music-oriented representations: <strong>mel</strong> (the ear), <strong>CQT</strong> (one row per semitone), <strong>chromagram</strong> (12 pitch classes).</li>
+<li><strong>Pitch</strong>: find the period shared by the harmonics (autocorrelation, YIN); the typical error is an <strong>octave</strong>.</li>
+<li><strong>Onsets</strong>: new frequencies appear (<strong>spectral flux</strong>), then a threshold picks the peaks.</li>
+<li><strong>Tempo</strong>: the period of the spectral flux; 45, 90 or 180 BPM can all fit.</li>
+<li><strong>Evaluation</strong>: a tolerance per task, <strong>TP / FP / FN</strong>, <strong>P, R, F</strong>, AUC; always a <strong>baseline</strong>; tune on <strong>train</strong>, report on <strong>test</strong>.</li>
+</ol>
+<p>These five statements summarise the session. In the lab, you implement the autocorrelation and the spectral flux, use their <code>librosa</code> counterparts (YIN, onset detection, tempo), and evaluate everything with <code>mir_eval</code>: raw pitch accuracy and octave errors, a threshold chosen from a precision–recall curve against baselines, and tempi with their standard tolerance.</p>
+</section>
+<section id="next-time-s5-mir" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="next-time-s5-mir"><span class="header-section-number">7.2</span> Next time – S5: MIR</h3>
+<p>Session 5 presents music information retrieval as a field. It aligns two performances of a piece with their chromagrams (dynamic time warping), decomposes a spectrogram into notes and their activations (NMF), and introduces learned models, evaluated with the same care as here.</p>
+</section>
+</section>
+<section id="references" class="level2 smaller scrollable unlisted" data-number="8">
+<h2 class="smaller scrollable unlisted anchored" data-number="8" data-anchor-id="references"><span class="header-section-number">8</span> References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bello2005tutorial" class="csl-entry" role="listitem">
+Bello, Juan Pablo, Laurent Daudet, Samer Abdallah, Chris Duxbury, Mike Davies, and Mark B. Sandler. 2005. <span>“A Tutorial on Onset Detection in Music Signals.”</span> <em>IEEE Transactions on Speech and Audio Processing</em> 13 (5): 1035–47. <a href="https://doi.org/10.1109/TSA.2005.851998">https://doi.org/10.1109/TSA.2005.851998</a>.
+</div>
+<div id="ref-trudebm_tuner" class="csl-entry" role="listitem">
+Bergheim Mikkelsen, Trude. n.d. <em>A Standard and a Clip-on Guitar Tuner (Photograph <span class="nocase">Guitar-tuner-standard-and-clip-on.JPG</span>)</em>. Wikimedia Commons, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Guitar-tuner-standard-and-clip-on.JPG">https://commons.wikimedia.org/wiki/File:Guitar-tuner-standard-and-clip-on.JPG</a>.
+</div>
+<div id="ref-brown1991calculation" class="csl-entry" role="listitem">
+Brown, Judith C. 1991. <span>“Calculation of a Constant <span>Q</span> Spectral Transform.”</span> <em>The Journal of the Acoustical Society of America</em> 89 (1): 425–34.
+</div>
+<div id="ref-davis1980comparison" class="csl-entry" role="listitem">
+Davis, Steven B., and Paul Mermelstein. 1980. <span>“Comparison of Parametric Representations for Monosyllabic Word Recognition in Continuously Spoken Sentences.”</span> <em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em> 28 (4): 357–66. <a href="https://doi.org/10.1109/TASSP.1980.1163420">https://doi.org/10.1109/TASSP.1980.1163420</a>.
+</div>
+<div id="ref-decheveigne2002yin" class="csl-entry" role="listitem">
+<span class="nocase">de Cheveigné, Alain, and Hideki Kawahara</span>. 2002. <span>“<span>YIN</span>, a Fundamental Frequency Estimator for Speech and Music.”</span> <em>The Journal of the Acoustical Society of America</em> 111 (4): 1917–30. <a href="https://doi.org/10.1121/1.1458024">https://doi.org/10.1121/1.1458024</a>.
+</div>
+<div id="ref-ellis2007beat" class="csl-entry" role="listitem">
+Ellis, Daniel P. W. 2007. <span>“Beat Tracking by Dynamic Programming.”</span> <em>Journal of New Music Research</em> 36 (1): 51–60. <a href="https://doi.org/10.1080/09298210701653344">https://doi.org/10.1080/09298210701653344</a>.
+</div>
+<div id="ref-emiya2010maps" class="csl-entry" role="listitem">
+Emiya, Valentin, Nancy Bertin, Bertrand David, and Roland Badeau. 2010. <em><span>MAPS</span> – a Piano Database for Multipitch Estimation and Automatic Transcription of Music</em>. T<span>é</span>l<span>é</span>com ParisTech.
+</div>
+<div id="ref-fastl2007psychoacoustics" class="csl-entry" role="listitem">
+Fastl, Hugo, and Eberhard Zwicker. 2007. <em>Psychoacoustics: Facts and Models</em>. 3rd ed. Springer.
+</div>
+<div id="ref-gabor1946theory" class="csl-entry" role="listitem">
+Gabor, Dennis. 1946. <span>“Theory of Communication.”</span> <em>Journal of the Institution of Electrical Engineers, Part III: Radio and Communication Engineering</em> 93 (26): 429–57.
+</div>
+<div id="ref-gouyon2006experimental" class="csl-entry" role="listitem">
+Gouyon, Fabien, Anssi Klapuri, Simon Dixon, et al. 2006. <span>“An Experimental Comparison of Audio Tempo Induction Algorithms.”</span> <em>IEEE Transactions on Audio, Speech, and Language Processing</em> 14 (5): 1832–44. <a href="https://doi.org/10.1109/TSA.2005.858509">https://doi.org/10.1109/TSA.2005.858509</a>.
+</div>
+<div id="ref-harte2006detecting" class="csl-entry" role="listitem">
+Harte, Christopher, Mark Sandler, and Martin Gasser. 2006. <span>“Detecting Harmonic Change in Musical Audio.”</span> <em>Proceedings of the 1st ACM Workshop on Audio and Music Computing Multimedia (AMCMM)</em> (Santa Barbara, CA), 21–26. <a href="https://doi.org/10.1145/1178723.1178727">https://doi.org/10.1145/1178723.1178727</a>.
+</div>
+<div id="ref-hopalong2013sistercities" class="csl-entry" role="listitem">
+Hop Along. 2013. <em>Sister Cities</em>. Multitrack recording of the <em>Shaking Through</em> session; in MedleyDB (Bittner et al. 2014) and MUSDB18 (Rafii et al. 2017).
+</div>
+<div id="ref-leveau2004methodology" class="csl-entry" role="listitem">
+Leveau, Pierre, Laurent Daudet, and Gaël Richard. 2004. <span>“Methodology and Tools for the Evaluation of Automatic Onset Detection Algorithms in Music.”</span> <em>Proceedings of the 5th International Conference on Music Information Retrieval (ISMIR)</em> (Barcelona, Spain).
+</div>
+<div id="ref-mallat2009wavelet" class="csl-entry" role="listitem">
+Mallat, Stéphane. 2009. <em>A Wavelet Tour of Signal Processing: The Sparse Way</em>. 3rd ed. Academic Press.
+</div>
+<div id="ref-mcfee2015librosa" class="csl-entry" role="listitem">
+McFee, Brian, Colin Raffel, Dawen Liang, et al. 2015. <span>“Librosa: Audio and Music Signal Analysis in <span>Python</span>.”</span> <em>Proceedings of the 14th Python in Science Conference (SciPy)</em>, 18–25. <a href="https://doi.org/10.25080/Majora-7b98e3ed-003">https://doi.org/10.25080/Majora-7b98e3ed-003</a>.
+</div>
+<div id="ref-mckinney2007evaluation" class="csl-entry" role="listitem">
+McKinney, Martin F., Dirk Moelants, Matthew E. P. Davies, and Anssi Klapuri. 2007. <span>“Evaluation of Audio Beat Tracking and Music Tempo Extraction Algorithms.”</span> <em>Journal of New Music Research</em> 36 (1): 1–16. <a href="https://doi.org/10.1080/09298210701653252">https://doi.org/10.1080/09298210701653252</a>.
+</div>
+<div id="ref-muller2021fmp" class="csl-entry" role="listitem">
+Müller, Meinard. 2021. <em>Fundamentals of Music Processing: Using <span>Python</span> and <span>Jupyter</span> Notebooks</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-3-030-69808-9">https://doi.org/10.1007/978-3-030-69808-9</a>.
+</div>
+<div id="ref-noll1967cepstrum" class="csl-entry" role="listitem">
+Noll, A. Michael. 1967. <span>“Cepstrum Pitch Determination.”</span> <em>The Journal of the Acoustical Society of America</em> 41 (2): 293–309. <a href="https://doi.org/10.1121/1.1910339">https://doi.org/10.1121/1.1910339</a>.
+</div>
+<div id="ref-oshaughnessy1987speech" class="csl-entry" role="listitem">
+O’Shaughnessy, Douglas. 1987. <em>Speech Communication: Human and Machine</em>. Addison-Wesley.
+</div>
+<div id="ref-rabiner1977use" class="csl-entry" role="listitem">
+Rabiner, Lawrence R. 1977. <span>“On the Use of Autocorrelation Analysis for Pitch Detection.”</span> <em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em> 25 (1): 24–33. <a href="https://doi.org/10.1109/TASSP.1977.1162905">https://doi.org/10.1109/TASSP.1977.1162905</a>.
+</div>
+<div id="ref-raffel2014mireval" class="csl-entry" role="listitem">
+Raffel, Colin, Brian McFee, Eric J. Humphrey, et al. 2014. <span>“<span class="nocase">mir_eval</span>: A Transparent Implementation of Common <span>MIR</span> Metrics.”</span> <em>Proceedings of the International Society for Music Information Retrieval Conference (ISMIR)</em> (Taipei, Taiwan), 367–72.
+</div>
+<div id="ref-salamon2014melody" class="csl-entry" role="listitem">
+Salamon, Justin, Emilia Gómez, Daniel P. W. Ellis, and Gaël Richard. 2014. <span>“Melody Extraction from Polyphonic Music Signals: Approaches, Applications, and Challenges.”</span> <em>IEEE Signal Processing Magazine</em> 31 (2): 118–34. <a href="https://doi.org/10.1109/MSP.2013.2271648">https://doi.org/10.1109/MSP.2013.2271648</a>.
+</div>
+<div id="ref-schorkhuber2010constant" class="csl-entry" role="listitem">
+Schörkhuber, Christian, and Anssi Klapuri. 2010. <span>“Constant-<span>Q</span> Transform Toolbox for Music Processing.”</span> <em>Proceedings of the 7th Sound and Music Computing Conference (SMC)</em> (Barcelona, Spain).
+</div>
+<div id="ref-schroeder1968period" class="csl-entry" role="listitem">
+Schroeder, Manfred R. 1968. <span>“Period Histogram and Product Spectrum: New Methods for Fundamental-Frequency Measurement.”</span> <em>The Journal of the Acoustical Society of America</em> 43 (4): 829–34. <a href="https://doi.org/10.1121/1.1910902">https://doi.org/10.1121/1.1910902</a>.
+</div>
+<div id="ref-stevens1937scale" class="csl-entry" role="listitem">
+Stevens, Stanley Smith, John Volkmann, and Edwin B. Newman. 1937. <span>“A Scale for the Measurement of the Psychological Magnitude Pitch.”</span> <em>The Journal of the Acoustical Society of America</em> 8 (3): 185–90. <a href="https://doi.org/10.1121/1.1915893">https://doi.org/10.1121/1.1915893</a>.
+</div>
+<div id="ref-wiki_autocorrelation" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.-a. <em>Autocorrelation</em>. Wikipedia, The Free Encyclopedia. <a href="https://en.wikipedia.org/wiki/Autocorrelation">https://en.wikipedia.org/wiki/Autocorrelation</a>.
+</div>
+<div id="ref-wiki_wavelet" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.-b. <em>Wavelet</em>. Wikipedia, The Free Encyclopedia. <a href="https://en.wikipedia.org/wiki/Wavelet">https://en.wikipedia.org/wiki/Wavelet</a>.
+</div>
+</div>
+
+
+<script>
+(function () {
+  function fit(f) {
+    try {
+      var d = f.contentDocument; if (!d || !d.body) return;
+      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
+    } catch (e) { /* cross-origin: keep the height set in the source */ }
+  }
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    f.addEventListener('load', function () {
+      fit(f);
+      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
+    });
+    fit(f);
+  });
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var d = el.closest('details'), opened = false;
+    while (d) { if (!d.open) { d.open = true; opened = true; } d = d.parentElement && d.parentElement.closest('details'); }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openTarget);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname) setTimeout(openTarget, 0);
+  });
+  openTarget();
+})();
+</script>
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/brain\.bzh\/music-signal-processing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Axel Marmoret, IMT Atlantique</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

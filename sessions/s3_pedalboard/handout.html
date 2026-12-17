@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>S3 – From the pedalboard to the mixing desk – Music Signal Processing: Core Concepts and Algorithms</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="../../assets/mathjax2/MathJax.js?config=TeX-AMS_HTML-full" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo light-content">
+    <img src="../../assets/imt-atlantique-logo.svg" alt="IMT Atlantique" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Music Signal Processing: Core Concepts and Algorithms</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sessions">    
+        <li>
+    <a class="dropdown-item" href="../../sessions/s1_sound/handout.html">
+ <span class="dropdown-text">S1 — From sounds to notes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s2_digital/handout.html">
+ <span class="dropdown-text">S2 — Digitising sound</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s3_pedalboard/handout.html">
+ <span class="dropdown-text">S3 — From the pedalboard to the mixing desk</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s4_estimation/handout.html">
+ <span class="dropdown-text">S4 — Estimation and evaluation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/s5_mir/handout.html">
+ <span class="dropdown-text">S5 — Music information retrieval</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../sessions/s0_intro/handout.html"> 
+<span class="menu-text">Course organisation</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Project</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-project">    
+        <li>
+    <a class="dropdown-item" href="../../project.html">
+ <span class="dropdown-text">Instructions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sessions/project/handout.html">
+ <span class="dropdown-text">Presentation (course and slides)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#from-the-guitar-to-the-mix" id="toc-from-the-guitar-to-the-mix" class="nav-link active" data-scroll-target="#from-the-guitar-to-the-mix"><span class="header-section-number">1</span> From the guitar to the mix</a>
+  <ul class="collapse">
+  <li><a href="#the-path-of-a-guitar-track" id="toc-the-path-of-a-guitar-track" class="nav-link" data-scroll-target="#the-path-of-a-guitar-track"><span class="header-section-number">1.1</span> The path of a guitar track</a></li>
+  <li><a href="#the-guitar-alone-a-dry-sound" id="toc-the-guitar-alone-a-dry-sound" class="nav-link" data-scroll-target="#the-guitar-alone-a-dry-sound"><span class="header-section-number">1.2</span> The guitar alone: a dry sound</a></li>
+  </ul></li>
+  <li><a href="#the-guitar-amplifier" id="toc-the-guitar-amplifier" class="nav-link" data-scroll-target="#the-guitar-amplifier"><span class="header-section-number">2</span> The guitar amplifier</a>
+  <ul class="collapse">
+  <li><a href="#why-does-a-guitar-need-an-amplifier" id="toc-why-does-a-guitar-need-an-amplifier" class="nav-link" data-scroll-target="#why-does-a-guitar-need-an-amplifier"><span class="header-section-number">2.1</span> Why does a guitar need an amplifier?</a></li>
+  <li><a href="#gain-between-noise-and-clipping" id="toc-gain-between-noise-and-clipping" class="nav-link" data-scroll-target="#gain-between-noise-and-clipping"><span class="header-section-number">2.2</span> GAIN: between noise and clipping</a></li>
+  <li><a href="#the-tone-stack-an-eq" id="toc-the-tone-stack-an-eq" class="nav-link" data-scroll-target="#the-tone-stack-an-eq"><span class="header-section-number">2.3</span> The tone stack: an EQ</a></li>
+  <li><a href="#master-louder-not-different" id="toc-master-louder-not-different" class="nav-link" data-scroll-target="#master-louder-not-different"><span class="header-section-number">2.4</span> MASTER: louder, not different</a></li>
+  <li><a href="#the-cabinet-an-eq-you-cannot-turn" id="toc-the-cabinet-an-eq-you-cannot-turn" class="nav-link" data-scroll-target="#the-cabinet-an-eq-you-cannot-turn"><span class="header-section-number">2.5</span> The cabinet: an EQ you cannot turn</a></li>
+  </ul></li>
+  <li><a href="#effect-pedals" id="toc-effect-pedals" class="nav-link" data-scroll-target="#effect-pedals"><span class="header-section-number">3</span> Effect pedals</a>
+  <ul class="collapse">
+  <li><a href="#before-the-amplifier-pedals" id="toc-before-the-amplifier-pedals" class="nav-link" data-scroll-target="#before-the-amplifier-pedals"><span class="header-section-number">3.1</span> Before the amplifier: pedals</a></li>
+  <li><a href="#clipping-can-be-an-effect-distortion" id="toc-clipping-can-be-an-effect-distortion" class="nav-link" data-scroll-target="#clipping-can-be-an-effect-distortion"><span class="header-section-number">3.2</span> Clipping can be an effect! Distortion</a></li>
+  <li><a href="#hard-clipping-the-peaks-cut-flat" id="toc-hard-clipping-the-peaks-cut-flat" class="nav-link" data-scroll-target="#hard-clipping-the-peaks-cut-flat"><span class="header-section-number">3.3</span> Hard clipping: the peaks cut flat</a></li>
+  <li><a href="#soft-clipping-the-corners-rounded" id="toc-soft-clipping-the-corners-rounded" class="nav-link" data-scroll-target="#soft-clipping-the-corners-rounded"><span class="header-section-number">3.4</span> Soft clipping: the corners rounded</a></li>
+  <li><a href="#clipping-creates-new-frequencies" id="toc-clipping-creates-new-frequencies" class="nav-link" data-scroll-target="#clipping-creates-new-frequencies"><span class="header-section-number">3.5</span> Clipping creates new frequencies</a></li>
+  <li><a href="#tone-a-low-pass-after-the-clipping" id="toc-tone-a-low-pass-after-the-clipping" class="nav-link" data-scroll-target="#tone-a-low-pass-after-the-clipping"><span class="header-section-number">3.6</span> TONE: a low-pass after the clipping</a></li>
+  <li><a href="#one-echo-the-delay-pedal" id="toc-one-echo-the-delay-pedal" class="nav-link" data-scroll-target="#one-echo-the-delay-pedal"><span class="header-section-number">3.7</span> One echo: the delay pedal</a></li>
+  <li><a href="#feedback-the-output-goes-back-in" id="toc-feedback-the-output-goes-back-in" class="nav-link" data-scroll-target="#feedback-the-output-goes-back-in"><span class="header-section-number">3.8</span> Feedback: the output goes back in</a></li>
+  <li><a href="#convolution-any-input-the-same-h" id="toc-convolution-any-input-the-same-h" class="nav-link" data-scroll-target="#convolution-any-input-the-same-h"><span class="header-section-number">3.9</span> Convolution: any input, the same <span class="math inline">\(h\)</span></a></li>
+  <li><a href="#why-compress-soft-notes-get-lost" id="toc-why-compress-soft-notes-get-lost" class="nav-link" data-scroll-target="#why-compress-soft-notes-get-lost"><span class="header-section-number">3.10</span> Why compress? Soft notes get lost</a></li>
+  <li><a href="#a-compressor-caricatured" id="toc-a-compressor-caricatured" class="nav-link" data-scroll-target="#a-compressor-caricatured"><span class="header-section-number">3.11</span> A compressor, caricatured</a></li>
+  <li><a href="#the-knobs-of-a-compressor" id="toc-the-knobs-of-a-compressor" class="nav-link" data-scroll-target="#the-knobs-of-a-compressor"><span class="header-section-number">3.12</span> The knobs of a compressor</a></li>
+  <li><a href="#attack-and-release-how-fast" id="toc-attack-and-release-how-fast" class="nav-link" data-scroll-target="#attack-and-release-how-fast"><span class="header-section-number">3.13</span> ATTACK and RELEASE: how fast?</a></li>
+  <li><a href="#a-compressor-depends-on-the-past" id="toc-a-compressor-depends-on-the-past" class="nav-link" data-scroll-target="#a-compressor-depends-on-the-past"><span class="header-section-number">3.14</span> A compressor depends on the past</a></li>
+  </ul></li>
+  <li><a href="#the-mixing-desk" id="toc-the-mixing-desk" class="nav-link" data-scroll-target="#the-mixing-desk"><span class="header-section-number">4</span> The mixing desk</a>
+  <ul class="collapse">
+  <li><a href="#one-channel-per-microphone" id="toc-one-channel-per-microphone" class="nav-link" data-scroll-target="#one-channel-per-microphone"><span class="header-section-number">4.1</span> One channel per microphone</a></li>
+  <li><a href="#send-the-guitar-to-a-room" id="toc-send-the-guitar-to-a-room" class="nav-link" data-scroll-target="#send-the-guitar-to-a-room"><span class="header-section-number">4.2</span> Send the guitar to a room</a></li>
+  <li><a href="#pan-place-each-track-in-space" id="toc-pan-place-each-track-in-space" class="nav-link" data-scroll-target="#pan-place-each-track-in-space"><span class="header-section-number">4.3</span> PAN: place each track in space</a></li>
+  <li><a href="#the-bus-adds-the-channels" id="toc-the-bus-adds-the-channels" class="nav-link" data-scroll-target="#the-bus-adds-the-channels"><span class="header-section-number">4.4</span> The bus adds the channels</a></li>
+  </ul></li>
+  <li><a href="#take-home" id="toc-take-home" class="nav-link" data-scroll-target="#take-home"><span class="header-section-number">5</span> Take-home</a>
+  <ul class="collapse">
+  <li><a href="#five-things-to-remember" id="toc-five-things-to-remember" class="nav-link" data-scroll-target="#five-things-to-remember"><span class="header-section-number">5.1</span> Five things to remember</a></li>
+  <li><a href="#next-time-s4-estimation" id="toc-next-time-s4-estimation" class="nav-link" data-scroll-target="#next-time-s4-estimation"><span class="header-section-number">5.2</span> Next time – S4: estimation</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">6</span> References</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">S3 – From the pedalboard to the mixing desk</h1>
+<p class="subtitle lead">Impulse response, convolution, feedback</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="material-bar"><a class="btn" href="slides.html"><strong>Open the slides</strong><span>the slides shown in class for this session</span></a><a class="btn" href="lab.html"><strong>Open the lab</strong><span>the Python notebook of this session</span></a></div>
+<div class="staff"></div>
+<section id="from-the-guitar-to-the-mix" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="from-the-guitar-to-the-mix"><span class="header-section-number">1</span> From the guitar to the mix</h2>
+<!-- part 1 — 3.5 min -->
+<!-- STORYLINE (validated by A. Marmoret, 2026-12-07, seventh version; checked against the slides on 2026-12-14.
+     Follow one guitar track from the instrument to the mix in the order a guitarist meets the blocks:
+     the guitar alone, the amplifier, the pedals placed before it, the mixing desk. Two ideas carry the
+     session: the impulse response with convolution, and feedback; clipping and the compressor are the
+     exceptions.)
+Part 1 - From the guitar to the mix -> the path of a guitar track (plain figure); the guitar alone:
+    photo, dry guitar (waveform, heard); pickups named, not studied                              (3)
+  introduces: path, dry signal, pickup                       requires: x[n], fs (S2)
+Part 2 - The guitar amplifier -> why does a guitar need an amplifier? (photo; tens of mV vs tens of V,
+    +52 dB; its four blocks and the microphone); GAIN: between noise and clipping (three sounds;
+    clipping recalled from S2), headroom; the tone stack is an EQ, frequency response (live demo);
+    MASTER: louder, not different (two sounds at the same loudness); the cabinet: a fixed EQ (curve,
+    without and with, heard; photo); recap                                                    (15.5)
+  introduces: preamp, GAIN, headroom, EQ, frequency response, band, power amp, MASTER, cabinet
+  requires: dB (S1), full scale, clipping (S2)
+Part 3 - Effect pedals -> the pedalboard (photo; the studied pedals as fragments).                (41)
+    Distortion (14): clipping can be an effect (Link Wray, context, not exam); hard clipping
+    (equation, sine and guitar heard); soft clipping (equation, heard); clipping creates new
+    frequencies (live demo); TONE, a low-pass (live demo); recap.
+    Delay (13.5): one echo (equation, heard); one click in, two clicks out (live demo); feedback
+    (equation, live demo, loop-gain box); convolution: any input, the same h (live demo; FIR / IIR as
+    a one-line anecdote -> course text; the DFT of h = frequency response, i.e. convolution in time
+    = multiplication in frequency, same anecdote line; owner 2026-12-16: no slide of its own, recalled
+    in the course text only, with the tone stack and the cabinet as convolutions); recap.
+    Compressor (12): why compress? soft notes get lost (heard); a caricature (heard); its knobs
+    (static curve); ATTACK and RELEASE (pumping heard; a musical tool); it depends on the past; recap.
+  introduces: pedal, hard and soft clipping, low-pass, delay D, impulse response h, convolution,
+    H = DFT of h, linear, time-invariant, feedback, loop gain, threshold, ratio, attack, release, make-up
+  requires: GAIN, frequency response (P2), harmonics (S1)
+Part 4 - The mixing desk -> one channel per microphone (figure; dry vs through its channel); send the
+    guitar to a room (one slide: the room is linear and time-invariant, its impulse response, the
+    reverb as a convolution with SEND; live demo: a click or the guitar sent to three recorded rooms, level in dB); PAN (seen
+    from above, heard); the bus adds the channels (live demo, clipping); recap (the whole mix heard) (14)
+  introduces: channel, room impulse response, SEND, PAN, FADER, bus
+  requires: convolution (P3), GAIN, EQ (P2), compressor (P3)
+Take-home (5 bullets) + next time (S4)                                                         (3)
+Course text only: the full list of pedals and desk controls; a gain as the simplest convolution
+  (aside); the three-clicks argument; why clipping has no impulse response; the EQ knob formula, scipy
+  and measurement; FIR / IIR; the compressor demo and the drum punch; the three room impulse
+  responses; pre-delay.
+Going further boxes: the third knob of an overdrive and aliasing; linearity, time invariance and the
+  convolution sum; amp simulators and the cabinet; chorus and flanger; a real compressor; measuring an
+  impulse response with a sine sweep; reverberation time (RT60); Sabine's formula; fast convolution;
+  pan laws; mastering; the other blocks on the path.
+Estimated: about 70.5 min of material (29 content slides, 6 live demos), about 74.5 min in class
+  (COURSE.md S3, with two candidate cuts).
+-->
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\j}{\mathrm{j}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\DFT}{\operatorname{DFT}}
+\]</span></p>
+</div>
+<section id="the-path-of-a-guitar-track" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="the-path-of-a-guitar-track"><span class="header-section-number">1.1</span> The path of a guitar track</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/overview_1.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The path of a guitar track: a common pedalboard, the guitar amplifier, a microphone, the guitar’s channel on the mixing desk (one identical channel per microphone), and the bus <span class="citation" data-cites="reiss2014audio pakarinen2009review zolzer2011dafx self2014small">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>; <a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>; <a href="#ref-self2014small" role="doc-biblioref">Self 2014</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>This session follows one guitar track, from the instrument to the finished mix. The figure shows the whole path: a pedalboard, the guitar amplifier, a microphone in front of it, one channel of a mixing desk, and the bus that adds all the channels into the mix.</p>
+<p>We follow this path in the order a guitarist meets it: the guitar alone (next section), the amplifier, where an electric guitar almost always goes (part 2), the <em>effect pedals</em> placed between the guitar and the amplifier (part 3), and the mixing desk, where the microphone meets the other instruments (part 4).</p>
+<p>Each block is either an analogue circuit or a few lines of computation on the samples <span class="math inline">\(x[n]\)</span>, between two converters (S2) <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>)</span>. In this session, every block is a computation on <span class="math inline">\(x[n]\)</span>. Each part ends with this figure again, with the blocks explained so far filled in: in blue, the blocks that are linear and time-invariant (defined in part 3, with the delay); in orange, those that are not.</p>
+</section>
+<section id="the-guitar-alone-a-dry-sound" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="the-guitar-alone-a-dry-sound"><span class="header-section-number">1.2</span> The guitar alone: a dry sound</h3>
+<div class="side-figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/guitar_photo.jpg" class="img-fluid figure-img"></p>
+<figcaption>An Ampeg AMG1 electric guitar. Photo: Ghyomogen, CC BY-SA 4.0, Wikimedia Commons <span class="citation" data-cites="ghyomogen2023ampeg">(<a href="#ref-ghyomogen2023ampeg" role="doc-biblioref">Ghyomogen 2023</a>)</span>.</figcaption>
+</figure>
+</div>
+</div>
+<p>The photograph shows an electric guitar, an Ampeg AMG1 (Japan, 1998–2002) <span class="citation" data-cites="ghyomogen2023ampeg">(<a href="#ref-ghyomogen2023ampeg" role="doc-biblioref">Ghyomogen 2023</a>)</span>; its two pickups are the black bars under the strings. The strings vibrate above the <em>pickups</em>, magnets wound with wire, which act as the microphones of the guitar: they turn the vibration into a small voltage <span class="citation" data-cites="elliott2021pickup">(<a href="#ref-elliott2021pickup" role="doc-biblioref">Elliott 2021</a>)</span>. Different pickups give different signals, and guitarists choose them for their sound <span class="citation" data-cites="elliott2021pickup">(<a href="#ref-elliott2021pickup" role="doc-biblioref">Elliott 2021</a>)</span>; this session does not go into them.</p>
+<p>The signal straight out of the guitar cable, before any processing, is the <em>dry</em> signal; once converted (S2), it is the list of samples <span class="math inline">\(x[n]\)</span> in the figure below. Our example is eight seconds of a real electric guitar, recorded straight from its cable (<em>direct input</em>, DI) by a professional player for the Guitar-TECHS dataset (sound: CC BY 4.0) <span class="citation" data-cites="pedroza2025guitartechs">(<a href="#ref-pedroza2025guitartechs" role="doc-biblioref">Pedroza et al. 2025</a>)</span>: a few strummed chords, then a held chord with a melody on top.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/guitar_dry.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>An electric guitar, straight from its cable: the <strong>dry</strong> signal <span class="math inline">\(x[n]\)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>The guitar alone, dry: <audio controls="" src="sounds/guitar_dry.mp3"></audio></p>
+</div>
+<p>It is the running example of the session: every block of the path is applied to it. The drums heard later with it were played over this recording; the bass is a synthesised stand-in, placed on the beats of the guitar.</p>
+<!-- part 2 — 16.5 min -->
+</section>
+</section>
+<section id="the-guitar-amplifier" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="the-guitar-amplifier"><span class="header-section-number">2</span> The guitar amplifier</h2>
+<section id="why-does-a-guitar-need-an-amplifier" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="why-does-a-guitar-need-an-amplifier"><span class="header-section-number">2.1</span> Why does a guitar need an amplifier?</h3>
+<div class="side-figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/amp_photo.jpg" class="img-fluid figure-img"></p>
+<figcaption>Heads on cabinets, and combos. Photo: S. Calyso, CC BY-SA 3.0, Wikimedia Commons <span class="citation" data-cites="calyso2012cowtown">(<a href="#ref-calyso2012cowtown" role="doc-biblioref">Calyso 2012</a>)</span>.</figcaption>
+</figure>
+</div>
+</div>
+<p>An electric guitar is almost never heard on its own: its cable goes into a <a href="https://en.wikipedia.org/wiki/Guitar_amplifier"><em>guitar amplifier</em></a>, which drives a loudspeaker <span class="citation" data-cites="pakarinen2009review wiki_guitar_amplifier">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>; <a href="#ref-wiki_guitar_amplifier" role="doc-biblioref">Wikipedia contributors, n.d.-c</a>)</span>. Some amplifiers come as a <em>head</em> (the electronics alone) placed on a separate box of loudspeakers, the <em>cabinet</em>; others as a <em>combo</em>, with electronics and loudspeaker in one box (photo) <span class="citation" data-cites="wiki_guitar_amplifier">(<a href="#ref-wiki_guitar_amplifier" role="doc-biblioref">Wikipedia contributors, n.d.-c</a>)</span>.</p>
+<p>The pickup voltage is weak. Measured on two electric guitars, it averages 29 to 88 mV RMS depending on the pickup, with peaks from 50 mV up to 850 mV on a strummed chord <span class="citation" data-cites="elliott2021pickup">(<a href="#ref-elliott2021pickup" role="doc-biblioref">Elliott 2021</a>)</span>. A microphone gives even less, a few millivolts <span class="citation" data-cites="eargle2004microphone">(<a href="#ref-eargle2004microphone" role="doc-biblioref">Eargle 2004</a>)</span>.</p>
+<p>A loudspeaker needs much more. A voltage <span class="math inline">\(V\)</span> (RMS) delivers the power <span class="math inline">\(P = V^2 / R\)</span> to a loudspeaker of resistance <span class="math inline">\(R\)</span>. So a 50 W amplifier driving an 8 <span class="math inline">\(\Omega\)</span> loudspeaker (illustrative, common values) needs <span class="math inline">\(V = \sqrt{P R} = \sqrt{50 \times 8} = 20\)</span> V. From about 50 mV to 20 V, the signal must be multiplied by about 400, that is <span class="math inline">\(20\log_{10} 400 \approx +52\)</span> dB (S1). This is the job of the <em>amplifier</em>, which is part of the sound of an electric guitar <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>.</p>
+<p>A guitar amplifier has four blocks:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/amp.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>The guitar amplifier, then a microphone towards the mixing desk <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>.</figcaption>
+</figure>
+</div>
+<ul>
+<li>the <em>preamplifier</em> (preamp) multiplies the weak voltage by a large, adjustable factor, set by the knob GAIN;</li>
+<li>the <em>tone stack</em> shapes the frequencies with three knobs, BASS, MID and TREBLE: it is an EQ;</li>
+<li>the <em>power amplifier</em> gives the signal enough power to move the loudspeaker; its knob MASTER sets the volume;</li>
+<li>the loudspeaker sits in a wooden <em>cabinet</em>, which colours the sound.</li>
+</ul>
+<p>In a studio, a microphone in front of the cabinet records the result and sends it to the mixing desk (part 4). The examples play the guitar straight from its cable (a <em>DI</em> signal, for <em>direct input</em>), then through a clean amplifier (illustrative settings and cabinet, not a measurement). The amplified guitar sounds rounder and less harsh: the cabinet removes the highest frequencies of the strings. Amplifier simulators, in recording programs, reproduce these four blocks (<a href="#gf-amp">Going further</a>).</p>
+<div class="listen">
+<p>The guitar straight from its cable, then through a clean amplifier: <audio controls="" src="sounds/guitar_dry.mp3"></audio> <audio controls="" src="sounds/amp_clean.mp3"></audio></p>
+</div>
+</section>
+<section id="gain-between-noise-and-clipping" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="gain-between-noise-and-clipping"><span class="header-section-number">2.2</span> GAIN: between noise and clipping</h3>
+<p>The preamp is not specific to the guitar amplifier. The same block sits at the top of every channel of a mixing desk, and in the <em>audio interface</em> that connects a microphone or a guitar to a computer. Wherever a weak signal must be made larger, a preamp sets its level with a GAIN knob. Its effect is easiest to see in front of a converter, so this section follows the signal into a recording.</p>
+<p>A microphone gives a few millivolts <span class="citation" data-cites="eargle2004microphone">(<a href="#ref-eargle2004microphone" role="doc-biblioref">Eargle 2004</a>)</span>, a guitar tens of millivolts, while the converter expects a much larger range (S2). Connected directly, the music would use a tiny part of this range: in our illustration, its peaks reach only <span class="math inline">\(-46\)</span> dBFS, about 0.5 % of full scale. With 16 bits, that is about 330 of the 65 536 levels, and 46 dB of SNR lost (S2). The input also adds its own electronic noise, at a fixed level, close to a weak signal. Making the signal louder <em>after</em> the converter is too late: the noise is raised with it, as a hiss (first example). An analogy: measuring a 2 mm ant with a ruler marked every centimetre gives “0 cm” or “1 cm”; it must be magnified <em>before</em> it is measured.</p>
+<p>So an amplifier is placed <em>before</em> the converter: the <em>preamplifier</em>, which multiplies the voltage by a large, adjustable factor, GAIN <span class="citation" data-cites="self2014small">(<a href="#ref-self2014small" role="doc-biblioref">Self 2014</a>, ch.&nbsp;17)</span>. A good preamp adds as little noise as possible (<em>low-noise</em>); it often also sends a supply voltage up the cable to condenser microphones, the <em>phantom power</em> <span class="citation" data-cites="eargle2004microphone">(<a href="#ref-eargle2004microphone" role="doc-biblioref">Eargle 2004</a>)</span>. The gain is given in decibels (S1): <span class="math inline">\(+20\)</span> dB multiplies the voltage by 10, <span class="math inline">\(+6\)</span> dB by 2.</p>
+<p>Too much gain sends the loud passages above full scale: they are clipped (S2), with harmonics that cannot be removed (third example) <span class="citation" data-cites="self2014small">(<a href="#ref-self2014small" role="doc-biblioref">Self 2014</a>)</span>. To set the gain, the engineer asks the musicians to play their loudest passage (a <em>sound check</em>) and turns GAIN while watching the peak meter, in dBFS. The aim is peaks a few dB below 0 dBFS, not at 0 dBFS: during the performance, any note louder than the sound check would clip. This margin is the <a href="https://en.wikipedia.org/wiki/Headroom_(audio_signal_processing)"><em>headroom</em></a>. It costs little: 6 dB of headroom costs about one bit (S2), a small price with 16- or 24-bit converters <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. After recording, the file can be scaled digitally (<em>normalised</em>) so that its true peak reaches 0 dBFS.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/gain_staging.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Too low: the noise comes up. Too high: <strong>clipping</strong> (as in S2), for good. Right: peaks a few dB below 0 dBFS, the <strong>headroom</strong>.</figcaption>
+</figure>
+</div>
+<p>The three examples share a noise floor at <span class="math inline">\(-80\)</span> dBFS (illustrative) and are played at the same loudness, so that only the defects differ: peaks at <span class="math inline">\(-46\)</span> dBFS (hiss), <span class="math inline">\(-6\)</span> dBFS (right), and <span class="math inline">\(+14\)</span> dBFS (every loud note clipped).</p>
+<div class="listen">
+<p>Too low, right, then too high: <audio controls="" src="sounds/gain_too_low.mp3"></audio> <audio controls="" src="sounds/gain_right.mp3"></audio> <audio controls="" src="sounds/gain_too_high.mp3"></audio></p>
+</div>
+<p>In a guitar amplifier, a GAIN pushed too high clips the signal inside the preamp in the same way. Here this clipping is a defect; part 3 shows that guitarists also turn GAIN up on purpose. Setting every level of the chain this way is called <em>gain staging</em> (see <a href="https://www.soundonsound.com/techniques/gain-staging-your-daw-software">Gain staging in your DAW software</a>, Sound On Sound).</p>
+</section>
+<section id="the-tone-stack-an-eq" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="the-tone-stack-an-eq"><span class="header-section-number">2.3</span> The tone stack: an EQ</h3>
+<p>The <em>tone stack</em> shapes the frequencies of the guitar with three knobs, BASS, MID and TREBLE <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>. It is an <a href="https://en.wikipedia.org/wiki/Equalization_(audio)"><em>equaliser</em></a> (EQ): it changes the balance between low, middle and high frequencies, one knob per band <span class="citation" data-cites="reiss2014audio zolzer2011dafx">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>. The same block appears three times on the path: in the amplifier, as an EQ pedal, and on every channel of the desk (LOW, MID, HIGH; part 4).</p>
+<p>An EQ is made of <em>filters</em>. A filter applies a gain to each frequency; this gain, drawn against frequency, is its <em>frequency response</em> <span class="math inline">\(H(f)\)</span>. A pure tone at <span class="math inline">\(f\)</span> comes out at the same frequency, multiplied by <span class="math inline">\(|H(f)|\)</span>:</p>
+<p><span class="math display">\[
+A \cos(2\pi f t) \;\longrightarrow\; |H(f)|\, A \cos\!\big(2\pi f t + \angle H(f)\big).
+\]</span></p>
+<p>A filter therefore creates no frequency: it only changes the level (and phase) of those already present.</p>
+<iframe class="demo" src="../../demos/eq-pedal.html" style="height:405px">
+</iframe>
+<p><em>Try:</em> the demo draws the frequency response of a three-band EQ (thick curve) and applies it to the guitar while it plays. Each dot is one band: up to raise it (<em>boost</em>, positive dB), down to lower it (<em>cut</em>), left or right to move it along the frequencies. Raise MID to <span class="math inline">\(+12\)</span> dB: the guitar sounds nasal and comes forward; move the dot sideways, and the colour of the guitar follows. Pull LOW down: the guitar becomes thin. Switch to the noise, which contains all frequencies: every change of the curve is heard directly.</p>
+<p>Each band has three settings <span class="citation" data-cites="reiss2014audio zolzer2011dafx">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>:</p>
+<ul>
+<li>a <em>frequency</em>: where the band is (in the demo, LOW at 200 Hz, MID at 800 Hz, HIGH at 2.5 kHz);</li>
+<li>a <em>width</em>; for MID, the <em>quality factor</em> <span class="math inline">\(Q\)</span> is the centre frequency divided by the width of the band (<span class="math inline">\(Q = 1\)</span>: about 800 Hz wide);</li>
+<li>a <em>gain</em>: how much the band is raised or lowered.</li>
+</ul>
+<p>LOW and HIGH act on everything below or above their frequency (a <em>shelf</em>); MID acts on a band around its frequency (a <em>peak</em>). The figure shows the three bands fully up (<span class="math inline">\(+12\)</span> dB) and fully down (<span class="math inline">\(-12\)</span> dB); the examples play LOW at <span class="math inline">\(-12\)</span> dB, MID at <span class="math inline">\(+12\)</span> dB and HIGH at <span class="math inline">\(+12\)</span> dB: thin, nasal, then bright, as the curves predict.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/eq_spec.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>LOW, MID and HIGH at <span class="math inline">\(+12\)</span> dB (solid) and <span class="math inline">\(-12\)</span> dB (dashed).</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>LOW <span class="math inline">\(-12\)</span> dB, MID <span class="math inline">\(+12\)</span> dB, HIGH <span class="math inline">\(+12\)</span> dB: <audio controls="" src="sounds/eq_low_cut.mp3"></audio> <audio controls="" src="sounds/resp_boost.mp3"></audio> <audio controls="" src="sounds/eq_high_boost.mp3"></audio></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/eq_knob.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The MID knob, from <span class="math inline">\(-12\)</span> to <span class="math inline">\(+12\)</span> dB.</figcaption>
+</figure>
+</div>
+<p>Each band uses a filter <span class="math inline">\(F\)</span> that keeps only its band: a low-pass at 200 Hz for LOW, a band-pass at 800 Hz for MID, a high-pass at 2.5 kHz for HIGH. The band adds the filtered copy to the dry signal, with a weight set by the gain:</p>
+<p><span class="math display">\[
+y = x + (a - 1)\, F(x), \qquad a = 10^{\text{gain}/20}.
+\]</span></p>
+<p>In the band, <span class="math inline">\(F\)</span> lets the signal through, so <span class="math inline">\(y \approx a\,x\)</span>; outside it, <span class="math inline">\(F\)</span> gives almost nothing, so <span class="math inline">\(y \approx x\)</span>. At 0 dB, <span class="math inline">\(a = 1\)</span> and the band does nothing; a boost has <span class="math inline">\(a &gt; 1\)</span>, a cut <span class="math inline">\(a &lt; 1\)</span>.</p>
+<p>We never compute the inside of <span class="math inline">\(F\)</span> ourselves: we specify it, and a library designs it <span class="citation" data-cites="virtanen2020scipy">(<a href="#ref-virtanen2020scipy" role="doc-biblioref"><span class="nocase">Virtanen et al.</span> 2020</a>)</span>. In Python, the three filters are one line each:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.signal <span class="im">import</span> butter, iirpeak</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>low    <span class="op">=</span> butter(<span class="dv">1</span>, <span class="dv">200</span>, <span class="st">"low"</span>, fs<span class="op">=</span>fs)     <span class="co"># first-order low-pass, 200 Hz</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>mid    <span class="op">=</span> iirpeak(<span class="dv">800</span>, Q<span class="op">=</span><span class="dv">1</span>, fs<span class="op">=</span>fs)         <span class="co"># band around 800 Hz, Q = 1</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>high   <span class="op">=</span> butter(<span class="dv">1</span>, <span class="dv">2500</span>, <span class="st">"high"</span>, fs<span class="op">=</span>fs)   <span class="co"># first-order high-pass, 2.5 kHz</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>They are applied with <code>scipy.signal.lfilter</code>.</p>
+<p>A specification is not a result: the last step is to measure what the EQ really does. Part 3 gives the tool, the <em>impulse response</em>: the output of the EQ for a single click. Its DFT (S2) is the frequency response. The figure shows it for LOW <span class="math inline">\(+6\)</span> dB, MID <span class="math inline">\(-6\)</span> dB and HIGH <span class="math inline">\(+9\)</span> dB, with the specified gains as squares.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/eq_measured.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>LOW <span class="math inline">\(+6\)</span>, MID <span class="math inline">\(-6\)</span>, HIGH <span class="math inline">\(+9\)</span> dB: the click through the EQ, then its DFT.</figcaption>
+</figure>
+</div>
+<p>LOW and HIGH give what was asked: <span class="math inline">\(+5.8\)</span> dB at 50 Hz and <span class="math inline">\(+8.9\)</span> dB at 12 kHz. MID gives only <span class="math inline">\(-3.2\)</span> dB at 800 Hz, because the bands overlap: at 800 Hz, LOW still adds 0.7 dB and HIGH 2.1 dB. The bands multiply, so their gains in dB add up: <span class="math inline">\(-6 + 0.7 + 2.1 \approx -3.2\)</span> dB. A useful habit: <em>specify</em> an effect in musical terms, <em>apply</em> it, <em>measure</em> it, and <em>explain</em> the difference.</p>
+</section>
+<section id="master-louder-not-different" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="master-louder-not-different"><span class="header-section-number">2.4</span> MASTER: louder, not different</h3>
+<p>The <em>power amplifier</em> gives the signal enough power to move the loudspeaker; its knob MASTER (or VOLUME) sets how loud the amplifier plays <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>. GAIN and MASTER both multiply the signal: why two knobs? Because of where they sit with respect to the clipping of the preamp.</p>
+<ul>
+<li>GAIN comes <em>before</em> the clipping: once the signal clips, its shape, and so its sound, changes.</li>
+<li>MASTER comes <em>after</em> the clipping: it scales an already shaped signal, so it changes the loudness only.</li>
+</ul>
+<p>With only multiplications and filters, the order would not matter; the clipping between them makes it matter. The examples play the same amplifier at the same loudness: low GAIN (clean, MASTER up), then high GAIN (<span class="math inline">\(G = 10\)</span>, the preamp clips, MASTER down).</p>
+<div class="listen">
+<p>Same loudness: GAIN low, MASTER high; then GAIN high, MASTER low: <audio controls="" src="sounds/amp_clean.mp3"></audio> <audio controls="" src="sounds/amp_gain_high.mp3"></audio></p>
+</div>
+<p>Same loudness, different sound. A high GAIN with a low MASTER gives a distorted sound at a reasonable volume, which part 3 explains.</p>
+<p>“MASTER only changes the loudness” is a simplification:</p>
+<ul>
+<li>pushed very hard, the power amplifier clips too, and a valve (vacuum-tube) power amplifier adds its own saturation <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>;</li>
+<li>close to its limits, a real loudspeaker distorts as well [source needed];</li>
+<li>our ears hear low and high frequencies relatively louder at high levels (the equal-loudness contours of S1 are flatter there) <span class="citation" data-cites="iso2003equal">(<a href="#ref-iso2003equal" role="doc-biblioref">International Organization for Standardization 2003</a>)</span>, so a louder amplifier sounds fuller, although the spectrum is only scaled.</li>
+</ul>
+<!-- TODO(Axel): [source needed] on loudspeaker distortion was already open; keep or drop the bullet. -->
+</section>
+<section id="the-cabinet-an-eq-you-cannot-turn" class="level3" data-number="2.5">
+<h3 data-number="2.5" class="anchored" data-anchor-id="the-cabinet-an-eq-you-cannot-turn"><span class="header-section-number">2.5</span> The cabinet: an EQ you cannot turn</h3>
+<div class="side-figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/cabinet_photo.jpg" class="img-fluid figure-img"></p>
+<figcaption>Cabinets on stage. Photo: Jaakonam, CC BY-SA 3.0, Wikimedia Commons <span class="citation" data-cites="jaakonam2008marshall">(<a href="#ref-jaakonam2008marshall" role="doc-biblioref">Jaakonam 2008</a>)</span>.</figcaption>
+</figure>
+</div>
+</div>
+<p>The last block is the loudspeaker in its box, the <em>cabinet</em>; the photograph shows eighteen of them stacked on a festival stage <span class="citation" data-cites="jaakonam2008marshall">(<a href="#ref-jaakonam2008marshall" role="doc-biblioref">Jaakonam 2008</a>)</span>. Together, the loudspeaker and its box reproduce some frequencies more than others: they act as an EQ whose knobs cannot be turned <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>. Each cabinet has its own response, which is why guitarists choose a cabinet as carefully as an amplifier. Our cabinet (illustrative, not measured) removes the frequencies below about 80 Hz, has a small bump around 120 Hz and a peak near 2.5 kHz, and falls steeply above 5 kHz.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/cabinet_response.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption>One illustrative cabinet, not a measurement.</figcaption>
+</figure>
+</div>
+<p>With it, the guitar sounds rounder and less harsh.</p>
+<div class="listen">
+<p>Without, then with the cabinet: <audio controls="" src="sounds/cab_off.mp3"></audio> <audio controls="" src="sounds/amp_clean.mp3"></audio></p>
+</div>
+<p>It matters even more for a distorted guitar, whose fizzy top it removes (<a href="#gf-amp">Going further</a>). Like an EQ, the cabinet is linear and time-invariant: part 3 shows that a single measurement, its impulse response, then describes it fully.</p>
+<p>In a studio, a <em>microphone</em> in front of the cabinet records the result for the mixing desk (part 4); its type and position change the sound too <span class="citation" data-cites="eargle2004microphone">(<a href="#ref-eargle2004microphone" role="doc-biblioref">Eargle 2004</a>)</span>.</p>
+<div class="box">
+<p>A guitar amplifier: GAIN (the preamp, between noise and clipping), an EQ (the tone stack), MASTER (the power amplifier, the volume), and a cabinet (a fixed EQ).</p>
+</div>
+<p><img src="figures/amp.svg" class="img-fluid" style="width:100.0%"></p>
+<p>A guitar amplifier has four blocks, followed by a microphone:</p>
+<ul>
+<li>the preamp multiplies the weak voltage by GAIN, well above the noise but with headroom below full scale;</li>
+<li>the tone stack is an EQ, whose frequency response predicts the sound;</li>
+<li>the power amplifier drives the loudspeaker; MASTER, after the clipping, sets the volume without changing the sound (within limits);</li>
+<li>the cabinet acts as a fixed EQ.</li>
+</ul>
+<p>The GAIN and EQ of each desk channel, and the EQ pedal, are the same blocks. Turned up too high, the preamp clips: guitarists do it on purpose, in the amplifier or with pedals before it.</p>
+<!-- part 3 — 41 min (distortion 15, delay 14, compressor 12) -->
+</section>
+</section>
+<section id="effect-pedals" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="effect-pedals"><span class="header-section-number">3</span> Effect pedals</h2>
+<section id="before-the-amplifier-pedals" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="before-the-amplifier-pedals"><span class="header-section-number">3.1</span> Before the amplifier: pedals</h3>
+<div class="side-figure">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/pedalboard_photo.jpg" class="img-fluid figure-img"></p>
+<figcaption>A real pedalboard, from its owner’s description: tuner, compressor (MXR Dyna Comp), octave (EHX POG), wah (Vox), overdrive (Maxon OD-9), distortion (ProCo RAT), fuzz (EHX Big Muff), EQ (EHX Tube EQ), tremolo (EHX Pulsar). Photo: Michael Morel, CC BY 2.0, via Wikimedia Commons <span class="citation" data-cites="morel2007pedalboard">(<a href="#ref-morel2007pedalboard" role="doc-biblioref">Morel 2007</a>)</span>.</figcaption>
+</figure>
+</div>
+</div>
+<p>Between the guitar and the amplifier, guitarists place a chain of <a href="https://en.wikipedia.org/wiki/Effects_unit"><em>effect pedals</em></a>: small boxes switched with the foot, often fixed on a <em>pedalboard</em> <span class="citation" data-cites="reiss2014audio">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/pedal_path_2.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The pedalboard of the opening figure; in colour, the pedals studied in this session.</figcaption>
+</figure>
+</div>
+<p>The choice and order of pedals vary between guitarists; the figure shows a common board, signal from left to right, top row first:</p>
+<ul>
+<li><em>tuner</em>: shows whether each string is in tune (S4); it does not change the sound;</li>
+<li><em>wah</em>: boosts a narrow band of frequencies, moved up and down with the foot;</li>
+<li><em>compressor</em>: evens out loud and soft notes (below);</li>
+<li><em>overdrive</em>, <em>distortion</em> and <em>fuzz</em>: three degrees of clipping on purpose (below);</li>
+<li><em>EQ</em>: as the tone stack (part 2);</li>
+<li><em>chorus</em> and <em>flanger</em>: add a copy through a short delay that moves slowly (<a href="#gf-chorus">Going further</a>);</li>
+<li><em>phaser</em>: a chain of filters whose effect sweeps up and down the spectrum;</li>
+<li><em>tremolo</em>: the volume goes up and down a few times per second;</li>
+<li><em>delay</em>: echoes (below);</li>
+<li><em>reverb</em>: the sound of a room, as on the desk (part 4);</li>
+<li><em>looper</em>: records a phrase and plays it back in a loop.</li>
+</ul>
+<p>This session studies the distortion pedals, the delay and the compressor. The compressor usually comes early on the board, but it is the hardest to understand, so it comes last here. Many other pedals are variants: a wah and a phaser are moving filters, a chorus is a moving delay, a tremolo is a moving gain (<a href="#gf-others">Going further</a>).</p>
+</section>
+<section id="clipping-can-be-an-effect-distortion" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="clipping-can-be-an-effect-distortion"><span class="header-section-number">3.2</span> Clipping can be an effect! Distortion</h3>
+<p>To <a href="https://en.wikipedia.org/wiki/Distortion_(music)"><em>distort</em></a> a signal is to change the shape of its waveform, not only its size: a gain scales a waveform, a distortion bends it. Part 2 treated the clipping of a preamp as a defect; for guitarists, a distorted guitar is a sound of its own.</p>
+<div class="listen">
+<p>The amplifier of part 2, GAIN turned up: <audio controls="" src="sounds/amp_gain_high.mp3"></audio></p>
+</div>
+<p>In 1958, Link Wray recorded an instrumental, <em>Rumble</em>, his first big hit <span class="citation" data-cites="npr2005wray">(<a href="#ref-npr2005wray" role="doc-biblioref">NPR 2005</a>)</span>. He was not happy with the sound of his amplifier and pierced holes in the cone of its loudspeaker to add distortion <span class="citation" data-cites="npr2005wray">(<a href="#ref-npr2005wray" role="doc-biblioref">NPR 2005</a>)</span>. A torn cone cannot follow the signal faithfully: like clipping, it breaks the proportionality between signal and movement, and creates frequencies that were not in the signal. Guitarists such as Pete Townshend and John Lennon were influenced by his work <span class="citation" data-cites="npr2005wray">(<a href="#ref-npr2005wray" role="doc-biblioref">NPR 2005</a>)</span>. Distortion pedals produce this kind of sound on purpose, with the curves of the next sections. This history is not exam material; the recording is under copyright and not reproduced here.</p>
+</section>
+<section id="hard-clipping-the-peaks-cut-flat" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="hard-clipping-the-peaks-cut-flat"><span class="header-section-number">3.3</span> Hard clipping: the peaks cut flat</h3>
+<p>In S2 and in part 2, clipping was an accident. A distortion pedal does it on purpose: it amplifies the signal by its GAIN <span class="math inline">\(G\)</span>, then clips it at full scale <span class="citation" data-cites="reiss2014audio">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>, ch.&nbsp;7)</span>:</p>
+<p><span class="math display">\[
+y[n] = \max\big(-1,\ \min(1,\ G\,x[n])\big).
+\]</span></p>
+<p>This is <em>hard clipping</em>. The curve (left of the figure) is a line of slope <span class="math inline">\(G\)</span> between <span class="math inline">\(-1/G\)</span> and <span class="math inline">\(1/G\)</span>, flat beyond: every sample larger than <span class="math inline">\(1/G\)</span> in absolute value comes out at <span class="math inline">\(\pm 1\)</span>. A sine (right) comes out with flat tops and sharp corners; with a large <span class="math inline">\(G\)</span>, it becomes almost a square wave.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/clip_hard.svg" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Amplify by GAIN <span class="math inline">\(G\)</span>, then clip at <span class="math inline">\(\pm 1\)</span>: flat tops, sharp corners <span class="citation" data-cites="reiss2014audio">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>, ch.&nbsp;7)</span>.</figcaption>
+</figure>
+</div>
+<p>The examples play a 220 Hz sine with <span class="math inline">\(G = 2\)</span> and the guitar with <span class="math inline">\(G = 10\)</span> (illustrative values; all clipping examples are loudness-matched).</p>
+<div class="listen">
+<p>Sine 220 Hz, <span class="math inline">\(G = 2\)</span> <audio controls="" src="sounds/clip_hard_sine.flac"></audio></p>
+</div>
+<div class="listen">
+<p>Guitar, <span class="math inline">\(G = 10\)</span> <audio controls="" src="sounds/clip_hard_guitar.mp3"></audio></p>
+</div>
+<p>The sound is harsh and buzzing: sharp corners mean strong high harmonics (demo below). Hard clipping is the basis of <em>distortion</em> pedals and, pushed until the output is almost square, of <em>fuzz</em> pedals <span class="citation" data-cites="reiss2014audio zolzer2011dafx">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>, ch.&nbsp;7; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;4)</span>. The names are not standardised, and real circuits clip more or less softly.</p>
+</section>
+<section id="soft-clipping-the-corners-rounded" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="soft-clipping-the-corners-rounded"><span class="header-section-number">3.4</span> Soft clipping: the corners rounded</h3>
+<p>An overdrive pedal flattens the large samples progressively instead of cutting them: this is <em>soft clipping</em>, often with the hyperbolic tangent <span class="citation" data-cites="yeh2009digital">(<a href="#ref-yeh2009digital" role="doc-biblioref">Yeh 2009, sec. 2.3</a>)</span>:</p>
+<p><span class="math display">\[
+y[n] = \tanh(G\,x[n]) / \tanh(G).
+\]</span></p>
+<p>For small samples, <span class="math inline">\(\tanh(u) \approx u\)</span>: the curve is almost a line of slope <span class="math inline">\(G/\tanh(G)\)</span>. For large samples, it bends smoothly towards <span class="math inline">\(\pm 1\)</span> instead of hitting a ceiling. Dividing by <span class="math inline">\(\tanh(G)\)</span> keeps the output in <span class="math inline">\([-1, 1]\)</span>: an input of <span class="math inline">\(\pm 1\)</span> comes out at exactly <span class="math inline">\(\pm 1\)</span>. The figure compares the two curves for <span class="math inline">\(G = 2\)</span>: same flat tops, rounded corners.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/clip_soft.svg" class="img-fluid figure-img" style="width:88.0%"></p>
+<figcaption>Same <span class="math inline">\(G\)</span>: rounded corners, weaker high harmonics, a warmer sound <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;4)</span>.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/drive_curve.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>The soft curve for three values of GAIN: <span class="math inline">\(G = 1\)</span> is almost a straight line, <span class="math inline">\(G = 30\)</span> turns any sine into an almost square wave <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;4)</span>.</figcaption>
+</figure>
+</div>
+<p>At the same GAIN and loudness, the soft versions sound warmer and less buzzy: rounded corners mean weaker high harmonics.</p>
+<div class="listen">
+<p>Sine 220 Hz, <span class="math inline">\(G = 2\)</span> <audio controls="" src="sounds/clip_soft_sine.flac"></audio></p>
+</div>
+<div class="listen">
+<p>Guitar, <span class="math inline">\(G = 10\)</span> <audio controls="" src="sounds/clip_soft_guitar.mp3"></audio></p>
+</div>
+<p>This gentle flattening resembles the saturation of a valve amplifier pushed beyond its limits <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>. Mixing desks and recording programs offer the same block as <em>saturation</em>, used in small amounts to make a track warmer or denser. Most overdrive pedals also have TONE (below) and LEVEL (<a href="#gf-overdrive">Going further</a>).</p>
+<details class="going-further" id="gf-overdrive">
+<summary>
+<strong>Going further</strong> — The third knob of an overdrive pedal, and aliasing
+</summary>
+<div class="going-further-body">
+<p>Besides GAIN and TONE, an overdrive pedal has LEVEL: the output volume, needed because a clipped signal is louder. Real distortion and fuzz circuits often clip the positive and negative halves differently (an <em>asymmetric</em> curve), which also creates even harmonics <span class="citation" data-cites="reiss2014audio">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>, ch.&nbsp;7)</span>.</p>
+<p>A digital overdrive has a problem that an analog pedal does not have: aliasing. An analog pedal clips a continuous voltage, so the new harmonics can go as high as they like. A computer clips <em>samples</em>, at a rate <span class="math inline">\(f_s\)</span>, and no frequency above <span class="math inline">\(f_s/2\)</span> can exist in them: the harmonics created above <span class="math inline">\(f_s/2\)</span> fold back below it (S2), to frequencies that are not harmonics of the note. Example at <span class="math inline">\(f_s = 44.1\)</span> kHz: a 1760 Hz note, hard-clipped. Its harmonic 25, at 44 000 Hz, folds back to <span class="math inline">\(44\,100 - 44\,000 = 100\)</span> Hz: a low hum under a high note. Hard clipping, with stronger high harmonics, makes this worse; low notes suffer less, because their folded harmonics are of high order, so weak.</p>
+<p>The usual fix is <em>oversampling</em> <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>: raise the sampling rate 4 or 8 times (more samples for the same sound), clip there, where the new harmonics have room below the new <span class="math inline">\(f_s/2\)</span>, then low-pass at the original <span class="math inline">\(f_s/2\)</span> and return to the original rate. The harmonics above 22.05 kHz are then removed by the filter instead of folding back. The lab’s extension does it, and the aliases fall by about 50 dB. The same holds for the clipping of S2 (<a href="../s2_digital/handout.html#gf-clipping">Going further of S2</a>).</p>
+</div>
+</details>
+</section>
+<section id="clipping-creates-new-frequencies" class="level3" data-number="3.5">
+<h3 data-number="3.5" class="anchored" data-anchor-id="clipping-creates-new-frequencies"><span class="header-section-number">3.5</span> Clipping creates new frequencies</h3>
+<p>What does clipping do to the frequencies? The demo clips a sine or the guitar, and draws the harmonics of the output.</p>
+<iframe class="demo" src="../../demos/overdrive.html" style="height:385px">
+</iframe>
+<p><em>Try:</em> the demo opens on a 220 Hz sine through hard clipping, <span class="math inline">\(G = 2\)</span>. Raise GAIN while it plays: the output tends to a square wave, and its harmonics (bars, right) grow. Switch to Soft at the same GAIN: the same harmonics appear, but the high ones are much weaker (dashed outlines: the other curve). Then switch to the guitar.</p>
+<p>The clipped sine keeps the same period, so it is a sum of harmonics of 220 Hz (S1). Both curves are symmetric, so only odd harmonics appear (3, 5, 7, …), as for the clarinet of S1. For a square wave, the limit of hard clipping, they are known exactly:</p>
+<p><span class="math display">\[
+\mathrm{sq}(t) = \frac{4}{\pi} \sum_{k \text{ odd}} \frac{1}{k} \sin(2\pi k f_0 t),
+\]</span></p>
+<p>so harmonic <span class="math inline">\(k\)</span> only decays like <span class="math inline">\(1/k\)</span>: this is the buzz. These harmonics were not in the input: clipping <em>creates</em> frequencies. On the guitar, each partial of each note creates its own harmonics, and two notes together also create sums and differences of their frequencies, which sound rough.</p>
+<p>No gain or EQ can do this: they only scale frequencies already present. Clipping can, because it is not linear: doubling the input does not double the output. The section on convolution shows why no impulse response can describe a clipping pedal.</p>
+</section>
+<section id="tone-a-low-pass-after-the-clipping" class="level3" data-number="3.6">
+<h3 data-number="3.6" class="anchored" data-anchor-id="tone-a-low-pass-after-the-clipping"><span class="header-section-number">3.6</span> TONE: a low-pass after the clipping</h3>
+<p>Clipping adds high harmonics, and a fully clipped guitar can sound fizzy. TONE is a <em>low-pass filter</em> after the curve: it keeps the low frequencies and turns the high ones down <span class="citation" data-cites="yeh2009digital">(<a href="#ref-yeh2009digital" role="doc-biblioref">Yeh 2009, sec. 2.4</a>)</span>. Like the EQ of part 2, it is described by its frequency response. “Tone”, in TONE and tone stack, means the colour of the sound, not a pure tone.</p>
+<iframe class="demo" src="../../demos/tone.html" style="height:385px">
+</iframe>
+<p><em>Try:</em> the demo plays a 220 Hz sine through soft clipping (<span class="math inline">\(G = 4\)</span>), then TONE, and draws the frequency response of TONE (black curve); the bars are the harmonics after TONE, the dashed outlines before it. Move TONE down from 20 kHz: frequencies below the TONE frequency pass almost unchanged, those above lose about 6 dB each time the frequency doubles; the highest harmonics go first, and the sound darkens. Then switch to the guitar. The filter removes part of what the clipping created, and creates nothing; the cabinet (part 2) does a similar job with a fixed curve.</p>
+<div class="listen">
+<p>The soft-clipped guitar above, TONE open, then TONE at 1.5 kHz (same loudness): <audio controls="" src="sounds/clip_soft_guitar.mp3"></audio> <audio controls="" src="sounds/tone_dark.mp3"></audio></p>
+</div>
+<div class="box">
+<p>Overdrive, distortion, fuzz: one process, clipping, soft (overdrive) or hard (distortion, fuzz). It creates harmonics: not linear.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/overview_r3.svg" class="nostretch img-fluid quarto-figure quarto-figure-center figure-img" style="width:46.0%"></p>
+</figure>
+</div>
+<p>Overdrive, distortion and fuzz pedals share one process, amplify then clip <span class="citation" data-cites="reiss2014audio zolzer2011dafx">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>, ch.&nbsp;7; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;4)</span>:</p>
+<ul>
+<li>an overdrive clips softly, for example <span class="math inline">\(\tanh(G x)/\tanh(G)\)</span>: rounded corners, a warmer sound;</li>
+<li>a distortion clips hard: flat tops, sharp corners, a harsh, buzzing sound;</li>
+<li>a fuzz clips hard with a very high gain, until the output is almost square.</li>
+</ul>
+<p>Real circuits lie anywhere between these cases. All create harmonics that were not in the input: clipping is not linear. TONE, a low-pass filter, turns the highest of them down. The figure shows the blocks explained so far, filled (outlined: still to come). Clipping changes each sample on its own, whatever came before; the delay works on time.</p>
+<!-- part 3, the delay — 14 min -->
+</section>
+<section id="one-echo-the-delay-pedal" class="level3" data-number="3.7">
+<h3 data-number="3.7" class="anchored" data-anchor-id="one-echo-the-delay-pedal"><span class="header-section-number">3.7</span> One echo: the delay pedal</h3>
+<p>The delay pedal adds to its input <span class="math inline">\(x[n]\)</span> a copy of itself, delayed by <span class="math inline">\(D\)</span> samples and multiplied by <span class="math inline">\(g\)</span> <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>:</p>
+<p><span class="math display">\[
+y[n] = x[n] + g\, x[n - D].
+\]</span></p>
+<p>TIME sets the delay in seconds, <span class="math inline">\(D/f_s\)</span>, and MIX sets the level <span class="math inline">\(g\)</span> of the echo: here, the echo comes 375 ms after each note, at 60 % of its amplitude. The computer keeps the last <span class="math inline">\(D\)</span> input samples in memory, a <em>delay line</em>. On a mixing desk, the same echo comes from a delay unit fed by a <em>send</em> (part 4).</p>
+<div class="listen">
+<p>TIME <span class="math inline">\(= D/f_s = 375\)</span> ms, MIX <span class="math inline">\(= g = 0.6\)</span> <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>: <audio controls="" src="sounds/delay_guitar.mp3"></audio></p>
+</div>
+<p>The impulse response, linearity and convolution come from your signal-processing course; these sections recall them on a pedal. For a refresher, see the Wikipedia articles on the <a href="https://en.wikipedia.org/wiki/Impulse_response">impulse response</a>, <a href="https://en.wikipedia.org/wiki/Linear_time-invariant_system">linear time-invariant systems</a> and <a href="https://en.wikipedia.org/wiki/Convolution">convolution</a> <span class="citation" data-cites="wiki_impulse wiki_lti wiki_convolution">(<a href="#ref-wiki_impulse" role="doc-biblioref">Wikipedia contributors, n.d.-d</a>, <a href="#ref-wiki_lti" role="doc-biblioref">n.d.-f</a>, <a href="#ref-wiki_convolution" role="doc-biblioref">n.d.-a</a>)</span>.</p>
+<p>Feed the pedal the simplest input, a single click: the <em>unit impulse</em> <span class="math inline">\(\delta[n]\)</span>, equal to 1 at <span class="math inline">\(n = 0\)</span> and 0 elsewhere. The output is the <em>impulse response</em> of the pedal, <span class="math inline">\(h[n]\)</span> <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>, ch.&nbsp;2)</span>. For the delay pedal, <span class="math inline">\(h[n] = \delta[n] + g\,\delta[n - D]\)</span>: the click, then its echo. A one-sample click is too short to hear well, so the sounds use a 30 ms <em>tick</em>, like a metronome; the figures use the true unit impulse.</p>
+<iframe class="demo" src="../../demos/delay-pedal.html" style="height:305px">
+</iframe>
+<p><em>Try:</em> the demo opens on the guitar (TIME 375 ms, MIX 0.6); its knobs are locked while it plays: stop, change, play again. Switch to the click: each click comes out as two clicks, 375 ms apart, the second 0.6 times as loud. Back on the guitar, lower TIME to 30 ms: the echo comes closer to each note, until it is no longer heard as a separate event.</p>
+<p>For a large class of boxes, the impulse response tells everything the box will ever do to any signal: the section on convolution explains why.</p>
+</section>
+<section id="feedback-the-output-goes-back-in" class="level3" data-number="3.8">
+<h3 data-number="3.8" class="anchored" data-anchor-id="feedback-the-output-goes-back-in"><span class="header-section-number">3.8</span> Feedback: the output goes back in</h3>
+<p>To repeat the echo, the pedal delays its <em>output</em> and adds it back <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>:</p>
+<p><span class="math display">\[
+y[n] = x[n] + g\, y[n - D].
+\]</span></p>
+<p>The output returns into the delay line: this is <em>feedback</em>, and <span class="math inline">\(g\)</span> is the <em>loop gain</em>, applied at each trip around the loop. A click comes out at <span class="math inline">\(n = 0\)</span>, again after <span class="math inline">\(D\)</span> samples times <span class="math inline">\(g\)</span>, after <span class="math inline">\(2D\)</span> samples times <span class="math inline">\(g^2\)</span>, and so on:</p>
+<p><span class="math display">\[
+h[n] = \delta[n] + g\,\delta[n - D] + g^2\,\delta[n - 2D] + \dots = \sum_{i=0}^{\infty} g^i\, \delta[n - iD].
+\]</span></p>
+<p>FEEDBACK sets <span class="math inline">\(g\)</span>, and so how long the echoes last; in theory, they never stop.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/feedback_loop.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>The feedback delay as blocks, and its impulse response (<span class="math inline">\(D = 375\)</span> ms, <span class="math inline">\(g = 0.6\)</span>) <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>.</figcaption>
+</figure>
+</div>
+<p>If <span class="math inline">\(|g| &lt; 1\)</span>, the echoes decay and the sound dies out. If <span class="math inline">\(|g| &gt; 1\)</span>, each echo is larger than the one before, and the sound grows without bound: the loop is <em>unstable</em>.</p>
+<div class="box">
+<p>Each trip around the loop multiplies the echo by <span class="math inline">\(g\)</span>, the <strong>loop gain</strong>: it must be below 1.</p>
+</div>
+<p>In a real pedal, the growth stops at the limits of the electronics (clipping, S2), and the pedal screams; guitarists sometimes do it on purpose. Every loop obeys this rule: a microphone and a loudspeaker in the same room whistle when the loop gain exceeds 1 (the <em>Larsen effect</em>, or <a href="https://en.wikipedia.org/wiki/Audio_feedback">audio feedback</a>).</p>
+<p><em>Ask yourself:</em> compare with the one-echo pedal: what comes out for one click?</p>
+<iframe class="demo" src="../../demos/delay-pedal.html?feedback" style="height:305px">
+</iframe>
+<p><em>Try:</em> the demo opens on the click (one every 4 s), FEEDBACK at 0.6; a cursor lights up each echo as you hear it (stop it to change a knob). Raise FEEDBACK to 0.9: the echoes last longer, each only 10 % smaller than the one before. Then raise it above 1 (lower your volume first): each echo is louder than the last, and the meter rises above 0 dBFS. The demo limits the sound at <span class="math inline">\(-6\)</span> dBFS; without this protection, it would keep growing.</p>
+<div class="listen">
+<p>The guitar with FEEDBACK <span class="math inline">\(g = 0.6\)</span>, then with <span class="math inline">\(g = 1.05\)</span> (<strong>loud</strong> at the end): <audio controls="" src="sounds/feedback_guitar.mp3"></audio> <audio controls="" src="sounds/feedback_unstable.mp3"></audio></p>
+</div>
+<p>In the second example, the guitar stops after 4 s but the echoes keep growing; the file is normalised so that its loudest point, at the end, is at <span class="math inline">\(-6\)</span> dBFS.</p>
+</section>
+<section id="convolution-any-input-the-same-h" class="level3" data-number="3.9">
+<h3 data-number="3.9" class="anchored" data-anchor-id="convolution-any-input-the-same-h"><span class="header-section-number">3.9</span> Convolution: any input, the same <span class="math inline">\(h\)</span></h3>
+<p>We measured the impulse response of the delay pedal with one click. Can we now predict what it does to the drums or the guitar, without trying? For a large class of boxes, yes.</p>
+<p>Each sample of a signal is a click: <span class="math inline">\(x[k]\)</span> is a unit impulse at position <span class="math inline">\(k\)</span>, scaled by <span class="math inline">\(x[k]\)</span>, and the signal is the sum of these clicks:</p>
+<p><span class="math display">\[
+x[n] = \sum_{k} x[k]\, \delta[n - k].
+\]</span></p>
+<p>Suppose the box has two properties:</p>
+<ul>
+<li><em>linear</em>: scaling the input scales the output by the same factor, and a sum of inputs gives the sum of their outputs;</li>
+<li><em>time-invariant</em>: the box behaves the same at every instant; a click sent one second later gives the same response, one second later.</li>
+</ul>
+<p>Then the click <span class="math inline">\(x[k]\,\delta[n-k]\)</span> gives <span class="math inline">\(x[k]\,h[n-k]\)</span>: the impulse response shifted to <span class="math inline">\(k\)</span> (time invariance) and scaled by <span class="math inline">\(x[k]\)</span> (linearity). The whole input gives the sum of these responses (linearity again), the <em>convolution</em> of <span class="math inline">\(x\)</span> with <span class="math inline">\(h\)</span> <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>, ch.&nbsp;2)</span>:</p>
+<p><span class="math display">\[
+y[n] = \sum_k x[k]\, h[n-k] = (h * x)[n].
+\]</span></p>
+<p>Each input sample launches a copy of the impulse response, and the output is the sum of all the copies. For the delay pedal, the sum has two terms, and gives back <span class="math inline">\(y[n] = x[n] + g\,x[n-D]\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/conv_sum.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Left: an input of three samples, as a sum of three clicks. Right: each click gives its own copy of the impulse response of the delay pedal (<span class="math inline">\(D = 3\)</span> samples, <span class="math inline">\(g = 0.6\)</span>); their sum is the output <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>, ch.&nbsp;2)</span>.</figcaption>
+</figure>
+</div>
+<p>The examples play three ticks of different heights, 0.1 s apart, then the same ticks through the delay pedal: they come back 375 ms later, as one group of echoes.</p>
+<div class="listen">
+<p>Three ticks, then the same ticks through the delay pedal: <audio controls="" src="sounds/clicks_in.flac"></audio> <audio controls="" src="sounds/clicks_out.flac"></audio></p>
+</div>
+<iframe class="demo" src="../../demos/convolution.html" style="height:255px">
+</iframe>
+<p><em>Try:</em> the demo applies two impulse responses, one echo and feedback, to three inputs (stop it to change them). With the drums and one echo, every hit comes back once, 375 ms later; with feedback, again and again. The same <span class="math inline">\(h\)</span> works for the click, the drums and the guitar: it describes the box for every input.</p>
+<p>This holds for any linear and time-invariant (LTI) box: an echo, an EQ, a cabinet, a room (part 4), a fader (<a href="#gf-lti">Going further</a> gives the formal argument). A multiplication by a number <span class="math inline">\(a\)</span> is the simplest case: its impulse response is a single click of height <span class="math inline">\(a\)</span>, <span class="math inline">\(h[n] = a\,\delta[n]\)</span>.</p>
+<p>It fails otherwise, and clipping is the first example. Clipping is not linear: sines of amplitude 0.1 and 0.2 through the soft curve with <span class="math inline">\(G = 30\)</span> come out almost identical, both flattened, whereas a linear box would double the output (left of the figure). We can still feed it a click: a click of height 0.5 gives a single click of height <span class="math inline">\(c(0.5)\)</span>, with <span class="math inline">\(c\)</span> the curve. Convolving a sine with this “impulse response” predicts a sine with no harmonics (right, grey); the real output has odd harmonics up to high orders (orange). Without linearity, <span class="math inline">\(h\)</span> describes only the output for one click of one height; a clipping pedal is described by its curve instead.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/drive_ir_fails.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Left: doubling the input does not double the output. Right: the “impulse response” measured with a click predicts a sine with no harmonics (grey); the real output has them (orange). Soft clipping, <span class="math inline">\(G = 30\)</span>.</figcaption>
+</figure>
+</div>
+<details class="going-further" id="gf-lti">
+<summary>
+<strong>Going further</strong> — Linearity, time invariance and the convolution sum
+</summary>
+<div class="going-further-body">
+<p>The argument above, with formulas <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>, ch.&nbsp;2)</span>. Write <span class="math inline">\(\mathcal{T}\{x\}\)</span> the output of the box for the input <span class="math inline">\(x\)</span>.</p>
+<ul>
+<li><em>Linear</em>: <span class="math inline">\(\mathcal{T}\{a x_1 + b x_2\} = a\,\mathcal{T}\{x_1\} + b\,\mathcal{T}\{x_2\}\)</span> for all inputs <span class="math inline">\(x_1, x_2\)</span> and numbers <span class="math inline">\(a, b\)</span>.</li>
+<li><em>Time-invariant</em>: if <span class="math inline">\(y = \mathcal{T}\{x\}\)</span>, then the input <span class="math inline">\(x[n - k]\)</span> gives the output <span class="math inline">\(y[n - k]\)</span>.</li>
+</ul>
+<p>Let <span class="math inline">\(h = \mathcal{T}\{\delta\}\)</span>. Time invariance gives <span class="math inline">\(\mathcal{T}\{\delta[n-k]\} = h[n-k]\)</span>. Writing <span class="math inline">\(x[n] = \sum_k x[k]\,\delta[n-k]\)</span> and using linearity,</p>
+<p><span class="math display">\[
+y[n] = \mathcal{T}\Big\{\sum_k x[k]\,\delta[\cdot - k]\Big\}[n] = \sum_k x[k]\,h[n-k] = (h * x)[n].
+\]</span></p>
+<p>Each property is used once; without either, the formula fails. The overdrive breaks linearity; the compressor breaks both.</p>
+</div>
+</details>
+<details class="going-further" id="gf-amp">
+<summary>
+<strong>Going further</strong> — Amp simulators and the cabinet
+</summary>
+<div class="going-further-body">
+<p>Software <em>amp simulators</em> reproduce the four blocks of the guitar amplifier <span class="citation" data-cites="pakarinen2009review">(<a href="#ref-pakarinen2009review" role="doc-biblioref">Pakarinen and Yeh 2009</a>)</span>. The preamp and power amplifier are clipping curves, often with filters between them; the tone stack is an EQ. The cabinet is linear and time-invariant: simulators convolve the signal with the measured impulse response of a real cabinet. The examples play a strongly overdriven guitar without, then with a cabinet (illustrative, not measured): the cabinet removes the fizzy top of the overdrive.</p>
+<div class="listen">
+<p>Overdrive alone, then through a loudspeaker cabinet (illustrative response): <audio controls="" src="sounds/amp_no_cabinet.mp3"></audio> <audio controls="" src="sounds/amp_cabinet.mp3"></audio></p>
+</div>
+</div>
+</details>
+<p><strong>FIR or IIR: does <span class="math inline">\(h\)</span> end?</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fir_iir.svg" class="img-fluid figure-img" style="width:92.0%"></p>
+<figcaption>No loop: <span class="math inline">\(h\)</span> <strong>ends</strong> (<strong>FIR</strong>, <em>finite</em>). A loop: <span class="math inline">\(h\)</span> <strong>never ends</strong> (<strong>IIR</strong>, <em>infinite</em>) <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>, ch.&nbsp;2)</span>.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>One tick through each box: FIR (one echo), then IIR (feedback): <audio controls="" src="sounds/delay_click.flac"></audio> <audio controls="" src="sounds/feedback_click.flac"></audio></p>
+</div>
+<p>The two delay pedals differ by one arrow: both use a delay of <span class="math inline">\(D\)</span> samples, a gain <span class="math inline">\(g\)</span> and a sum, but the delayed copy comes from the input (one echo) or from the output (feedback). Both are LTI and compute <span class="math inline">\(y = h * x\)</span>; only <span class="math inline">\(h\)</span> differs: one ends after the echo, the other never ends. This splits every LTI box built from delays, gains and sums into two families <span class="citation" data-cites="oppenheim2010discrete zolzer2011dafx wiki_fir wiki_iir">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>, ch.&nbsp;2; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2; <a href="#ref-wiki_fir" role="doc-biblioref">Wikipedia contributors, n.d.-b</a>, <a href="#ref-wiki_iir" role="doc-biblioref">n.d.-e</a>)</span>.</p>
+<p><strong>FIR (finite impulse response).</strong> The output is a weighted sum of the current and past <em>inputs</em> only:</p>
+<p><span class="math display">\[
+y[n] = \sum_{k=0}^{K} h[k]\, x[n-k].
+\]</span></p>
+<p>The weights are the samples of <span class="math inline">\(h\)</span>, which ends after <span class="math inline">\(K\)</span> samples. The one-echo delay is FIR, with <span class="math inline">\(h[0] = 1\)</span> and <span class="math inline">\(h[D] = g\)</span>.</p>
+<p><strong>IIR (infinite impulse response).</strong> The output also depends on past <em>outputs</em>, through a loop, as in the feedback delay <span class="math inline">\(y[n] = x[n] + g\,y[n-D]\)</span>. A click never fully leaves the box: <span class="math inline">\(h = 1, g, g^2, \dots\)</span> every <span class="math inline">\(D\)</span> samples, with no last sample. In practice it fades below hearing: with <span class="math inline">\(g = 0.6\)</span>, an echo is <span class="math inline">\(-60\)</span> dB below the click after <span class="math inline">\(\log(0.001)/\log(0.6) \approx 14\)</span> trips, about 5 s with <span class="math inline">\(D = 375\)</span> ms. An IIR box is still a convolution, but the loop computes it with one multiplication and one addition per sample, because <span class="math inline">\(g\,y[n-D]\)</span> already contains all the earlier echoes.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>FIR</th>
+<th>IIR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the delayed copy comes from</td>
+<td>the input only</td>
+<td>the output (a loop)</td>
+</tr>
+<tr class="even">
+<td>impulse response</td>
+<td>ends after <span class="math inline">\(K\)</span> samples</td>
+<td>never ends (fades if the loop gain is below 1)</td>
+</tr>
+<tr class="odd">
+<td>computed as</td>
+<td>the convolution sum</td>
+<td>the loop (same result)</td>
+</tr>
+<tr class="even">
+<td>stability</td>
+<td>always</td>
+<td>only if the loop gain is below 1</td>
+</tr>
+<tr class="odd">
+<td>a long response costs</td>
+<td>one multiplication per sample of <span class="math inline">\(h\)</span></td>
+<td>a few multiplications</td>
+</tr>
+<tr class="even">
+<td>in this session</td>
+<td>one echo, convolution reverb (chorus: a moving FIR)</td>
+<td>feedback delay, EQ filters</td>
+</tr>
+</tbody>
+</table>
+<p>The EQ filters of part 2 are IIR with very short loops (one or two samples), whose responses die out within milliseconds. The convolution reverb of the desk (part 4) is FIR, with a very long <span class="math inline">\(h\)</span>. A chorus is an FIR delay whose length moves, so strictly not time-invariant. Clipping and the compressor are neither: the two names classify LTI boxes only.</p>
+<p><strong>Convolution in time, multiplication in frequency.</strong> A recall from your signal-processing course: the DFT (S2) turns a convolution into a product <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>:</p>
+<p><span class="math display">\[
+y = h * x \quad \Longleftrightarrow \quad Y[k] = H[k]\, X[k], \qquad H: \text{the DFT of } h.
+\]</span></p>
+<p>Each frequency of the input is multiplied by the gain <span class="math inline">\(|H[k]|\)</span> of the box at that frequency (and shifted by the phase of <span class="math inline">\(H[k]\)</span>): <span class="math inline">\(|H|\)</span> is the <em>frequency response</em> of the box. This is why the frequency response of part 2, “the gain at each frequency”, is the DFT of the impulse response: send a click through the box, and take the DFT of what comes out. The tone stack, the cabinet and the TONE knob of the overdrive are linear and time-invariant, so each one is a convolution with its own impulse response; the curves of part 2 are their <span class="math inline">\(|H|\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/cabinet_response.svg" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>The cabinet of part 2: <span class="math inline">\(|H|\)</span>, the DFT of its impulse response.</figcaption>
+</figure>
+</div>
+<p>For the product of DFTs to give exactly the convolution, the frames must be long enough to hold the whole output (zero-padding): this is how a long convolution is computed in practice (<a href="#gf-fastconv">Going further</a>).</p>
+<details class="going-further" id="gf-chorus">
+<summary>
+<strong>Going further</strong> — Chorus and flanger: a moving delay
+</summary>
+<div class="going-further-body">
+<p>Many delay pedals have two more knobs, RATE and DEPTH, which move the delay slowly: <span class="math inline">\(D\)</span> oscillates around TIME, by DEPTH, at the frequency RATE <span class="citation" data-cites="dattorro1997effect zolzer2011dafx">(<a href="#ref-dattorro1997effect" role="doc-biblioref">Dattorro 1997</a>; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>. This slow oscillator is an LFO (<em>low-frequency oscillator</em>):</p>
+<p><span class="math display">\[
+D(t) = \text{TIME} + \text{DEPTH} \cdot \sin(2\pi\, \text{RATE}\; t).
+\]</span></p>
+<p>With a delay of a few milliseconds, the echo merges with the sound and colours it; when the delay moves, the colour sweeps up and down, a “jet plane” sound: the <em>flanger</em>. With a delay around 20 ms and a small depth, the copy is slightly late and slightly out of tune (a moving delay shifts the pitch a little), like a second player never exactly together with the first: the <em>chorus</em>.</p>
+<iframe class="demo" src="../../demos/chorus-flanger.html" style="height:440px">
+</iframe>
+<p><em>Try:</em> start with the flanger (TIME 2 ms) and listen to the colour sweep. Then set TIME to 20 ms, DEPTH to 1 ms and RATE to 0.6 Hz for a chorus.</p>
+<!-- TODO(Axel): the LFO equation D(t) is new; check that it matches chorus-flanger.html (sine LFO, DEPTH as peak deviation). -->
+<div class="listen">
+<p>Chorus, then flanger, on the guitar: <audio controls="" src="sounds/chorus.mp3"></audio> <audio controls="" src="sounds/flanger.mp3"></audio></p>
+</div>
+</div>
+</details>
+<div class="box">
+<p>A linear, time-invariant box is described by its <strong>impulse response</strong> <span class="math inline">\(h\)</span>, its output for one click: for any input, <span class="math inline">\(y = h * x\)</span>. With feedback, <span class="math inline">\(h\)</span> never ends: the loop gain must stay below 1.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/overview_r4.svg" class="nostretch img-fluid quarto-figure quarto-figure-center figure-img" style="width:46.0%"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/fir_iir_h.svg" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The two impulse responses of the delay pedal.</figcaption>
+</figure>
+</div>
+<p>The one-echo delay, <span class="math inline">\(y[n] = x[n] + g\,x[n-D]\)</span>, has an impulse response made of a click and its echo. Any input is a sum of clicks, so the output of an LTI box is the sum of shifted, scaled impulse responses: the convolution <span class="math inline">\(y = h * x\)</span>, for any input. The DFT of <span class="math inline">\(h\)</span> is the frequency response of the box: the EQ curves of part 2. With feedback, <span class="math inline">\(y[n] = x[n] + g\,y[n - D]\)</span>, the impulse response is an endless train of echoes <span class="math inline">\(1, g, g^2, \dots\)</span> (IIR), which dies out only if <span class="math inline">\(|g| &lt; 1\)</span>; without a loop, <span class="math inline">\(h\)</span> ends (FIR). Clipping has no impulse response: it is not linear. The last studied pedal, the compressor, is neither kind of box.</p>
+<!-- part 3, the compressor — 12 min -->
+</section>
+<section id="why-compress-soft-notes-get-lost" class="level3" data-number="3.10">
+<h3 data-number="3.10" class="anchored" data-anchor-id="why-compress-soft-notes-get-lost"><span class="header-section-number">3.10</span> Why compress? Soft notes get lost</h3>
+<p>A musician never plays every note at the same level. In the example, the strummed chords are played strongly and some melody notes about 10 dB softer. Alone, this is expression; in a busy band (here the guitar sits 3 dB lower than in the dry mix), the soft notes fall under the bass and drums and disappear: from 2.8 s, the guitar is more than 3 dB below them about half of the time (left of the figure).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/comp_problem.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The level of the guitar against the rest of a busy band (from 2.8 s: a held chord, melody notes on top), without and with a compressor on the guitar (illustrative settings).</figcaption>
+</figure>
+</div>
+<p>Turning the volume up (MASTER, or the desk FADER) does not help: it raises loud and soft notes alike, so the strummed chords become too loud before the soft notes come out. What is needed is a gain <em>lower for loud notes than for soft ones</em>, after which the whole part can be raised. This is a <a href="https://en.wikipedia.org/wiki/Dynamic_range_compression"><em>compressor</em></a> <span class="citation" data-cites="giannoulis2012digital">(<a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>. Its make-up gain also raises the faint noise of the recording in the short silences between chords; so, as on a mixing desk, a <em>noise gate</em> comes first on the guitar’s channel: below a threshold (<span class="math inline">\(-44\)</span> dBFS here), it turns the sound down, and the silences stay silent. With one on the guitar (right of the figure, second example, same loudness), the difference between loud and soft notes shrinks from about 10 dB to about 3 dB, the guitar is that far below the band less than a fifth of the time, and every note is heard.</p>
+<div class="listen">
+<p>The guitar in the band, without, then with a compressor: <audio controls="" src="sounds/comp_uneven_mix.mp3"></audio> <audio controls="" src="sounds/comp_even_mix.mp3"></audio></p>
+</div>
+<p>Compressors are a common pedal, and they are everywhere in a mix: on vocals, bass, drums. They are also among the hardest blocks to set by ear, because their effect depends on time.</p>
+</section>
+<section id="a-compressor-caricatured" class="level3" data-number="3.11">
+<h3 data-number="3.11" class="anchored" data-anchor-id="a-compressor-caricatured"><span class="header-section-number">3.11</span> A compressor, caricatured</h3>
+<p>The examples play the guitar alone, then through a noise gate and a very strong compressor (THRESHOLD <span class="math inline">\(-60\)</span> dB, RATIO 50, ATTACK 0.5 ms, RELEASE 40 ms; knobs defined below), at the same loudness. The compressor turns down everything above a low threshold, the loud notes much more than the soft ones; then a <em>make-up gain</em> raises the whole signal <span class="citation" data-cites="giannoulis2012digital">(<a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/comp_caricature.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The guitar without (left) and with a strong compressor (right), at the same loudness (caricatural settings).</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>Off <audio controls="" src="sounds/comp_uneven.mp3"></audio></p>
+</div>
+<div class="listen">
+<p>Strong compressor <audio controls="" src="sounds/comp_squash.mp3"></audio></p>
+</div>
+<p>Measured over 0.1 s windows (where the guitar plays), its level spans about 18 dB without, about 4 dB with: the strums and the quiet melody notes come out at the same level. Every note now comes out at almost the same level, and the quiet decay of each note is raised too: the notes seem to last longer (<em>sustain</em>). The short spikes at each note start are the millisecond the compressor needs to react (ATTACK). Such a strong setting sounds flat; real settings are much gentler.</p>
+</section>
+<section id="the-knobs-of-a-compressor" class="level3" data-number="3.12">
+<h3 data-number="3.12" class="anchored" data-anchor-id="the-knobs-of-a-compressor"><span class="header-section-number">3.12</span> The knobs of a compressor</h3>
+<p>A compressor measures the level <span class="math inline">\(L\)</span> of the signal, in dB, and compares it with a THRESHOLD <span class="math inline">\(T\)</span> <span class="citation" data-cites="giannoulis2012digital">(<a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>. Below <span class="math inline">\(T\)</span>, it does nothing; above, it turns the volume down so that the output level is</p>
+<p><span class="math display">\[
+L_{\text{out}} = \begin{cases} L &amp; \text{if } L \le T, \\ T + \dfrac{L - T}{R} &amp; \text{if } L &gt; T, \end{cases}
+\]</span></p>
+<p>with <span class="math inline">\(R\)</span> the RATIO: with <span class="math inline">\(R = 4\)</span>, an input 8 dB above the threshold comes out 2 dB above it. The gain applied, in dB, is <span class="math inline">\(L_{\text{out}} - L\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/comp_curve.svg" class="img-fluid figure-img" style="width:55.0%"></p>
+<figcaption>Above THRESHOLD <span class="math inline">\(T\)</span>, the output level grows <span class="math inline">\(R\)</span> times slower (RATIO <span class="math inline">\(R{:}1\)</span>) <span class="citation" data-cites="giannoulis2012digital">(<a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>This is the <em>static curve</em> of the figure; <span class="math inline">\(R = 1\)</span> does nothing, and a very large <span class="math inline">\(R\)</span> lets nothing exceed the threshold (a <em>limiter</em>).</p>
+<p>The gain cannot change instantly: following each oscillation of the waveform would distort it, like clipping. So it follows the level with two time constants <span class="citation" data-cites="giannoulis2012digital">(<a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>: ATTACK, how fast it goes down when the level rises (a few milliseconds), and RELEASE, how fast it comes back up (tens to hundreds of milliseconds). A common implementation smooths the target gain <span class="math inline">\(g_c[n]\)</span> (in dB) with</p>
+<p><span class="math display">\[
+g[n] = \alpha\, g[n-1] + (1 - \alpha)\, g_c[n], \qquad \alpha = \e^{-1/(\tau f_s)},
+\]</span></p>
+<p>with <span class="math inline">\(\tau\)</span> the attack time when the gain goes down, the release time when it comes back up. Since the compressor only turns the volume down, a <em>make-up gain</em> (LEVEL or OUTPUT) brings the average level back up.</p>
+<p>The examples play the guitar without, then with a gentler compressor (<span class="math inline">\(T = -30\)</span> dB, <span class="math inline">\(R = 6\)</span>), at the same loudness: loud and soft notes are more even, and each decay sounds longer.</p>
+<!-- TODO(Axel): the piecewise static curve and the one-pole smoothing equation are new (Giannoulis et al. 2012, branching smoothing); check that they match compressor.html and the lab. -->
+<div class="listen">
+<p>Off, then on (<span class="math inline">\(T = -30\)</span> dB, <span class="math inline">\(R = 6\)</span>), same loudness: <audio controls="" src="sounds/comp_off.mp3"></audio> <audio controls="" src="sounds/comp_on.mp3"></audio></p>
+</div>
+</section>
+<section id="attack-and-release-how-fast" class="level3" data-number="3.13">
+<h3 data-number="3.13" class="anchored" data-anchor-id="attack-and-release-how-fast"><span class="header-section-number">3.13</span> ATTACK and RELEASE: how fast?</h3>
+<p>A drum hit has a short, loud <em>attack</em> (the stick on the skin) and a longer, quieter <em>body</em> (the drum ringing). The figure zooms on one snare hit, through a compressor with THRESHOLD <span class="math inline">\(-45\)</span> dBFS, RATIO 8 and RELEASE 100 ms. With ATTACK 1 ms, the gain drops by about 23 dB within 10 ms: the attack of the hit is itself turned down. With ATTACK 30 ms, the gain goes down slowly, to about <span class="math inline">\(-10\)</span> dB: the attack passes, and only the body is turned down. Once the hit has decayed below the threshold, the gain comes back up over about 0.3 s (RELEASE).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/comp_time.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>One snare hit through a compressor: the gain turns down fast or slowly (ATTACK), then comes back slowly (RELEASE) <span class="citation" data-cites="giannoulis2012digital">(<a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>On drums, a slow ATTACK thus makes each hit <em>punch</em> <span class="citation" data-cites="reiss2014audio giannoulis2012digital">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>; <a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>: the contrast between the attack and the body grows, here from about 7 to 12 dB, and the hits stand out. A fast ATTACK with a short RELEASE (1 ms and 30 ms, RATIO 20) does the opposite: it turns each hit down as it starts (contrast about 5 dB), then turns the gain back up while the hit is still ringing. The end of each hit (the cymbals ringing, the room around the kit, both in the recording) comes about 4 dB closer to the hit: the kit sounds flatter, bigger and <em>roomier</em>, almost like a reverb, and it swells between the hits: it <em>pumps</em>. Pumping is a fault in some contexts and a sought-after effect in others (much dance music).</p>
+<div class="listen">
+<p>Drums: off, slow ATTACK (punch), then fast ATTACK and short RELEASE (pumps): <audio controls="" src="sounds/drums_comp_off.mp3"></audio> <audio controls="" src="sounds/drums_comp_punch.mp3"></audio> <audio controls="" src="sounds/drums_comp_squash.mp3"></audio></p>
+</div>
+<p>The same knobs thus give opposite results: evening out a part, or sharpening its attacks.</p>
+<p>A compressor changes the sound, and musicians use it for that <span class="citation" data-cites="reiss2014audio">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>)</span>: pumping, punchier drums, a longer guitar sustain, a denser mix. Many guitarists leave a compressor pedal on all the time, and engineers choose compressor models for their colour. Setting one is not simple: the knobs interact, and a few decibels of gain reduction change the feel of a part more than its loudness. Always compare at the same loudness, or the louder version always seems better. <em>Fifty Shades of Compression</em>, a demo by Diemo Schwarz for SMC 2026, walks through many settings, with their sound and their effect on the waveform (<a href="https://www.youtube.com/watch?v=SBs1k2TefiE&amp;t=98s">video, from 1:38</a>).</p>
+<iframe class="demo" src="../../demos/compressor.html" style="height:440px">
+</iframe>
+<p><em>Try:</em> start with the guitar and RATIO 1 (no compression), and listen to the contrast between loud and soft notes. Set THRESHOLD to <span class="math inline">\(-40\)</span> dB and RATIO to 10: the gain (green) moves with each note, and the notes come out closer in level. Shorten RELEASE to 20 ms: the gain follows each note closely, and the decays are audibly reshaped. Then switch to the drums and compare ATTACK at 1 ms and at 30 ms.</p>
+<details class="going-further" id="gf-compressor">
+<summary>
+<strong>Going further</strong> — A real compressor
+</summary>
+<div class="going-further-body">
+<p>Real compressors refine the model above <span class="citation" data-cites="giannoulis2012digital">(<a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>:</p>
+<ul>
+<li>a <em>soft knee</em>: instead of a sharp corner at the threshold, the ratio changes gradually over a few dB, which makes the action less audible;</li>
+<li>the <em>level detector</em>: the level can follow the peaks of the signal, or its average power (RMS) over a short window, closer to perceived loudness.</li>
+</ul>
+</div>
+</details>
+</section>
+<section id="a-compressor-depends-on-the-past" class="level3" data-number="3.14">
+<h3 data-number="3.14" class="anchored" data-anchor-id="a-compressor-depends-on-the-past"><span class="header-section-number">3.14</span> A compressor depends on the past</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/comp_not_ti.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The same quiet note, alone (left) and after a loud chord (right).</figcaption>
+</figure>
+</div>
+<p>The figure sends the same quiet note through the compressor twice. Alone, it is below the threshold and passes unchanged (gain 1.00). Right after a loud chord, the gain is still recovering (RELEASE), and the same note comes out at 0.59 of its level. The box does not act the same at every instant: it is not time-invariant. Nor is it linear: a note twice as loud is turned down more. So no impulse response describes a compressor; like clipping, it is described by its curve and its time constants.</p>
+<div class="box">
+<p>The compressor’s gain depends on what came before: neither linear nor time-invariant.</p>
+</div>
+<div class="box">
+<p>A compressor turns down what exceeds a threshold (RATIO, ATTACK, RELEASE), then turns everything back up: its gain follows the level. Neither linear nor time-invariant.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/overview_r5.svg" class="nostretch img-fluid quarto-figure quarto-figure-center figure-img" style="width:46.0%"></p>
+</figure>
+</div>
+<p>A compressor evens out loud and soft notes. Above a THRESHOLD, it divides the level excess by a RATIO; ATTACK and RELEASE set how fast its gain follows the level; a make-up gain raises the whole part. A strong, fast setting squashes every note or makes the sound pump; a slow ATTACK makes drum hits punch. Its gain depends on the past: it is neither linear nor time-invariant. The compressor of each desk channel is the same block. The microphone in front of the amplifier now feeds the mixing desk.</p>
+<!-- part 4 — 14 min -->
+</section>
+</section>
+<section id="the-mixing-desk" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="the-mixing-desk"><span class="header-section-number">4</span> The mixing desk</h2>
+<section id="one-channel-per-microphone" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="one-channel-per-microphone"><span class="header-section-number">4.1</span> One channel per microphone</h3>
+<p>The microphone in front of the amplifier feeds one <em>channel</em> of the <a href="https://en.wikipedia.org/wiki/Mixing_console">mixing desk</a>: a column of controls that the signal crosses from top to bottom <span class="citation" data-cites="zolzer2011dafx self2014small">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>; <a href="#ref-self2014small" role="doc-biblioref">Self 2014</a>)</span>. Every microphone gets its own identical channel.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/channels.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Every microphone gets its own channel, with the same blocks; the bus adds them all <span class="citation" data-cites="zolzer2011dafx self2014small">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>; <a href="#ref-self2014small" role="doc-biblioref">Self 2014</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>A small band easily fills ten channels: guitar, bass (often recorded directly, through a <em>DI box</em>), vocals, and many drum microphones (kick, snare, hi-hat, toms, and a pair of <em>overheads</em> above the kit).</p>
+<p>A channel holds, from top to bottom <span class="citation" data-cites="zolzer2011dafx self2014small">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>; <a href="#ref-self2014small" role="doc-biblioref">Self 2014</a>)</span>: GAIN (a preamp); LOW-CUT, a high-pass filter that removes rumble below about 80 Hz (<a href="#gf-others">Going further</a>); EQ; GATE (on larger desks); COMPRESSOR; SENDS (copies of the channel sent to shared effects, usually a reverb); PAN and FADER. At the bottom, the <em>bus</em> adds all the channels into the mix.</p>
+<p>GAIN, EQ and the compressor are already known (parts 2 and 3); on drums, the compressor often has a slow ATTACK, for punch. The next sections add the blocks specific to the desk: the reverb send and PAN, then the FADER and the bus. The examples play the guitar alone, then through its whole channel (EQ, compressor, reverb send).</p>
+<div class="listen">
+<p>The guitar alone, then through its channel: <audio controls="" src="sounds/guitar_dry.mp3"></audio> <audio controls="" src="sounds/channel_on.mp3"></audio></p>
+</div>
+</section>
+<section id="send-the-guitar-to-a-room" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="send-the-guitar-to-a-room"><span class="header-section-number">4.2</span> Send the guitar to a room</h3>
+<p>After the compressor, the channel <em>sends</em> a copy of the guitar to a reverb, which imitates a room. With a source and a listener at fixed positions, a room is an LTI box: the sound at the listener is a sum of copies of the source, delayed and attenuated by the walls. Its impulse response is what the listener hears after a single click (or a clap, or a balloon burst) <span class="citation" data-cites="kuttruff2009room">(<a href="#ref-kuttruff2009room" role="doc-biblioref">Kuttruff 2009</a>)</span>; see also <a href="https://en.wikipedia.org/wiki/Reverberation">Reverberation</a> on Wikipedia.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/room_anatomy.svg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Direct sound, early reflections, decaying tail: the first 400 ms of the concert hall <span class="citation" data-cites="kuttruff2009room murphy2010openair">(<a href="#ref-kuttruff2009room" role="doc-biblioref">Kuttruff 2009</a>; <a href="#ref-murphy2010openair" role="doc-biblioref">Murphy and Shelley 2010</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>It has three parts:</p>
+<ul>
+<li>the <em>direct sound</em>, straight from the source;</li>
+<li>the <em>early reflections</em>, the first echoes on walls, floor and ceiling, up to about 80 ms later;</li>
+<li>the <em>reverberation tail</em>, reflections of reflections merged into a dense, slowly decaying noise.</li>
+</ul>
+<p>Our three rooms are real, recorded by the University of York for its OpenAIR library <span class="citation" data-cites="murphy2010openair">(<a href="#ref-murphy2010openair" role="doc-biblioref">Murphy and Shelley 2010</a>)</span>: a recording studio (the live room of Genesis 6, small, with absorbing panels on its walls), a concert hall (Jack Lyons, 350 seats) and a cathedral (York Minster, about 140 000 m<span class="math inline">\(^3\)</span>). In all three the microphone stands a few metres from the loudspeaker, with about the same balance between direct sound and room, so that only the room changes. The lab uses the same three rooms.</p>
+<iframe class="demo" src="../../demos/room-send.html" style="height:325px">
+</iframe>
+<p><em>Try:</em> the demo sends a dry sound to the chosen room, <span class="math inline">\(y = x + \text{SEND} \cdot (h_{\text{room}} * x)\)</span>, and draws the level of <span class="math inline">\(y\)</span> in blocks of 10 ms, in dB, for the three rooms (the chosen one thick) and for the dry sound (dashed). Start with the click: the same click comes out of each room with a longer and longer tail. Then the guitar: while it plays, the three rooms look alike, because the dry sound dominates; after it stops, the studio stops at once, the concert hall rings for about two seconds, the cathedral for about seven. Move SEND while it plays: at 0 only the dry sound is left.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/rooms_ir.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Level (dB) of the impulse responses of the three rooms, in blocks of 10 ms.</figcaption>
+</figure>
+</div>
+<p>In dB, each tail decays along a nearly straight line, until it reaches the background noise of the recording: the energy decays exponentially. The larger the room and the harder its walls, the slower the decay: well over 100 dB per second in the studio, about 35 dB per second in the concert hall, about 10 in the cathedral.</p>
+<div class="listen">
+<p>A click in the studio, the concert hall, the cathedral: <audio controls="" src="sounds/ir_studio.flac"></audio> <audio controls="" src="sounds/ir_concert_hall.flac"></audio> <audio controls="" src="sounds/ir_cathedral.flac"></audio></p>
+</div>
+<p>A click is a poor source to measure a real room (little energy, much noise): real measurements use a slow sine sweep (<a href="#gf-sweep">Going further</a>).</p>
+<p>The DECAY knob of a reverb sets how long the tail lasts; acousticians measure it with the reverberation time (<a href="#gf-rt60">Going further</a>).</p>
+<details class="going-further" id="gf-rt60">
+<summary>
+<strong>Going further</strong> — Reverberation time: RT60
+</summary>
+<div class="going-further-body">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/rt60.svg" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption><strong>RT60</strong>: the time for the energy left in <span class="math inline">\(h_{\text{room}}\)</span> to fall by 60 dB <span class="citation" data-cites="schroeder1965new iso2009rooms">(<a href="#ref-schroeder1965new" role="doc-biblioref">Schroeder 1965</a>; <a href="#ref-iso2009rooms" role="doc-biblioref"><em><span>ISO</span> 3382-1</em> 2009</a>)</span>.</figcaption>
+</figure>
+</div>
+<p>The <em>reverberation time</em> RT60 is the time for the energy to fall by 60 dB after the source stops <span class="citation" data-cites="kuttruff2009room iso2009rooms">(<a href="#ref-kuttruff2009room" role="doc-biblioref">Kuttruff 2009</a>; <a href="#ref-iso2009rooms" role="doc-biblioref"><em><span>ISO</span> 3382-1</em> 2009</a>)</span>. On an impulse response, we compute at each instant the energy left in the rest of the response <span class="citation" data-cites="schroeder1965new">(<a href="#ref-schroeder1965new" role="doc-biblioref">Schroeder 1965</a>)</span>:</p>
+<p><span class="math display">\[
+E(t) = \int_t^{\infty} h^2(\tau)\, d\tau, \qquad \text{plotted as } 10\log_{10}\frac{E(t)}{E(0)}\ \text{dB}.
+\]</span></p>
+<p>This curve decays smoothly; a line fitted between <span class="math inline">\(-5\)</span> and <span class="math inline">\(-25\)</span> dB, where it is reliable, is extended to <span class="math inline">\(-60\)</span> dB <span class="citation" data-cites="iso2009rooms">(<a href="#ref-iso2009rooms" role="doc-biblioref"><em><span>ISO</span> 3382-1</em> 2009</a>)</span>. Our three rooms have RT60 of 0.2 s, 1.8 s and 7.4 s (each response cut where its tail reaches the background noise); ranking them by ear gives the same order. The volume of the room and the absorption of its walls set the RT60 (<a href="#gf-sabine">Going further</a>).</p>
+</div>
+</details>
+<p>Since the room is LTI, the guitar played in the room is the convolution of the dry guitar with the room’s impulse response, <span class="math inline">\(h_{\text{room}} * x\)</span>. A <a href="https://en.wikipedia.org/wiki/Convolution_reverb"><em>convolution reverb</em></a> does exactly this, with responses recorded in real halls or churches, as in the demo above.</p>
+<p>On a desk, one reverb is shared by all channels: each channel <em>sends</em> a copy to it with a SEND knob, and the reverb output returns to the bus, added to the dry channels: <span class="math inline">\(y = x + \text{SEND} \cdot (h_{\text{room}} * x)\)</span>, with SEND the send level (MIX on a pedal). The examples place the guitar in each room (loudness-matched): in the studio the notes stay distinct, with a little body; in the concert hall they are bound together; in the cathedral every note rings on long after the next one starts.</p>
+<div class="listen">
+<p>The guitar in the studio, the concert hall, the cathedral: <audio controls="" src="sounds/reverb_studio.mp3"></audio> <audio controls="" src="sounds/reverb_concert_hall.mp3"></audio> <audio controls="" src="sounds/reverb_cathedral.mp3"></audio></p>
+</div>
+<p>With more than <span class="math inline">\(10^5\)</span> samples of <span class="math inline">\(h\)</span>, the convolution sum would be slow; it is computed with the FFT instead (<a href="#gf-fastconv">Going further</a>).</p>
+<p><img src="figures/predelay.svg" class="img-fluid" style="width:85.0%"></p>
+<p>PRE-DELAY shifts the room’s response by a few tens of milliseconds, so the first reflections come later after the dry sound. This makes the room sound larger, and keeps the attack of each note clear before the room comes in. The examples use the concert hall without, then with 80 ms of pre-delay: the notes are more distinct in the second.</p>
+<div class="listen">
+<p>PRE-DELAY 0 ms, then 80 ms: <audio controls="" src="sounds/predelay_0.mp3"></audio> <audio controls="" src="sounds/predelay_80.mp3"></audio></p>
+</div>
+<details class="going-further" id="gf-sweep">
+<summary>
+<strong>Going further</strong> — Measuring an impulse response with a sine sweep
+</summary>
+<div class="going-further-body">
+<p>A click is the most direct way to measure an impulse response, and the worst in practice: a loudspeaker cannot produce a loud, perfectly short click, so the recording is dominated by the background noise. The standard method sends a slow <em>sine sweep</em>, whose frequency rises exponentially from <span class="math inline">\(f_1\)</span> to <span class="math inline">\(f_2\)</span> over <span class="math inline">\(T\)</span> seconds <span class="citation" data-cites="farina2000simultaneous">(<a href="#ref-farina2000simultaneous" role="doc-biblioref">Farina 2000</a>)</span>:</p>
+<p><span class="math display">\[
+s(t) = \sin\!\Big(2\pi f_1 L \big(\e^{t/L} - 1\big)\Big), \qquad L = \frac{T}{\ln(f_2/f_1)}.
+\]</span></p>
+<p>The sweep stays at full level for seconds, so the recording is far above the noise. The recording is <span class="math inline">\(r = h * s\)</span>; <span class="math inline">\(h\)</span> is recovered by convolving <span class="math inline">\(r\)</span> with an <em>inverse filter</em>, the sweep reversed in time and lowered by 6 dB per octave so that all frequencies get the same weight <span class="citation" data-cites="farina2000simultaneous">(<a href="#ref-farina2000simultaneous" role="doc-biblioref">Farina 2000</a>)</span>. This is a <em>deconvolution</em>.</p>
+<audio controls="" src="sounds/sweep.flac">
+</audio>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/sweep_deconv.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>A 3 s sweep through the concert hall (its recorded response taken as the true room), with a little noise added, then deconvolved.</figcaption>
+</figure>
+</div>
+<p>Bonus: the harmonics created by a slightly non-linear loudspeaker come out of the deconvolution <em>before</em> the impulse response, where they can be cut away <span class="citation" data-cites="farina2000simultaneous">(<a href="#ref-farina2000simultaneous" role="doc-biblioref">Farina 2000</a>)</span>.</p>
+</div>
+</details>
+<details class="going-further" id="gf-sabine">
+<summary>
+<strong>Going further</strong> — Sabine’s formula
+</summary>
+<div class="going-further-body">
+<p>Sabine’s formula estimates the RT60 from the volume of the room and the absorption of its surfaces <span class="citation" data-cites="kuttruff2009room">(<a href="#ref-kuttruff2009room" role="doc-biblioref">Kuttruff 2009</a>)</span>:</p>
+<p><span class="math display">\[
+\text{RT60} \approx 0.161\, \frac{V}{A}, \qquad A = \sum_i S_i\, \alpha_i,
+\]</span></p>
+<p>with <span class="math inline">\(V\)</span> the volume in m<span class="math inline">\(^3\)</span>, <span class="math inline">\(S_i\)</span> the area of each surface in m<span class="math inline">\(^2\)</span>, and <span class="math inline">\(\alpha_i\)</span> its absorption coefficient (0 for a perfect mirror, 1 for an open window). A large room (large <span class="math inline">\(V\)</span>) has a long reverberation; a room full of soft materials (curtains, seats, people: large <span class="math inline">\(A\)</span>) a short one. For the cathedral above (about 140 000 m<span class="math inline">\(^3\)</span>, RT60 7.4 s), <span class="math inline">\(A \approx 0.161 \times 140\,000 / 7.4 \approx 3000\)</span> m<span class="math inline">\(^2\)</span> <span class="citation" data-cites="murphy2010openair">(<a href="#ref-murphy2010openair" role="doc-biblioref">Murphy and Shelley 2010</a>)</span>.</p>
+</div>
+</details>
+<details class="going-further" id="gf-fastconv">
+<summary>
+<strong>Going further</strong> — Fast convolution with the FFT
+</summary>
+<div class="going-further-body">
+<p>The convolution sum costs one multiplication per sample of <span class="math inline">\(h\)</span> for each output sample. The cathedral rings for about 7 s, about 300 000 samples at 44.1 kHz: more than <span class="math inline">\(10^{10}\)</span> multiplications per second of sound. The <em>convolution theorem</em> gives a faster route <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>:</p>
+<p><span class="math display">\[
+h * x = \mathrm{IDFT}\big(\mathrm{DFT}(h) \cdot \mathrm{DFT}(x)\big),
+\]</span></p>
+<p>for a cost proportional to <span class="math inline">\(N \log_2 N\)</span> with the FFT (S2). The DFT computes a <em>circular</em> convolution, whose end wraps around to its start, so both signals are first zero-padded to at least the sum of their lengths. A long input is cut into blocks, each convolved by FFT, and the results are added back with overlap (<em>overlap-add</em>, as for the STFT in S2) <span class="citation" data-cites="smith2011sasp">(<a href="#ref-smith2011sasp" role="doc-biblioref">Smith 2011</a>)</span>. <code>scipy.signal.fftconvolve</code> does all this in one call.</p>
+</div>
+</details>
+</section>
+<section id="pan-place-each-track-in-space" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="pan-place-each-track-in-space"><span class="header-section-number">4.3</span> PAN: place each track in space</h3>
+<p>A stereo mix has two channels, played by a left and a right loudspeaker (or the two sides of headphones). We locate a sound mostly by comparing what reaches our two ears <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;5)</span>. A track played only on the left is heard on the left; played equally on both sides, it is heard in the middle, where no loudspeaker stands (a <em>phantom</em> source); in between, the louder side pulls the sound towards it.</p>
+<p>PAN sends the track to the left and right channels with two gains, <span class="math inline">\(a_L\)</span> and <span class="math inline">\(a_R\)</span>, which change in opposite directions as the knob turns <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;5)</span> (<a href="https://en.wikipedia.org/wiki/Panning_(audio)">Panning</a> on Wikipedia):</p>
+<p><span class="math display">\[
+y_L[n] = a_L\, x[n], \qquad y_R[n] = a_R\, x[n].
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/pan_head.svg" class="img-fluid figure-img" style="width:72.0%"></p>
+<figcaption>Seen from above: PAN places each track between the two loudspeakers, with two gains (headphones or two loudspeakers) <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;5)</span>.</figcaption>
+</figure>
+</div>
+<p>In the figure, the guitar is at PAN <span class="math inline">\(-0.7\)</span> (left gain 0.97, right gain 0.23: clearly left), the bass in the centre, the drums slightly right. With the usual law, <span class="math inline">\(a_L^2 + a_R^2 = 1\)</span>: the power is constant, so the track keeps its loudness wherever it is; at the centre, each side gets <span class="math inline">\(1/\sqrt{2}\)</span>, <span class="math inline">\(-3\)</span> dB (<a href="#gf-pan">Going further</a>).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/pan_law.svg" class="img-fluid figure-img" style="width:60.0%"></p>
+<figcaption>Constant-power pan: the two gains against the PAN position.</figcaption>
+</figure>
+</div>
+<p>The examples play the band all in the centre, then spread: on headphones, the tracks separate and are easier to follow. The last example moves the guitar from left to right over 8 s.</p>
+<div class="listen">
+<p>All in the centre, then guitar left and drums right, then the guitar moving from left to right: <audio controls="" src="sounds/mix_centre.flac"></audio> <audio controls="" src="sounds/mix_spread.flac"></audio> <audio controls="" src="sounds/pan_sweep.flac"></audio></p>
+</div>
+<p>The FADER, below PAN, multiplies the channel by <span class="math inline">\(a = 10^{\text{fader}/20}\)</span> (S1): 0 dB leaves it unchanged, <span class="math inline">\(-6\)</span> dB halves its amplitude. Fader and pan are multiplications by fixed numbers: linear and time-invariant.</p>
+</section>
+<section id="the-bus-adds-the-channels" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="the-bus-adds-the-channels"><span class="header-section-number">4.4</span> The bus adds the channels</h3>
+<p>At the bottom of the desk, the bus adds the channels, each scaled by its fader gain <span class="math inline">\(a_i\)</span> (and its two pan gains):</p>
+<p><span class="math display">\[
+\text{mix}_L[n] = \sum_i a_i\, a_{L,i}\, x_i[n], \qquad \text{mix}_R[n] = \sum_i a_i\, a_{R,i}\, x_i[n].
+\]</span></p>
+<p>Scaling and summing are the two properties of a linear box (part 3): the desk is linear, and the mix is the superposition of the tracks (S1).</p>
+<p>The bus has one limit, its range. The peaks of the sum can exceed the peaks of every track (figure below), and above 0 dBFS the sum is clipped (S2). The faders must leave <em>headroom</em>, as GAIN does at the input of each channel.</p>
+<iframe class="demo" src="../../demos/mixer.html" style="height:335px">
+</iframe>
+<p><em>Try:</em> the demo plays the three tracks of the band through their faders, with the peak level of each track and of the sum. Bring each fader down to <span class="math inline">\(-40\)</span> dB and back, to hear what each track brings. Then push all three to <span class="math inline">\(+10\)</span> dB: the sum exceeds full scale, the CLIP light turns on, and the mix sounds harsh.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/bus_sum.svg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The three tracks after their faders, and their sum on the bus (first 2 s). The sum has a higher peak than any track.</figcaption>
+</figure>
+</div>
+<div class="listen">
+<p>The dry mix, then the same mix with every fader 6 dB too high (the bus clips): <audio controls="" src="sounds/mix_dry.mp3"></audio> <audio controls="" src="sounds/mix_clipped.mp3"></audio></p>
+</div>
+<details class="going-further" id="gf-pan">
+<summary>
+<strong>Going further</strong> — Pan laws
+</summary>
+<div class="going-further-body">
+<p>With the PAN position <span class="math inline">\(p\)</span> from <span class="math inline">\(-1\)</span> (left) to <span class="math inline">\(1\)</span> (right), the constant-power law uses</p>
+<p><span class="math display">\[
+g_L = \cos\!\Big(\frac{(p + 1)\pi}{4}\Big), \qquad g_R = \sin\!\Big(\frac{(p + 1)\pi}{4}\Big),
+\]</span></p>
+<p>so that <span class="math inline">\(g_L^2 + g_R^2 = 1\)</span> everywhere <span class="citation" data-cites="zolzer2011dafx">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;5)</span>. At the centre, <span class="math inline">\(g_L = g_R = 1/\sqrt{2}\)</span>, that is <span class="math inline">\(-3\)</span> dB. A simpler <em>linear</em> law (<span class="math inline">\(g_L = (1 - p)/2\)</span>, <span class="math inline">\(g_R = (1 + p)/2\)</span>) gives <span class="math inline">\(-6\)</span> dB at the centre, so a track sounds quieter in the middle; some desks use <span class="math inline">\(-4.5\)</span> dB as a compromise.</p>
+</div>
+</details>
+<details class="going-further" id="gf-mastering">
+<summary>
+<strong>Going further</strong> — After the mix: mastering
+</summary>
+<div class="going-further-body">
+<p>Once a mix is finished, <em>mastering</em> prepares it for release, with the blocks of this session applied to the whole mix: an EQ to balance the frequencies, a compressor on the bus to glue the tracks, and a <em>limiter</em> (a compressor with a very high ratio and a fast attack) that keeps the peaks below full scale while raising the average level <span class="citation" data-cites="giannoulis2012digital">(<a href="#ref-giannoulis2012digital" role="doc-biblioref">Giannoulis et al. 2012</a>)</span>. Streaming services now measure the loudness of each piece with a standard algorithm (a frequency-weighted average level, in LUFS, <em>loudness units relative to full scale</em>) and turn loud pieces down so that all play at a similar loudness <span class="citation" data-cites="itu2015bs1770">(<a href="#ref-itu2015bs1770" role="doc-biblioref"><em>Recommendation <span>ITU-R</span> <span>BS</span>.1770-4</em> 2015</a>)</span>. This makes very strong limiting less useful than in the 2000s (the “<a href="https://en.wikipedia.org/wiki/Loudness_war">loudness war</a>”).</p>
+</div>
+</details>
+<details class="going-further" id="gf-others">
+<summary>
+<strong>Going further</strong> — The other blocks on the path, briefly
+</summary>
+<div class="going-further-body">
+<p>The other blocks of the opening figure, and a few that a sound engineer meets every day, briefly. Each one is built from the tools of this session: gains, filters, delays, curves, and gains that follow the level.</p>
+<p><strong>Pedals</strong> <span class="citation" data-cites="reiss2014audio">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>)</span>.</p>
+<ul>
+<li><em>Tuner</em>: estimates the fundamental frequency of the string (S4) and shows its distance to the target note; it does not process the sound.</li>
+<li><em>Wah</em>: a narrow, boosted band-pass filter (a MID band of an EQ) whose centre frequency the foot moves between a few hundred hertz and a few kilohertz; it sounds like a voice saying “wah”.</li>
+<li><em>Phaser</em>: the signal is mixed with a copy passed through filters that shift the phase of each frequency differently; where the copy is in opposite phase the sum cancels, and these dips sweep slowly with an LFO. Close to a flanger, softer.</li>
+<li><em>Chorus</em> and <em>flanger</em>: a short moving delay (<a href="#gf-chorus">Going further</a>).</li>
+<li><em>Tremolo</em>: a gain moved up and down by an LFO; linear, but not time-invariant.</li>
+<li><em>Reverb</em> pedal: plays the guitar in a room, like the desk reverb. Some convolve with a measured room (a long FIR box); many build the tail from a few short delays with feedback (IIR boxes, much cheaper); older amplifiers used a spring or a metal plate set vibrating by the signal <span class="citation" data-cites="reiss2014audio">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>)</span>.</li>
+<li><em>Looper</em>: records a phrase and plays it back in a loop; it does not process the sound.</li>
+<li><em>Volume pedal</em>: a FADER moved by the foot; moved slowly, it makes notes swell in.</li>
+</ul>
+<p><strong>The amplifier.</strong> Amp simulators reproduce its four blocks (<a href="#gf-amp">Going further</a>); a clipping pedal gives the sound of a high GAIN at any volume.</p>
+<p><strong>On each desk channel</strong> <span class="citation" data-cites="zolzer2011dafx self2014small">(<a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>; <a href="#ref-self2014small" role="doc-biblioref">Self 2014</a>)</span>.</p>
+<ul>
+<li><em>Phantom power</em> (48 V): powers condenser microphones through their cable; no processing.</li>
+<li><em>LOW-CUT</em> (<em>high-pass filter</em>, HPF): removes what lies below about 80 Hz: rumble (traffic, air conditioning, footsteps), handling noise, and the bursts of air of “p” and “b” (<em>plosives</em>). Most instruments and voices have nothing useful there, so it cleans the mix and leaves room for the bass and kick. Linear and time-invariant, like the EQ.</li>
+<li><em>GATE</em> (noise gate): the opposite of a compressor; below a threshold, it turns the channel down or off. On a drum microphone, it keeps the hits of its own drum and removes the others between them. Its gain follows the level: not linear.</li>
+<li><em>De-esser</em>: a compressor that reacts only to the high frequencies of the “s” sounds of a voice.</li>
+<li><em>Inserts</em> and <em>sends</em>: an insert places an effect in the channel itself; a send copies the channel to a shared effect.</li>
+<li><em>MUTE</em> and <em>SOLO</em>: switch the channel off, or listen to it alone.</li>
+<li><em>Automation</em>: in a recording program, any knob can be moved over time, recorded and replayed; an automated knob is not time-invariant.</li>
+</ul>
+<p><strong>After the channels.</strong> Channels can be grouped on intermediate buses (all the drums, for example) and processed together, often with a compressor (<em>bus compression</em>), before the main bus; then comes mastering (<a href="#gf-mastering">Going further</a>).</p>
+</div>
+</details>
+<div class="box">
+<p>Every microphone gets a channel: GAIN, EQ and a compressor (as on the guitar), a send to a room (a convolution), PAN and FADER (gains); the bus sums them.</p>
+</div>
+<p><img src="figures/overview_r6.svg" class="img-fluid" style="width:80.0%"></p>
+<p>Every microphone gets its own channel, with GAIN, EQ and compressor, as on the guitar, then the blocks of the desk. A room is measured like a pedal: direct sound, early reflections and a decaying tail; a convolution reverb plays any dry sound in it, <span class="math inline">\(h_{\text{room}} * x\)</span>, with DECAY, PRE-DELAY and SEND. PAN places each track between the loudspeakers with two gains, FADER sets its level, and the bus adds the channels: a linear operation, as long as the sum stays below full scale. Every studied block is now explained by a gain (GAIN, MASTER, PAN, FADER), a sum (bus), an impulse response (EQ, cabinet, delay, reverb), a curve (clipping), or a gain that follows the level (compressor). Two caveats: a knob moved during the song is not time-invariant while it moves, and a GAIN high enough to clip is no longer linear.</p>
+<div class="listen">
+<p>The whole mix again: can you name every block you hear? <audio controls="" src="sounds/chain_full.mp3"></audio></p>
+</div>
+<!-- take-home + next time — 3 min -->
+</section>
+</section>
+<section id="take-home" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="take-home"><span class="header-section-number">5</span> Take-home</h2>
+<section id="five-things-to-remember" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="five-things-to-remember"><span class="header-section-number">5.1</span> Five things to remember</h3>
+<ol type="1">
+<li>An amplifier: <strong>GAIN</strong> between noise and clipping; an <strong>EQ</strong> and a cabinet, whose <strong>frequency response</strong> predicts the sound.</li>
+<li><strong>Clipping</strong> on purpose, hard or soft, creates <strong>harmonics</strong>: not linear.</li>
+<li>A linear, time-invariant box is described by its <strong>impulse response</strong> <span class="math inline">\(h\)</span>: for any input, <span class="math inline">\(y = h * x\)</span> (<strong>convolution</strong>).</li>
+<li><strong>Feedback</strong> makes <span class="math inline">\(h\)</span> endless: the loop gain must be below 1.</li>
+<li>The <strong>compressor</strong> evens out notes (not linear). On the desk, a <strong>room</strong> is a convolution; <strong>PAN</strong>, <strong>FADER</strong> and <strong>bus</strong> are gains and a sum.</li>
+</ol>
+<p>These five statements summarise the session. The lab builds distortion (hard and soft clipping), a reverb by convolution with given room impulse responses, synthesised and measured, and a whole amplifier (GAIN, tone stack, MASTER, cabinet); the delay with feedback, chorus and flanger, the compressor and a small mix are extensions.</p>
+</section>
+<section id="next-time-s4-estimation" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="next-time-s4-estimation"><span class="header-section-number">5.2</span> Next time – S4: estimation</h3>
+<p>Sessions 1 to 3 described sounds and changed them. Session 4 extracts information from them: the pitch of a note, the onsets, and the tempo. Above all, it asks how to know whether an estimate is right: which metric, which tolerance, which baseline. The constant-Q transform and the chromagram, named in S2, are taught there.</p>
+</section>
+</section>
+<section id="references" class="level2 smaller scrollable unlisted" data-number="6">
+<h2 class="smaller scrollable unlisted anchored" data-number="6" data-anchor-id="references"><span class="header-section-number">6</span> References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-calyso2012cowtown" class="csl-entry" role="listitem">
+Calyso, Salvador. 2012. <em>Interior <span>Cowtown Guitars</span> (Photograph <span>JesseNabers-6.JPG</span>, Cropped as <span class="nocase">JesseNabers-6_crop.jpg</span>)</em>. Wikimedia Commons, CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:JesseNabers-6_crop.jpg">https://commons.wikimedia.org/wiki/File:JesseNabers-6_crop.jpg</a>.
+</div>
+<div id="ref-dattorro1997effect" class="csl-entry" role="listitem">
+Dattorro, Jon. 1997. <span>“Effect Design, Part 2: Delay-Line Modulation and Chorus.”</span> <em>Journal of the Audio Engineering Society</em> 45 (10): 764–88.
+</div>
+<div id="ref-eargle2004microphone" class="csl-entry" role="listitem">
+Eargle, John. 2004. <em>The Microphone Book</em>. 2nd ed. Focal Press.
+</div>
+<div id="ref-elliott2021pickup" class="csl-entry" role="listitem">
+Elliott, Rod. 2021. <em>Guitar and Bass Pickup Output Voltages</em>. Elliott Sound Products, article. <a href="https://www.sound-au.com/articles/guitar-voltage.htm">https://www.sound-au.com/articles/guitar-voltage.htm</a>.
+</div>
+<div id="ref-farina2000simultaneous" class="csl-entry" role="listitem">
+Farina, Angelo. 2000. <span>“Simultaneous Measurement of Impulse Response and Distortion with a Swept-Sine Technique.”</span> <em>108th Convention of the Audio Engineering Society</em> (Paris).
+</div>
+<div id="ref-ghyomogen2023ampeg" class="csl-entry" role="listitem">
+Ghyomogen. 2023. <em>Ampeg <span>AMG1</span> Amber Burst (Photograph <span class="nocase">Ampeg_AMG1_Amber_Burst_1.jpg</span>)</em>. Wikimedia Commons, CC BY-SA 4.0; used in the French Wikipedia article <span>“Ampeg AMG1.”</span> <a href="https://commons.wikimedia.org/wiki/File:Ampeg_AMG1_Amber_Burst_1.jpg">https://commons.wikimedia.org/wiki/File:Ampeg_AMG1_Amber_Burst_1.jpg</a>.
+</div>
+<div id="ref-giannoulis2012digital" class="csl-entry" role="listitem">
+Giannoulis, Dimitrios, Michael Massberg, and Joshua D. Reiss. 2012. <span>“Digital Dynamic Range Compressor Design – a Tutorial and Analysis.”</span> <em>Journal of the Audio Engineering Society</em> 60 (6): 399–408.
+</div>
+<div id="ref-iso2003equal" class="csl-entry" role="listitem">
+International Organization for Standardization. 2003. <em><span>ISO</span> 226:2003 Acoustics — Normal Equal-Loudness-Level Contours</em>. 2nd ed. ISO.
+</div>
+<div id="ref-iso2009rooms" class="csl-entry" role="listitem">
+<em><span>ISO</span> 3382-1:2009, Acoustics – Measurement of Room Acoustic Parameters – Part 1: Performance Spaces</em>. 2009. International Organization for Standardization.
+</div>
+<div id="ref-jaakonam2008marshall" class="csl-entry" role="listitem">
+Jaakonam. 2008. <em>A 3 x 6 Stack of <span>Marshall</span> Guitar Cabinets, <span>Tuska</span> Open Air 2008 (Photograph <span class="nocase">MarshallStack_Slayer.jpg</span>)</em>. Wikimedia Commons, CC BY-SA 3.0; used in the English Wikipedia article <span>“Guitar speaker.”</span> <a href="https://commons.wikimedia.org/wiki/File:MarshallStack_Slayer.jpg">https://commons.wikimedia.org/wiki/File:MarshallStack_Slayer.jpg</a>.
+</div>
+<div id="ref-kuttruff2009room" class="csl-entry" role="listitem">
+Kuttruff, Heinrich. 2009. <em>Room Acoustics</em>. 5th ed. Spon Press.
+</div>
+<div id="ref-morel2007pedalboard" class="csl-entry" role="listitem">
+Morel, Michael. 2007. <em>Pedalboard (Photograph <span class="nocase">Pedalboard (995939579).jpg</span>, with Its Owner’s Description of the Chain)</em>. Wikimedia Commons, from Flickr, CC BY 2.0. <a href="https://commons.wikimedia.org/wiki/File:Pedalboard_(995939579).jpg">https://commons.wikimedia.org/wiki/File:Pedalboard_(995939579).jpg</a>.
+</div>
+<div id="ref-murphy2010openair" class="csl-entry" role="listitem">
+Murphy, Damian T., and Simon Shelley. 2010. <span>“<span>OpenAIR</span>: An Interactive Auralization Web Resource and Database.”</span> <em>Audio Engineering Society Convention 129</em>.
+</div>
+<div id="ref-npr2005wray" class="csl-entry" role="listitem">
+NPR. 2005. <em>Remembering Guitarist <span>Link Wray</span></em>. <a href="https://www.npr.org/2005/11/23/5024749/remembering-guitarist-link-wray">https://www.npr.org/2005/11/23/5024749/remembering-guitarist-link-wray</a>.
+</div>
+<div id="ref-oppenheim2010discrete" class="csl-entry" role="listitem">
+Oppenheim, Alan V., and Ronald W. Schafer. 2010. <em>Discrete-Time Signal Processing</em>. 3rd ed. Pearson.
+</div>
+<div id="ref-pakarinen2009review" class="csl-entry" role="listitem">
+Pakarinen, Jyri, and David T. Yeh. 2009. <span>“A Review of Digital Techniques for Modeling Vacuum-Tube Guitar Amplifiers.”</span> <em>Computer Music Journal</em> 33 (2): 85–100.
+</div>
+<div id="ref-pedroza2025guitartechs" class="csl-entry" role="listitem">
+Pedroza, Hegel, Wallace Abreu, Ryan M. Corey, and Iran R. Roman. 2025. <em><span>Guitar-TECHS</span>: An Electric Guitar Dataset Covering Techniques, Musical Excerpts, Chords and Scales Using a Diverse Array of Hardware</em>. arXiv:2501.03720.
+</div>
+<div id="ref-pohlmann2011principles" class="csl-entry" role="listitem">
+Pohlmann, Ken C. 2011. <em>Principles of Digital Audio</em>. 6th ed. McGraw-Hill.
+</div>
+<div id="ref-itu2015bs1770" class="csl-entry" role="listitem">
+<em>Recommendation <span>ITU-R</span> <span>BS</span>.1770-4: Algorithms to Measure Audio Programme Loudness and True-Peak Audio Level</em>. 2015. International Telecommunication Union.
+</div>
+<div id="ref-reiss2014audio" class="csl-entry" role="listitem">
+Reiss, Joshua D., and Andrew P. McPherson. 2014. <em>Audio Effects: Theory, Implementation and Application</em>. CRC Press.
+</div>
+<div id="ref-schroeder1965new" class="csl-entry" role="listitem">
+Schroeder, Manfred R. 1965. <span>“New Method of Measuring Reverberation Time.”</span> <em>The Journal of the Acoustical Society of America</em> 37 (3): 409–12.
+</div>
+<div id="ref-self2014small" class="csl-entry" role="listitem">
+Self, Douglas. 2014. <em>Small Signal Audio Design</em>. 2nd ed. Focal Press.
+</div>
+<div id="ref-smith2011sasp" class="csl-entry" role="listitem">
+Smith, III, Julius O. 2011. <em>Spectral Audio Signal Processing</em>. W3K Publishing. <a href="https://ccrma.stanford.edu/~jos/sasp/">https://ccrma.stanford.edu/~jos/sasp/</a>.
+</div>
+<div id="ref-virtanen2020scipy" class="csl-entry" role="listitem">
+<span class="nocase">Virtanen, Pauli et al.</span> 2020. <span>“<span>SciPy</span> 1.0: Fundamental Algorithms for Scientific Computing in <span>Python</span>.”</span> <em>Nature Methods</em> 17: 261–72.
+</div>
+<div id="ref-wiki_convolution" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.-a. <em>Convolution</em>. <a href="https://en.wikipedia.org/wiki/Convolution">https://en.wikipedia.org/wiki/Convolution</a>.
+</div>
+<div id="ref-wiki_fir" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.-b. <em>Finite Impulse Response</em>. <a href="https://en.wikipedia.org/wiki/Finite_impulse_response">https://en.wikipedia.org/wiki/Finite_impulse_response</a>.
+</div>
+<div id="ref-wiki_guitar_amplifier" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.-c. <em>Guitar Amplifier</em>. <a href="https://en.wikipedia.org/wiki/Guitar_amplifier">https://en.wikipedia.org/wiki/Guitar_amplifier</a>.
+</div>
+<div id="ref-wiki_impulse" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.-d. <em>Impulse Response</em>. <a href="https://en.wikipedia.org/wiki/Impulse_response">https://en.wikipedia.org/wiki/Impulse_response</a>.
+</div>
+<div id="ref-wiki_iir" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.-e. <em>Infinite Impulse Response</em>. <a href="https://en.wikipedia.org/wiki/Infinite_impulse_response">https://en.wikipedia.org/wiki/Infinite_impulse_response</a>.
+</div>
+<div id="ref-wiki_lti" class="csl-entry" role="listitem">
+Wikipedia contributors. n.d.-f. <em>Linear Time-Invariant System</em>. <a href="https://en.wikipedia.org/wiki/Linear_time-invariant_system">https://en.wikipedia.org/wiki/Linear_time-invariant_system</a>.
+</div>
+<div id="ref-yeh2009digital" class="csl-entry" role="listitem">
+Yeh, David Te-Mao. 2009. <span>“Digital Implementation of Musical Distortion Circuits by Analysis and Simulation.”</span> PhD thesis, Stanford University. <a href="https://ccrma.stanford.edu/~dtyeh/papers/DavidYehThesisdoublesided.pdf">https://ccrma.stanford.edu/~dtyeh/papers/DavidYehThesisdoublesided.pdf</a>.
+</div>
+<div id="ref-zolzer2011dafx" class="csl-entry" role="listitem">
+Zölzer, Udo, ed. 2011. <em><span>DAFX</span>: Digital Audio Effects</em>. 2nd ed. Wiley.
+</div>
+</div>
+
+
+<script>
+(function () {
+  function fit(f) {
+    try {
+      var d = f.contentDocument; if (!d || !d.body) return;
+      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
+    } catch (e) { /* cross-origin: keep the height set in the source */ }
+  }
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    f.addEventListener('load', function () {
+      fit(f);
+      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
+    });
+    fit(f);
+  });
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var d = el.closest('details'), opened = false;
+    while (d) { if (!d.open) { d.open = true; opened = true; } d = d.parentElement && d.parentElement.closest('details'); }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openTarget);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname) setTimeout(openTarget, 0);
+  });
+  openTarget();
+})();
+</script>
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/brain\.bzh\/music-signal-processing\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Axel Marmoret, IMT Atlantique</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

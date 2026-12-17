@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- Keyboard temperaments: where do we put the Pythagorean comma?
+     Pitch classes in cents above C. Pythagorean: chain of pure fifths (3/2) from E♭ to G♯.
+     Quarter-comma meantone (Aron 1523): fifths narrowed by 1/4 syntonic comma (81/80), same chain.
+     Werckmeister III (1691): C–G, G–D, D–A and B–F♯ narrowed by 1/4 Pythagorean comma, other fifths pure.
+     12-TET: 100 cents per semitone. Barbour (1951), Tuning and Temperament; Loy (2006), Musimathics.
+     A3 = 220 Hz in every temperament. Tone: 8 harmonics, a_k = 1/k.
+     Live audio: Play/Stop; temperament, chord and root act while the sound plays. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperaments</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ .roots { display: flex; gap: 4px; flex-wrap: wrap; }
+ .roots button { min-width: 54px; padding: 6px 6px; }
+</style></head><body>
+<div class="row">
+ <label>Temperament<br><select id="tm">
+  <option value="pyth">Pythagorean (pure fifths)</option>
+  <option value="mean" selected>quarter-comma meantone (1523)</option>
+  <option value="werck">Werckmeister III (1691)</option>
+  <option value="et">12-TET (equal)</option></select></label>
+ <label>Play<br><select id="ch"><option value="triad" selected>major chord (root, third, fifth)</option><option value="third">major third only</option><option value="fifth">fifth only</option></select></label>
+ <button id="play">▶ Play</button>
+ <button id="walk" class="alt">▶ Walk the circle of fifths</button>
+</div>
+<div class="row"><span>Root:</span><div class="roots" id="roots"></div></div>
+<canvas id="c" width="1200" height="340" style="height:340px"></canvas>
+<div class="try">Try: meantone, then "Walk the circle of fifths": most chords are sweet, a few howl. Or play C major, then A♭ major and F♯ major while it plays: the remote keys howl (the "wolf"). Switch to Werckmeister III: every key is usable, remote keys are rougher. 12-TET: every key sounds the same.</div>
+<script src="_live-engine.js"></script>
+<script>
+const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');
+const P5=1200*Math.log2(3/2), SC=1200*Math.log2(81/80), J3=1200*Math.log2(5/4);
+const NAMES=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'], ROOTN=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const CHAIN={0:0,7:1,2:2,9:3,4:4,11:5,6:6,1:7,8:8,3:-3,10:-2,5:-1};   // fifths from C, chain E♭ … G♯
+const chainT=q=>Array.from({length:12},(_,pc)=>((CHAIN[pc]*q)%1200+1200)%1200);
+const T={pyth:chainT(P5), mean:chainT(P5-SC/4), et:Array.from({length:12},(_,i)=>100*i),
+ werck:[0,90.225,192.18,294.135,390.225,498.045,588.27,696.09,792.18,888.27,996.09,1092.18]};
+const size=(t,a,n)=>{const b=(a+n)%12; return t[b]+(a+n>=12?1200:0)-t[a];};
+let root=0;
+for(let r=0;r<12;r++){const b=document.createElement('button'); b.className='alt'; b.id='r'+r; b.textContent=ROOTN[r]; b.onclick=()=>{root=r; update();}; $('roots').appendChild(b);}
+const K=8, G=liveNorm(Array.from({length:K},(_,i)=>1/(i+1)))/1.8;
+const col=d=>Math.abs(d)<0.5?'#2b8a3e':d<0?'#00548a':'#d9480f';
+function update(){
+ const t=T[$('tm').value], ch=$('ch').value;
+ for(let r=0;r<12;r++) $('r'+r).classList.toggle('sel',r===root);
+ const W=c.width,H=c.height; g.clearRect(0,0,W,H);
+ // circle of fifths: arc = fifth (deviation from 3/2), inner number = major third on that note (deviation from 5/4)
+ const cx=230, cy=175, R=132, order=[0,7,2,9,4,11,6,1,8,3,10,5], ang=i=>-Math.PI/2+i*2*Math.PI/12;
+ g.font='16px system-ui'; g.textAlign='center';
+ for(let i=0;i<12;i++){const a=order[i], d=size(t,a,7)-P5, a0=ang(i)+0.06, a1=ang(i+1)-0.06;
+  g.strokeStyle=col(d); g.lineWidth=Math.min(4+Math.abs(d)*1.2,26); g.beginPath(); g.arc(cx,cy,R,a0,a1); g.stroke();
+  const am=(ang(i)+ang(i+1))/2; g.fillStyle=col(d); g.fillText((d>0?'+':'')+d.toFixed(1),cx+(R+34)*Math.cos(am),cy+(R+34)*Math.sin(am)+5);}
+ for(let i=0;i<12;i++){const a=order[i], x=cx+R*Math.cos(ang(i)), y=cy+R*Math.sin(ang(i)), on=(a===root);
+  g.fillStyle=on?'#1d1d1f':'#fff'; g.strokeStyle='#1d1d1f'; g.lineWidth=1.5; g.beginPath(); g.arc(x,y,17,0,7); g.fill(); g.stroke();
+  g.fillStyle=on?'#fff':'#1d1d1f'; g.fillText(NAMES[a],x,y+5);
+  const d3=size(t,a,4)-J3; g.fillStyle='#8a8f98'; g.font='13px system-ui'; g.fillText((d3>0?'+':'')+d3.toFixed(0),cx+(R-42)*Math.cos(ang(i)),cy+(R-42)*Math.sin(ang(i))+5); g.font='16px system-ui';}
+ g.fillStyle='#555'; g.fillText('fifths (arcs): cents vs 3/2',cx,cy-8); g.font='13px system-ui'; g.fillText('grey: major third on each note,',cx,cy+14); g.fillText('cents vs 5/4',cx,cy+30);
+ g.textAlign='left';
+ // current chord
+ const s3=size(t,root,4), s5=size(t,root,7), x0=520;
+ g.font='22px system-ui'; g.fillStyle='#1d1d1f'; g.fillText(`${ROOTN[root]} major in ${$('tm').selectedOptions[0].text}`,x0,50);
+ const rows=[['major third',s3,J3,'5/4'],['fifth',s5,P5,'3/2']];
+ rows.forEach(([n,s,j,lab],i)=>{const y=110+i*90, d=s-j; g.font='19px system-ui'; g.fillStyle='#555'; g.fillText(`${n}: ${s.toFixed(1)} cents (just ${lab} = ${j.toFixed(1)})`,x0,y);
+  g.fillStyle='#eee'; g.fillRect(x0,y+12,600,26); g.fillStyle='#1d1d1f'; g.fillRect(x0+300,y+8,2,34);
+  g.fillStyle=col(d); const w=Math.max(-300,Math.min(300,d*7)); g.fillRect(x0+300+Math.min(0,w),y+14,Math.abs(w),22);
+  g.fillStyle=col(d); g.font='bold 19px system-ui'; g.fillText((d>0?'+':'')+d.toFixed(1)+' cents',x0+300+(w>=0?w+8:w-120),y+32);});
+ g.font='15px system-ui'; g.fillStyle='#8a8f98'; g.fillText('bar: deviation from the just interval (±40 cents shown)',x0,300);
+ // sound: root in octave 3, A3 = 220 Hz
+ const f=(pc,oct)=>220*Math.pow(2,(t[pc]+1200*oct-t[9])/1200);
+ const notes=[[root,0],[(root+4)%12,root+4>=12?1:0],[(root+7)%12,root+7>=12?1:0]];
+ const use=ch==='triad'?[1,1,1]:ch==='third'?[1,1,0]:[1,0,1], p=[];
+ notes.forEach(([pc,o],j)=>{for(let k=1;k<=K;k++) p.push([k*f(pc,o),use[j]?G/k:0]);});
+ Live.set({partials:p});
+}
+Live.bind($('play'));
+// walk the circle of fifths: C, G, D, A, E, B, F♯, C♯, G♯, E♭, B♭, F, one chord every 1.5 s
+let walkT=null;
+$('walk').onclick=()=>{clearInterval(walkT); const order=[0,7,2,9,4,11,6,1,8,3,10,5]; let i=0;
+ root=order[0]; update(); if(!Live.on) Live.start();
+ walkT=setInterval(()=>{i++; if(i>=12){clearInterval(walkT); Live.stop(); return;} root=order[i]; update();},1500);};
+const _stop=Live.stop.bind(Live); Live.stop=function(){clearInterval(walkT); _stop();};
+['tm','ch'].forEach(id=>$(id).oninput=update); update();
+</script></body></html>

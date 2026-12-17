@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Hear the bits: a 440 Hz pure tone at −6 dBFS (amplitude 0.5) is rounded to b bits,
+     Q(x) = Δ round(x / Δ), Δ = 2 / 2^b. The error Q(x) − x is drawn on the same scale as the
+     tone (no zoom). Full-scale sine: SNR ≈ 6.02 b + 1.76 dB, so this tone has SNR ≈ 6.02 b + 1.76 − 6 dB.
+     For a pure tone the error repeats with the tone: it is heard as a distortion (buzz).
+     With the URL parameter ?dither (S2 course text, Going further) a button adds TPDF dither of
+     ±1 step before rounding: the distortion becomes a steady hiss.
+     Müller (2021), FMP §2.2.2.2; Bennett (1948); Lipshitz, Wannamaker & Vanderkooy (1992). Used in S2, part 3.
+     Live audio: Play/Stop; the controls act while it plays. Playback level is not calibrated. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hear the bits</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ input[type=range] { width: 300px; }
+</style></head><body>
+<div class="row">
+ <label>Bits b = <span class="out" id="bv"></span><br><input id="b" type="range" min="1" max="16" value="3" step="1"></label>
+ <div>Levels 2<sup>b</sup> = <span class="out" id="lv"></span>; expected SNR ≈ <span class="out" id="snr"></span> dB</div>
+ <button id="dith" class="alt" style="display:none">Dither: off</button>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="300" style="height:300px"></canvas>
+<div class="try">Try: play at 3 bits, then add bits one by one while it plays: the buzz fades. <span id="trydith" style="display:none">Then go back to 3 bits and switch the dither on: the buzz becomes a hiss.</span></div>
+<script src="_live-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
+const A = 0.5, F = 440;
+let dither = false;
+const rnd = () => Math.random() - Math.random();
+function update() {
+  const b = +$('b').value, D = 2 / Math.pow(2, b);
+  $('bv').textContent = b; $('lv').textContent = Math.pow(2, b);
+  $('snr').textContent = (6.02 * b + 1.76 - 6).toFixed(0);
+  $('dith').textContent = 'Dither: ' + (dither ? 'on' : 'off'); $('dith').classList.toggle('sel', dither);
+  // Two periods. Top: the tone (grey) and the stored values (blue), full range ±1 of the converter.
+  // Bottom: the error Q(x) − x, on the SAME vertical scale (no zoom).
+  const W = c.width, H = c.height, P = 2 / F, fs = 44100, n = Math.round(P * fs);
+  const s = H * 0.30, yt = v => H * 0.34 - v * s, ye = v => H * 0.84 - v * s;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = '#ccc'; g.lineWidth = 1;
+  for (const v of [-1, 1]) { g.beginPath(); g.moveTo(0, yt(v)); g.lineTo(W, yt(v)); g.stroke(); }
+  if (b <= 6) { g.strokeStyle = '#eee'; for (let k = -Math.pow(2, b - 1); k < Math.pow(2, b - 1); k++) { g.beginPath(); g.moveTo(0, yt(k * D)); g.lineTo(W, yt(k * D)); g.stroke(); } }
+  g.strokeStyle = '#ccc'; g.beginPath(); g.moveTo(0, ye(0)); g.lineTo(W, ye(0)); g.stroke();
+  g.strokeStyle = '#8a8f98'; g.lineWidth = 2; g.beginPath();
+  for (let i = 0; i <= W; i++) { const v = A * Math.sin(2 * Math.PI * F * i / W * P); i ? g.lineTo(i, yt(v)) : g.moveTo(i, yt(v)); }
+  g.stroke();
+  const q = [], e = [];
+  for (let j = 0; j < n; j++) {
+    const x = A * Math.sin(2 * Math.PI * F * j / fs), u = dither ? x + rnd() * D : x;
+    const v = Math.max(-1, Math.min(1 - D, Math.round(u / D) * D)); q.push(v); e.push(v - x);
+  }
+  g.strokeStyle = '#00548a'; g.lineWidth = 2.2; g.beginPath();
+  for (let j = 0; j < n; j++) { const x0 = j / n * W, x1 = (j + 1) / n * W; j ? g.lineTo(x0, yt(q[j])) : g.moveTo(x0, yt(q[j])); g.lineTo(x1, yt(q[j])); }
+  g.stroke();
+  g.strokeStyle = '#d9480f'; g.lineWidth = 1.6; g.beginPath();
+  for (let j = 0; j < n; j++) { const x0 = j / n * W; j ? g.lineTo(x0, ye(e[j])) : g.moveTo(x0, ye(e[j])); }
+  g.stroke();
+  g.font = '19px system-ui'; g.fillStyle = '#8a8f98'; g.fillText('tone (−6 dBFS)', 12, 22);
+  g.fillStyle = '#00548a'; g.fillText('stored values Q(x)', 180, 22);
+  g.fillStyle = '#d9480f'; g.fillText('error Q(x) − x (same scale)', 12, H * 0.66);
+  Live.set({ partials: [[F, A]], quant: [b, dither], post: 1 });
+}
+if (/[?&]dither\b/.test(location.search)) { $('dith').style.display = ''; $('trydith').style.display = ''; }
+$('dith').onclick = () => { dither = !dither; update(); };
+Live.bind($('play'));
+$('b').oninput = update; update();
+</script></body></html>

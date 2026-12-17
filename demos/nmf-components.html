@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- NMF components, clickable (S5, part "Decomposition: NMF", slide "Hear each component").
+     Data: the passage of chords of MAPS MUS-schuim-1 (11.6 to 15.0 s; Emiya et al. 2010, CC BY-NC-SA 2.0 FR).
+     V: magnitude spectrogram (STFT 4096, hop 512 at 22.05 kHz, shown up to 2 kHz, log(1 + 100 V)).
+     V ~ W H (Lee & Seung 2001, Euclidean multiplicative updates, 300 iterations), K = 9 templates, each started
+     as the harmonic comb of one note of the MIDI file (score-informed initialisation, Muller 2021, FMP 8.3).
+     A component is heard through the soft mask W_k H_k / (W H) on the STFT, then the inverse STFT
+     (sessions/s5_mir/mir.py, component_audio; sounds/make_sounds.py). Data: demos/_data/nmf-components.js, written by
+     sessions/s5_mir/figures/make_figures.py (nmf_demo_data). Level not calibrated.
+     Stops when reveal.js leaves the slide ("slide:stop"). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NMF: hear each component</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 8px 12px; }
+ .row { gap: 10px; margin-bottom: 6px; }
+ button { font-size: 14px; padding: 5px 11px; background: #fff; color: #00548a; }
+ button.sel { background: #00548a; color: #fff; }
+ #play { background: #00548a; color: #fff; }
+ #play.on { background: #d9480f; border-color: #d9480f; }
+ canvas { cursor: pointer; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row"><button id="play">▶ Play</button><span>Listen to:</span><span id="btns"></span></div>
+<canvas id="c" width="1100" height="392" style="height:392px"></canvas>
+<div class="try">Try: play the passage, then click a template (a column of W or a row of H) and play it. When does each note sound?</div>
+<audio id="a" preload="auto"></audio>
+<script src="_data/nmf-components.js"></script>
+<script>
+const D = NMF_DEMO;   // V, W, H (8-bit, base64), labels and sound files: demos/_data/nmf-components.js
+const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const V=dec(D.V), W=dec(D.W), H=dec(D.H);
+let sel=-1; // -1: the whole passage
+const au=document.getElementById('a'), cv=document.getElementById('c'), g=cv.getContext('2d');
+const BASE='../sessions/s5_mir/sounds/';
+function src(){return BASE + (sel<0 ? 'nmf_chords.mp3' : D.files[sel]);}   // full file names in the data: the deploy check finds them
+const btns=document.getElementById('btns');
+const mk=(t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>choose(i);btns.appendChild(b);return b;};
+const B=[mk('the passage',-1)].concat(D.labels.map((l,i)=>mk(l,i)));
+function choose(i){const playing=!au.paused; sel=i; au.src=src(); B.forEach((b,j)=>b.classList.toggle('sel',j===i+1)); if(playing) au.play(); draw();}
+// layout
+const L={vx:50,vw:420,wx:540,ww:200,hx:800,hw:280,top:28,h:300};
+function img(x,y,w,h,rows,cols,get,rgb,alphaFn){
+  const id=g.createImageData(cols,rows);
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const v=get(r,c)/255, k=4*((rows-1-r)*cols+c), a=alphaFn?alphaFn(r,c):1;
+    id.data[k]=255-(255-rgb[0])*v*a; id.data[k+1]=255-(255-rgb[1])*v*a; id.data[k+2]=255-(255-rgb[2])*v*a; id.data[k+3]=255;}
+  const tmp=document.createElement('canvas');tmp.width=cols;tmp.height=rows;tmp.getContext('2d').putImageData(id,0,0);
+  g.imageSmoothingEnabled=false; g.drawImage(tmp,x,y,w,h);}
+function draw(){
+  g.clearRect(0,0,cv.width,cv.height); g.font='16px system-ui'; g.fillStyle='#1d1d1f'; g.textAlign='left';
+  const dim=(k)=> sel<0||k===sel?1:0.18;
+  img(L.vx,L.top,L.vw,L.h,D.F,D.T,(r,c)=>V[r*D.T+c],[30,30,30]);
+  img(L.wx,L.top,L.ww,L.h,D.F,D.K,(r,c)=>W[c*D.F+r],[0,84,138],(r,c)=>dim(c));
+  const hh=L.h*0.55, hy=L.top+L.h-hh;
+  img(L.hx,hy,L.hw,hh,D.K,D.T,(r,c)=>H[r*D.T+c],[217,72,15],(r,c)=>dim(r));
+  g.fillText('V: the spectrogram',L.vx,20); g.fillText('W: one spectrum per note',L.wx,20); g.fillText('H: when each note sounds',L.hx,hy-8);
+  g.font='22px system-ui'; g.fillText('≈',L.vx+L.vw+22,L.top+L.h/2); g.fillText('×',L.wx+L.ww+22,hy+hh/2);
+  g.font='12px system-ui'; g.fillStyle='#555';
+  for(let k=0;k<D.K;k++){g.save();g.translate(L.wx+(k+0.5)*L.ww/D.K+4,L.top+L.h+8);g.rotate(Math.PI/2);g.fillText(D.labels[k].split(' ')[0],0,0);g.restore();
+    g.textAlign='right';g.fillText(D.labels[k].split(' ')[0],L.hx-4,hy+hh-(k+0.5)*hh/D.K+4);g.textAlign='left';}
+  g.fillText('0 to '+Math.round(D.fmax)+' Hz',L.vx-2,L.top+L.h+16); g.fillText('time (s) →',L.vx+L.vw-70,L.top+L.h+16);
+  if(sel>=0){g.strokeStyle='#d9480f';g.lineWidth=3;
+    g.strokeRect(L.wx+sel*L.ww/D.K,L.top,L.ww/D.K,L.h); g.strokeRect(L.hx,hy+hh-(sel+1)*hh/D.K,L.hw,hh/D.K);}
+  const t=au.currentTime/D.dur; if(t>0&&t<1){g.strokeStyle='#2b8a3e';g.lineWidth=2;
+    for(const [x,w,y,h] of [[L.vx,L.vw,L.top,L.h],[L.hx,L.hw,hy,hh]]){g.beginPath();g.moveTo(x+t*w,y);g.lineTo(x+t*w,y+h);g.stroke();}}
+}
+cv.onclick=ev=>{const r=cv.getBoundingClientRect(), x=(ev.clientX-r.left)*cv.width/r.width, y=(ev.clientY-r.top)*cv.height/r.height;
+  const hh=L.h*0.55, hy=L.top+L.h-hh;
+  if(x>=L.wx&&x<=L.wx+L.ww&&y>=L.top&&y<=L.top+L.h) choose(Math.floor((x-L.wx)/(L.ww/D.K)));
+  else if(x>=L.hx&&x<=L.hx+L.hw&&y>=hy&&y<=hy+hh) choose(D.K-1-Math.floor((y-hy)/(hh/D.K)));
+  else if(x>=L.vx&&x<=L.vx+L.vw) choose(-1);};
+const pb=document.getElementById('play');
+pb.onclick=()=>{ if(au.paused){ if(!au.src) au.src=src(); au.currentTime=0; au.play(); } else au.pause(); };
+au.onplay=()=>{pb.textContent='■ Stop';pb.classList.add('on');(function loop(){draw(); if(!au.paused) requestAnimationFrame(loop);})();};
+au.onpause=au.onended=()=>{pb.textContent='▶ Play';pb.classList.remove('on');draw();};
+window.addEventListener('message',e=>{if(e.data==='slide:stop') au.pause();});
+choose(-1);
+</script></body></html>

@@ -1,0 +1,21 @@
+/* Shared look of the demos (demos/*.html). A demo links this file, then states in its own <style>
+   only what differs (a narrower slider, a tighter row) or what is specific to it. */
+body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #fff; color: #1d1d1f; }
+
+/* a line of controls */
+.row { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+label { font-size: 15px; }
+input[type=range] { width: 230px; }
+select { font-size: 15px; padding: 4px; }
+.out { font-variant-numeric: tabular-nums; font-weight: 600; }   /* the value next to a slider */
+
+/* buttons: Play (blue, orange while playing), and a choice among several (.alt, .sel = chosen) */
+button { font-size: 15px; padding: 6px 14px; border-radius: 6px; border: 1px solid #00548a; background: #00548a; color: #fff; cursor: pointer; }
+button.on { background: #d9480f; border-color: #d9480f; }
+button.alt { background: #fff; color: #00548a; }
+button.alt.sel { background: #00548a; color: #fff; }
+
+canvas { width: 100%; border: 1px solid #e3e3e3; border-radius: 6px; }
+
+/* the "Try: ..." line under the demo (hidden on the slides, theme/handout.lua) */
+.try { font-size: 14px; color: #555; margin-top: 6px; }

@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- Clipping on purpose (S3, part 3). Each sample goes through a curve: hard clipping
+     y = max(−1, min(1, G x)) (distortion, fuzz; Reiss & McPherson 2014, ch. 7) or soft clipping
+     y = tanh(G x) / tanh(G) (overdrive; Zölzer 2011, DAFX ch. 4), with GAIN = G. A sine in gives a
+     flattened sine out: new harmonics at 3 f0, 5 f0, ... (odd, because both curves are symmetric).
+     Left: one period of a sine of amplitude 1 through the curve. Right: the harmonics of the output,
+     from the DFT of one period, for the chosen curve (bars) and for the other curve at the same GAIN
+     (grey outlines). Playback: the level is roughly matched across settings (otherwise a higher
+     GAIN would also be louder). The TONE low-pass of a real pedal is off here (see the course text).
+     Source: a 220 Hz sine, or the recorded guitar of S3 (sessions/s3_pedalboard/sounds/guitar_dry.wav, demos/_sounds/riff.js). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clipping on purpose</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 22px; margin-bottom: 6px; }
+ input[type=range] { width: 260px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <span><button id="s-sine" class="alt sel">Sine 220 Hz</button> <button id="s-riff" class="alt">Guitar</button></span>
+ <span><button id="c-hard" class="alt sel">Hard</button> <button id="c-soft" class="alt">Soft</button></span>
+ <label>GAIN G = <span class="out" id="gv"></span><br><input id="g" type="range" min="0" max="100" value="18" step="1"></label>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="300" style="height:300px"></canvas>
+<div class="try">Try: with the sine, raise GAIN and watch the harmonics grow. Switch between Hard and Soft at the same GAIN. Then the guitar.</div>
+<script src="_sounds/riff.js"></script>
+<script src="_fx-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let src = 'sine', hard = true;
+const gOf = v => Math.pow(50, v / 100);              // 1 ... 50
+const curve = (u, G, h) => h ? Math.max(-1, Math.min(1, G * u)) : Math.tanh(G * u) / Math.tanh(G);
+function rmsOut(G, A, h) { let s = 0; for (let i = 0; i < 256; i++) { const y = curve(A * Math.sin(2 * Math.PI * i / 256), G, h); s += y * y; } return Math.sqrt(s / 256); }
+function harmonics(G, h) {      // amplitudes of harmonics 1..15 of the output, re. the fundamental
+  const N = 512, y = Array.from({ length: N }, (_, i) => curve(Math.sin(2 * Math.PI * i / N), G, h)), a = [];
+  for (let k = 1; k <= 15; k++) { let re = 0, im = 0; for (let i = 0; i < N; i++) { re += y[i] * Math.cos(2 * Math.PI * k * i / N); im += y[i] * Math.sin(2 * Math.PI * k * i / N); }
+    a.push(Math.hypot(re, im) * 2 / N); }
+  return a.map(v => v / a[0]);
+}
+function update() {
+  const G = gOf(+$('g').value);
+  $('gv').textContent = G.toFixed(1);
+  const A = src === 'sine' ? 1 : 0.25, lvl = rmsOut(1, A, false) / rmsOut(G, A, hard);
+  FX.set({ src, f: 220, amp: 1, drive: 1, hard, G, tone: 20000, lvl, master: src === 'sine' ? 0.3 : 1 });
+  draw(G);
+}
+function draw(G) {
+  const c = $('c'), x = c.getContext('2d'), W = c.width, H = c.height, col = hard ? '#d9480f' : '#2b8a3e';
+  x.clearRect(0, 0, W, H); x.font = '20px system-ui';
+  const L = 480, yc = H / 2 + 5, A = 110;
+  x.fillStyle = '#333'; x.fillText('sine in (grey), out (' + (hard ? 'hard' : 'soft') + ' clipping)', 20, 30);
+  for (const [cl, fn] of [['#8a8f98', u => u], [col, u => curve(u, G, hard)]]) {
+    x.strokeStyle = cl; x.lineWidth = 3; x.beginPath();
+    for (let i = 0; i <= 400; i++) { const t = i / 400 * 2, px = 20 + i / 400 * (L - 40), py = yc - A * fn(Math.sin(2 * Math.PI * t)); i ? x.lineTo(px, py) : x.moveTo(px, py); }
+    x.stroke();
+  }
+  const h = harmonics(G, hard), o = harmonics(G, !hard), X0 = L + 80, X1 = W - 20, Y0 = 40, Y1 = H - 50,
+        px = k => X0 + (k - 0.5) / 15 * (X1 - X0), py = d => Y1 - (d + 80) / 80 * (Y1 - Y0), dB = v => Math.max(-80, 20 * Math.log10(v + 1e-9));
+  x.fillStyle = '#333'; x.fillText('harmonics of the output (dB re. the fundamental)', X0, 26);
+  x.strokeStyle = '#ddd'; x.lineWidth = 1; x.fillStyle = '#666';
+  for (const d of [-80, -60, -40, -20, 0]) { x.beginPath(); x.moveTo(X0, py(d)); x.lineTo(X1, py(d)); x.stroke(); x.fillText(d, X0 - 46, py(d) + 6); }
+  for (let k = 1; k <= 15; k++) {
+    x.fillStyle = k === 1 ? '#00548a' : col; x.fillRect(px(k) - 14, py(dB(h[k - 1])), 28, Y1 - py(dB(h[k - 1])));
+    if (k > 1) { x.strokeStyle = '#555'; x.lineWidth = 2; x.setLineDash([5, 4]); x.strokeRect(px(k) - 14, py(dB(o[k - 1])), 28, Y1 - py(dB(o[k - 1]))); x.setLineDash([]); }
+    x.fillStyle = '#666'; x.fillText(k, px(k) - (k > 9 ? 10 : 5), Y1 + 26);
+  }
+  x.fillStyle = '#555'; x.font = '17px system-ui'; x.fillText('dashed: ' + (hard ? 'soft' : 'hard') + ' clipping, same GAIN', X1 - 300, 52);
+}
+for (const s of ['sine', 'riff']) $('s-' + s).onclick = () => {
+  src = s; $('s-sine').classList.toggle('sel', s === 'sine'); $('s-riff').classList.toggle('sel', s === 'riff'); update(); };
+for (const c of ['hard', 'soft']) $('c-' + c).onclick = () => {
+  hard = c === 'hard'; $('c-hard').classList.toggle('sel', hard); $('c-soft').classList.toggle('sel', !hard); update(); };
+$('g').oninput = update;
+FX.bind($('play')); update();
+</script></body></html>

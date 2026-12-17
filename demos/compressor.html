@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- The compressor (S3, part 5). The level L = 20 log10|x| (dB) is compared with the
+     THRESHOLD T; above it, the gain lowers the output level to T + (L − T) / R (RATIO R). The gain
+     follows this target with an ATTACK time (when it must go down) and a RELEASE time (when it
+     comes back up). Giannoulis, Massberg & Reiss (2012). Left: the static input/output curve, with
+     the current input level. Right: the last 4 s of the input level (grey) and of the gain (green).
+     Playback: a make-up gain roughly compensates the average reduction, so that the comparison is
+     not a loudness change. Source: the recorded guitar of S3 (loud strums, quiet notes) or the
+     recorded drums (sessions/s3_pedalboard/sounds, demos/_sounds/). Live audio. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The compressor</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 22px; margin-bottom: 6px; }
+ label { font-size: 14px; }
+ input[type=range] { width: 135px; }
+ .row { gap: 14px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <span><button id="s-riff" class="alt sel">Guitar</button> <button id="s-drums" class="alt">Drums</button></span>
+ <label>THRESHOLD = <span class="out" id="tv"></span> dB<br><input id="t" type="range" min="-50" max="0" value="-30" step="1"></label>
+ <label>RATIO = <span class="out" id="rv"></span>:1<br><input id="r" type="range" min="1" max="20" value="4" step="0.5"></label>
+ <label>ATTACK = <span class="out" id="av"></span> ms<br><input id="a" type="range" min="0" max="100" value="44" step="1"></label>
+ <label>RELEASE = <span class="out" id="lv"></span> ms<br><input id="l" type="range" min="20" max="1000" value="150" step="10"></label>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="330" style="height:330px"></canvas>
+<div class="try">Try: guitar, THRESHOLD −40 dB, RATIO 10: loud and soft notes come closer. Then drums, ATTACK 30 ms: each hit passes before the gain drops, and stands out.</div>
+<script src="_sounds/riff.js"></script>
+<script src="_sounds/drums.js"></script>
+<script src="_fx-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const hist = []; let inNow = -100, src = 'riff';
+const attOf = v => +(0.5 * Math.pow(200, v / 100)).toFixed(1);      // 0.5 ... 100 ms, log scale
+function update() {
+  const T = +$('t').value, R = +$('r').value, rel = +$('l').value, att = attOf(+$('a').value);
+  $('tv').textContent = T; $('rv').textContent = R; $('lv').textContent = rel; $('av').textContent = att;
+  const mk = Math.max(0, -14 - T) * (1 - 1 / R) * 0.6;
+  FX.set({ src, comp: 1, thr: T, ratio: R, att, rel, mk, master: 1 });
+}
+for (const s of ['riff', 'drums']) $('s-' + s).onclick = () => {
+  src = s; hist.length = 0; $('s-riff').classList.toggle('sel', s === 'riff'); $('s-drums').classList.toggle('sel', s === 'drums'); update(); };
+FX.onmeter = m => { inNow = m.inDb; if (hist.length && m.t < hist[hist.length - 1][0]) hist.length = 0; hist.push([m.t, m.inDb, m.gr]); while (hist.length && hist[0][0] < m.t - 4) hist.shift(); };
+FX.onstop = () => { inNow = -100; };
+function draw() {
+  const T = +$('t').value, R = +$('r').value, c = $('c'), x = c.getContext('2d'), W = c.width, H = c.height;
+  x.clearRect(0, 0, W, H); x.font = '20px system-ui';
+  // static curve
+  const S = 260, X0 = 70, Y1 = H - 45, px = d => X0 + (d + 60) / 60 * S, py = d => Y1 - (d + 60) / 60 * S;
+  x.strokeStyle = '#ddd'; x.lineWidth = 1; x.fillStyle = '#666';
+  for (const d of [-60, -40, -20, 0]) { x.beginPath(); x.moveTo(px(d), py(-60)); x.lineTo(px(d), py(0)); x.moveTo(px(-60), py(d)); x.lineTo(px(0), py(d)); x.stroke(); x.fillText(d, px(d) - 14, Y1 + 24); x.fillText(d, X0 - 46, py(d) + 6); }
+  x.fillStyle = '#333'; x.fillText('output vs input level (dB)', X0, 24);
+  const out = L => (L > T ? T + (L - T) / R : L);
+  x.strokeStyle = '#00548a'; x.lineWidth = 3; x.beginPath(); x.moveTo(px(-60), py(out(-60)));
+  for (let L = -60; L <= 0; L += 0.5) x.lineTo(px(L), py(out(L))); x.stroke();
+  x.setLineDash([5, 5]); x.strokeStyle = '#d9480f'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(px(T), py(-60)); x.lineTo(px(T), py(0)); x.stroke(); x.setLineDash([]);
+  if (inNow > -60) { const L = Math.min(inNow, 0); x.fillStyle = '#d9480f'; x.beginPath(); x.arc(px(L), py(out(L)), 9, 0, 7); x.fill(); }
+  // history
+  const A0 = X0 + S + 90, A1 = W - 20, B0 = 40, B1 = H - 45, now = hist.length ? hist[hist.length - 1][0] : 0;
+  const hx = t => A1 - (now - t) / 4 * (A1 - A0), hy = d => B0 + (-d) / 60 * (B1 - B0);
+  x.strokeStyle = '#ddd'; x.lineWidth = 1; x.fillStyle = '#666';
+  for (const d of [0, -20, -40, -60]) { x.beginPath(); x.moveTo(A0, hy(d)); x.lineTo(A1, hy(d)); x.stroke(); x.fillText(d + ' dB', A0 - 70, hy(d) + 6); }
+  x.fillStyle = '#333'; x.fillText('last 4 s: input level (grey), gain (green)', A0, 24);
+  x.setLineDash([5, 5]); x.strokeStyle = '#d9480f'; x.beginPath(); x.moveTo(A0, hy(T)); x.lineTo(A1, hy(T)); x.stroke(); x.setLineDash([]);
+  for (const [col, idx] of [['#8a8f98', 1], ['#2b8a3e', 2]]) {
+    x.strokeStyle = col; x.lineWidth = 2.5; x.beginPath();
+    hist.forEach((h, i) => { const yy = hy(Math.max(-60, Math.min(0, h[idx]))); i ? x.lineTo(hx(h[0]), yy) : x.moveTo(hx(h[0]), yy); });
+    x.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+$('t').oninput = $('r').oninput = $('l').oninput = $('a').oninput = update;
+FX.bind($('play')); update(); draw();
+</script></body></html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Send a sound to a room (S3, the mixing desk). A dry sound x (a click, or the recorded guitar of S3) is
+     sent to a reverb that convolves it with the impulse response of a recorded room:
+     y = x + SEND · (h_room * x)  (a convolution reverb; Kuttruff 2009; Oppenheim & Schafer 2010, ch. 2).
+     Three rooms recorded at a similar balance between direct sound and room (OpenAIR, University of York,
+     CC BY 4.0, channel W): a studio live room (Genesis 6), a concert hall (Jack Lyons) and a cathedral
+     (York Minster); same files as sessions/s3_pedalboard/sounds/rir_*.wav, resampled to 22.05 kHz and
+     scaled to unit energy, so that SEND means the same for every room. The click is the 30 ms tick of S3
+     (pedals.tick); the guitar is sounds/guitar_dry.wav. Both embedded below as base64 WAV (16-bit, 22.05 kHz),
+     loaded from demos/_sounds/ (written by demos/make_demo_sounds.py: rerun it when a sound file changes).
+     The plot shows the level of y in blocks of 10 ms, in dB (as in the S3 lab), for the three rooms
+     (the chosen one thick) and for the dry sound (dashed); the cursor follows the sound. SEND and the room
+     can change while the sound plays. Level not calibrated. Stops when reveal.js leaves the slide ("slide:stop"). -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send a sound to a room</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 12px 14px; }
+ .row { gap: 20px; margin-bottom: 6px; font-size: 15px; }
+ input[type=range] { width: 200px; vertical-align: middle; }
+ button { padding: 6px 12px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <span>dry x: <button id="x-click" class="alt">Click</button> <button id="x-guitar" class="alt">Guitar</button></span>
+ <span>room: <button id="r-studio" class="alt">Studio</button> <button id="r-hall" class="alt">Concert hall</button> <button id="r-cathedral" class="alt">Cathedral</button></span>
+ <label>SEND <span class="out" id="sv"></span> <input id="send" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="250" style="height:250px"></canvas>
+<div class="try">Try: the click in each room: the same click, a longer tail each time. Then the guitar: in the cathedral, each note still rings when the next one starts. SEND at 0: the dry sound alone.</div>
+<script src="_sounds/riff.js"></script>
+<script src="_sounds/room_studio.js"></script>
+<script src="_sounds/room_hall.js"></script>
+<script src="_sounds/room_cathedral.js"></script>
+<script>
+const GUITAR_B64 = DEMO_SOUNDS.riff;
+const IR_B64 = { studio: DEMO_SOUNDS.room_studio, hall: DEMO_SOUNDS.room_hall, cathedral: DEMO_SOUNDS.room_cathedral };
+const SR = 22050, BLOCK = 0.01, FLOOR = -80;
+const ROOMS = [['studio', 'Studio', '#00548a'], ['hall', 'Concert hall', '#2b8a3e'], ['cathedral', 'Cathedral', '#d9480f']];
+const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
+function parseWav(b64) {            // 16-bit PCM mono WAV -> Float32Array in [-1, 1]
+  const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const dv = new DataView(u8.buffer); let p = 12;
+  while (p < u8.length) { const id = String.fromCharCode(u8[p], u8[p + 1], u8[p + 2], u8[p + 3]), n = dv.getUint32(p + 4, true);
+    if (id === 'data') { const out = new Float32Array(n / 2); for (let i = 0; i < out.length; i++) out[i] = dv.getInt16(p + 8 + 2 * i, true) / 32768; return out; }
+    p += 8 + n; }
+}
+// the dry sounds: one 30 ms tick at 0.1 s (pedals.tick), or the guitar riff; both at a peak of 0.5
+function dry(name) {
+  if (name === 'click') {
+    const x = new Float32Array(Math.round(0.5 * SR)), i0 = Math.round(0.1 * SR), n = Math.round(0.03 * SR); let m = 0;
+    const s = new Float32Array(n);
+    for (let i = 0; i < n; i++) { s[i] = Math.exp(-i / (0.005 * SR)) * (0.75 * Math.sin(2 * Math.PI * 1600 * i / SR) + 0.25 * Math.sin(2 * Math.PI * 2900 * i / SR)); m = Math.max(m, Math.abs(s[i])); }
+    for (let i = 0; i < n; i++) x[i0 + i] = 0.5 * s[i] / m;
+    return x;
+  }
+  const x = parseWav(GUITAR_B64); let m = 0; for (const v of x) m = Math.max(m, Math.abs(v));
+  return x.map(v => 0.5 * v / m);
+}
+const IR = {}; for (const [r] of ROOMS) { const h = parseWav(IR_B64[r]); let e = 0; for (const v of h) e += v * v; IR[r] = h.map(v => v / Math.sqrt(e)); }
+// h * x, computed once per (dry sound, room) by the browser's convolution node, offline
+const cache = {};
+async function wet(xs, r) {
+  const key = xs + '/' + r; if (cache[key]) return cache[key];
+  const x = DRY[xs], h = IR[r], n = x.length + h.length - 1;
+  const oc = new OfflineAudioContext(1, n, SR);
+  const src = oc.createBufferSource(), xb = oc.createBuffer(1, x.length, SR); xb.copyToChannel(x, 0); src.buffer = xb;
+  const conv = oc.createConvolver(); conv.normalize = false; const hb = oc.createBuffer(1, h.length, SR); hb.copyToChannel(h, 0); conv.buffer = hb;
+  src.connect(conv); conv.connect(oc.destination); src.start();
+  return (cache[key] = (await oc.startRendering()).getChannelData(0).slice());
+}
+const DRY = {click: dry('click'), guitar: dry('guitar')};
+let xs = 'click', room = 'hall', send = 0.5, W = {}, T = 8;
+// level of y = x + SEND * wet in 10 ms blocks, in dB re. the loudest block of the dry sound
+function blocks(x) { const w = Math.round(BLOCK * SR), out = new Float32Array(Math.ceil(x.length / w));
+  for (let b = 0; b < out.length; b++) { let e = 0; const i1 = Math.min(x.length, (b + 1) * w); for (let i = b * w; i < i1; i++) e += x[i] * x[i]; out[b] = e / w; } return out; }
+function levels() {
+  const x = DRY[xs], ex = blocks(x); let ref = 0; for (const v of ex) ref = Math.max(ref, v);
+  const toDb = e => Math.max(FLOOR, 10 * Math.log10(e / ref + 1e-12));
+  const L = {dry: Array.from(ex, toDb)};
+  for (const [r] of ROOMS) { const w = W[r], y = new Float32Array(w.length); for (let i = 0; i < w.length; i++) y[i] = (i < x.length ? x[i] : 0) + send * w[i];
+    L[r] = Array.from(blocks(y), toDb); }
+  return L;
+}
+let L = null, t0 = null, offset = 0;
+function draw() {
+  const Wd = c.width, H = c.height, l = 62, rgt = Wd - 14, top = 12, bot = H - 34;
+  g.clearRect(0, 0, Wd, H); g.font = '15px system-ui'; g.fillStyle = '#555'; g.strokeStyle = '#eee'; g.lineWidth = 1;
+  const X = t => l + t / T * (rgt - l), Y = d => top + (-d) / (-FLOOR) * (bot - top);
+  for (let d = 0; d >= FLOOR; d -= 20) { g.beginPath(); g.moveTo(l, Y(d)); g.lineTo(rgt, Y(d)); g.stroke(); g.fillText(d + ' dB', 4, Y(d) + 5); }
+  for (let s = 0; s <= T; s += (T > 10 ? 2 : 1)) { g.textAlign = s === T ? 'right' : (s ? 'center' : 'left'); g.fillText(s + ' s', X(s), H - 10); }
+  g.textAlign = 'left';
+  if (!L) { g.fillText('computing the convolutions…', l + 20, top + 30); return; }
+  const line = (arr, col, w, dash) => { g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []); g.beginPath();
+    arr.forEach((d, b) => { const t = b * BLOCK; if (t > T) return; b ? g.lineTo(X(t), Y(d)) : g.moveTo(X(t), Y(d)); }); g.stroke(); g.setLineDash([]); };
+  for (const [r, , col] of ROOMS) if (r !== room) { g.globalAlpha = 0.28; line(L[r], col, 1.5); g.globalAlpha = 1; }
+  line(L.dry, '#555', 1.8, [6, 5]);
+  const sel = ROOMS.find(q => q[0] === room); line(L[room], sel[2], 3.2);
+  g.font = '15px system-ui'; let yy = top + 16;
+  for (const [r, name, col] of ROOMS) { g.fillStyle = col; g.globalAlpha = r === room ? 1 : 0.5; g.fillText((r === room ? '▶ ' : '   ') + name, rgt - 150, yy); yy += 19; }
+  g.globalAlpha = 1; g.fillStyle = '#555'; g.fillText('- - dry', rgt - 150, yy);
+  if (t0 !== null) { const t = now(); g.strokeStyle = '#d9480f'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(t), top); g.lineTo(X(t), bot); g.stroke(); }
+}
+// audio: the dry sound and SEND · (h * x) as two sources, so that SEND and the room change live
+let ctx = null, srcDry = null, srcWet = null, gDry, gWet, raf = null;
+const now = () => offset + (ctx.currentTime - t0);
+function buf(a) { const b = ctx.createBuffer(1, a.length, SR); b.copyToChannel(a, 0); return b; }
+function startWet(at) { if (srcWet) { try { srcWet.stop(); } catch (e) {} }
+  srcWet = ctx.createBufferSource(); srcWet.buffer = buf(W[room]); srcWet.connect(gWet); srcWet.start(ctx.currentTime, at); }
+function stop() { for (const s of [srcDry, srcWet]) if (s) { try { s.stop(); } catch (e) {} } srcDry = srcWet = null; t0 = null;
+  if (raf) cancelAnimationFrame(raf); raf = null; $('play').textContent = '▶ Play'; $('play').classList.remove('on'); draw(); }
+function play() {
+  if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); gDry = ctx.createGain(); gWet = ctx.createGain();
+    const out = ctx.createGain(); out.gain.value = 0.8; gDry.connect(out); gWet.connect(out); out.connect(ctx.destination); }
+  ctx.resume(); offset = 0; gWet.gain.value = send;
+  srcDry = ctx.createBufferSource(); srcDry.buffer = buf(DRY[xs]); srcDry.connect(gDry); srcDry.start(); startWet(0);
+  t0 = ctx.currentTime; $('play').textContent = '■ Stop'; $('play').classList.add('on');
+  const tick = () => { if (t0 === null) return; if (now() > T) { stop(); return; } draw(); raf = requestAnimationFrame(tick); }; tick();
+}
+async function update(restartAudio) {
+  for (const s of ['click', 'guitar']) $('x-' + s).classList.toggle('sel', s === xs);
+  for (const [r] of ROOMS) $('r-' + (r === 'hall' ? 'hall' : r)).classList.toggle('sel', r === room);
+  $('sv').textContent = send.toFixed(2);
+  T = xs === 'click' ? 8 : 16;
+  for (const [r] of ROOMS) W[r] = await wet(xs, r);
+  L = levels(); draw();
+  if (restartAudio && t0 !== null) { const t = now(); stop(); }
+}
+$('x-click').onclick = () => { xs = 'click'; update(true); };
+$('x-guitar').onclick = () => { xs = 'guitar'; update(true); };
+for (const [r] of ROOMS) $('r-' + r).onclick = () => { room = r; update(false).then(() => { if (t0 !== null) startWet(now()); }); };
+$('send').oninput = e => { send = +e.target.value; if (gWet) gWet.gain.setTargetAtTime(send, ctx.currentTime, 0.015); L = levels(); $('sv').textContent = send.toFixed(2); draw(); };
+$('play').onclick = () => (t0 === null ? play() : stop());
+window.addEventListener('message', e => { if (e.data === 'slide:stop') stop(); });
+window.addEventListener('pagehide', () => { if (t0 !== null) stop(); });
+update(false);
+</script>
+</body></html>

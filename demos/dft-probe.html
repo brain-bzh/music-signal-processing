@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- The DFT as a probe, with a cosine probe only. A frame of x[n], fs = 8 kHz, with three cosine
+     partials (all of phase 0, so that a cosine probe is enough):
+       x[n] = cos(2π·220 n/fs) + 0.5 cos(2π·440 n/fs) + 0.3 cos(2π·660 n/fs),
+     is multiplied by a probe cosine at one of 31 frequencies f = m·220/6 Hz (m = 0..30, every
+     36.7 Hz from 0 to 1100 Hz, so that the three partials are probed exactly), and the products are
+     summed: C(f) = (2/N) Σ x[n] cos(2π f n / fs), so that a partial of amplitude a gives about a
+     when f matches it. Frame: 50 ms (N = 400), so each peak is about 2/T = 40 Hz wide and a probe
+     one step away from a partial gives a small but non-zero sum.
+     With a finite frame, C(f) is almost never exactly 0 away from the partials: the sum of the
+     products of two cosines of different frequencies only cancels when the frame holds a whole
+     number of periods of their difference (here, never on this grid), and it shrinks (relative
+     to N) as the frame gets longer.
+     Müller (2021), FMP §2.1 (Fourier transform as a similarity measure) and §2.4 (DFT);
+     Harris (1978) for the lobes. Used in S2, part 4 (the DFT).
+     Live audio: Play/Stop plays the frame's signal; "probe tone" adds the probe at f, live. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The DFT as a probe</title>
+<link rel="stylesheet" href="_demo.css">
+<style>
+ body { padding: 14px; }
+ .row { gap: 14px; margin-bottom: 6px; }
+ input[type=range] { width: 260px; }
+ .try { margin-top: 4px; }
+</style></head><body>
+<div class="row">
+ <label>Probe frequency f = <span class="out" id="fv"></span> Hz<br><input id="f" type="range" min="0" max="30" value="5" step="1"></label>
+ <div>sum of the products = <span class="out" id="cv"></span></div>
+ <button id="probe" class="alt">Probe tone: off</button>
+ <button id="play">▶ Play</button>
+</div>
+<canvas id="c" width="1200" height="340" style="height:340px"></canvas>
+<div class="try">Try: move the probe step by step from 0 to 1100 Hz and watch the spectrum fill in. Is the sum ever exactly 0?</div>
+<script src="_live-engine.js"></script>
+<script>
+const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
+const fs = 8000, P = [[220, 1], [440, 0.5], [660, 0.3]], DF = 220 / 6;   // 31 probes, 0 to 1100 Hz
+let N = 0, x = null, seen = new Map(), probe = false;
+function setFrame() {
+  N = Math.round(0.05 * fs); x = new Float64Array(N);
+  for (let n = 0; n < N; n++) for (const [f, a] of P) x[n] += a * Math.cos(2 * Math.PI * f * n / fs);
+  seen = new Map();
+}
+const sum = f => { let C = 0; for (let n = 0; n < N; n++) C += x[n] * Math.cos(2 * Math.PI * f * n / fs); return C / (N / 2); };
+function update() {
+  const k = +$('f').value, f = k * DF, C = sum(f); seen.set(k, C);
+  $('fv').textContent = Math.round(f); $('cv').textContent = C.toFixed(3);
+  $('probe').textContent = 'Probe tone: ' + (probe ? 'on' : 'off'); $('probe').classList.toggle('sel', probe);
+  const W = c.width, H = c.height, W1 = W * 0.58, W2 = W - W1 - 24;
+  g.clearRect(0, 0, W, H); g.font = '17px system-ui';
+  const M = Math.min(N, 0.02 * fs), X = n => n / M * W1;        // show at most the first 20 ms
+  const h = (H - 10) / 2;
+  // row 1: the frame
+  let y0 = 0, yc = y0 + h / 2 + 10, s = h * 0.24;
+  g.fillStyle = '#555'; g.fillText(`frame x[n]` + (N > M ? ` (first 20 ms of ${N / fs * 1000} ms)` : ` (${N / fs * 1000} ms, ${N} samples)`), 8, y0 + 18);
+  g.strokeStyle = '#eee'; g.beginPath(); g.moveTo(0, yc); g.lineTo(W1, yc); g.stroke();
+  g.strokeStyle = '#1d1d1f'; g.lineWidth = 1.8; g.beginPath();
+  for (let n = 0; n < M; n++) { const v = x[n] * s; n ? g.lineTo(X(n), yc - v) : g.moveTo(X(n), yc - v); } g.stroke();
+  // row 2: products with the probe, as bars, and the probe
+  y0 = h; yc = y0 + h / 2 + 10; s = h * 0.24;
+  g.fillStyle = '#555'; g.fillText('x[n] · cos(2π f n / fs): green adds, orange subtracts', 8, y0 + 18);
+  g.strokeStyle = '#eee'; g.beginPath(); g.moveTo(0, yc); g.lineTo(W1, yc); g.stroke();
+  for (let n = 0; n < M; n++) { const v = x[n] * Math.cos(2 * Math.PI * f * n / fs); g.fillStyle = v >= 0 ? 'rgba(43,138,62,.6)' : 'rgba(217,72,15,.5)'; g.fillRect(X(n), yc, Math.max(1, W1 / M - 1), -v * s); }
+  g.strokeStyle = '#00548a'; g.lineWidth = 1.5; g.beginPath();
+  for (let n = 0; n < M; n++) { const v = Math.cos(2 * Math.PI * f * n / fs) * s * 1.6; n ? g.lineTo(X(n), yc - v) : g.moveTo(X(n), yc - v); } g.stroke();
+  g.fillStyle = '#00548a'; g.fillText('sum = ' + C.toFixed(3), W1 - 140, y0 + 18);
+  // right: every probed frequency leaves a bar (signed), the current one in orange
+  const x0 = W1 + 24, top = 40, bot = H - 30, y0v = top + (bot - top) * 1.1 / 1.5, sc = (bot - top) / 1.5;
+  const XS = ff => x0 + 10 + ff / 1100 * (W2 - 30);
+  g.fillStyle = '#555'; g.fillText('sum of the products, for each probe tried', x0, 18);
+  g.strokeStyle = '#bbb'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0v); g.lineTo(x0 + W2 - 10, y0v); g.stroke();
+  g.setLineDash([4, 4]); g.strokeStyle = '#ccc';
+  for (const [pf, a] of P) { g.beginPath(); g.moveTo(XS(pf), y0v - a * sc); g.lineTo(XS(pf), y0v); g.stroke(); }
+  g.setLineDash([]);
+  const bw = Math.max(3, (W2 - 30) / 31 * 0.55);
+  for (const [kk, v] of seen) { const ff = kk * DF; g.fillStyle = kk === k ? '#d9480f' : '#00548a'; g.fillRect(XS(ff) - bw / 2, Math.min(y0v, y0v - v * sc), bw, Math.max(1, Math.abs(v) * sc)); }
+  g.fillStyle = '#555'; g.font = '15px system-ui';
+  for (const ff of [0, 220, 440, 660, 880, 1100]) g.fillText(ff + ' Hz', Math.min(XS(ff) - 16, W - 64), H - 8);
+  g.fillText('1', x0 - 14, y0v - sc + 5); g.fillText('0', x0 - 14, y0v + 5);
+  const a = liveNorm([1, 0.5, 0.3, probe ? 0.5 : 0]);
+  Live.set({ partials: [[220, a], [440, 0.5 * a], [660, 0.3 * a], [Math.max(f, 1), probe ? 0.5 * a : 0]] });
+}
+$('probe').onclick = () => { probe = !probe; update(); };
+Live.bind($('play'));
+$('f').oninput = update; setFrame(); update();
+</script></body></html>

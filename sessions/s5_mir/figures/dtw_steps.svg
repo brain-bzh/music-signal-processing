@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="374.4pt" height="302.4pt" viewBox="0 0 374.4 302.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T12:54:58.735363</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 302.4 
+L 374.4 302.4 
+L 374.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 58.641523 271.156953 
+L 315.758477 271.156953 
+L 315.758477 14.04 
+L 58.641523 14.04 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 58.641523 271.156953 
+L 187.2 271.156953 
+L 187.2 142.598477 
+L 58.641523 142.598477 
+z
+" clip-path="url(#p340c0f3734)" style="fill: #f4f6f9; stroke: #bbbbbb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 58.641523 142.598477 
+L 187.2 142.598477 
+L 187.2 14.04 
+L 58.641523 14.04 
+z
+" clip-path="url(#p340c0f3734)" style="fill: #f4f6f9; stroke: #bbbbbb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 187.2 271.156953 
+L 315.758477 271.156953 
+L 315.758477 142.598477 
+L 187.2 142.598477 
+z
+" clip-path="url(#p340c0f3734)" style="fill: #f4f6f9; stroke: #bbbbbb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 187.2 142.598477 
+L 315.758477 142.598477 
+L 315.758477 14.04 
+L 187.2 14.04 
+z
+" clip-path="url(#p340c0f3734)" style="fill: #f4f6f9; stroke: #bbbbbb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 187.2 142.598477 
+L 315.758477 142.598477 
+L 315.758477 14.04 
+L 187.2 14.04 
+z
+" clip-path="url(#p340c0f3734)" style="fill: #fdf0e9; stroke: #d9480f; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <!-- MIDI version $\rightarrow$ -->
+     <g transform="translate(136.825 285.036953)">
+      <text>
+       <tspan x="0" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">M</tspan>
+       <tspan x="11.216309" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">I</tspan>
+       <tspan x="15.050293" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">D</tspan>
+       <tspan x="25.060547" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">I</tspan>
+       <tspan x="28.894531" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'"> </tspan>
+       <tspan x="33.026855" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">v</tspan>
+       <tspan x="40.720215" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">e</tspan>
+       <tspan x="48.718262" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">r</tspan>
+       <tspan x="54.062988" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">s</tspan>
+       <tspan x="60.835938" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">i</tspan>
+       <tspan x="64.447754" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">o</tspan>
+       <tspan x="72.401367" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">n</tspan>
+       <tspan x="80.640625" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'"> </tspan>
+       <tspan x="87.305664" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">→</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="text_2">
+     <!-- performance $\rightarrow$ -->
+     <g transform="translate(51.518477 194.273477) rotate(-90)">
+      <text>
+       <tspan x="0" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">p</tspan>
+       <tspan x="8.251953" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">e</tspan>
+       <tspan x="16.25" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">r</tspan>
+       <tspan x="21.594727" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">f</tspan>
+       <tspan x="26.171387" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">o</tspan>
+       <tspan x="34.125" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">r</tspan>
+       <tspan x="39.469727" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">m</tspan>
+       <tspan x="52.133301" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">a</tspan>
+       <tspan x="60.099609" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">n</tspan>
+       <tspan x="68.338867" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">c</tspan>
+       <tspan x="75.486328" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">e</tspan>
+       <tspan x="83.484375" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'"> </tspan>
+       <tspan x="90.149414" y="-0.125" style="font-size: 13px; font-family: 'DejaVu Sans'">→</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_8">
+    <path d="M 58.641523 271.156953 
+L 58.641523 14.04 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 58.641523 271.156953 
+L 315.758477 271.156953 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_3">
+    <!-- $(n, m)$ -->
+    <g transform="translate(232.564238 81.697715)">
+     <text>
+      <tspan x="0" y="-0.140625" style="font-size: 13px; font-family: 'DejaVu Sans'">(</tspan>
+      <tspan x="13.311035" y="-0.140625" style="font-size: 13px; font-family: 'DejaVu Sans'">,</tspan>
+      <tspan x="32.639648" y="-0.140625" style="font-size: 13px; font-family: 'DejaVu Sans'">)</tspan>
+      <tspan x="5.071777" y="-0.140625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'">n</tspan>
+      <tspan x="19.976074" y="-0.140625" style="font-style: oblique; font-size: 13px; font-family: 'DejaVu Sans'">m</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_10">
+    <path d="M 128.576189 201.222287 
+Q 182.249692 147.548784 233.946772 95.851704 
+" style="fill: none; stroke: #2b8a3e; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 228.431339 97.690182 
+L 233.946772 95.851704 
+L 232.108295 101.367137 
+z
+" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 251.479238 198.87812 
+Q 251.479238 149.597543 251.479238 103.112051 
+" style="fill: none; stroke: #2b8a3e; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 248.879238 108.312051 
+L 251.479238 103.112051 
+L 254.079238 108.312051 
+z
+" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 130.920357 78.319238 
+Q 180.200934 78.319238 226.686425 78.319238 
+" style="fill: none; stroke: #2b8a3e; stroke-width: 2.5; stroke-linecap: round"/>
+    <path d="M 221.486425 75.719238 
+L 226.686425 78.319238 
+L 221.486425 80.919238 
+z
+" style="fill: #2b8a3e; stroke: #2b8a3e; stroke-width: 2.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #2b8a3e" transform="translate(111.558262 230.871354)">both</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #2b8a3e" transform="translate(101.664512 242.874088)">advance</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #2b8a3e" transform="translate(219.456582 230.871354)">performance</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #2b8a3e" transform="translate(227.618301 242.874088)">advances</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #2b8a3e" transform="translate(111.806699 102.312877)">MIDI</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #2b8a3e" transform="translate(99.059824 114.315612)">advances</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p340c0f3734">
+   <rect x="58.641523" y="14.04" width="257.116953" height="257.116953"/>
+  </clipPath>
+ </defs>
+</svg>
