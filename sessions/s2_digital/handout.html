@@ -384,7 +384,6 @@ Total: about 72 min (28 content slides incl. 2 memes and 6 recaps, 4 live demos,
 <p>The converter measures <span class="math inline">\(x(t)\)</span> every <span class="math inline">\(T_s\)</span> seconds, the <em>sampling period</em>. The number of measurements per second is the <em>sampling rate</em> <span class="math inline">\(f_s = 1/T_s\)</span>, in hertz. The stored signal is the sequence of <em>samples</em> <span class="math inline">\(x[n] = x(nT_s)\)</span>, with <span class="math inline">\(n\)</span> an integer <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>. What happens between two samples is not stored. Can the curve still be recovered from the dots, and under which condition?</p>
 <iframe class="demo" src="../../demos/aliasing.html" style="height:345px">
 </iframe>
-<p><em>Try:</em> play the tone, then raise its frequency <span class="math inline">\(f\)</span> slowly while it plays. Below <span class="math inline">\(f_s/2\)</span>, the pitch goes up. Above <span class="math inline">\(f_s/2\)</span>, the pitch goes <em>down</em>, although <span class="math inline">\(f\)</span> keeps rising: the samples (black dots) also lie on a slower sinusoid (dashed), and that is the one the converter has stored.</p>
 <p>To be heard, the dots must be turned back into a voltage by a <em>digital-to-analogue converter</em> (DAC). The demo plays what a good DAC outputs: a smooth sine, at <span class="math inline">\(f\)</span> below <span class="math inline">\(f_s/2\)</span> and at the folded frequency above. This is a simplification: a real DAC builds a staircase and then smooths it, which matters near <span class="math inline">\(f_s/2\)</span> (<a href="#what-a-dac-really-does">What a DAC really does</a>, at the end of this part). This is also why, just below <span class="math inline">\(f_s/2\)</span>, the dots seem to swell and fade on the plot: the dots alone do not show the tone, the rebuilt sine does.</p>
 </section>
 <section id="a-tone-above-f_s2-folds-back-aliasing" class="level3" data-number="2.2">
@@ -503,14 +502,13 @@ Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor.
 <!-- TODO(Axel): the formula for Q(x) (round to nearest, mid-tread) is new; check that it matches the demo and the lab (mid-tread vs mid-rise). -->
 <iframe class="demo" src="../../demos/quantisation.html" style="height:390px">
 </iframe>
-<p><em>Try:</em> the demo rounds a pure tone at half of full scale to <span class="math inline">\(b\)</span> bits; the error is drawn below, at the same scale as the tone. At 3 bits there are only 8 levels: the stored values form a coarse staircase, and the tone sounds buzzy. Add bits one by one while it plays: each bit doubles the number of levels and halves the error, and the buzz fades; around 10 bits, the error is too small to see. For a pure tone the error repeats with the tone and is heard as a buzz; for music it sounds like a hiss. Adding a tiny noise before rounding, called <em>dither</em>, turns the buzz of quiet passages into a faint, steady hiss <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span> (<a href="#gf-dither">Going further</a>).</p>
+<p>For a pure tone the error repeats with the tone and is heard as a buzz; for music it sounds like a hiss. Adding a tiny noise before rounding, called <em>dither</em>, turns the buzz of quiet passages into a faint, steady hiss <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span> (<a href="#gf-dither">Going further</a>).</p>
 <details class="going-further" id="gf-dither">
 <summary>
 <strong>Going further</strong> — Dither: what it is, and when to use it
 </summary>
 <div class="going-further-body">
 <p>For a quiet signal, only a few steps <span class="math inline">\(\Delta\)</span> high, the quantisation error is not noise-like: it follows the signal (for a tone, it is periodic, with harmonics of the tone) and sounds buzzy or granular. <a href="https://en.wikipedia.org/wiki/Dither"><em>Dither</em></a> is a small random noise added before rounding <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span>. With <em>TPDF dither</em> (the difference of two independent uniform noises, each one step <span class="math inline">\(\Delta\)</span> wide), the mean and power of the error no longer depend on the signal. The distortion becomes a steady hiss, at the price of a higher noise power, and details smaller than one step remain audible inside it <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span>.</p>
-<p><em>Try:</em> play the tone at 3 bits: it buzzes. Switch the dither on: the buzz becomes a hiss, and the tone remains.</p>
 <iframe class="demo" src="../../demos/quantisation.html?dither" style="height:440px">
 </iframe>
 <p>On music: the running example fades out from 0 to <span class="math inline">\(-36\)</span> dB, is quantised to 8 bits, then the fade is undone, so that the error grows as the music gets quieter. Without dither, the end sounds granular; with dither, the music stays clean and a steady hiss rises behind it.</p>
@@ -642,7 +640,6 @@ S_{\cos}(f) = \frac{2}{N} \sum_{n=0}^{N-1} x[n] \cos\!\left(2\pi f \frac{n}{f_s}
 <p>If the frame contains a sinusoid at <span class="math inline">\(f\)</span>, the two rise and fall together: the products are mostly positive (green), and the sum is large. On the left, the probe at 220 Hz matches the first partial, and <span class="math inline">\(S_{\cos} = 1.00\)</span>, exactly its amplitude. If the frame contains nothing at <span class="math inline">\(f\)</span>, the products are positive about as often as negative, and the sum is small: on the right, the probe at 300 Hz gives 0. Repeating this for many probe frequencies gives the amplitude of each frequency in the frame: its spectrum.</p>
 <iframe class="demo" src="../../demos/dft-probe.html" style="height:425px">
 </iframe>
-<p><em>Try:</em> the demo uses the same frame and 31 probe cosines from 0 to 1100 Hz, in steps of 36.7 Hz (so that 220, 440 and 660 Hz are among them). Move the probe step by step; each probe leaves a bar on the right. Three peaks stand out, at 220, 440 and 660 Hz, with heights close to 1, 0.5 and 0.3, the amplitudes of the partials. Switch the probe tone on to hear the probe with the frame.</p>
 <p>The bars between the peaks are small, but not 0: the products almost cancel, not exactly. This comes from the finite frame. Over an infinitely long signal, the products of two cosines of different frequencies average out exactly (the Fourier transform of a continuous signal). Over <span class="math inline">\(N\)</span> samples, they cancel exactly only if the frame holds a whole number of periods of both frequencies. The probe at 300 Hz of the figure is such a case (in 50 ms: 11, 22 and 33 periods for the partials, 15 for the probe), and so are 0, 880 and 1100 Hz in the demo: their bars are exactly 0. The DFT probes only such frequencies, the <em>bins</em> (below); a real partial almost never falls on a bin, and its peak spreads (<a href="#gf-leakage">Going further: leakage</a>).</p>
 <details class="going-further" id="gf-frame-length">
 <summary>
@@ -792,7 +789,6 @@ t_m = \frac{mJ}{f_s}\ \text{s}, \qquad f_k = \frac{k f_s}{N}\ \text{Hz}.
 <p>The demo draws the spectrogram of the test signal, with a window length you choose.</p>
 <iframe class="demo" src="../../demos/stft-tradeoff.html" style="height:350px">
 </iframe>
-<p><em>Try:</em> play the test signal, then set a window of about 10 ms: every click is a sharp vertical line, but the two notes merge into one wide band. Lengthen the window to 200 ms: the two notes become two thin lines, but each click is smeared over the window. No window length gives both.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/tf_tradeoff.svg" class="img-fluid figure-img" style="width:95.0%"></p>
@@ -816,7 +812,6 @@ T_w \geq \frac{2}{|f_2 - f_1|}\ \text{(rectangular)}, \qquad T_w \geq \frac{4}{|
 <p>For example, two partials 10 Hz apart need a Hann window of at least 0.4 s. The condition is conservative: in clean conditions, slightly shorter windows already show two peaks.</p>
 <iframe class="demo" src="../../demos/dft-window.html" style="height:470px">
 </iframe>
-<p><em>Try:</em> the demo analyses two partials at 440 and 460 Hz. With a Hann window of 50 ms there is one peak; lengthen it to about 200 ms and two peaks appear. Then set the second partial to <span class="math inline">\(-40\)</span> dB: Hann still shows it, while the rectangular window hides it under the side lobes of the first. (The curve is the spectrum on a dense frequency grid; the dots are the DFT bins.)</p>
 <p><em>Zero-padding</em> appends zeros to the windowed frame before the DFT. It adds bins, but they sample the same curve more densely: it never separates two peaks. In the figure, a 50 ms frame zero-padded 16 times still shows one peak; only the 400 ms window shows two.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">

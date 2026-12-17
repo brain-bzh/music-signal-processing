@@ -17,5 +17,8 @@ button.alt.sel { background: #00548a; color: #fff; }
 
 canvas { width: 100%; border: 1px solid #e3e3e3; border-radius: 6px; }
 
-/* the "Try: ..." line under the demo (hidden on the slides, theme/handout.lua) */
-.try { font-size: 14px; color: #555; margin-top: 6px; }
+/* the "Try: ..." box under the demo: what to do and what to hear, for a reader alone (course text).
+   Hidden on the slides (theme/handout.lua), where the lecturer shows the demo. */
+.try { font-size: 17px; line-height: 1.45; color: #1d1d1f; margin-top: 8px; padding: 8px 12px;
+       background: #f3f7fa; border-left: 4px solid #00548a; border-radius: 4px; }
+.try b { color: #00548a; }

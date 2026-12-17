@@ -18,7 +18,7 @@
  <div>Clicked note: <span class="out" id="info">—</span></div>
 </div>
 <canvas id="c" width="1200" height="320" style="height:320px"></canvas>
-<div class="try">Try: click a note to read p and f. While the melody plays, transpose by +12: every p gains 12, every f doubles. Switch the synthesiser: the MIDI data do not change, only the sound.</div>
+<div class="try"><b>Try:</b> click a note to read its number p and its frequency f. While the melody plays, transpose by +12: every p gains 12, every f doubles. Then change the synthesiser: the MIDI data stay the same, only the sound changes.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');

@@ -20,7 +20,7 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="300" style="height:300px"></canvas>
-<div class="try">Try: play at 3 bits, then add bits one by one while it plays: the buzz fades. <span id="trydith" style="display:none">Then go back to 3 bits and switch the dither on: the buzz becomes a hiss.</span></div>
+<div class="try"><b>Try:</b> the demo rounds a pure tone at half of full scale to b bits; the error is drawn below, at the same scale as the tone. Play at 3 bits: there are only 8 levels, the stored values form a coarse staircase, and the tone buzzes. Add bits one by one while it plays: each bit doubles the number of levels and halves the error, and the buzz fades; around 10 bits, the error is too small to see.<span id="trydith" style="display:none"> Then go back to 3 bits and switch the dither on: the buzz becomes a hiss, and the tone remains.</span></div>
 <script src="_live-engine.js"></script>
 <script>
 const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');

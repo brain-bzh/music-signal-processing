@@ -21,7 +21,7 @@
  <div>Played level: <span class="out" id="lv"></span> dB SPL</div>
 </div>
 <canvas id="c" width="1200" height="310" style="height:310px"></canvas>
-<div class="try">Try: play at 1 kHz, then slide down to 100 Hz while it plays: same dB, much quieter. Switch to "follow the 60-phon contour": the level is raised at low frequencies and the loudness stays about the same. Headphones or good speakers: laptop speakers play almost nothing below 150 Hz.</div>
+<div class="try"><b>Try:</b> play at 1 kHz, then slide down to 100 Hz while it plays: the level stays at 60 dB SPL, and the tone gets much quieter. Then switch to "follow the 60-phon contour": the level rises at low frequencies, and the loudness stays about constant. The playback level is not calibrated, and laptop speakers reproduce almost nothing below about 150 Hz: use headphones or good speakers.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');

@@ -353,7 +353,7 @@ x(t) = A \cos\left(2\pi f t + \varphi\right),
 <p>The demo plays <span class="math inline">\(x(t)\)</span> with the three parameters on sliders.</p>
 <iframe class="demo" src="../../demos/pure-tone.html" style="height:350px">
 </iframe>
-<p><em>Try:</em> play the tone, move only the phase slider, and play again. The curve shifts but the sound stays the same: the phase of a single pure tone is not audible. Changing <span class="math inline">\(f\)</span> changes the pitch; changing <span class="math inline">\(A\)</span> changes the loudness. The phase matters when two waves are added (below).</p>
+<p>The phase of a single pure tone is not audible; it matters when two waves are added (below).</p>
 <p>Some listeners hear the tone get slightly higher when <span class="math inline">\(A\)</span> is lowered, although <span class="math inline">\(f\)</span> is fixed: pitch depends a little on level (<a href="#gf-pitch-level">Going further</a>).</p>
 <details class="going-further" id="gf-pitch-level">
 <summary>
@@ -398,7 +398,7 @@ x(t) = A \cos\left(2\pi f t + \varphi\right),
 </div>
 <iframe class="demo" src="../../demos/beats.html" style="height:470px">
 </iframe>
-<p><em>Try:</em> move <span class="math inline">\(f_2\)</span> towards 440 Hz: the beats slow down, and stop when the two frequencies are equal. Musicians tune by ear this way: they play the reference and the string together, and turn the peg until the beats stop. The recording simulates it: a 440 Hz reference and a tone gliding from 446 Hz to 440 Hz.</p>
+<p>Musicians tune by ear this way: they play the reference and the string together, and turn the peg until the beats stop. The recording simulates it: a 440 Hz reference and a tone gliding from 446 Hz to 440 Hz.</p>
 <audio controls="" src="sounds/tuning_glide.flac">
 </audio>
 </div>
@@ -423,7 +423,6 @@ x(t) = \sum_{k=1}^{K} a_k \cos\!\left(2\pi k f_0 t + \varphi_k\right)
 </div>
 <iframe class="demo" src="../../demos/harmonics.html" style="height:510px">
 </iframe>
-<p><em>Try:</em> the demo fixes <span class="math inline">\(f_0 = 220\)</span> Hz and <span class="math inline">\(a_k = 1/k\)</span> (an illustrative choice). Start with the first harmonic alone, then switch on the next ones while the sound plays. The waveform changes shape and the sound gets brighter, but the period, and so the pitch, stays the same.</p>
 </section>
 <section id="same-comb-different-amplitudes-clarinet-vs-trumpet" class="level3" data-number="2.2">
 <h3 data-number="2.2" class="anchored" data-anchor-id="same-comb-different-amplitudes-clarinet-vs-trumpet"><span class="header-section-number">2.2</span> Same comb, different amplitudes: clarinet vs trumpet</h3>
@@ -458,7 +457,7 @@ trumpet-like
 <p>Most instruments have harmonic spectra because of how they are built: a string or a column of air vibrates at integer multiples of one frequency. Not every instrument is harmonic. Piano strings are stiff, which pushes the upper partials slightly above <span class="math inline">\(k f_0\)</span>: this is <em>inharmonicity</em> (<a href="#gf-inharmonicity">Going further</a>). Drums, cymbals and bells vibrate as membranes, bars or plates, whose natural frequencies are not integer multiples of a fundamental: their spectra are <em>inharmonic</em>. Cymbals spread their energy so widely that they sound close to noise <span class="citation" data-cites="fletcher1998physics">(<a href="#ref-fletcher1998physics" role="doc-biblioref">Fletcher and Rossing 1998</a>)</span>.</p>
 <iframe class="demo" src="../../demos/additive-synth.html" style="height:440px">
 </iframe>
-<p><em>Try:</em> the demo keeps <span class="math inline">\(f_0 = 220\)</span> Hz and shapes the amplitudes with three controls: the brightness <span class="math inline">\(\alpha\)</span> (with <span class="math inline">\(a_k = k^{-\alpha}\)</span>, a small <span class="math inline">\(\alpha\)</span> keeps the high harmonics strong), the weight of the even harmonics, and the number of harmonics. Start from the clarinet-like preset and raise the even harmonics while it plays: the hollow sound fills in. Then lower <span class="math inline">\(\alpha\)</span>: the sound gets brighter. The pitch never changes, only the timbre. Summing harmonics with chosen amplitudes is <em>additive synthesis</em>, which you implement in the lab.</p>
+<p>Summing harmonics with chosen amplitudes is <em>additive synthesis</em>, which you implement in the lab.</p>
 <details class="going-further" id="gf-inharmonicity">
 <summary>
 <strong>Going further</strong> — Is a piano string harmonic?
@@ -506,7 +505,7 @@ x(t) = e(t) \sum_{k=1}^{K} a_k \cos\!\left(2\pi k f_0 t + \varphi_k\right).
 <!-- TODO(Axel): check that the product e(t) * sum(...) matches the notation of the lab. -->
 <iframe class="demo" src="../../demos/adsr.html" style="height:450px">
 </iframe>
-<p><em>Try:</em> each click on Play plays one note as drawn (key held for 1 s, then released). Set a long attack and full sustain (a bowed or blown note), then a very short attack and no sustain (a struck note). In the lab you add an ADSR envelope to your additive synthesiser.</p>
+<p>In the lab you add an ADSR envelope to your additive synthesiser.</p>
 </section>
 <section id="timbre-is-defined-as-the-instrument-specific-part" class="level3" data-number="2.4">
 <h3 data-number="2.4" class="anchored" data-anchor-id="timbre-is-defined-as-the-instrument-specific-part"><span class="header-section-number">2.4</span> Timbre is defined as the instrument-specific part</h3>
@@ -574,7 +573,6 @@ Vowel /a/ at two pitches:
 <p>Instrument bodies (a violin’s box, a guitar’s soundboard) shape the spectrum in the same way (<a href="https://en.wikipedia.org/wiki/Source%E2%80%93filter_model">source–filter model</a>). Our vowels use the average formants measured on male speakers by <span class="citation" data-cites="peterson1952vowels">Peterson and Barney (<a href="#ref-peterson1952vowels" role="doc-biblioref">1952</a>)</span> (for /a/, <span class="math inline">\(F_1 \approx 730\)</span> Hz and <span class="math inline">\(F_2 \approx 1090\)</span> Hz); the shape of the resonances is illustrative.</p>
 <iframe class="demo" src="../../demos/formants.html" style="height:470px">
 </iframe>
-<p><em>Try:</em> play /a/ and, while it plays, lower <span class="math inline">\(F_1\)</span> and raise <span class="math inline">\(F_2\)</span> (sliders, or click in the vowel chart): /a/ turns into /i/. Switch the vocal-tract filter off: only the buzzing source remains, the same for every vowel. Switch it on again and move <span class="math inline">\(f_0\)</span>: the comb slides under a fixed envelope, and the vowel stays.</p>
 </div>
 </details>
 <!-- part 3 — 12 min -->
@@ -639,7 +637,6 @@ L = 20 \log_{10}\frac{A}{A_0}\ \text{dB}
 <p>The demo plays a pure tone on these contours.</p>
 <iframe class="demo" src="../../demos/equal-loudness.html" style="height:400px">
 </iframe>
-<p><em>Try:</em> play a 1 kHz tone and slide down to 100 Hz while it plays: the level stays at 60 dB SPL, and the tone gets much quieter. Then switch to “follow the 60-phon contour”: the level rises at low frequencies, and the loudness stays about constant. The playback level is not calibrated, and laptop speakers reproduce almost nothing below about 150 Hz: use headphones or good speakers.</p>
 </section>
 <section id="equal-frequency-ratios-sound-like-equal-pitch-steps" class="level3" data-number="3.4">
 <h3 data-number="3.4" class="anchored" data-anchor-id="equal-frequency-ratios-sound-like-equal-pitch-steps"><span class="header-section-number">3.4</span> Equal frequency ratios sound like equal pitch steps</h3>
@@ -667,7 +664,6 @@ L = 20 \log_{10}\frac{A}{A_0}\ \text{dB}
 <p>The threshold in the demo is schematic: its lower part is the threshold in quiet of <span class="citation" data-cites="terhardt1979calculating">Terhardt (<a href="#ref-terhardt1979calculating" role="doc-biblioref">1979</a>)</span>; the masking slopes are illustrative.</p>
 <iframe class="demo" src="../../demos/masking.html" style="height:480px">
 </iframe>
-<p><em>Try:</em> play the masker with the probe at 1.1 kHz, then the probe alone, then move the probe to 3 kHz.</p>
 <audio controls="" src="sounds/masking_probe_alone.flac">
 </audio>
 <p>Probe alone (very quiet on purpose). <audio controls="" src="sounds/masking_near.flac"></audio> Masker + probe at 1.1 kHz. <audio controls="" src="sounds/masking_far.flac"></audio> Masker + probe at 3 kHz.</p>
@@ -769,7 +765,6 @@ f_n = f_C \left(\tfrac{3}{2}\right)^{n} 2^{-m_n},
 <p>The demo draws each note on a circle where one turn is one octave: a note sits at its size in cents above C (one turn is 1200 cents; cents are defined below). Each fifth moves the point a bit more than half a turn, and twelve fifths visit twelve different notes before coming back near C. This is the <a href="https://en.wikipedia.org/wiki/Circle_of_fifths"><strong>circle of fifths</strong></a>, which musicians use to organise keys.</p>
 <iframe class="demo" src="../../demos/fifths-stack.html" style="height:440px">
 </iframe>
-<p><em>Try:</em> add the fifths one by one and listen to each new pair of notes. After twelve fifths the demo plays C and the last note, B<span class="math inline">\(\sharp\)</span>, together: almost the same note, but not exactly.</p>
 </section>
 <section id="twelve-fifths-almost-make-seven-octaves" class="level3" data-number="4.3">
 <h3 data-number="4.3" class="anchored" data-anchor-id="twelve-fifths-almost-make-seven-octaves"><span class="header-section-number">4.3</span> Twelve fifths almost make seven octaves</h3>
@@ -854,7 +849,6 @@ both
 <p>The demo plays one interval on A3 = 220 Hz in three tunings. For each tuning, its table gives the ratio of the interval, the frequency of the upper note, the size in cents, and the difference from the pure (just) interval.</p>
 <iframe class="demo" src="../../demos/tuning.html" style="height:270px">
 </iframe>
-<p><em>Try:</em> play the major third and switch between the three tunings while it plays. The just third (5/4) is smooth, the 12-TET third beats slowly, the Pythagorean third (81/64) beats faster. The fifth is almost the same in just and 12-TET tuning.</p>
 <p>12-TET is the best tuning for no single interval: its fifths are slightly narrow, its thirds clearly wide, and only the octave is pure. What it gives is that each interval has the same size on every note, so every key sounds the same.</p>
 <div class="listen">
 <p>Fifth on A3, just (3/2): <audio controls="" src="sounds/fifth_just_A3.flac"></audio> Fifth on A3, 12-TET (<span class="math inline">\(2^{7/12}\)</span>): <audio controls="" src="sounds/fifth_et_A3.flac"></audio></p>
@@ -879,7 +873,6 @@ both
 </div>
 <iframe class="demo" src="../../demos/temperaments.html" style="height:470px">
 </iframe>
-<p><em>Try:</em> choose quarter-comma meantone and press “Walk the circle of fifths”: the major chord on each note of the circle plays in turn, and the chords that use the wolf howl. In Werckmeister III every chord is usable, the remote keys rougher than C major; in 12-TET every chord sounds the same. The circle shows the deviation of each fifth from 3/2 and, in grey, of each major third from 5/4.</p>
 <p>Werckmeister and Bach play two different roles in this story. Andreas Werckmeister (1645–1706), an organist and theorist, published in 1691 several recipes to make every key of a keyboard usable <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>; his third one is the example above. Johann Sebastian Bach (1685–1750) published no tuning: he wrote music that needs one. The first book of his <em>Well-Tempered Clavier</em> (1722) has a prelude and a fugue in each of the 24 major and minor keys <span class="citation" data-cites="lehman2005bach">(<a href="#ref-lehman2005bach" role="doc-biblioref">Lehman 2005</a>)</span>, which rules out any tuning with a wolf. “Well tempered” does not mean “equally tempered”: every key is usable and keeps its own colour. Which well temperament Bach used is still debated <span class="citation" data-cites="lehman2005bach lindley2006bach">(<a href="#ref-lehman2005bach" role="doc-biblioref">Lehman 2005</a>; <a href="#ref-lindley2006bach" role="doc-biblioref">Lindley and Ortgies 2006</a>)</span>.</p>
 </div>
 </details>
@@ -976,7 +969,7 @@ p = 69 + 12 \log_2\frac{f}{440} \qquad\Longleftrightarrow\qquad f = 440 \cdot 2^
 </div>
 <iframe class="demo" src="../../demos/midi-piano-roll.html" style="height:415px">
 </iframe>
-<p><em>Try:</em> click a note to read its number and frequency; transpose by 12 semitones and check that every frequency doubles. Then change the synthesiser: the MIDI data stay the same and the sound changes. MIDI carries pitch, timing and velocity; the sound comes from a synthesiser or a sampled instrument (a “virtual instrument”, or VST plug-in, in music software). In the lab you read a MIDI file, convert each <span class="math inline">\(p\)</span> to <span class="math inline">\(f\)</span>, and render it with your own additive synthesiser.</p>
+<p>MIDI carries pitch, timing and velocity; the sound comes from a synthesiser or a sampled instrument (a “virtual instrument”, or VST plug-in, in music software). In the lab you read a MIDI file, convert each <span class="math inline">\(p\)</span> to <span class="math inline">\(f\)</span>, and render it with your own additive synthesiser.</p>
 <audio controls="" src="sounds/ode_to_joy_midi.flac">
 </audio>
 <p>The melody rendered from its MIDI note numbers by additive synthesis.</p>

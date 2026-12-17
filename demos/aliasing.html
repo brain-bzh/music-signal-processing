@@ -23,7 +23,7 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="250" style="height:250px"></canvas>
-<div class="try">Try: play, then raise f slowly above f<sub>s</sub>/2 while it plays: the pitch you hear goes down.<span id="trystair" style="display:none"> Then set f just below f<sub>s</sub>/2 and switch the playback to "staircase".</span></div>
+<div class="try"><b>Try:</b> play the tone, then raise its frequency f slowly while it plays. Below f<sub>s</sub>/2, the pitch goes up. Above f<sub>s</sub>/2, the pitch goes <em>down</em>, although f keeps rising: the samples (black dots) also lie on a slower sinusoid (dashed), and that is the one the converter has stored.<span id="trystair" style="display:none"> Then set f just below f<sub>s</sub>/2 and switch the playback to "staircase".</span></div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');

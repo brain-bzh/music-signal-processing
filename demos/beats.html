@@ -15,7 +15,7 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="330" style="height:330px"></canvas>
-<div class="try">Try: predict the number of swells per second, then play and count. While it plays, bring f<sub>2</sub> to 440 Hz: this is how a guitarist tunes by ear. Beyond ~20 Hz apart the wobble turns into roughness, then into two separate tones.</div>
+<div class="try"><b>Try:</b> predict the number of swells per second, then play and count. While it plays, bring f<sub>2</sub> towards 440 Hz: the beats slow down, and stop when the two frequencies are equal. This is how musicians tune by ear: they play the reference and the string together, and turn the peg until the beats stop. Beyond ~20 Hz apart the wobble turns into roughness, then into two separate tones.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');

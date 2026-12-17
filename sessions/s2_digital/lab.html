@@ -362,7 +362,7 @@ the running example of the lecture</code></pre>
 </div>
 <div id="q1" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q1-tab-context" aria-controls="q1-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q1-tab-todo" aria-controls="q1-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q1-tab-yourcode" aria-controls="q1-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q1-tab-validate" aria-controls="q1-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q1-tab-takehome" aria-controls="q1-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q1-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q1-tab-context">
+<div id="q1-context" class="q-panel q-panel-context" aria-labelledby="q1-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>In Lab 1, <code>time_axis(dur)</code> looked like continuous time. It was in fact <span class="math inline">\(f_s = 44\,100\)</span> instants per second: a sound is stored as its samples <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>.</p>
 <div class="box">
@@ -372,7 +372,7 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 </div>
 <button type="button" class="q-next" data-next="q1-tab-todo">Next: What to do →</button>
 </div>
-<div id="q1-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q1-tab-todo">
+<div id="q1-todo" class="q-panel q-panel-todo" aria-labelledby="q1-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>time_axis(dur, fs)</code> (one line).</li>
@@ -380,7 +380,7 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 </ol>
 <button type="button" class="q-next" data-next="q1-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q1-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q1-tab-yourcode">
+<div id="q1-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q1-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="6cf2e84c" class="cell your-turn" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> time_axis(dur, fs):</span>
@@ -390,7 +390,7 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 <p>Hint: <code>np.arange(M)</code> gives <span class="math inline">\(0, 1, \dots, M-1\)</span>.</p>
 <button type="button" class="q-next" data-next="q1-tab-validate">Next: Check →</button>
 </div>
-<div id="q1-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q1-tab-validate">
+<div id="q1-validate" class="q-panel q-panel-validate" aria-labelledby="q1-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="701085c8" class="cell" data-execution_count="5">
@@ -452,7 +452,7 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 </div>
 <button type="button" class="q-next" data-next="q1-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q1-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q1-tab-takehome">
+<div id="q1-takehome" class="q-panel q-panel-takehome" aria-labelledby="q1-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>A digital sound is a list of numbers <em>and</em> its rate <span class="math inline">\(f_s\)</span>: without <span class="math inline">\(f_s\)</span>, the numbers mean nothing.</p>
 </div>
@@ -465,7 +465,7 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 </div>
 <div id="q2" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q2-tab-context" aria-controls="q2-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q2-tab-todo" aria-controls="q2-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q2-tab-yourcode" aria-controls="q2-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q2-tab-validate" aria-controls="q2-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q2-tab-takehome" aria-controls="q2-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q2-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q2-tab-context">
+<div id="q2-context" class="q-panel q-panel-context" aria-labelledby="q2-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p><code>silence</code> and <code>add_at</code> of Lab 1 also hid the samples. Placing a sound at <code>start</code> seconds means starting at a sample:</p>
 <div class="box">
@@ -476,7 +476,7 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 <p>Lecture: <a href="handout.html#a-converter-sampling-and-quantisation">a converter: sampling and quantisation</a>.</p>
 <button type="button" class="q-next" data-next="q2-tab-todo">Next: What to do →</button>
 </div>
-<div id="q2-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q2-tab-todo">
+<div id="q2-todo" class="q-panel q-panel-todo" aria-labelledby="q2-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>silence(dur, fs)</code> (one line).</li>
@@ -485,7 +485,7 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 </ol>
 <button type="button" class="q-next" data-next="q2-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q2-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q2-tab-yourcode">
+<div id="q2-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q2-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="3c84097e" class="cell your-turn" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> silence(dur, fs):</span>
@@ -502,7 +502,7 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 <p>Hint: <code>out[n0:n0 + len(x)] += x</code> adds in place.</p>
 <button type="button" class="q-next" data-next="q2-tab-validate">Next: Check →</button>
 </div>
-<div id="q2-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q2-tab-validate">
+<div id="q2-validate" class="q-panel q-panel-validate" aria-labelledby="q2-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="1a32d8ba" class="cell" data-execution_count="8">
@@ -571,7 +571,7 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 <p><em>Ask yourself:</em> at 44.1 kHz, when is sample 22 050? By how much can <code>add_at</code> misplace a note?</p>
 <button type="button" class="q-next" data-next="q2-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q2-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q2-tab-takehome">
+<div id="q2-takehome" class="q-panel q-panel-takehome" aria-labelledby="q2-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Every Lab 1 sound was this: formulas computed at <span class="math inline">\(f_s\)</span> instants per second, added at the right sample.</p>
 </div>
@@ -591,7 +591,7 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 </div>
 <div id="q3" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q3-tab-context" aria-controls="q3-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q3-tab-todo" aria-controls="q3-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q3-tab-yourcode" aria-controls="q3-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q3-tab-validate" aria-controls="q3-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q3-tab-takehome" aria-controls="q3-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q3-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q3-tab-context">
+<div id="q3-context" class="q-panel q-panel-context" aria-labelledby="q3-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>Sampled at <span class="math inline">\(f_s\)</span>, a tone above <span class="math inline">\(f_s/2\)</span> gives the same samples as a lower tone: it <em>folds back</em> (aliasing) <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>.</p>
 <div class="box">
@@ -602,7 +602,7 @@ f_{\text{heard}} = \left| f - \operatorname{round}\!\left(\frac{f}{f_s}\right) f
 <p>Lecture: <a href="handout.html#a-tone-above-f_s2-folds-back-aliasing">a tone above <span class="math inline">\(f_s/2\)</span> folds back</a>.</p>
 <button type="button" class="q-next" data-next="q3-tab-todo">Next: What to do →</button>
 </div>
-<div id="q3-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q3-tab-todo">
+<div id="q3-todo" class="q-panel q-panel-todo" aria-labelledby="q3-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>f_heard</code> (one line).</li>
@@ -611,7 +611,7 @@ f_{\text{heard}} = \left| f - \operatorname{round}\!\left(\frac{f}{f_s}\right) f
 </ol>
 <button type="button" class="q-next" data-next="q3-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q3-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q3-tab-yourcode">
+<div id="q3-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q3-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="daf78a77" class="cell your-turn" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f_heard(f, fs):</span>
@@ -623,7 +623,7 @@ f_{\text{heard}} = \left| f - \operatorname{round}\!\left(\frac{f}{f_s}\right) f
 </div>
 <button type="button" class="q-next" data-next="q3-tab-validate">Next: Check →</button>
 </div>
-<div id="q3-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q3-tab-validate">
+<div id="q3-validate" class="q-panel q-panel-validate" aria-labelledby="q3-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="c90451fd" class="cell" data-execution_count="11">
@@ -717,7 +717,7 @@ your arpeggio at fs = 44.1 kHz</code></pre>
 <p><em>Ask yourself:</em> which harmonics should <code>note</code> keep at 8 kHz?</p>
 <button type="button" class="q-next" data-next="q3-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q3-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q3-tab-takehome">
+<div id="q3-takehome" class="q-panel q-panel-takehome" aria-labelledby="q3-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Above <span class="math inline">\(f_s/2\)</span>, a frequency folds back to a wrong one. A synthesiser must not compute harmonics above <span class="math inline">\(f_s/2\)</span>.</p>
 </div>
@@ -730,7 +730,7 @@ your arpeggio at fs = 44.1 kHz</code></pre>
 </div>
 <div id="q4" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q4-tab-context" aria-controls="q4-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q4-tab-todo" aria-controls="q4-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q4-tab-yourcode" aria-controls="q4-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q4-tab-validate" aria-controls="q4-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q4-tab-takehome" aria-controls="q4-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q4-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q4-tab-context">
+<div id="q4-context" class="q-panel q-panel-context" aria-labelledby="q4-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>With <span class="math inline">\(b\)</span> bits, each sample is rounded to one of <span class="math inline">\(2^b\)</span> levels; the rounding error is a noise <span class="citation" data-cites="muller2021fmp bennett1948spectra">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.2</a>; <a href="#ref-bennett1948spectra" role="doc-biblioref">Bennett 1948</a>)</span>.</p>
 <div class="box">
@@ -742,7 +742,7 @@ Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor, \qquad
 <p>Lecture: <a href="handout.html#rounding-to-2b-levels-hear-the-bits">rounding to <span class="math inline">\(2^b\)</span> levels</a>, <a href="handout.html#one-more-bit-halves-the-error-6-db">+6 dB per bit</a>.</p>
 <button type="button" class="q-next" data-next="q4-tab-todo">Next: What to do →</button>
 </div>
-<div id="q4-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q4-tab-todo">
+<div id="q4-todo" class="q-panel q-panel-todo" aria-labelledby="q4-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>quantise(x, b)</code>: the formula, then <code>np.clip</code> to <span class="math inline">\([-1, 1 - \Delta]\)</span>.</li>
@@ -751,7 +751,7 @@ Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor, \qquad
 </ol>
 <button type="button" class="q-next" data-next="q4-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q4-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q4-tab-yourcode">
+<div id="q4-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q4-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="bc79d3f5" class="cell your-turn" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> quantise(x, b):</span>
@@ -765,7 +765,7 @@ Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor, \qquad
 </div>
 <button type="button" class="q-next" data-next="q4-tab-validate">Next: Check →</button>
 </div>
-<div id="q4-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q4-tab-validate">
+<div id="q4-validate" class="q-panel q-panel-validate" aria-labelledby="q4-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="e2fac049" class="cell" data-execution_count="15">
@@ -820,7 +820,7 @@ running example: 16 bits (the file), 8 bits, 4 bits</code></pre>
 <p><em>Ask yourself:</em> what is <code>snr_db(x_brahms, quantise(x_brahms, 16))</code>? (The file is 16-bit.)</p>
 <button type="button" class="q-next" data-next="q4-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q4-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q4-tab-takehome">
+<div id="q4-takehome" class="q-panel q-panel-takehome" aria-labelledby="q4-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Each bit halves the rounding error: +6 dB of SNR per bit, for a full-scale signal.</p>
 </div>
@@ -856,7 +856,7 @@ running example: 16 bits (the file), 8 bits, 4 bits</code></pre>
 </div>
 <div id="q5" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q5-tab-context" aria-controls="q5-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q5-tab-todo" aria-controls="q5-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q5-tab-yourcode" aria-controls="q5-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q5-tab-validate" aria-controls="q5-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q5-tab-takehome" aria-controls="q5-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q5-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q5-tab-context">
+<div id="q5-context" class="q-panel q-panel-context" aria-labelledby="q5-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The DFT measures each frequency with two probes, a cosine and a sine <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>, §2.4)</span>:</p>
 <div class="box">
@@ -867,7 +867,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 <p>Lecture: <a href="handout.html#which-sinusoids-sweep-a-probe">sweep a probe</a>, <a href="handout.html#the-dft-all-the-probes-at-once">the DFT: all the probes at once</a>.</p>
 <button type="button" class="q-next" data-next="q5-tab-todo">Next: What to do →</button>
 </div>
-<div id="q5-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q5-tab-todo">
+<div id="q5-todo" class="q-panel q-panel-todo" aria-labelledby="q5-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Complete the loop of <code>dft</code>: the two probe sums for bin <code>k</code> (one line).</li>
@@ -875,7 +875,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 </ol>
 <button type="button" class="q-next" data-next="q5-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q5-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q5-tab-yourcode">
+<div id="q5-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q5-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="c5863389" class="cell your-turn" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dft(x):</span>
@@ -889,7 +889,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 </div>
 <button type="button" class="q-next" data-next="q5-tab-validate">Next: Check →</button>
 </div>
-<div id="q5-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q5-tab-validate">
+<div id="q5-validate" class="q-panel q-panel-validate" aria-labelledby="q5-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="9fd47ae9" class="cell" data-execution_count="19">
@@ -932,7 +932,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 <p><em>Ask yourself:</em> with a 440 Hz sine instead, what changes in <code>X[22]</code>, and in <code>np.abs(X[22])</code>?</p>
 <button type="button" class="q-next" data-next="q5-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q5-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q5-tab-takehome">
+<div id="q5-takehome" class="q-panel q-panel-takehome" aria-labelledby="q5-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>The DFT is a bank of cosine and sine probes. <code>np.fft.fft</code> computes the same numbers in <span class="math inline">\(N \log_2 N\)</span> operations instead of <span class="math inline">\(N^2\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.4.3</a>)</span>: we use it from now on (<code>np.fft.rfft</code> keeps the bins 0 to <span class="math inline">\(f_s/2\)</span>).</p>
 </div>
@@ -945,7 +945,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 </div>
 <div id="q6" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q6-tab-context" aria-controls="q6-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q6-tab-todo" aria-controls="q6-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q6-tab-yourcode" aria-controls="q6-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q6-tab-validate" aria-controls="q6-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q6-tab-takehome" aria-controls="q6-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q6-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q6-tab-context">
+<div id="q6-context" class="q-panel q-panel-context" aria-labelledby="q6-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>A4 and C♯5 are 114 Hz apart. To see two peaks, the frame must be long enough:</p>
 <div class="box">
@@ -954,7 +954,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 <p>The frame is multiplied by the Hann window (the bump of the STFT slide).</p>
 <button type="button" class="q-next" data-next="q6-tab-todo">Next: What to do →</button>
 </div>
-<div id="q6-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q6-tab-todo">
+<div id="q6-todo" class="q-panel q-panel-todo" aria-labelledby="q6-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>spectrum(x, fs, Tw)</code>: the first <span class="math inline">\(T_w\)</span> seconds times the window, then the frequencies of the bins and the magnitudes <span class="math inline">\(|X[k]|\)</span>.</li>
@@ -962,7 +962,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 </ol>
 <button type="button" class="q-next" data-next="q6-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q6-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q6-tab-yourcode">
+<div id="q6-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q6-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="340b68c3" class="cell your-turn" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.signal <span class="im">import</span> get_window</span>
@@ -976,7 +976,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 <p>Hint: <code>np.fft.rfftfreq(N, 1 / fs)</code> and <code>np.fft.rfft(...)</code>.</p>
 <button type="button" class="q-next" data-next="q6-tab-validate">Next: Check →</button>
 </div>
-<div id="q6-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q6-tab-validate">
+<div id="q6-validate" class="q-panel q-panel-validate" aria-labelledby="q6-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="716f4668" class="cell" data-execution_count="22">
@@ -1022,7 +1022,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 </div>
 <button type="button" class="q-next" data-next="q6-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q6-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q6-tab-takehome">
+<div id="q6-takehome" class="q-panel q-panel-takehome" aria-labelledby="q6-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>To separate partials <span class="math inline">\(\Delta f\)</span> apart, the window must last several <span class="math inline">\(1/\Delta f\)</span>: with Hann, from about 4 bins, <span class="math inline">\(T_w \gtrsim 4/114 \approx 35\)</span> ms here (<a href="handout.html#gf-two-partials">Going further: two close partials</a>).</p>
 </div>
@@ -1055,7 +1055,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 </div>
 <div id="q7" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q7-tab-context" aria-controls="q7-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q7-tab-todo" aria-controls="q7-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q7-tab-yourcode" aria-controls="q7-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q7-tab-validate" aria-controls="q7-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q7-tab-takehome" aria-controls="q7-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q7-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q7-tab-context">
+<div id="q7-context" class="q-panel q-panel-context" aria-labelledby="q7-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>One DFT has no notion of time. The STFT cuts the sound into short overlapping frames and takes the DFT of each <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1.4</a>, §2.5.3)</span>:</p>
 <div class="box">
@@ -1066,7 +1066,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 <p>The spectrogram is <span class="math inline">\(|X|\)</span> in dB, as an image. Lecture: <a href="handout.html#short-windows-one-after-the-other-frames-and-hop">frames and hop</a>, <a href="handout.html#the-spectrogram-xm-k-as-an-image">the spectrogram</a>.</p>
 <button type="button" class="q-next" data-next="q7-tab-todo">Next: What to do →</button>
 </div>
-<div id="q7-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q7-tab-todo">
+<div id="q7-todo" class="q-panel q-panel-todo" aria-labelledby="q7-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Compute <code>X</code> with <code>librosa.stft</code> <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span> (Hann window by default), <span class="math inline">\(N = 4096\)</span>, <span class="math inline">\(J = 512\)</span>.</li>
@@ -1075,7 +1075,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </ol>
 <button type="button" class="q-next" data-next="q7-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q7-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q7-tab-yourcode">
+<div id="q7-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q7-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="0b8fc632" class="cell your-turn" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>N, J <span class="op">=</span> <span class="dv">4096</span>, <span class="dv">512</span></span>
@@ -1084,7 +1084,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </div>
 <button type="button" class="q-next" data-next="q7-tab-validate">Next: Check →</button>
 </div>
-<div id="q7-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q7-tab-validate">
+<div id="q7-validate" class="q-panel q-panel-validate" aria-labelledby="q7-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="021c108a" class="cell" data-execution_count="25">
@@ -1135,7 +1135,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 <p><em>Ask yourself:</em> why dB? Display <code>np.abs(X)</code> instead.</p>
 <button type="button" class="q-next" data-next="q7-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q7-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q7-tab-takehome">
+<div id="q7-takehome" class="q-panel q-panel-takehome" aria-labelledby="q7-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>The spectrogram shows which frequencies sound when: the tool of every later session.</p>
 </div>
@@ -1148,7 +1148,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </div>
 <div id="q8" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q8-tab-context" aria-controls="q8-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q8-tab-todo" aria-controls="q8-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q8-tab-yourcode" aria-controls="q8-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q8-tab-validate" aria-controls="q8-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q8-tab-takehome" aria-controls="q8-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q8-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q8-tab-context">
+<div id="q8-context" class="q-panel q-panel-context" aria-labelledby="q8-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The lecture’s test signal: A4 + C♯5, and a click every 250 ms. Load it and listen (given):</p>
 <div id="e07e0ff5" class="cell" data-execution_count="26">
@@ -1169,7 +1169,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 <p>A short window locates events in time; a long one separates close frequencies. Lecture: <a href="handout.html#how-long-should-the-window-be">how long should the window be?</a>, <a href="handout.html#time-or-frequency-never-both-sharp">never both sharp</a>.</p>
 <button type="button" class="q-next" data-next="q8-tab-todo">Next: What to do →</button>
 </div>
-<div id="q8-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q8-tab-todo">
+<div id="q8-todo" class="q-panel q-panel-todo" aria-labelledby="q8-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>In the loop, compute <code>N_tf</code>, the number of samples of a <span class="math inline">\(T_w\)</span>-second window.</li>
@@ -1178,7 +1178,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </ol>
 <button type="button" class="q-next" data-next="q8-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q8-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q8-tab-yourcode">
+<div id="q8-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q8-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="8129c76d" class="cell your-turn" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>S_tf, J_tf <span class="op">=</span> [], []</span>
@@ -1190,7 +1190,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </div>
 <button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
 </div>
-<div id="q8-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q8-tab-validate">
+<div id="q8-validate" class="q-panel q-panel-validate" aria-labelledby="q8-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="7e1511a4" class="cell" data-execution_count="29">
@@ -1215,7 +1215,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 <p><em>Ask yourself:</em> which window for onsets? For two notes 6 Hz apart around 100 Hz?</p>
 <button type="button" class="q-next" data-next="q8-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q8-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q8-tab-takehome">
+<div id="q8-takehome" class="q-panel q-panel-takehome" aria-labelledby="q8-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Time or frequency, never both sharp: <span class="math inline">\(\sigma_t \sigma_f \geq 1/(4\pi)\)</span> <span class="citation" data-cites="gabor1946theory">(<a href="#ref-gabor1946theory" role="doc-biblioref">Gabor 1946</a>)</span>. Choose the window for what you need to see.</p>
 </div>
@@ -1258,23 +1258,23 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </div>
 <div id="q9" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q9-tab-context" aria-controls="q9-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q9-tab-todo" aria-controls="q9-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode q-tab-empty" id="q9-tab-yourcode" aria-controls="q9-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code (none)</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q9-tab-validate" aria-controls="q9-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q9-tab-takehome" aria-controls="q9-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q9-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q9-tab-context">
+<div id="q9-context" class="q-panel q-panel-context" aria-labelledby="q9-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The spectrogram keeps <span class="math inline">\(|X|\)</span> and drops the phase. Can we go back to the sound? Griffin-Lim estimates phases consistent with the overlapping frames <span class="citation" data-cites="griffin1984signal">(<a href="#ref-griffin1984signal" role="doc-biblioref">Griffin and Lim 1984</a>)</span>. The error is <span class="math inline">\(20 \log_{10} \big( \lVert\, |Y| - |X|\, \rVert / \lVert X \rVert \big)\)</span> dB, with <span class="math inline">\(Y\)</span> the STFT of the rebuilt sound.</p>
 <p>Lecture: <a href="handout.html#griffin-lim-time-frequency-and-back">Griffin-Lim, and what its iterations recover</a>.</p>
 <button type="button" class="q-next" data-next="q9-tab-todo">Next: What to do →</button>
 </div>
-<div id="q9-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q9-tab-todo">
+<div id="q9-todo" class="q-panel q-panel-todo" aria-labelledby="q9-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <p>Nothing to write. Run <strong>Check</strong>: the running example rebuilt from <span class="math inline">\(|X|\)</span> with random phases, then with Griffin-Lim after 10 and 100 iterations. Listen to each, and compare the errors.</p>
 <button type="button" class="q-next" data-next="q9-tab-validate">Next: Check →</button>
 </div>
-<div id="q9-yourcode" class="q-panel q-panel-yourcode q-panel-empty" role="tabpanel" aria-labelledby="q9-tab-yourcode">
+<div id="q9-yourcode" class="q-panel q-panel-yourcode q-panel-empty" aria-labelledby="q9-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <p><strong>Nothing to code in this question.</strong> Go to <strong>Check</strong> and run its cell.</p>
 <button type="button" class="q-next" data-next="q9-tab-validate">Next: Check →</button>
 </div>
-<div id="q9-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q9-tab-validate">
+<div id="q9-validate" class="q-panel q-panel-validate" aria-labelledby="q9-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="f0f5ec9c" class="cell" data-execution_count="31">
@@ -1353,7 +1353,7 @@ original</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q9-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q9-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q9-tab-takehome">
+<div id="q9-takehome" class="q-panel q-panel-takehome" aria-labelledby="q9-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>The phase matters for overlapping frames: Griffin-Lim estimates consistent phases, it does not recover the original ones.</p>
 </div>

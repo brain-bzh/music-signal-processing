@@ -575,7 +575,6 @@ r[\tau] = \sum_{n} \underbrace{x[n]}_{\text{the note}} \times \underbrace{x[n + 
 <p>On the E3 frame, where the highest DFT peak was <span class="math inline">\(2f_0\)</span>, the autocorrelation peaks at <span class="math inline">\(T_0\)</span>: the right note.</p>
 <iframe class="demo" src="../../demos/autocorrelation.html" style="height:355px">
 </iframe>
-<p><em>Try:</em> drag the lag slowly from 0 to 20 ms, with the guitar, then the sine: the copy lines up with the note at <span class="math inline">\(T_0 \approx 6.07\)</span> ms, where <span class="math inline">\(r\)</span> has its first peak, and again at <span class="math inline">\(2T_0\)</span> and <span class="math inline">\(3T_0\)</span>.</p>
 </section>
 <section id="octave-errors-yin-takes-the-first-dip" class="level3" data-number="3.4">
 <h3 data-number="3.4" class="anchored" data-anchor-id="octave-errors-yin-takes-the-first-dip"><span class="header-section-number">3.4</span> Octave errors: YIN takes the first dip</h3>
@@ -710,7 +709,6 @@ d'[\tau] = \frac{d[\tau]}{\underbrace{\tfrac{1}{\tau} \sum_{j=1}^{\tau} d[j]}_{\
 <p>The threshold <span class="math inline">\(\delta\)</span> is a choice. Too low, small bumps become onsets: at <span class="math inline">\(\delta = 0.02\)</span>, 13 false onsets, most in the ringing chord. Too high, soft notes are missed: at <span class="math inline">\(\delta = 0.3\)</span>, only 4 of the 20 onsets remain. We keep <span class="math inline">\(\delta = 0.1\)</span>: 18 onsets found, 1 false onset.</p>
 <iframe class="demo" src="../../demos/onset-picking.html" style="height:390px">
 </iframe>
-<p><em>Try:</em> play the piano and lower <span class="math inline">\(\delta\)</span> to 0.02: extra ticks appear in the ringing chord. Raise it to 0.3: the soft notes lose their tick.</p>
 <div class="box">
 <p>An onset is where new frequencies appear: spectral flux, then peak picking.</p>
 </div>
@@ -818,7 +816,6 @@ r[\tau] = \sum_m \nu[m] \times \nu[m + \tau].
 </tbody>
 </table>
 <p>The demo shows five reference onsets and five estimates: an estimate is correct when it falls in the shaded window of a reference, and each reference validates one estimate only. With a tolerance of 0, no estimate is correct; at <span class="math inline">\(\pm 50\)</span> ms, two are; with a huge tolerance, almost every estimate is correct, even far from any note, and the score says nothing. <iframe class="demo" src="../../demos/tolerance.html" style="height:315px"></iframe></p>
-<p><em>Try:</em> move the tolerance from 0 to 250 ms and watch which estimates turn green; press Play to hear the references (low tick, left) and the estimates (high tick, right).</p>
 <p>Tempo has a second score, because listeners often disagree by a factor 2 <span class="citation" data-cites="mckinney2007evaluation">(<a href="#ref-mckinney2007evaluation" role="doc-biblioref">McKinney et al. 2007</a>)</span>:</p>
 <ul>
 <li><em>Accuracy 1</em>: correct if within 4 % of the reference tempo;</li>
@@ -868,7 +865,6 @@ P = \frac{TP}{TP + FP}, \qquad R = \frac{TP}{TP + FN}, \qquad F = \frac{2PR}{P +
 \]</span></p>
 <p>The piano in a hall has an AUC of 0.65, the piano of the onset part 0.95: the AUC ranks the recordings by difficulty, with no threshold to choose.</p>
 <p>The demo also draws peaks dropped by the 50 ms merging rule as grey triangles: at <span class="math inline">\(\delta = 0.05\)</span>, four bumps that the reverberation adds just after an attack. The rule has a cost when two notes really start less than 50 ms apart: one is missed.</p>
-<p><em>Try:</em> move <span class="math inline">\(\delta\)</span> from 0 to 0.2 on the piano in a hall and watch the dot move along the curve; then compare the AUC of the two recordings.</p>
 <!-- TODO(Axel): the AP formula is new; check that it matches the computation of the demo (interpolated precision, "at that recall or beyond"). -->
 </section>
 <section id="a-score-needs-a-baseline" class="level3" data-number="6.4">

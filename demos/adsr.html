@@ -13,7 +13,7 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="300" style="height:300px"></canvas>
-<div class="try">Play plays one note as drawn: the key is held for 1 s, then released. Default: fast attack, no sustain: struck or plucked. Try: attack 300 ms and sustain 1 (bowed or blown). Same spectrum every time: only the envelope changes.</div>
+<div class="try"><b>Try:</b> each click on Play plays one note as drawn: the key is held for 1 s, then released. The default (fast attack, no sustain) is a struck or plucked note. Set a long attack (300 ms) and full sustain (1): a bowed or blown note. Same spectrum every time: only the envelope changes.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d'), HOLD=1.0;

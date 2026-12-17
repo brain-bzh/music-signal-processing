@@ -24,7 +24,7 @@
  <button id="play">▶ Play y</button>
 </div>
 <canvas id="c" width="1200" height="178" style="height:178px"></canvas>
-<div class="try">Try: keep the drums and switch h: one echo, feedback, room. Then change the input: the same h shapes every sound.</div>
+<div class="try"><b>Try:</b> the demo applies an impulse response h to the input: one echo, feedback, or a room (stop it to change them). With the drums and one echo, every hit comes back once, 375 ms later; with feedback, again and again; with the room, a tail. Then change the input: the same h works for the click, the drums and the guitar, it describes the box for every input.</div>
 <script src="_sounds/riff.js"></script>
 <script src="_sounds/drums.js"></script>
 <script src="_fx-engine.js"></script>
@@ -105,7 +105,7 @@ for (const s of ['echo', 'fb', 'room']) $('h-' + s).onclick = () => { hs = s; up
 // the room is shown only with ?room (S3: on the slides, convolution comes with the delay; the room comes with the reverb)
 if (!new URLSearchParams(location.search).has('room')) {
   $('h-room').style.display = 'none';
-  document.querySelector('.try').textContent = 'Try: keep the drums and switch h: one echo, then feedback. Then change the input: the same h shapes every sound.';
+  document.querySelector('.try').innerHTML = '<b>Try:</b> the demo applies an impulse response h to the input: one echo or feedback (stop it to change them). With the drums and one echo, every hit comes back once, 375 ms later; with feedback, again and again. Then change the input: the same h works for the click, the drums and the guitar, it describes the box for every input.';
 }
 FX.bind($('play'));
 FX.lockWhilePlaying([...document.querySelectorAll('button.alt')]);   // stop, change, play again (each change clears the echoes)

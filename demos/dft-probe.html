@@ -30,7 +30,7 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="340" style="height:340px"></canvas>
-<div class="try">Try: move the probe step by step from 0 to 1100 Hz and watch the spectrum fill in. Is the sum ever exactly 0?</div>
+<div class="try"><b>Try:</b> the demo probes the frame with 31 cosines from 0 to 1100 Hz, in steps of 36.7 Hz (so that 220, 440 and 660 Hz are among them). Move the probe step by step: each probe leaves a bar on the right, and the spectrum fills in. Three peaks stand out, at 220, 440 and 660 Hz, with heights close to 1, 0.5 and 0.3, the amplitudes of the partials. Is the sum ever exactly 0? Switch the probe tone on to hear the probe with the frame.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');

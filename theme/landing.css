@@ -40,6 +40,21 @@
 .session.upcoming h3,
 .session.upcoming p { color: #9a9a9f; }
 
+/* ---- headphones: the one practical rule that must not be missed ---- */
+.headphones {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  color: #00548a;
+  background: #eaf3f9;
+  border: 2px solid #00548a;
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin: 1.6rem 0;
+}
+.headphones p { margin: 0; }
+
 /* ---- references ---- */
 .mainref {
   padding-left: 1rem;
@@ -50,3 +65,7 @@
 @media (max-width: 720px) {
   .lp-three { grid-template-columns: 1fr; }
 }
+
+/* ---- IMT Atlantique logo, at the very end of the page ---- */
+.lp-logo { text-align: center; margin: 2.5rem 0 1rem; }
+.lp-logo img { max-width: 240px; height: auto; }

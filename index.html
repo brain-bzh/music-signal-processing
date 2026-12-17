@@ -165,11 +165,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-the-material-works" id="toc-how-the-material-works" class="nav-link active" data-scroll-target="#how-the-material-works">How the material works</a></li>
+  <li><a href="#tldr" id="toc-tldr" class="nav-link active" data-scroll-target="#tldr">TL;DR</a></li>
+  <li><a href="#how-the-material-works" id="toc-how-the-material-works" class="nav-link" data-scroll-target="#how-the-material-works">How the material works</a></li>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link" data-scroll-target="#before-you-start">Before you start</a></li>
   <li><a href="#sessions" id="toc-sessions" class="nav-link" data-scroll-target="#sessions">Sessions</a></li>
   <li><a href="#course-organisation" id="toc-course-organisation" class="nav-link" data-scroll-target="#course-organisation">Course organisation</a></li>
-  <li><a href="#the-project-in-short" id="toc-the-project-in-short" class="nav-link" data-scroll-target="#the-project-in-short">The project, in short</a></li>
-  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#ai-usage-disclaimer" id="toc-ai-usage-disclaimer" class="nav-link" data-scroll-target="#ai-usage-disclaimer">AI-usage disclaimer</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   <li><a href="#about" id="toc-about" class="nav-link" data-scroll-target="#about">About</a></li>
   </ul>
@@ -199,15 +200,19 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="staff"></div>
-<p>This is the full material of a 40-hour course taught at IMT Atlantique (Brest, France) in January 2027. It goes from the physics of a vibrating string to the algorithms that align, decompose and transcribe recorded music. The course is technical and quantitative: you derive, implement, listen, and measure.</p>
-<p>Everything is open. If you are not enrolled at IMT Atlantique, you are welcome too: the written courses are made to be read alone, without the lectures.</p>
+<section id="tldr" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="tldr">TL;DR</h2>
+<p>This is the full material of a 40-hour course taught at IMT Atlantique (Brest, France) in January 2027. It goes from the physics of a vibrating string, through the mathematics of signal processing and standard sound effects, to the algorithms that align, decompose and transcribe recorded music.</p>
+<p>Everything is open, even if you are not enrolled at IMT Atlantique. Actually, the written courses are made to be read alone, without the lectures!</p>
+<p>The course is assumed to be an introduction to music signal processing, so it may be read by anyone with a basic knowledge of Python and signal processing, and an interest in music. Conversely, it may be frustrating for expert readers or those who already have experience in music signal processing; but I’m sure that you have better things to do than reading this course!</p>
+</section>
 <section id="how-the-material-works" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="how-the-material-works">How the material works</h2>
-<p>Each session comes in three forms, built from the same source.</p>
+<p>Each session comes in three forms:</p>
 <div class="lp-three">
 <div class="lp-item">
 <p><strong>Written course</strong></p>
-<p>The <em>course without a teacher</em>. The story of the lecture, written out in full sentences, with the derivations, the sounds and the demos, and <em>Going further</em> boxes (hidden by default) for curious readers. <strong>Start here</strong> if you were not in the room, missed a session, or are reading this from elsewhere.</p>
+<p>The <em>course without a teacher</em>. The story of the lecture, written out in full sentences, with the sounds, the demos, and additional <em>Going further</em> boxes (hidden by default) for curious readers. <strong>Start here</strong> if you were not in the room, missed a session, or are reading this from elsewhere.</p>
 </div>
 <div class="lp-item">
 <p><strong>Slides</strong></p>
@@ -215,10 +220,16 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="lp-item">
 <p><strong>Lab</strong></p>
-<p>A Python notebook, for two slots of 1 h 15. You implement what the lecture derived, use standard tools (librosa, scipy, scikit-learn) for the rest, and check the results by ear and with a metric. Each lab can be read on its own, with the expected result stated for every exercise.</p>
+<p>A Python notebook, for two slots of 1 h 15 (estimated). You implement or use standard tools (librosa, scipy, scikit-learn) for playing with the lecture’s content, and you check the results by ear and/or with a metric. Each lab should be readable on its own, with the expected result stated for every exercise.</p>
 </div>
 </div>
-<p>Headphones are recommended for everything, and required in the labs.</p>
+<div class="headphones">
+<p>🎧 Headphones are recommended for everything, and <strong>required in the labs</strong>.</p>
+</div>
+</section>
+<section id="before-you-start" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="before-you-start">Before you start</h2>
+<p>The course assumes basic Python, and notions in signal processing (what a Fourier transform and a convolution are), even if you are not familiar with them. Before the first lab, set up Python with the page <a href="./labs/setup.html">Python setup for the labs</a> (uv, about 10 minutes). No music theory and no machine learning are required: both are introduced from scratch when needed.</p>
 </section>
 <section id="sessions" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="sessions">Sessions</h2>
@@ -236,7 +247,7 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="num">S2</span></p>
 <section id="digitising-sound" class="level3 unnumbered unlisted body">
 <h3 class="unnumbered unlisted anchored" data-anchor-id="digitising-sound"><a href="sessions/s2_digital/handout.html">Digitising sound</a></h3>
-<p>From a signal to numbers: sampling and aliasing, quantisation and clipping; then the discrete Fourier transform, introduced from scratch, the spectrogram, and what is lost when the phase is dropped.</p>
+<p>From a signal to numbers: sampling and aliasing, quantisation and clipping; then the discrete Fourier transform, the spectrogram (STFT), and phase reconstruction.</p>
 <p><span class="links"><a href="sessions/s2_digital/handout.html" class="btn">Written course</a> <a href="sessions/s2_digital/slides.html" class="btn">Slides</a> <a href="sessions/s2_digital/lab.html" class="btn">Lab</a></span></p>
 </section>
 </div>
@@ -260,47 +271,45 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="num">S5</span></p>
 <section id="music-information-retrieval" class="level3 unnumbered unlisted body">
 <h3 class="unnumbered unlisted anchored" data-anchor-id="music-information-retrieval"><a href="sessions/s5_mir/handout.html">Music information retrieval</a></h3>
-<p>What music information retrieval asks of a recording; aligning two recordings with dynamic time warping; decomposing a spectrogram with NMF; then the shift to deep learning, from scratch, and the models you can use today: transcription, separation, learned features, audio and text; the biases of datasets; and a look at music generation and its ethics.</p>
+<p>What music information retrieval asks of a recording; aligning two recordings with dynamic time warping; decomposing a spectrogram with NMF; then the shift to deep learning, and the models you can use today: transcription, separation, learned features, audio and text; the biases of datasets; and a glimpse at music generation and its ethics.</p>
 <p><span class="links"><a href="sessions/s5_mir/handout.html" class="btn">Written course</a> <a href="sessions/s5_mir/slides.html" class="btn">Slides</a> <a href="sessions/s5_mir/lab.html" class="btn">Lab</a></span></p>
 </section>
 </div>
 </div>
-<p>Grey sessions and dashed boxes are in preparation; they become links as soon as they are published.</p>
 </section>
 <section id="course-organisation" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="course-organisation">Course organisation</h2>
-<p>For enrolled students: the timetable, the exam and the rules of the project. It is presented at the start of the first lecture; outside readers can skip it.</p>
+<p>For enrolled students: the timetable, the exam, the grades and the project. Presented at the start of the first lecture. Outside readers can skip it.</p>
 <div class="sessions">
 <div class="session">
 <p><span class="num">i</span></p>
 <section id="course-organisation-1" class="level3 unnumbered unlisted body">
 <h3 class="unnumbered unlisted anchored" data-anchor-id="course-organisation-1"><a href="sessions/s0_intro/handout.html">Course organisation</a></h3>
 <p>Three weeks of lectures, labs and project slots; the written exam; the project and the grades.</p>
-<p><span class="links"><a href="sessions/s0_intro/handout.html" class="btn">Written course</a> <a href="sessions/s0_intro/slides.html" class="btn">Slides</a></span></p>
+<p><span class="links"><a href="sessions/s0_intro/handout.html" class="btn">Text</a> <a href="sessions/s0_intro/slides.html" class="btn">Slides</a></span></p>
 </section>
 </div>
-</div>
-</section>
-<section id="the-project-in-short" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="the-project-in-short">The project, in short</h2>
-<div class="box">
-<p><strong>TL;DR.</strong> Do something about music that you want to do: measure, change, build, create, or tell its story. The project is free and can only raise the grade; the project slots after the exam are compulsory for enrolled students. Work alone or in a group; nothing has to be handed in. Volunteers present their project on Friday 22 January 2027 (announce it by email before the end of the last project slot).</p>
-</div>
-<div class="sessions">
 <div class="session project-row">
 <p><span class="num">P</span></p>
 <section id="the-project" class="level3 unnumbered unlisted body">
 <h3 class="unnumbered unlisted anchored" data-anchor-id="the-project"><a href="sessions/project/handout.html">The project</a></h3>
-<p>What projects are possible, with examples and an idea bank; how grades and presentations work; advice for technical projects (scope, success criterion, baseline, reproducibility, data licences) and for the others.</p>
-<p><span class="links"><a href="sessions/project/handout.html" class="btn">Written course</a> <a href="sessions/project/slides.html" class="btn">Slides</a> <a href="./project.html" class="btn">Project instructions</a></span></p>
+<p>What projects are possible (spoiler: anything!), with examples and an idea bank; how grades and presentations work; advice for technical projects (scope, success criterion, baseline, reproducibility, data licences) and for the others.</p>
+<p><span class="links"><a href="sessions/project/handout.html" class="btn">Text</a> <a href="sessions/project/slides.html" class="btn">Slides</a></span></p>
 </section>
 </div>
 </div>
-<p>The full instructions are on the <a href="./project.html">project page</a>. Outside readers can use the idea bank of the <a href="sessions/project/handout.html">written project course</a> as a list of exercises.</p>
+<div class="box">
+<p><strong>The project, in short.</strong> Do something about music that you want to do: measure, change, build, create, or tell its story. The project is free and can only raise the grade; the project slots after the exam are compulsory. Work alone or in a group; nothing has to be handed in. Volunteers present their project on Friday 22 January 2027 (announce it by email before the end of the last project slot).</p>
+</div>
+<p>Outside readers can use the idea bank of the <a href="sessions/project/handout.html">project text</a> as a list of exercises.</p>
 </section>
-<section id="before-you-start" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="before-you-start">Before you start</h2>
-<p>The course assumes basic Python, and a first course in signal processing (what a Fourier transform and a convolution are). Before the first lab, set up Python with the page <a href="./labs/setup.html">Python setup for the labs</a> (uv, about 10 minutes). No music theory and no machine learning are required: both are introduced from scratch when needed.</p>
+<section id="ai-usage-disclaimer" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="ai-usage-disclaimer">AI-usage disclaimer</h2>
+<div class="box">
+<p>You may use any AI assistant to help you in this course. Comprehension is what is graded, though: use them as helpers, never automatically and blindly!</p>
+<p>Note that this course was built with the help of an AI assistant (Claude). Nonetheless, a human read the whole content, so this is no excuse for errors, weird formulations or ambiguous statements. Let me know if you see any incorrect or troubling information!</p>
+<p>Finally, feel free to come and discuss and debate with me (your teacher) if you are uneasy with the fact that I used Claude for this course; kind debates are always elevating!</p>
+</div>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
@@ -315,20 +324,15 @@ ul.task-list li input[type="checkbox"] {
 <li>Alan V. Oppenheim and Ronald W. Schafer, <em>Discrete-Time Signal Processing</em>, 3rd edition, Pearson, 2010.</li>
 <li>Julius O. Smith III, <em>Spectral Audio Signal Processing</em>, W3K Publishing, 2011, <a href="https://ccrma.stanford.edu/~jos/sasp/">free online (CCRMA)</a>.</li>
 </ul>
-<p>The main references of each session:</p>
-<ul>
-<li><strong>S1, sound and notes.</strong> Gareth Loy, <em>Musimathics</em>, vol.&nbsp;1, MIT Press, 2006; J. Murray Barbour, <em>Tuning and Temperament: A Historical Survey</em>, 1951; Hugo Fastl and Eberhard Zwicker, <em>Psychoacoustics: Facts and Models</em>, 3rd edition, Springer, 2007; Neville H. Fletcher and Thomas D. Rossing, <em>The Physics of Musical Instruments</em>, 2nd edition, Springer, 1998.</li>
-<li><strong>S2, digital audio.</strong> Ken C. Pohlmann, <em>Principles of Digital Audio</em>, 6th edition, McGraw-Hill, 2011.</li>
-<li><strong>S3, effects and mixing.</strong> Udo Zölzer (ed.), <em>DAFX: Digital Audio Effects</em>, 2nd edition, Wiley, 2011; Joshua D. Reiss and Andrew P. McPherson, <em>Audio Effects: Theory, Implementation and Application</em>, CRC Press, 2014.</li>
-<li><strong>S4, estimation and evaluation.</strong> Alain de Cheveigné and Hideki Kawahara, “YIN, a fundamental frequency estimator for speech and music”, <em>JASA</em>, 2002; Juan Pablo Bello et al., “A tutorial on onset detection in music signals”, <em>IEEE TSAP</em>, 2005; Colin Raffel et al., “mir_eval”, ISMIR 2014, and its <a href="https://craffel.github.io/mir_eval/">library</a>.</li>
-<li><strong>S5, MIR and deep learning.</strong> Ian Goodfellow, Yoshua Bengio and Aaron Courville, <em>Deep Learning</em>, MIT Press, 2016, <a href="https://www.deeplearningbook.org">free online</a>.</li>
-</ul>
 <p>The labs use the Python library <a href="https://librosa.org">librosa</a> [McFee et al., SciPy 2015].</p>
-<p>Each written course ends with the complete list of references for its session.</p>
+<p>Each written course ends with a list of references for its session.</p>
 </section>
 <section id="about" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="about">About</h2>
 <p>The course is taught by <a href="https://ax-le.github.io/">Axel Marmoret</a>, member of the <a href="https://brain.bzh">BRAIN team</a> (Lab-STICC), at <a href="https://www.imt-atlantique.fr">IMT Atlantique</a>, Brest.</p>
+<div class="lp-logo">
+<p><a href="https://www.imt-atlantique.fr"><img src="assets/imt-atlantique-logo.svg" class="img-fluid" alt="IMT Atlantique logo"></a></p>
+</div>
 
 
 </section>

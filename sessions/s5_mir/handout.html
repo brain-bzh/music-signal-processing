@@ -552,7 +552,6 @@ C_{\text{acc}}[n, m] = \underbrace{C[n, m]}_{\text{cost here}} + \min\big(\under
 <p>The demo runs DTW by hand on the toy example: a slower MIDI version of 10 frames (G4 G4 B4 B4 C5 C5 D5 D5 C5 C5) and a faster performance of 6 frames (G4 B4 C5 D5 D5 C5). A cell costs 0 when the two frames hold the same note, 1 otherwise. Each click on “Next cell” fills one cell, row by row from the bottom: the side panel writes the formula with its numbers, the neighbours are framed in green, and an arrow remembers the cheapest. “Walk back” then follows the arrows from the last cell to the first.</p>
 <iframe class="demo" src="../../demos/dtw.html" style="height:430px">
 </iframe>
-<p><em>Try:</em> fill the first row and column, then a few cells inside, and check each value against the formula; then fill the table and walk back. Where does the path take a horizontal step, and why?</p>
 </section>
 <section id="the-path-on-the-piano" class="level3" data-number="2.6">
 <h3 data-number="2.6" class="anchored" data-anchor-id="the-path-on-the-piano"><span class="header-section-number">2.6</span> The path on the piano</h3>
@@ -621,7 +620,6 @@ M_k = \frac{W_k H_k}{W H} \quad \text{(entry by entry)},
 <iframe class="demo" src="../../demos/nmf-components.html" style="height:465px">
 </iframe>
 <p>Each component plays its note when it is played in the chords, with a little of the others, because harmonics of different notes overlap (the harmonics of G3 contain G4, D5 and G5). One component is an exception: the one started from the comb of C5 sounds like the hammers hitting the strings, a short noisy attack at each chord. NMF, free to change this template, used it for what the eight other notes could not explain; it is labelled “hammer” and shown last.</p>
-<p><em>Try:</em> play the passage, then G3 and D5: G3 is in every chord, D5 in some only.</p>
 </section>
 <section id="nmf-separates-sources" class="level3" data-number="3.4">
 <h3 data-number="3.4" class="anchored" data-anchor-id="nmf-separates-sources"><span class="header-section-number">3.4</span> NMF separates sources</h3>

@@ -133,8 +133,8 @@ $('play').onclick = () => A.on ? A.stop() : A.start();
 $('d').oninput = update;
 window.addEventListener('message', e => { if (e.data === 'slide:stop') A.stop(); });
 window.addEventListener('pagehide', () => A.stop());
-$('try').textContent = EVAL
-  ? 'Try: move δ from 0 to 0.2 on the piano in a hall: the dot moves along the precision-recall curve. Which δ would you report? Then compare the AUC of the two recordings.'
-  : 'Try: play the piano, then lower δ to 0.02: extra ticks appear in the ringing chord. Raise it to 0.3: the soft notes lose their tick.';
+$('try').innerHTML = EVAL
+  ? '<b>Try:</b> move δ from 0 to 0.2 on the piano in a hall: the dot moves along the precision–recall curve. Which δ would you report? Then compare the AUC of the two recordings.'
+  : '<b>Try:</b> play the piano, then lower δ to 0.02: extra ticks appear in the ringing chord. Raise it to 0.3: the soft notes lose their tick.';
 pick(cur); A.label();
 </script></body></html>

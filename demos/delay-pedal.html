@@ -37,8 +37,8 @@ const PERIOD = FB ? 4.0 : 1.5;              // one click every PERIOD seconds; t
 let src = FB ? 'click' : 'riff';
 let meter = { t: 0, at: 0, pre: -100 };
 if (FB) { $('gname').textContent = 'FEEDBACK'; $('g').max = 1.1;
-  $('try').textContent = 'Try: raise FEEDBACK to 0.9: the echoes last longer. Then above 1 (lower your volume first): each echo is louder than the one before.'; }
-else $('try').textContent = 'Try: switch to the click: one click in, two clicks out. Then lower TIME to 30 ms, on the guitar.';
+  $('try').innerHTML = '<b>Try:</b> the demo opens on the click (one every 4 s), FEEDBACK at 0.6; a cursor lights up each echo as you hear it (stop it to change a knob). Raise FEEDBACK to 0.9: the echoes last longer, each only 10 % smaller than the one before. Then raise it above 1 (lower your volume first): each echo is louder than the last, and the meter rises above 0 dBFS. The demo limits the sound at −6 dBFS; without this protection, it would keep growing.'; }
+else $('try').innerHTML = '<b>Try:</b> the demo opens on the guitar (TIME 375 ms, MIX 0.6); its knobs are locked while it plays: stop, change, play again. Switch to the click: each click comes out as two clicks, 375 ms apart, the second 0.6 times as loud. Back on the guitar, lower TIME to 30 ms: the echo comes closer to each note, until it is no longer heard as a separate event.';
 function sel() { $('s-click').classList.toggle('sel', src === 'click'); $('s-riff').classList.toggle('sel', src === 'riff'); }
 function update() {
   const d = +$('d').value, g = +$('g').value;

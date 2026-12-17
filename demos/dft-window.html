@@ -19,7 +19,7 @@
 <div class="row"><div>Bin spacing f<sub>s</sub>/N = 1/T = <span class="out" id="bin"></span> Hz</div>
  <div>Needed for 20 Hz: T ≥ <span class="out" id="kk"></span>/20 Hz = <span class="out" id="need"></span> ms</div></div>
 <canvas id="c" width="1200" height="320" style="height:320px"></canvas>
-<div class="try">Try: Hann, 50 ms: one peak. Lengthen the window until two peaks appear. Then set partial 2 to −40 dB and switch to rectangular.</div>
+<div class="try"><b>Try:</b> the demo analyses two partials at 440 and 460 Hz. With a Hann window of 50 ms there is one peak; lengthen it to about 200 ms and two peaks appear. Then set partial 2 to −40 dB: Hann still shows it, while the rectangular window hides it under the side lobes of the first. (The curve is the spectrum on a dense frequency grid; the dots are the DFT bins.)</div>
 <script src="_live-engine.js"></script>
 <script>
 const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');

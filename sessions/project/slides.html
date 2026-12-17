@@ -155,7 +155,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">The project</h1>
-  <p class="subtitle">What you can do, and how to start</p>
+  <p class="subtitle">Show us what you got</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -169,7 +169,7 @@ Axel Marmoret
 <nav role="doc-toc"> 
 <h2 id="toc-title">Outline</h2>
 <ul>
-<li><a href="#/what-would-you-do-with-a-piece-you-know" id="/toc-what-would-you-do-with-a-piece-you-know">What would you do with a piece you know?</a></li>
+<li><a href="#/tldr-what-do-you-want-to-do-with-a-music-piece-you-know" id="/toc-tldr-what-do-you-want-to-do-with-a-music-piece-you-know">TL;DR: What do you want to do with a music piece you know?</a></li>
 <li><a href="#/what-is-the-project" id="/toc-what-is-the-project">What is the project?</a></li>
 <li><a href="#/what-projects-are-possible" id="/toc-what-projects-are-possible">What projects are possible?</a></li>
 <li><a href="#/some-advice" id="/toc-some-advice">Some advice</a></li>
@@ -177,9 +177,8 @@ Axel Marmoret
 </ul>
 </nav>
 </section>
-<section>
-<section id="what-would-you-do-with-a-piece-you-know" class="title-slide slide level1 center">
-<h1>What would you do with a piece you know?</h1>
+<section id="tldr-what-do-you-want-to-do-with-a-music-piece-you-know" class="title-slide slide level1 center">
+<h1>TL;DR: What do you want to do with a music piece you know?</h1>
 <!-- part 0 — hook — 3 min -->
 <!-- STORYLINE (rewritten 2026-12-17 for the free project, COURSE.md §6; slot: Wed 6 Jan 2027, 17:00, after S2; compulsory)
 Students have seen S1 (from sounds to notes: sound, perception, MIDI) and S2 (sampling, STFT) only. Techniques of
@@ -207,16 +206,14 @@ TODO(Axel), TBD: what if students graded themselves between A and B? (COURSE.md 
 \newcommand{\DFT}{\operatorname{DFT}}
 \]</span></p>
 </div>
-</section>
-<section id="take-a-piece-you-know.-what-would-you-do-with-it" class="slide level2">
-<h2>Take a piece you know. What would you do with it?</h2>
 <ul>
 <li><strong>Measure</strong> something in it, or <strong>change</strong> it: its tempo, its key; remove the voice</li>
 <li><strong>Make</strong> something from it: an effect, an instrument, a new piece</li>
 <li><strong>Tell</strong> its story: who made it, how, with which machines</li>
 </ul>
 <!-- part 1 — 8 min -->
-</section></section>
+</section>
+
 <section>
 <section id="what-is-the-project" class="title-slide slide level1 center">
 <h1>What is the project?</h1>
@@ -226,7 +223,7 @@ TODO(Axel), TBD: what if students graded themselves between A and B? (COURSE.md 
 <h2>Free, with two rules</h2>
 <ul>
 <li><strong>Do something that you want to do.</strong> Any subject, any form, alone or in a group.</li>
-<li><strong>Come to the project slots after the exam</strong>: compulsory, attendance sheet</li>
+<li><strong>Come to the project slots after the exam</strong>: compulsory, attendance sheet.</li>
 <li>Nothing to hand in. Starting commits you to nothing.</li>
 </ul>
 </section>
@@ -262,7 +259,7 @@ TODO(Axel), TBD: what if students graded themselves between A and B? (COURSE.md 
 <section id="thirteen-slots-spread-over-two-weeks" class="slide level2">
 <h2>Thirteen slots, spread over two weeks</h2>
 
-<img data-src="figures/timeline_project.svg" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">Project slots (green), exam and presentations. Grey: lectures and labs.</p><p>11 supervised slots + 2 slots of own work · S3, S4, S5 arrive while the project runs</p>
+<img data-src="figures/timeline_project.svg" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">Project slots (green), exam and presentations. Grey: lectures and labs.</p><p>11 supervised slots + 2 slots of own work – 3 sessions while the course is taught, 8 after the exam</p>
 </section>
 <section id="to-present-an-email-before-the-end-of-the-last-slot" class="slide level2">
 <h2>To present: an email before the end of the last slot</h2>
@@ -271,14 +268,17 @@ TODO(Axel), TBD: what if students graded themselves between A and B? (COURSE.md 
 <li><strong>Fri 22 Jan</strong>: 10 min at most per presentation, any format</li>
 <li>Please work in pairs or larger groups: one presentation per group</li>
 </ul>
-</section>
-<section id="what-happens-in-a-project-slot" class="slide level2">
-<h2>What happens in a project slot</h2>
-<ul>
-<li>A sandbox notebook: load a file, play it, plot its spectrogram, in 30 seconds</li>
-<li>The teacher comes to each person or group</li>
-<li>At the end of a slot: one sound or figure played to the room, by a volunteer</li>
-</ul>
+<!--## What happens in a project slot-->
+<!--::: {.slides-only}
+- A sandbox notebook: load a file, play it, plot its spectrogram, in 30 seconds
+- The teacher comes to each person or group
+- At the end of a slot: one sound or figure played to the room, by a volunteer
+:::-->
+<!--::: {.handout}
+A sandbox notebook loads, plays and plots an audio file, so you can start trying things in less than a minute.
+The teacher goes round each person and group: show what you did, or ask for an opinion.
+At the end, a volunteer can play one sound or show one figure to the room.
+:::-->
 <!-- part 2 — 12 min -->
 </section></section>
 <section>
@@ -291,24 +291,53 @@ TODO(Axel), TBD: what if students graded themselves between A and B? (COURSE.md 
 <ul>
 <li><strong>Build</strong> a tool: an effect, a virtual instrument, a tuner, a beat tracker (→ S3, S4)</li>
 <li><strong>Analyse</strong> music: the tempo drift of your band, the tuning of your guitar, how a hit is mixed</li>
-<li><strong>Use</strong> a model that exists on your music, and find where it fails (→ S5)</li>
+<li><strong>Use</strong> a deep learning model that exists on your music, and find where it fails (→ S5)</li>
 </ul>
 </section>
-<section id="create-tell-or-learn" class="slide level2">
-<h2>Create, tell, or learn</h2>
+<section id="create-tell-learn-or-criticize" class="slide level2">
+<h2>Create, tell, learn, or criticize</h2>
 <ul>
-<li><strong>Create</strong>: generate music with Suno and study what it does; compose with your own effects</li>
+<li><strong>Create</strong>: generate music with an AI-generated model and study what it does; compose with your own effects</li>
 <li><strong>Tell</strong>: the history of a band, a genre, an instrument or a machine (the vocoder, Auto-Tune)</li>
 <li><strong>Learn</strong>: re-implement or train a deep-learning model (→ S5)</li>
+<li><strong>Criticize</strong>: discuss the ethics of AI-generation in music, the ethics of major companies, or the biases of datasets (→ S5)</li>
 </ul>
+</section>
+<section id="an-example-automashup" class="slide level2">
+<h2>An example: AutoMashup</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="figures/automashup_repo.jpg" alt="GitHub page of the AutoMashup repository"></p>
+</div><div class="column" style="width:50%;">
+<ul>
+<li>Mashups made automatically: the voice of one song over the instruments of another</li>
+<li>Open source: <a href="https://github.com/ax-le/automashup">github.com/ax-le/automashup</a></li>
+<li>It works, but the audio quality is poor: <strong>a lot left to do</strong></li>
+</ul>
+</div></div>
+</section>
+<section id="another-example-a-fully-generated-synthesizer" class="slide level2">
+<h2>Another example: a fully generated synthesizer</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="figures/soft_machine_synth.jpg" alt="Screenshot of the Soft Machine SM-16, a synthesizer in a web page"></p>
+</div><div class="column" style="width:45%;">
+<ul>
+<li>A synthesizer in one web page: four waveforms, filter, envelope, 16-step sequencer</li>
+<li>Generated with Claude by someone on the internet</li>
+<li><a href="https://miaai-lab.github.io/Claude-Opus-5.5-100-HTML-Files/007-neumorphic-synth.html">Play it</a></li>
+</ul>
+</div></div>
 </section>
 <section id="the-idea-bank" class="slide level2">
 <h2>The idea bank</h2>
 <ul>
-<li><strong>Analysis:</strong> key estimation (1) · cover-song detection (2) → S4, S5</li>
-<li><strong>Synthesis, effects:</strong> Karplus–Strong string (2) · guitar amp simulator (2) → S3</li>
-<li><strong>Pretrained models:</strong> a separator evaluated beyond SDR (3) · <strong>Creative:</strong> rhythm from MIDI (1) → S1, S5</li>
+<li><strong>Analysis:</strong> key estimation – cover-song detection → S4, S5</li>
+<li><strong>Synthesis, effects:</strong> Karplus–Strong string – guitar amp simulator → S3</li>
+<li><strong>Pretrained models:</strong> a separator evaluated beyond SDR – a transcriber evaluated beyond accuracy → S5</li>
+<li><strong>Creative:</strong> rhythm from MIDI → S1, S5</li>
 </ul>
+<p>You’ll find more ideas on the text page from the course!</p>
 </section>
 <section id="or-start-from-your-own-music" class="slide level2">
 <h2>Or start from your own music</h2>
@@ -364,8 +393,7 @@ TODO(Axel), TBD: what if students graded themselves between A and B? (COURSE.md 
 <section id="next-steps" class="slide level2 continued">
 <h2>Next steps</h2>
 <ul>
-<li><strong>Fri 8 Jan, 15:30 — Project 1.</strong> Bring your sentence if you have one.</li>
-<li>Technical project: before it, install the environment, load and play one audio file</li>
+<li><strong>Fri 8 Jan, 15:30 – Project 1.</strong> Bring your sentence if you have one.</li>
 </ul>
 </section></section>
 <section id="references" class="title-slide slide level1 smaller scrollable unlisted">

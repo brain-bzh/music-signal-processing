@@ -378,7 +378,7 @@ the performance: a real piano (MAPS)</code></pre>
 </div>
 <div id="q1" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q1-tab-context" aria-controls="q1-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q1-tab-todo" aria-controls="q1-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q1-tab-yourcode" aria-controls="q1-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q1-tab-validate" aria-controls="q1-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q1-tab-takehome" aria-controls="q1-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q1-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q1-tab-context">
+<div id="q1-context" class="q-panel q-panel-context" aria-labelledby="q1-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>To align two versions of a piece, first measure how different each frame of one is from each frame of the other <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.2.1</a>)</span>:</p>
 <div class="box">
@@ -389,7 +389,7 @@ C[n, m] = 1 - \langle \tilde{\mathbf{x}}_n, \tilde{\mathbf{y}}_m \rangle, \qquad
 <p>Lecture: <a href="handout.html#the-same-piece-two-versions">the same piece, two versions</a>, <a href="handout.html#an-alignment-is-a-path">an alignment is a path</a>.</p>
 <button type="button" class="q-next" data-next="q1-tab-todo">Next: What to do →</button>
 </div>
-<div id="q1-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q1-tab-todo">
+<div id="q1-todo" class="q-panel q-panel-todo" aria-labelledby="q1-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>cost_matrix(X, Y)</code> (three lines).</li>
@@ -397,7 +397,7 @@ C[n, m] = 1 - \langle \tilde{\mathbf{x}}_n, \tilde{\mathbf{y}}_m \rangle, \qquad
 </ol>
 <button type="button" class="q-next" data-next="q1-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q1-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q1-tab-yourcode">
+<div id="q1-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q1-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <p>Given: the chromagrams (<code>librosa.feature.chroma_cqt</code>, frames every 512 samples, 23 ms).</p>
 <div id="a0e7699d" class="cell" data-execution_count="3">
@@ -418,7 +418,7 @@ C[n, m] = 1 - \langle \tilde{\mathbf{x}}_n, \tilde{\mathbf{y}}_m \rangle, \qquad
 <p>Hint: divide each column by its length (<code>np.linalg.norm(..., axis=0, keepdims=True)</code>); then one matrix product gives every dot product at once.</p>
 <button type="button" class="q-next" data-next="q1-tab-validate">Next: Check →</button>
 </div>
-<div id="q1-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q1-tab-validate">
+<div id="q1-validate" class="q-panel q-panel-validate" aria-labelledby="q1-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="e7c505e1" class="cell" data-execution_count="6">
@@ -457,7 +457,7 @@ C[n, m] = 1 - \langle \tilde{\mathbf{x}}_n, \tilde{\mathbf{y}}_m \rangle, \qquad
 </div>
 <button type="button" class="q-next" data-next="q1-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q1-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q1-tab-takehome">
+<div id="q1-takehome" class="q-panel q-panel-takehome" aria-labelledby="q1-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>The cost matrix compares every frame of one version with every frame of the other: the alignment is a path through its dark valley.</p>
 </div>
@@ -470,7 +470,7 @@ C[n, m] = 1 - \langle \tilde{\mathbf{x}}_n, \tilde{\mathbf{y}}_m \rangle, \qquad
 </div>
 <div id="q2" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q2-tab-context" aria-controls="q2-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q2-tab-todo" aria-controls="q2-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q2-tab-yourcode" aria-controls="q2-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q2-tab-validate" aria-controls="q2-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q2-tab-takehome" aria-controls="q2-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q2-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q2-tab-context">
+<div id="q2-context" class="q-panel q-panel-context" aria-labelledby="q2-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The cheapest path through <span class="math inline">\(C\)</span> is found by dynamic programming: each cell stores the cost of the cheapest path that reaches it <span class="citation" data-cites="sakoe1978dynamic muller2021fmp">(<a href="#ref-sakoe1978dynamic" role="doc-biblioref">Sakoe and Chiba 1978</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.2.1</a>)</span>.</p>
 <div class="box">
@@ -481,7 +481,7 @@ C_{\text{acc}}[n, m] = C[n, m] + \min\big(C_{\text{acc}}[n{-}1, m{-}1],\; C_{\te
 <p>Lecture: <a href="handout.html#the-best-alignment-the-cheapest-path">the cheapest path</a>, <a href="handout.html#dynamic-programming-dtw">dynamic programming</a>, <a href="handout.html#the-path-on-the-piano">the path on the piano</a>.</p>
 <button type="button" class="q-next" data-next="q2-tab-todo">Next: What to do →</button>
 </div>
-<div id="q2-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q2-tab-todo">
+<div id="q2-todo" class="q-panel q-panel-todo" aria-labelledby="q2-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>dtw(C)</code>: fill <span class="math inline">\(C_{\text{acc}}\)</span> row by row (two loops), then walk back (about 15 lines).</li>
@@ -490,7 +490,7 @@ C_{\text{acc}}[n, m] = C[n, m] + \min\big(C_{\text{acc}}[n{-}1, m{-}1],\; C_{\te
 </ol>
 <button type="button" class="q-next" data-next="q2-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q2-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q2-tab-yourcode">
+<div id="q2-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q2-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="264b9625" class="cell your-turn" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dtw(C):</span>
@@ -508,7 +508,7 @@ C_{\text{acc}}[n, m] = C[n, m] + \min\big(C_{\text{acc}}[n{-}1, m{-}1],\; C_{\te
 <p>Hint: on ties, <code>np.argmin</code> returns the first of the list: keep the order diagonal, below, left.</p>
 <button type="button" class="q-next" data-next="q2-tab-validate">Next: Check →</button>
 </div>
-<div id="q2-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q2-tab-validate">
+<div id="q2-validate" class="q-panel q-panel-validate" aria-labelledby="q2-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <p>The toy: a performance of 6 frames (rows) and a slower MIDI version of 10 frames (columns); a cell costs 0 when the two frames hold the same note, 1 otherwise.</p>
@@ -559,7 +559,7 @@ librosa: total cost 64.5, same path as yours: True</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q2-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q2-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q2-tab-takehome">
+<div id="q2-takehome" class="q-panel q-panel-takehome" aria-labelledby="q2-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>DTW finds the cheapest path in <span class="math inline">\(N \times M\)</span> steps, by dynamic programming. It can only be as good as the cost: the chroma does not see a repeated note restart.</p>
 </div>
@@ -624,7 +624,7 @@ the mix</code></pre>
 </div>
 <div id="q3" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q3-tab-context" aria-controls="q3-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q3-tab-todo" aria-controls="q3-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q3-tab-yourcode" aria-controls="q3-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q3-tab-validate" aria-controls="q3-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q3-tab-takehome" aria-controls="q3-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q3-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q3-tab-context">
+<div id="q3-context" class="q-panel q-panel-context" aria-labelledby="q3-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p><strong>Harmonic-percussive separation</strong> (HPSS) is a separator that the lecture did not show; its <em>principle</em> is exam material. It uses no NMF: no templates, no activations. It separates two sources defined by their <em>shape</em> in the spectrogram: a sustained note is a horizontal line, a hit a vertical one. A <em>median</em> filter keeps a line and removes isolated points: along time it keeps the horizontal lines, along frequency the vertical ones. With <span class="math inline">\(X\)</span> the STFT <span class="citation" data-cites="fitzgerald2010harmonic">(<a href="#ref-fitzgerald2010harmonic" role="doc-biblioref">FitzGerald 2010</a>)</span>:</p>
 <div class="box">
@@ -637,12 +637,12 @@ M_{\mathrm{h}} = \frac{\tilde X_{\mathrm{h}}^2}{\tilde X_{\mathrm{h}}^2 + \tilde
 <p><code>H, P = librosa.decompose.hpss(X)</code> applies them to the complex STFT <code>X</code> (its defaults, <code>margin=1</code> and <code>power=2</code>, are these masks) <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>; <code>librosa.istft(H, length=n)</code> gives the sound back (S2).</p>
 <button type="button" class="q-next" data-next="q3-tab-todo">Next: What to do →</button>
 </div>
-<div id="q3-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q3-tab-todo">
+<div id="q3-todo" class="q-panel q-panel-todo" aria-labelledby="q3-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <p>Write the four lines: STFT, HPSS, then two inverse STFTs (<code>length=len(mix)</code>), transposed back to n <span class="math inline">\(\times\)</span> 2. Then run <strong>Check</strong>.</p>
 <button type="button" class="q-next" data-next="q3-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q3-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q3-tab-yourcode">
+<div id="q3-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q3-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="3d46be3d" class="cell your-turn" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>X_mix <span class="op">=</span> ...      <span class="co"># your code</span></span>
@@ -653,7 +653,7 @@ M_{\mathrm{h}} = \frac{\tilde X_{\mathrm{h}}^2}{\tilde X_{\mathrm{h}}^2 + \tilde
 <p>Hint: <code>librosa.stft</code> accepts both channels at once: pass <code>mix.T</code> (shape 2 <span class="math inline">\(\times\)</span> n).</p>
 <button type="button" class="q-next" data-next="q3-tab-validate">Next: Check →</button>
 </div>
-<div id="q3-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q3-tab-validate">
+<div id="q3-validate" class="q-panel q-panel-validate" aria-labelledby="q3-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="87d23ad2" class="cell" data-execution_count="15">
@@ -704,7 +704,7 @@ HPSS: harmonic part</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q3-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q3-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q3-tab-takehome">
+<div id="q3-takehome" class="q-panel q-panel-takehome" aria-labelledby="q3-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>HPSS separates by shape, horizontal or vertical: “percussive” is a shape in the spectrogram, not an instrument.</p>
 </div>
@@ -717,7 +717,7 @@ HPSS: harmonic part</code></pre>
 </div>
 <div id="q4" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q4-tab-context" aria-controls="q4-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q4-tab-todo" aria-controls="q4-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q4-tab-yourcode" aria-controls="q4-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q4-tab-validate" aria-controls="q4-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q4-tab-takehome" aria-controls="q4-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q4-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q4-tab-context">
+<div id="q4-context" class="q-panel q-panel-context" aria-labelledby="q4-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>How good is a separation? The SDR is the SNR of S2, with the error of the separation as the noise <span class="citation" data-cites="vincent2006performance">(<a href="#ref-vincent2006performance" role="doc-biblioref">Vincent et al. 2006</a>)</span>:</p>
 <div class="box">
@@ -728,7 +728,7 @@ HPSS: harmonic part</code></pre>
 <p>The baseline of the lecture uses the mix itself as the estimate of every stem.</p>
 <button type="button" class="q-next" data-next="q4-tab-todo">Next: What to do →</button>
 </div>
-<div id="q4-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q4-tab-todo">
+<div id="q4-todo" class="q-panel q-panel-todo" aria-labelledby="q4-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>sdr(s, s_hat)</code> (one line).</li>
@@ -737,7 +737,7 @@ HPSS: harmonic part</code></pre>
 </ol>
 <button type="button" class="q-next" data-next="q4-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q4-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q4-tab-yourcode">
+<div id="q4-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q4-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="8ddd9609" class="cell your-turn" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sdr(s, s_hat):</span>
@@ -750,7 +750,7 @@ HPSS: harmonic part</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q4-tab-validate">Next: Check →</button>
 </div>
-<div id="q4-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q4-tab-validate">
+<div id="q4-validate" class="q-panel q-panel-validate" aria-labelledby="q4-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="634981f3" class="cell" data-execution_count="18">
@@ -775,7 +775,7 @@ HPSS                                             -1.4               9.6</code></
 </div>
 <button type="button" class="q-next" data-next="q4-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q4-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q4-tab-takehome">
+<div id="q4-takehome" class="q-panel q-panel-takehome" aria-labelledby="q4-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>A score of 9.6 dB means nothing alone: next to its baseline, here it is a loss.</p>
 </div>
@@ -788,7 +788,7 @@ HPSS                                             -1.4               9.6</code></
 </div>
 <div id="q5" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q5-tab-context" aria-controls="q5-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q5-tab-todo" aria-controls="q5-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q5-tab-yourcode" aria-controls="q5-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q5-tab-validate" aria-controls="q5-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q5-tab-takehome" aria-controls="q5-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q5-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q5-tab-context">
+<div id="q5-context" class="q-panel q-panel-context" aria-labelledby="q5-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>Hybrid Transformer Demucs (<code>htdemucs</code>) is a network trained on the stems of the 100 training songs of MUSDB18 and 800 more songs <span class="citation" data-cites="rouard2023hybrid">(<a href="#ref-rouard2023hybrid" role="doc-biblioref">Rouard et al. 2023</a>)</span>. In Python <span class="citation" data-cites="defossez2019music">(<a href="#ref-defossez2019music" role="doc-biblioref">Défossez et al. 2019</a>)</span>:</p>
 <ul>
@@ -799,7 +799,7 @@ HPSS                                             -1.4               9.6</code></
 <p>Lecture: <a href="handout.html#separation-demucs">separation: Demucs</a>.</p>
 <button type="button" class="q-next" data-next="q5-tab-todo">Next: What to do →</button>
 </div>
-<div id="q5-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q5-tab-todo">
+<div id="q5-todo" class="q-panel q-panel-todo" aria-labelledby="q5-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Separate the mix with Demucs: normalise, apply the model, undo the normalisation, and store the stems in <code>demucs_stems</code>.</li>
@@ -808,7 +808,7 @@ HPSS                                             -1.4               9.6</code></
 </ol>
 <button type="button" class="q-next" data-next="q5-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q5-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q5-tab-yourcode">
+<div id="q5-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q5-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="016f1a14" class="cell your-turn" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
@@ -827,7 +827,7 @@ HPSS                                             -1.4               9.6</code></
 </div>
 <button type="button" class="q-next" data-next="q5-tab-validate">Next: Check →</button>
 </div>
-<div id="q5-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q5-tab-validate">
+<div id="q5-validate" class="q-panel q-panel-validate" aria-labelledby="q5-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="18163ab2" class="cell" data-execution_count="22">
@@ -873,7 +873,7 @@ Demucs: vocals</code></pre>
 <p><em>Ask yourself:</em> the SDR of the drums is 3.0 dB, the SDR of the rest 14.1 dB, for the same separation. Why is the same error worth so much more against a quiet stem?</p>
 <button type="button" class="q-next" data-next="q5-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q5-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q5-tab-takehome">
+<div id="q5-takehome" class="q-panel q-panel-takehome" aria-labelledby="q5-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>A trained separator beats the baseline by far here, but a score on training data is optimistic: check where the test data comes from.</p>
 </div>
@@ -908,13 +908,13 @@ Demucs: vocals</code></pre>
 </div>
 <div id="q6" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q6-tab-context" aria-controls="q6-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q6-tab-todo" aria-controls="q6-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q6-tab-yourcode" aria-controls="q6-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q6-tab-validate" aria-controls="q6-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q6-tab-takehome" aria-controls="q6-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q6-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q6-tab-context">
+<div id="q6-context" class="q-panel q-panel-context" aria-labelledby="q6-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>CLAP gives vectors of length 1, so a dot product is a cosine similarity, as in 1.1. To label a clip, compare its vector with the vectors of a few sentences, one per label, and keep the closest: <em>zero-shot</em> classification, no training.</p>
 <p>A small labelled set, <em>for now</em> cut from the recordings of the course: 15 clips of 2 s, five instruments, three clips each.</p>
 <button type="button" class="q-next" data-next="q6-tab-todo">Next: What to do →</button>
 </div>
-<div id="q6-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q6-tab-todo">
+<div id="q6-todo" class="q-panel q-panel-todo" aria-labelledby="q6-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write one sentence per label, <code>"the sound of a " + label</code> (adapt the grammar if you like).</li>
@@ -924,7 +924,7 @@ Demucs: vocals</code></pre>
 </ol>
 <button type="button" class="q-next" data-next="q6-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q6-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q6-tab-yourcode">
+<div id="q6-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q6-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <p>Given: the model, <code>embed_audio</code> and <code>embed_text</code> (first cell; downloaded once, 615 MB), then the clips (second cell).</p>
 <div id="91f60695" class="cell" data-execution_count="23">
@@ -1032,7 +1032,7 @@ Demucs: vocals</code></pre>
 <p>Hint: the label of a clip is the column of its highest similarity: <code>np.argmax(S, axis=1)</code>.</p>
 <button type="button" class="q-next" data-next="q6-tab-validate">Next: Check →</button>
 </div>
-<div id="q6-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q6-tab-validate">
+<div id="q6-validate" class="q-panel q-panel-validate" aria-labelledby="q6-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="cb362fba" class="cell" data-execution_count="27">
@@ -1056,7 +1056,7 @@ Demucs: vocals</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q6-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q6-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q6-tab-takehome">
+<div id="q6-takehome" class="q-panel q-panel-takehome" aria-labelledby="q6-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>An audio–text model puts sounds and sentences in one space: labelling is choosing the closest sentence.</p>
 </div>
@@ -1069,12 +1069,12 @@ Demucs: vocals</code></pre>
 </div>
 <div id="q7" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q7-tab-context" aria-controls="q7-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q7-tab-todo" aria-controls="q7-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q7-tab-yourcode" aria-controls="q7-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q7-tab-validate" aria-controls="q7-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q7-tab-takehome" aria-controls="q7-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q7-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q7-tab-context">
+<div id="q7-context" class="q-panel q-panel-context" aria-labelledby="q7-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The <strong>accuracy</strong> is the share of clips labelled right. With five balanced labels, a random guess is right one time in five: <strong>chance</strong> is 0.20, the baseline of this task (S4: a score needs a baseline).</p>
 <button type="button" class="q-next" data-next="q7-tab-todo">Next: What to do →</button>
 </div>
-<div id="q7-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q7-tab-todo">
+<div id="q7-todo" class="q-panel q-panel-todo" aria-labelledby="q7-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Compute <code>acc</code>, the accuracy of CLAP.</li>
@@ -1083,7 +1083,7 @@ Demucs: vocals</code></pre>
 </ol>
 <button type="button" class="q-next" data-next="q7-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q7-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q7-tab-yourcode">
+<div id="q7-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q7-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="e8e500c7" class="cell your-turn" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
@@ -1093,7 +1093,7 @@ Demucs: vocals</code></pre>
 <p>Hint: <code>rng.integers(0, 5, 15)</code> draws 15 random labels.</p>
 <button type="button" class="q-next" data-next="q7-tab-validate">Next: Check →</button>
 </div>
-<div id="q7-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q7-tab-validate">
+<div id="q7-validate" class="q-panel q-panel-validate" aria-labelledby="q7-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="213ca556" class="cell" data-execution_count="30">
@@ -1115,7 +1115,7 @@ Demucs: vocals</code></pre>
 <p><em>Ask yourself:</em> try two other phrasings of the sentences (“a recording of a piano”, or the bare label “piano”). If one gives a better accuracy on these 15 clips, may you report that accuracy? (S4: do not tune on the pieces you report on.)</p>
 <button type="button" class="q-next" data-next="q7-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q7-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q7-tab-takehome">
+<div id="q7-takehome" class="q-panel q-panel-takehome" aria-labelledby="q7-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Before claiming that a model “recognises instruments”, compare it with chance, on many clips from many recordings.</p>
 </div>
@@ -1128,12 +1128,12 @@ Demucs: vocals</code></pre>
 </div>
 <div id="q8" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q8-tab-context" aria-controls="q8-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q8-tab-todo" aria-controls="q8-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q8-tab-yourcode" aria-controls="q8-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q8-tab-validate" aria-controls="q8-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q8-tab-takehome" aria-controls="q8-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q8-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q8-tab-context">
+<div id="q8-context" class="q-panel q-panel-context" aria-labelledby="q8-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The same vectors let you <em>search</em> a collection with any sentence, without labels: rank the clips by their similarity to the vector of the sentence. <strong>The collection searched here is the 15 clips of 3.1, nothing else</strong>: their vectors are the rows of <code>A</code>, and only the sentence is new. A search engine for music does the same on millions of tracks, whose vectors are computed once and stored.</p>
 <button type="button" class="q-next" data-next="q8-tab-todo">Next: What to do →</button>
 </div>
-<div id="q8-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q8-tab-todo">
+<div id="q8-todo" class="q-panel q-panel-todo" aria-labelledby="q8-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>search(sentence)</code>: the indices of the clips, from the closest to the farthest (two lines).</li>
@@ -1141,7 +1141,7 @@ Demucs: vocals</code></pre>
 </ol>
 <button type="button" class="q-next" data-next="q8-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q8-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q8-tab-yourcode">
+<div id="q8-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q8-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="4333edaa" class="cell your-turn" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> search(sentence):</span>
@@ -1151,7 +1151,7 @@ Demucs: vocals</code></pre>
 <p>Hint: <code>embed_text([sentence])[0]</code>, then <code>np.argsort</code> of minus the similarities.</p>
 <button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
 </div>
-<div id="q8-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q8-tab-validate">
+<div id="q8-validate" class="q-panel q-panel-validate" aria-labelledby="q8-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="74930b26" class="cell" data-execution_count="33">
@@ -1201,7 +1201,7 @@ Demucs: vocals</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q8-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q8-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q8-tab-takehome">
+<div id="q8-takehome" class="q-panel q-panel-takehome" aria-labelledby="q8-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>A fluent answer is not a right answer. A trained model is a tool like <code>librosa.yin</code>: you run it in a few lines, and evaluate it with a metric, a baseline and honest data. DTW and HPSS you can write and explain; Demucs and CLAP you can only measure.</p>
 </div>
