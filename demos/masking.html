@@ -19,7 +19,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="330" style="height:330px"></canvas>
-<div class="try"><b>Try:</b> the probe swells in and out twice per second. Play: at 1.1 kHz, 40 dB below the masker, the probe is hidden. While it plays, switch the masker off: the probe alone is there. Switch the masker on again, then slide the probe to 3 kHz: same level, now heard.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d'), LM=70;
@@ -46,4 +45,5 @@ function update(){const W=c.width,H=c.height, X=f=>(Math.log10(f)-Math.log10(50)
 $('mask').onclick=()=>{maskerOn=!maskerOn; update();};
 Live.bind($('play'));
 ['f','l'].forEach(id=>$(id).oninput=update); update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

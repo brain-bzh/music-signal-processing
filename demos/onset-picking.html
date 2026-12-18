@@ -33,7 +33,6 @@
 </div>
 <div id="legend" style="font-size:16px;margin:2px 0 4px 2px"><span style="color:#00548a;font-weight:600">━━ spectral flux ν[m]</span> &nbsp;&nbsp; <span style="color:#d9480f;font-weight:600">╍╍ moving average + δ</span> &nbsp;&nbsp; <span style="color:#2b8a3e;font-weight:600">▼ detection</span> <span id="merged-note" style="color:#8a8f98"></span></div>
 <canvas id="c" width="1200" height="280" style="height:280px"></canvas>
-<div class="try" id="try"></div>
 <script src="_sounds/piano.js"></script>
 <script src="_sounds/piano_hall.js"></script>
 <script src="_onset-core.js"></script>
@@ -133,8 +132,6 @@ $('play').onclick = () => A.on ? A.stop() : A.start();
 $('d').oninput = update;
 window.addEventListener('message', e => { if (e.data === 'slide:stop') A.stop(); });
 window.addEventListener('pagehide', () => A.stop());
-$('try').innerHTML = EVAL
-  ? '<b>Try:</b> move δ from 0 to 0.2 on the piano in a hall: the dot moves along the precision–recall curve. Which δ would you report? Then compare the AUC of the two recordings.'
-  : '<b>Try:</b> play the piano, then lower δ to 0.02: extra ticks appear in the ringing chord. Raise it to 0.3: the soft notes lose their tick.';
 pick(cur); A.label();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

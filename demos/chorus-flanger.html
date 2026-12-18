@@ -22,7 +22,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="320" style="height:320px"></canvas>
-<div class="try"><b>Try:</b> start with the flanger (TIME 2 ms): listen to the colour sweep, and watch the notches move. Then set TIME to 20 ms, DEPTH to 1 ms and RATE to 0.6 Hz for a chorus.</div>
 <script src="_sounds/riff.js"></script>
 <script src="_fx-engine.js"></script>
 <script>
@@ -53,4 +52,5 @@ function draw() {
 FX.onmeter = m => { tNow = m.t; };
 $('d').oninput = $('p').oninput = $('r').oninput = update;
 FX.bind($('play')); update(); draw();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

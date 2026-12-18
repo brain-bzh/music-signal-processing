@@ -406,16 +406,12 @@ Defferrard, Michaël, Kirell Benzi, Pierre Vandergheynst, and Xavier Bresson. 20
 
 
 <script>
-(function () {
-  function hide(f) {
-    try { f.contentDocument.querySelectorAll('.try').forEach(function (e) { e.style.display = 'none'; }); }
-    catch (e) { /* cross-origin: leave it */ }
-  }
-  document.querySelectorAll('.reveal iframe').forEach(function (f) {
-    f.addEventListener('load', function () { hide(f); });
-    hide(f);
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-})();
+});
 </script>
 
 <script>

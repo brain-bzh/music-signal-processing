@@ -22,7 +22,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="270" style="height:270px"></canvas>
-<div class="try"><b>Try:</b> drag the lag τ slowly from 0 to 20 ms, with the guitar, then the sine. The copy lines up with the note at τ = T<sub>0</sub> ≈ 6.07 ms, where r has its first peak, and again at 2T<sub>0</sub> and 3T<sub>0</sub>.</div>
 <script src="_sounds/guitar_e3.js"></script>
 <script src="_fx-engine.js"></script>
 <script>
@@ -79,4 +78,5 @@ $('t').oninput = draw;
 window.addEventListener('message', e => { if (e.data === 'slide:stop') A.stop(); });
 window.addEventListener('pagehide', () => A.stop());
 pick('gtr'); A.label();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

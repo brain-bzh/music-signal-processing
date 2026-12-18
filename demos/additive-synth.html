@@ -25,7 +25,6 @@
  <button class="alt" data-p="0.5,1,30">bright, buzzy</button>
 </div>
 <div class="plots"><canvas id="w" width="700" height="250"></canvas><canvas id="s" width="700" height="250"></canvas></div>
-<div class="try"><b>Try:</b> the demo keeps f<sub>0</sub> = 220 Hz and shapes the amplitudes with three controls: the brightness α (a<sub>k</sub> = k<sup>−α</sup>: a small α keeps the high harmonics strong), the weight of the even harmonics, and the number of harmonics. Start from "clarinet-like" and raise the even harmonics while it plays: the hollow sound fills in. Then lower α: the sound gets brighter. The pitch never changes, only the timbre.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), F0=220, KMAX=30;
@@ -48,4 +47,5 @@ function update(){
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [al,e,K]=b.dataset.p.split(','); $('a').value=al; $('e').value=e; $('k').value=K; update();});
 Live.bind($('play'));
 ['a','e','k'].forEach(id=>$(id).oninput=update); update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

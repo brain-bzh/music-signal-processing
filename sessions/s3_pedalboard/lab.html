@@ -99,7 +99,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8afc3b983272e8ff265bf9ee817e5214.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7016efa5a52584d253e51a29abfa0627.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -392,7 +392,7 @@ the running example of the lecture: the guitar, dry</code></pre>
 </div>
 <div id="q1" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q1-tab-context" aria-controls="q1-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q1-tab-todo" aria-controls="q1-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q1-tab-yourcode" aria-controls="q1-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q1-tab-validate" aria-controls="q1-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q1-tab-takehome" aria-controls="q1-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q1-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q1-tab-context">
+<div id="q1-context" class="q-panel q-panel-context" aria-labelledby="q1-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>A distortion pedal amplifies the signal, then clips it at full scale <span class="citation" data-cites="reiss2014audio zolzer2011dafx">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>, ch.&nbsp;7; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;4)</span>:</p>
 <div class="box">
@@ -404,7 +404,7 @@ the running example of the lecture: the guitar, dry</code></pre>
 <p>Lecture: <a href="handout.html#hard-clipping-the-peaks-cut-flat">hard clipping</a>, <a href="handout.html#soft-clipping-the-corners-rounded">soft clipping</a>.</p>
 <button type="button" class="q-next" data-next="q1-tab-todo">Next: What to do →</button>
 </div>
-<div id="q1-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q1-tab-todo">
+<div id="q1-todo" class="q-panel q-panel-todo" aria-labelledby="q1-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>hard_clip</code> and <code>soft_clip</code> (one line each).</li>
@@ -412,7 +412,7 @@ the running example of the lecture: the guitar, dry</code></pre>
 </ol>
 <button type="button" class="q-next" data-next="q1-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q1-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q1-tab-yourcode">
+<div id="q1-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q1-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="7ae7a98d" class="cell your-turn" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hard_clip(x, G):</span>
@@ -426,7 +426,7 @@ the running example of the lecture: the guitar, dry</code></pre>
 <p>Hint: <code>np.clip</code> and <code>np.tanh</code>.</p>
 <button type="button" class="q-next" data-next="q1-tab-validate">Next: Check →</button>
 </div>
-<div id="q1-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q1-tab-validate">
+<div id="q1-validate" class="q-panel q-panel-validate" aria-labelledby="q1-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="2f5652ae" class="cell" data-execution_count="5">
@@ -499,7 +499,7 @@ the running example of the lecture: the guitar, dry</code></pre>
 <p><em>Ask yourself:</em> with <span class="math inline">\(G = 1\)</span>, what does <code>hard_clip</code> do to the guitar (peak 1)? And <code>soft_clip</code>?</p>
 <button type="button" class="q-next" data-next="q1-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q1-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q1-tab-takehome">
+<div id="q1-takehome" class="q-panel q-panel-takehome" aria-labelledby="q1-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Distortion is a curve applied to each sample: amplify, then clip. Hard corners buzz more than rounded ones.</p>
 </div>
@@ -512,7 +512,7 @@ the running example of the lecture: the guitar, dry</code></pre>
 </div>
 <div id="q2" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q2-tab-context" aria-controls="q2-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q2-tab-todo" aria-controls="q2-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q2-tab-yourcode" aria-controls="q2-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q2-tab-validate" aria-controls="q2-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q2-tab-takehome" aria-controls="q2-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q2-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q2-tab-context">
+<div id="q2-context" class="q-panel q-panel-context" aria-labelledby="q2-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>Clipping creates frequencies that were not in the input. To measure them on a sine at 220 Hz:</p>
 <div class="box">
@@ -523,7 +523,7 @@ L_k = 20 \log_{10} \frac{|X[220\,k]|}{|X[220]|}.
 <p>Lecture: <a href="handout.html#clipping-creates-new-frequencies">clipping creates new frequencies</a>.</p>
 <button type="button" class="q-next" data-next="q2-tab-todo">Next: What to do →</button>
 </div>
-<div id="q2-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q2-tab-todo">
+<div id="q2-todo" class="q-panel q-panel-todo" aria-labelledby="q2-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>harmonic_levels(y, f0, K)</code>: <span class="math inline">\(L_1, \dots, L_K\)</span> for a 1 s signal (two lines).</li>
@@ -531,7 +531,7 @@ L_k = 20 \log_{10} \frac{|X[220\,k]|}{|X[220]|}.
 </ol>
 <button type="button" class="q-next" data-next="q2-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q2-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q2-tab-yourcode">
+<div id="q2-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q2-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="ab184d65" class="cell your-turn" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> harmonic_levels(y, f0, K):</span>
@@ -542,7 +542,7 @@ L_k = 20 \log_{10} \frac{|X[220\,k]|}{|X[220]|}.
 <p>Hint: <code>np.fft.rfft</code>; the harmonics are the bins <code>f0 * np.arange(1, K + 1)</code>.</p>
 <button type="button" class="q-next" data-next="q2-tab-validate">Next: Check →</button>
 </div>
-<div id="q2-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q2-tab-validate">
+<div id="q2-validate" class="q-panel q-panel-validate" aria-labelledby="q2-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="03b0f8b0" class="cell" data-execution_count="8">
@@ -612,7 +612,7 @@ soft_clip, G = 30: peak out for a sine of 0.1: 0.995, of 0.2: 1.000</code></pre>
 <p><em>Ask yourself:</em> a 1 kHz sine, hard-clipped at <span class="math inline">\(G = 10\)</span>: harmonic 23 is at 23 kHz, above <span class="math inline">\(f_s/2\)</span>. At which frequency is it heard (Lab 2)? The extension at the end of this exercise follows this up.</p>
 <button type="button" class="q-next" data-next="q2-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q2-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q2-tab-takehome">
+<div id="q2-takehome" class="q-panel q-panel-takehome" aria-labelledby="q2-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Clipping is not linear: it creates new harmonics (and, on chords, sums and differences of frequencies). No EQ can do this.</p>
 </div>
@@ -625,13 +625,13 @@ soft_clip, G = 30: peak out for a sine of 0.1: 0.995, of 0.2: 1.000</code></pre>
 </div>
 <div id="q3" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q3-tab-context" aria-controls="q3-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q3-tab-todo" aria-controls="q3-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q3-tab-yourcode" aria-controls="q3-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q3-tab-validate" aria-controls="q3-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q3-tab-takehome" aria-controls="q3-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q3-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q3-tab-context">
+<div id="q3-context" class="q-panel q-panel-context" aria-labelledby="q3-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>TONE is a low-pass filter after the curve: below its frequency <span class="math inline">\(f_c\)</span> it lets everything through; above, it turns the level down, about 6 dB each time the frequency doubles <span class="citation" data-cites="yeh2009digital">(<a href="#ref-yeh2009digital" role="doc-biblioref">Yeh 2009, sec. 2.4</a>)</span>. We specify it, and <code>scipy.signal</code> designs it <span class="citation" data-cites="virtanen2020scipy">(<a href="#ref-virtanen2020scipy" role="doc-biblioref"><span class="nocase">Virtanen et al.</span> 2020</a>)</span>: <code>b, a = butter(1, fc, "low", fs=fs)</code>, applied with <code>lfilter(b, a, y)</code>.</p>
 <p>Lecture: <a href="handout.html#tone-a-low-pass-after-the-clipping">TONE</a>.</p>
 <button type="button" class="q-next" data-next="q3-tab-todo">Next: What to do →</button>
 </div>
-<div id="q3-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q3-tab-todo">
+<div id="q3-todo" class="q-panel q-panel-todo" aria-labelledby="q3-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>overdrive(x, G, tone_hz)</code>: soft clipping, then TONE (two lines).</li>
@@ -639,7 +639,7 @@ soft_clip, G = 30: peak out for a sine of 0.1: 0.995, of 0.2: 1.000</code></pre>
 </ol>
 <button type="button" class="q-next" data-next="q3-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q3-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q3-tab-yourcode">
+<div id="q3-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q3-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="f38a9ea1" class="cell your-turn" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> overdrive(x, G, tone_hz):</span>
@@ -649,7 +649,7 @@ soft_clip, G = 30: peak out for a sine of 0.1: 0.995, of 0.2: 1.000</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q3-tab-validate">Next: Check →</button>
 </div>
-<div id="q3-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q3-tab-validate">
+<div id="q3-validate" class="q-panel q-panel-validate" aria-labelledby="q3-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="27d508b2" class="cell" data-execution_count="11">
@@ -706,7 +706,7 @@ TONE changes (dB):      0.0   -0.7   -1.8   -3.0   -4.3   -7.7  -10.4</code></pr
 <p><em>Ask yourself:</em> why is TONE placed <em>after</em> the clipping? Swap the two lines and listen.</p>
 <button type="button" class="q-next" data-next="q3-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q3-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q3-tab-takehome">
+<div id="q3-takehome" class="q-panel q-panel-takehome" aria-labelledby="q3-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>TONE removes part of what the clipping created, and creates nothing: a filter is linear.</p>
 </div>
@@ -746,7 +746,7 @@ TONE changes (dB):      0.0   -0.7   -1.8   -3.0   -4.3   -7.7  -10.4</code></pr
 </div>
 <div id="q4" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q4-tab-context" aria-controls="q4-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q4-tab-todo" aria-controls="q4-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q4-tab-yourcode" aria-controls="q4-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q4-tab-validate" aria-controls="q4-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q4-tab-takehome" aria-controls="q4-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q4-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q4-tab-context">
+<div id="q4-context" class="q-panel q-panel-context" aria-labelledby="q4-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The delay pedal adds one echo. It is a linear, time-invariant box, so it is entirely described by its impulse response <span class="math inline">\(h\)</span> <span class="citation" data-cites="oppenheim2010discrete zolzer2011dafx">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>, ch.&nbsp;2; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>:</p>
 <div class="box">
@@ -757,7 +757,7 @@ y[n] = x[n] + g\,x[n - D] \quad\Longleftrightarrow\quad y = h * x, \qquad h[n] =
 <p>Lecture: <a href="handout.html#one-echo-the-delay-pedal">one echo</a>, <a href="handout.html#convolution-any-input-the-same-h">convolution: any input, the same <span class="math inline">\(h\)</span></a>.</p>
 <button type="button" class="q-next" data-next="q4-tab-todo">Next: What to do →</button>
 </div>
-<div id="q4-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q4-tab-todo">
+<div id="q4-todo" class="q-panel q-panel-todo" aria-labelledby="q4-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Build the impulse response <code>h_echo</code> of the lecture’s pedal: TIME 375 ms, MIX <span class="math inline">\(g = 0.6\)</span>.</li>
@@ -767,7 +767,7 @@ y[n] = x[n] + g\,x[n - D] \quad\Longleftrightarrow\quad y = h * x, \qquad h[n] =
 <p>From then on, use <code>np.convolve</code>: the same result, much faster than a Python loop.</p>
 <button type="button" class="q-next" data-next="q4-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q4-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q4-tab-yourcode">
+<div id="q4-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q4-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="8034ce1f" class="cell your-turn" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> <span class="fl">0.6</span></span>
@@ -784,7 +784,7 @@ y[n] = x[n] + g\,x[n - D] \quad\Longleftrightarrow\quad y = h * x, \qquad h[n] =
 </div>
 <button type="button" class="q-next" data-next="q4-tab-validate">Next: Check →</button>
 </div>
-<div id="q4-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q4-tab-validate">
+<div id="q4-validate" class="q-panel q-panel-validate" aria-labelledby="q4-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="f2057f55" class="cell" data-execution_count="14">
@@ -819,7 +819,7 @@ the guitar through the delay pedal: TIME 375 ms, MIX 0.6</code></pre>
 <p><em>Ask yourself:</em> <code>convolve_copies</code> loops over 352 800 samples of the guitar, each time adding 16 539 numbers. How many multiplications is that? Most are by 0: why?</p>
 <button type="button" class="q-next" data-next="q4-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q4-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q4-tab-takehome">
+<div id="q4-takehome" class="q-panel q-panel-takehome" aria-labelledby="q4-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>A linear, time-invariant box is its impulse response <span class="math inline">\(h\)</span>: the output for any input is <span class="math inline">\(h * x\)</span>.</p>
 </div>
@@ -832,7 +832,7 @@ the guitar through the delay pedal: TIME 375 ms, MIX 0.6</code></pre>
 </div>
 <div id="q5" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q5-tab-context" aria-controls="q5-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q5-tab-todo" aria-controls="q5-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q5-tab-yourcode" aria-controls="q5-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q5-tab-validate" aria-controls="q5-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q5-tab-takehome" aria-controls="q5-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q5-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q5-tab-context">
+<div id="q5-context" class="q-panel q-panel-context" aria-labelledby="q5-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>A room (source and listener at fixed places) is linear and time-invariant: its impulse response <span class="math inline">\(h_{\text{room}}\)</span> is what one click becomes in it <span class="citation" data-cites="kuttruff2009room">(<a href="#ref-kuttruff2009room" role="doc-biblioref">Kuttruff 2009</a>)</span>. A simple synthetic one is noise whose level falls by <span class="math inline">\(r\)</span> dB every second:</p>
 <div class="box">
@@ -843,7 +843,7 @@ h[n] = w[n]\cdot 10^{-r\, t_n / 20}, \qquad t_n = n/f_s, \quad w[n] \text{ rando
 <p>Three real ones are given, from the OpenAIR library of the University of York <span class="citation" data-cites="murphy2010openair">(<a href="#ref-murphy2010openair" role="doc-biblioref">Murphy and Shelley 2010</a>)</span>: the Genesis 6 studio (a small live room with absorbing panels), the Jack Lyons concert hall (350 seats) and York Minster. In all three the microphone stands a few metres from the loudspeaker, with about the same balance between direct sound and room: only the room changes.</p>
 <button type="button" class="q-next" data-next="q5-tab-todo">Next: What to do →</button>
 </div>
-<div id="q5-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q5-tab-todo">
+<div id="q5-todo" class="q-panel q-panel-todo" aria-labelledby="q5-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>tail_ir(dur, r, fs)</code> (two lines).</li>
@@ -852,7 +852,7 @@ h[n] = w[n]\cdot 10^{-r\, t_n / 20}, \qquad t_n = n/f_s, \quad w[n] \text{ rando
 </ol>
 <button type="button" class="q-next" data-next="q5-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q5-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q5-tab-yourcode">
+<div id="q5-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q5-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="6761231b" class="cell your-turn" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
@@ -871,7 +871,7 @@ h[n] = w[n]\cdot 10^{-r\, t_n / 20}, \qquad t_n = n/f_s, \quad w[n] \text{ rando
 <p>Hint: <code>rng.standard_normal(n)</code> is noise of RMS 1; <code>librosa.resample(h, orig_sr=..., target_sr=...)</code>.</p>
 <button type="button" class="q-next" data-next="q5-tab-validate">Next: Check →</button>
 </div>
-<div id="q5-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q5-tab-validate">
+<div id="q5-validate" class="q-panel q-panel-validate" aria-labelledby="q5-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="dcfffd4c" class="cell" data-execution_count="17">
@@ -974,7 +974,7 @@ cathedral        10.0 s at 44100 Hz</code></pre>
 <p><em>Ask yourself:</em> what would the cathedral sound like if you forgot to resample it (a 48 kHz response used as if it were at 44.1 kHz)? And the concert hall (96 kHz)?</p>
 <button type="button" class="q-next" data-next="q5-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q5-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q5-tab-takehome">
+<div id="q5-takehome" class="q-panel q-panel-takehome" aria-labelledby="q5-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>A room is a click turned into a long sound: its impulse response. Its slope in dB per second says how long it rings.</p>
 </div>
@@ -987,7 +987,7 @@ cathedral        10.0 s at 44100 Hz</code></pre>
 </div>
 <div id="q6" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q6-tab-context" aria-controls="q6-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q6-tab-todo" aria-controls="q6-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q6-tab-yourcode" aria-controls="q6-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q6-tab-validate" aria-controls="q6-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q6-tab-takehome" aria-controls="q6-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q6-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q6-tab-context">
+<div id="q6-context" class="q-panel q-panel-context" aria-labelledby="q6-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>A reverb convolves the dry signal with the room’s impulse response; SEND sets how much of it returns to the mix:</p>
 <div class="box">
@@ -998,7 +998,7 @@ y = x + \text{SEND} \cdot (h_{\text{room}} * x)
 <p>Each room is first scaled to unit energy, so that SEND means the same for every room. Lecture: <a href="handout.html#send-the-guitar-to-a-room">send the guitar to a room</a>.</p>
 <button type="button" class="q-next" data-next="q6-tab-todo">Next: What to do →</button>
 </div>
-<div id="q6-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q6-tab-todo">
+<div id="q6-todo" class="q-panel q-panel-todo" aria-labelledby="q6-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>reverb(x, h, send)</code>: the formula of the box. Pad <code>x</code> with zeros so that both terms have the length of <code>h * x</code>.</li>
@@ -1006,7 +1006,7 @@ y = x + \text{SEND} \cdot (h_{\text{room}} * x)
 </ol>
 <button type="button" class="q-next" data-next="q6-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q6-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q6-tab-yourcode">
+<div id="q6-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q6-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="af6bfa57" class="cell your-turn" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> reverb(x, h, send):</span>
@@ -1018,7 +1018,7 @@ y = x + \text{SEND} \cdot (h_{\text{room}} * x)
 <p>Hint: use <code>fftconvolve(x, h)</code> where you would write <code>np.convolve(x, h)</code>: same result, but the cathedral (10 s of <span class="math inline">\(h\)</span>) takes a fraction of a second instead of half a minute (how: <a href="handout.html#gf-fastconv">Going further</a>, not needed here).</p>
 <button type="button" class="q-next" data-next="q6-tab-validate">Next: Check →</button>
 </div>
-<div id="q6-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q6-tab-validate">
+<div id="q6-validate" class="q-panel q-panel-validate" aria-labelledby="q6-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="0a52be5d" class="cell" data-execution_count="20">
@@ -1123,7 +1123,7 @@ y = x + \text{SEND} \cdot (h_{\text{room}} * x)
 <p><em>Ask yourself:</em> which room for a slow piano ballad, which for fast riffs? Does your ranking by ear follow the slopes of 2.2?</p>
 <button type="button" class="q-next" data-next="q6-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q6-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q6-tab-takehome">
+<div id="q6-takehome" class="q-panel q-panel-takehome" aria-labelledby="q6-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Putting a dry sound in a room is one convolution with the room’s impulse response.</p>
 </div>
@@ -1184,7 +1184,7 @@ x \;\xrightarrow{\ \text{GAIN}\ }\; \xrightarrow{\ \text{tone stack (BASS, MID, 
 </div>
 <div id="q7" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q7-tab-context" aria-controls="q7-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q7-tab-todo" aria-controls="q7-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q7-tab-yourcode" aria-controls="q7-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q7-tab-validate" aria-controls="q7-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q7-tab-takehome" aria-controls="q7-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q7-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q7-tab-context">
+<div id="q7-context" class="q-panel q-panel-context" aria-labelledby="q7-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The tone stack is an EQ with three knobs. Each band is a filter <span class="math inline">\(F\)</span> that keeps only its part of the spectrum (we specify the filters, <code>scipy.signal</code> designs them <span class="citation" data-cites="virtanen2020scipy">(<a href="#ref-virtanen2020scipy" role="doc-biblioref"><span class="nocase">Virtanen et al.</span> 2020</a>)</span>):</p>
 <table class="caption-top table">
@@ -1221,7 +1221,7 @@ y = x + (a - 1)\, F(x), \qquad a = 10^{\text{gain\_db}/20}.
 <p>In its band <span class="math inline">\(F(x) \approx x\)</span>, so <span class="math inline">\(y \approx a\,x\)</span>; outside, <span class="math inline">\(F(x) \approx 0\)</span>, so <span class="math inline">\(y \approx x\)</span>. At 0 dB, <span class="math inline">\(a = 1\)</span>: nothing changes. Lecture: <a href="handout.html#the-tone-stack-an-eq">the tone stack: an EQ</a>.</p>
 <button type="button" class="q-next" data-next="q7-tab-todo">Next: What to do →</button>
 </div>
-<div id="q7-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q7-tab-todo">
+<div id="q7-todo" class="q-panel q-panel-todo" aria-labelledby="q7-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>tone_stack</code>: the three knobs, applied one after the other (BASS, then MID, then TREBLE).</li>
@@ -1229,7 +1229,7 @@ y = x + (a - 1)\, F(x), \qquad a = 10^{\text{gain\_db}/20}.
 </ol>
 <button type="button" class="q-next" data-next="q7-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q7-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q7-tab-yourcode">
+<div id="q7-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q7-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="7f6a5f2b" class="cell your-turn" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tone_stack(x, bass_db<span class="op">=</span><span class="fl">0.0</span>, mid_db<span class="op">=</span><span class="fl">0.0</span>, treble_db<span class="op">=</span><span class="fl">0.0</span>):</span>
@@ -1239,7 +1239,7 @@ y = x + (a - 1)\, F(x), \qquad a = 10^{\text{gain\_db}/20}.
 <p>Hint: each <code>scipy</code> line gives a pair <code>(b, a)</code>, applied with <code>lfilter(b, a, x)</code> as TONE in 1.3; watch the name clash between the filter’s <code>a</code> and the knob’s gain.</p>
 <button type="button" class="q-next" data-next="q7-tab-validate">Next: Check →</button>
 </div>
-<div id="q7-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q7-tab-validate">
+<div id="q7-validate" class="q-panel q-panel-validate" aria-labelledby="q7-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="0ac086c5" class="cell" data-execution_count="23">
@@ -1286,7 +1286,7 @@ guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q7-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q7-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q7-tab-takehome">
+<div id="q7-takehome" class="q-panel q-panel-takehome" aria-labelledby="q7-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>An EQ is a sum of filtered copies. Its knobs are not independent: the bands overlap.</p>
 </div>
@@ -1299,7 +1299,7 @@ guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
 </div>
 <div id="q8" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q8-tab-context" aria-controls="q8-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q8-tab-todo" aria-controls="q8-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q8-tab-yourcode" aria-controls="q8-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q8-tab-validate" aria-controls="q8-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q8-tab-takehome" aria-controls="q8-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q8-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q8-tab-context">
+<div id="q8-context" class="q-panel q-panel-context" aria-labelledby="q8-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The last block, the cabinet, is given: its impulse response (illustrative, not a real cabinet), 1024 samples, 23 ms, and its frequency response.</p>
 <div id="95244435" class="cell" data-execution_count="24">
@@ -1330,7 +1330,7 @@ guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q8-tab-todo">Next: What to do →</button>
 </div>
-<div id="q8-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q8-tab-todo">
+<div id="q8-todo" class="q-panel q-panel-todo" aria-labelledby="q8-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <p>Write <code>amplifier</code>, with less help than before. Ideas, not code:</p>
 <ol type="1">
@@ -1341,7 +1341,7 @@ guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
 <p>Then run <strong>Check</strong>. A guitar enters an amplifier well below full scale: it uses <code>0.5 * guitar</code>.</p>
 <button type="button" class="q-next" data-next="q8-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q8-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q8-tab-yourcode">
+<div id="q8-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q8-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="b2eea20d" class="cell your-turn" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> amplifier(x, gain, bass<span class="op">=</span><span class="fl">0.0</span>, mid<span class="op">=</span><span class="fl">0.0</span>, treble<span class="op">=</span><span class="fl">0.0</span>, master<span class="op">=</span><span class="fl">1.0</span>, cabinet<span class="op">=</span><span class="va">True</span>):</span>
@@ -1350,7 +1350,7 @@ guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
 </div>
-<div id="q8-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q8-tab-validate">
+<div id="q8-validate" class="q-panel q-panel-validate" aria-labelledby="q8-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
 <div id="3d6635da" class="cell" data-execution_count="27">
@@ -1393,7 +1393,7 @@ guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q8-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q8-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q8-tab-takehome">
+<div id="q8-takehome" class="q-panel q-panel-takehome" aria-labelledby="q8-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>An amplifier is four functions chained: two linear boxes around a clipping, so the order matters.</p>
 </div>
@@ -1406,12 +1406,12 @@ guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
 </div>
 <div id="q9" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q9-tab-context" aria-controls="q9-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q9-tab-todo" aria-controls="q9-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q9-tab-yourcode" aria-controls="q9-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q9-tab-validate" aria-controls="q9-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q9-tab-takehome" aria-controls="q9-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q9-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q9-tab-context">
+<div id="q9-context" class="q-panel q-panel-context" aria-labelledby="q9-tab-context" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>Your amplifier is complete: use it to test what the lecture said about its knobs. Lecture: <a href="handout.html#gain-between-noise-and-clipping">GAIN</a>, <a href="handout.html#master-louder-not-different">MASTER</a>.</p>
 <button type="button" class="q-next" data-next="q9-tab-todo">Next: What to do →</button>
 </div>
-<div id="q9-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q9-tab-todo">
+<div id="q9-todo" class="q-panel q-panel-todo" aria-labelledby="q9-tab-todo" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <p>Answer each question with sounds or a printed number of your choice:</p>
 <ol type="1">
@@ -1421,14 +1421,14 @@ guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
 </ol>
 <button type="button" class="q-next" data-next="q9-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q9-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q9-tab-yourcode">
+<div id="q9-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q9-tab-yourcode" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <div id="56c8c17c" class="cell your-turn" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <button type="button" class="q-next" data-next="q9-tab-validate">Next: Check →</button>
 </div>
-<div id="q9-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q9-tab-validate">
+<div id="q9-validate" class="q-panel q-panel-validate" aria-labelledby="q9-tab-validate" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>For comparison, GAIN from 1 to 30 at the same loudness:</p>
 <div id="60bc0648" class="cell" data-execution_count="30">
@@ -1455,7 +1455,7 @@ guitar: flat, then BASS +6, MID -6, TREBLE +9 (same loudness)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q9-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q9-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q9-tab-takehome">
+<div id="q9-takehome" class="q-panel q-panel-takehome" aria-labelledby="q9-tab-takehome" role="tabpanel">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>GAIN changes the sound, MASTER only its loudness. Around a non-linear block, the order of the boxes matters.</p>
 </div>

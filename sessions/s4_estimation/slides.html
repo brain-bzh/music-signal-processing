@@ -398,7 +398,7 @@ F6
 <p><span class="math display">\[
 r[\tau] = \sum_{n} \underbrace{x[n]}_{\text{the note}} \times \underbrace{x[n + \tau]}_{\text{its copy, } \tau \text{ later (the lag)}}
 \]</span></p>
-<iframe class="demo" src="../../demos/autocorrelation.html" style="height:355px">
+<iframe class="demo" src="../../demos/autocorrelation.html">
 </iframe>
 </section>
 <section id="octave-errors-yin-takes-the-first-dip" class="slide level2">
@@ -489,7 +489,7 @@ d'[\tau] = \frac{d[\tau]}{\underbrace{\tfrac{1}{\tau} \sum_{j=1}^{\tau} d[j]}_{\
 </section>
 <section id="peak-picking-where-is-the-threshold" class="slide level2">
 <h2>Peak picking: where is the threshold?</h2>
-<iframe class="demo" src="../../demos/onset-picking.html" style="height:390px">
+<iframe class="demo" src="../../demos/onset-picking.html">
 </iframe>
 <p><em>Let’s see:</em> play the piano, lower the threshold <span class="math inline">\(\delta\)</span> to 0.02, then raise it to 0.3.</p>
 </section>
@@ -565,7 +565,7 @@ r[\tau] = \sum_m \nu[m] \times \nu[m + \tau], \qquad \text{a peak at lag } \tau 
 <section id="every-task-has-its-tolerance" class="slide level2">
 <h2>Every task has its tolerance</h2>
 <p>An estimate is correct <strong>within a tolerance</strong>: <span class="math inline">\(\pm 50\)</span> cents (pitch), <span class="math inline">\(\pm 50\)</span> ms (onsets), <span class="math inline">\(\pm 4\)</span> % (tempo).</p>
-<iframe class="demo" src="../../demos/tolerance.html" style="height:315px">
+<iframe class="demo" src="../../demos/tolerance.html">
 </iframe>
 <p>Tempo: 180 BPM for a song at 90 is an <strong>octave error</strong>, accepted by a second score (<span class="math inline">\(\times 2\)</span>, <span class="math inline">\(\times \frac{1}{2}\)</span>, <span class="math inline">\(\times 3\)</span>, <span class="math inline">\(\times \frac{1}{3}\)</span>) <span class="citation" data-cites="gouyon2006experimental">(<a href="#/references" role="doc-biblioref" onclick="">Gouyon et al. 2006</a>)</span>.</p>
 </section>
@@ -579,7 +579,7 @@ P = \frac{TP}{TP + FP}, \qquad R = \frac{TP}{TP + FN}, \qquad F = \frac{2PR}{P +
 </section>
 <section id="precision-or-recall" class="slide level2">
 <h2>Precision or recall?</h2>
-<iframe class="demo" src="../../demos/onset-picking.html?eval" style="height:390px">
+<iframe class="demo" src="../../demos/onset-picking.html?eval">
 </iframe>
 <p><em>Let’s see:</em> move <span class="math inline">\(\delta\)</span> on the piano in a hall. Which <span class="math inline">\(\delta\)</span> would you report?</p>
 <div class="note">
@@ -727,16 +727,12 @@ Schörkhuber, Christian, and Anssi Klapuri. 2010. <span>“Constant-<span>Q</spa
 
 
 <script>
-(function () {
-  function hide(f) {
-    try { f.contentDocument.querySelectorAll('.try').forEach(function (e) { e.style.display = 'none'; }); }
-    catch (e) { /* cross-origin: leave it */ }
-  }
-  document.querySelectorAll('.reveal iframe').forEach(function (f) {
-    f.addEventListener('load', function () { hide(f); });
-    hide(f);
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-})();
+});
 </script>
 
 <script>

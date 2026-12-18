@@ -22,7 +22,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="250" style="height:250px"></canvas>
-<div class="try"><b>Try:</b> the demo plays the three tracks of the band through their faders, with the peak level of each track and of the sum. Bring each fader down to −40 dB and back, to hear what each track brings. Then push all three to +10 dB: the sum exceeds full scale, the CLIP light turns on, and the mix sounds harsh.</div>
 <script src="_sounds/riff.js"></script>
 <script src="_sounds/bass.js"></script>
 <script src="_sounds/drums.js"></script>
@@ -63,4 +62,5 @@ function draw() {
 }
 $('g').oninput = $('b').oninput = $('d').oninput = update;
 FX.bind($('play')); update(); draw();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

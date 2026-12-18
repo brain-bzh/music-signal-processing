@@ -64,7 +64,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1cfe89a63d792a7f67b726ca8ac25043.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -550,8 +550,11 @@ C_{\text{acc}}[n, m] = \underbrace{C[n, m]}_{\text{cost here}} + \min\big(\under
 <section id="dtw-cell-by-cell" class="level3" data-number="2.5">
 <h3 data-number="2.5" class="anchored" data-anchor-id="dtw-cell-by-cell"><span class="header-section-number">2.5</span> DTW, cell by cell</h3>
 <p>The demo runs DTW by hand on the toy example: a slower MIDI version of 10 frames (G4 G4 B4 B4 C5 C5 D5 D5 C5 C5) and a faster performance of 6 frames (G4 B4 C5 D5 D5 C5). A cell costs 0 when the two frames hold the same note, 1 otherwise. Each click on “Next cell” fills one cell, row by row from the bottom: the side panel writes the formula with its numbers, the neighbours are framed in green, and an arrow remembers the cheapest. “Walk back” then follows the arrows from the last cell to the first.</p>
-<iframe class="demo" src="../../demos/dtw.html" style="height:430px">
+<iframe class="demo" src="../../demos/dtw.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> fill the first row and the first column, then a few cells inside, and check each value against the formula; then “Fill all” and “Walk back”. Where does the path take a horizontal step, and why?</p>
+</div>
 </section>
 <section id="the-path-on-the-piano" class="level3" data-number="2.6">
 <h3 data-number="2.6" class="anchored" data-anchor-id="the-path-on-the-piano"><span class="header-section-number">2.6</span> The path on the piano</h3>
@@ -617,8 +620,11 @@ M_k = \frac{W_k H_k}{W H} \quad \text{(entry by entry)},
 \]</span></p>
 <p>with <span class="math inline">\(W_k H_k\)</span> the product of column <span class="math inline">\(k\)</span> of <span class="math inline">\(W\)</span> and row <span class="math inline">\(k\)</span> of <span class="math inline">\(H\)</span>. The mask is applied to the complex STFT, so that the original phase is kept (S2), and the STFT is inverted.</p>
 <p>The demo shows <span class="math inline">\(V\)</span>, <span class="math inline">\(W\)</span> and <span class="math inline">\(H\)</span> for the passage of chords. Click a column of <span class="math inline">\(W\)</span>, a row of <span class="math inline">\(H\)</span> or a note name to select one component; Play then plays it, and a green line runs over the spectrogram and over <span class="math inline">\(H\)</span>.</p>
-<iframe class="demo" src="../../demos/nmf-components.html" style="height:465px">
+<iframe class="demo" src="../../demos/nmf-components.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> play the passage, then click a template (a column of <span class="math inline">\(W\)</span> or a row of <span class="math inline">\(H\)</span>) and play it. Start with G3 and D5: G3 is in every chord, D5 in some only. When does each other note sound?</p>
+</div>
 <p>Each component plays its note when it is played in the chords, with a little of the others, because harmonics of different notes overlap (the harmonics of G3 contain G4, D5 and G5). One component is an exception: the one started from the comb of C5 sounds like the hammers hitting the strings, a short noisy attack at each chord. NMF, free to change this template, used it for what the eight other notes could not explain; it is labelled “hammer” and shown last.</p>
 </section>
 <section id="nmf-separates-sources" class="level3" data-number="3.4">
@@ -1253,24 +1259,12 @@ Vincent, Emmanuel, Rémi Gribonval, and Cédric Févotte. 2006. <span>“Perform
 
 
 <script>
-(function () {
-  function fit(f) {
-    try {
-      var d = f.contentDocument; if (!d || !d.body) return;
-      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
-    } catch (e) { /* cross-origin: keep the height set in the source */ }
-  }
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
   document.querySelectorAll('iframe.demo').forEach(function (f) {
-    f.addEventListener('load', function () {
-      fit(f);
-      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
-    });
-    fit(f);
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-  document.querySelectorAll('details').forEach(function (d) {
-    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
-  });
-})();
+});
 </script>
 
 <script>

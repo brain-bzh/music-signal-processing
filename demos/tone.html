@@ -21,7 +21,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="300" style="height:300px"></canvas>
-<div class="try"><b>Try:</b> the demo plays a 220 Hz sine through soft clipping (G = 4), then TONE; the black curve is the frequency response of TONE, the bars are the harmonics after TONE, the dashed outlines before it. Move TONE down from 20 kHz: frequencies below the TONE frequency pass almost unchanged, those above lose about 6 dB each time the frequency doubles; the highest harmonics go first, and the sound darkens. Then switch to the guitar.</div>
 <script src="_sounds/riff.js"></script>
 <script src="_fx-engine.js"></script>
 <script>
@@ -63,4 +62,5 @@ for (const s of ['sine', 'riff']) $('s-' + s).onclick = () => {
   src = s; $('s-sine').classList.toggle('sel', s === 'sine'); $('s-riff').classList.toggle('sel', s === 'riff'); HARM = harmonics(); update(); };
 $('f').oninput = update;
 FX.bind($('play')); update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

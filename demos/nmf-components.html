@@ -23,7 +23,6 @@
 </style></head><body>
 <div class="row"><button id="play">▶ Play</button><span>Listen to:</span><span id="btns"></span></div>
 <canvas id="c" width="1100" height="392" style="height:392px"></canvas>
-<div class="try"><b>Try:</b> play the passage, then click a template (a column of W or a row of H) and play it. Start with G3 and D5: G3 is in every chord, D5 in some only. When does each other note sound?</div>
 <audio id="a" preload="auto"></audio>
 <script src="_data/nmf-components.js"></script>
 <script>
@@ -75,4 +74,5 @@ au.onplay=()=>{pb.textContent='■ Stop';pb.classList.add('on');(function loop()
 au.onpause=au.onended=()=>{pb.textContent='▶ Play';pb.classList.remove('on');draw();};
 window.addEventListener('message',e=>{if(e.data==='slide:stop') au.pause();});
 choose(-1);
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

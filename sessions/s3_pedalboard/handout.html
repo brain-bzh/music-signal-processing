@@ -99,7 +99,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1cfe89a63d792a7f67b726ca8ac25043.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -474,8 +474,11 @@ Estimated: about 70.5 min of material (29 content slides, 6 live demos), about 7
 A \cos(2\pi f t) \;\longrightarrow\; |H(f)|\, A \cos\!\big(2\pi f t + \angle H(f)\big).
 \]</span></p>
 <p>A filter therefore creates no frequency: it only changes the level (and phase) of those already present.</p>
-<iframe class="demo" src="../../demos/eq-pedal.html" style="height:405px">
+<iframe class="demo" src="../../demos/eq-pedal.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the thick curve is the frequency response of the EQ, applied to the guitar while it plays. Drag a dot up (boost) or down (cut), left or right along the frequencies. Raise MID to +12 dB: the guitar sounds nasal and comes forward; move the dot sideways, and the colour of the guitar follows. Pull LOW down: the guitar becomes thin. Switch to the noise, which contains all frequencies: every change of the curve is heard directly. Double-click a dot to reset it.</p>
+</div>
 <p>The demo draws the frequency response of a three-band EQ (thick curve) and applies it to the guitar while it plays. Each dot is one band: up to raise it (<em>boost</em>, positive dB), down to lower it (<em>cut</em>), left or right to move it along the frequencies.</p>
 <p>Each band has three settings <span class="citation" data-cites="reiss2014audio zolzer2011dafx">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>; <a href="#ref-zolzer2011dafx" role="doc-biblioref">Zölzer 2011</a>, ch.&nbsp;2)</span>:</p>
 <ul>
@@ -684,8 +687,11 @@ y[n] = \tanh(G\,x[n]) / \tanh(G).
 <section id="clipping-creates-new-frequencies" class="level3" data-number="3.5">
 <h3 data-number="3.5" class="anchored" data-anchor-id="clipping-creates-new-frequencies"><span class="header-section-number">3.5</span> Clipping creates new frequencies</h3>
 <p>What does clipping do to the frequencies? The demo clips a sine or the guitar, and draws the harmonics of the output.</p>
-<iframe class="demo" src="../../demos/overdrive.html" style="height:385px">
+<iframe class="demo" src="../../demos/overdrive.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo opens on a 220 Hz sine through hard clipping, <span class="math inline">\(G = 2\)</span>. Raise GAIN while it plays: the output tends to a square wave, and its harmonics (bars, right) grow. Switch to Soft at the same GAIN: the same harmonics appear, but the high ones are much weaker (dashed outlines: the other curve). Then switch to the guitar.</p>
+</div>
 <p>The clipped sine keeps the same period, so it is a sum of harmonics of 220 Hz (S1). Both curves are symmetric, so only odd harmonics appear (3, 5, 7, …), as for the clarinet of S1. For a square wave, the limit of hard clipping, they are known exactly:</p>
 <p><span class="math display">\[
 \mathrm{sq}(t) = \frac{4}{\pi} \sum_{k \text{ odd}} \frac{1}{k} \sin(2\pi k f_0 t),
@@ -696,8 +702,11 @@ y[n] = \tanh(G\,x[n]) / \tanh(G).
 <section id="tone-a-low-pass-after-the-clipping" class="level3" data-number="3.6">
 <h3 data-number="3.6" class="anchored" data-anchor-id="tone-a-low-pass-after-the-clipping"><span class="header-section-number">3.6</span> TONE: a low-pass after the clipping</h3>
 <p>Clipping adds high harmonics, and a fully clipped guitar can sound fizzy. TONE is a <em>low-pass filter</em> after the curve: it keeps the low frequencies and turns the high ones down <span class="citation" data-cites="yeh2009digital">(<a href="#ref-yeh2009digital" role="doc-biblioref">Yeh 2009, sec. 2.4</a>)</span>. Like the EQ of part 2, it is described by its frequency response. “Tone”, in TONE and tone stack, means the colour of the sound, not a pure tone.</p>
-<iframe class="demo" src="../../demos/tone.html" style="height:385px">
+<iframe class="demo" src="../../demos/tone.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo plays a 220 Hz sine through soft clipping (<span class="math inline">\(G = 4\)</span>), then TONE; the black curve is the frequency response of TONE, the bars are the harmonics after TONE, the dashed outlines before it. Move TONE down from 20 kHz: frequencies below the TONE frequency pass almost unchanged, those above lose about 6 dB each time the frequency doubles; the highest harmonics go first, and the sound darkens. Then switch to the guitar.</p>
+</div>
 <p>The filter removes part of what the clipping created, and creates nothing; the cabinet (part 2) does a similar job with a fixed curve.</p>
 <div class="listen">
 <p>The soft-clipped guitar above, TONE open, then TONE at 1.5 kHz (same loudness): <audio controls="" src="sounds/clip_soft_guitar.mp3"></audio> <audio controls="" src="sounds/tone_dark.mp3"></audio></p>
@@ -731,8 +740,11 @@ y[n] = x[n] + g\, x[n - D].
 </div>
 <p>The impulse response, linearity and convolution come from your signal-processing course; these sections recall them on a pedal. For a refresher, see the Wikipedia articles on the <a href="https://en.wikipedia.org/wiki/Impulse_response">impulse response</a>, <a href="https://en.wikipedia.org/wiki/Linear_time-invariant_system">linear time-invariant systems</a> and <a href="https://en.wikipedia.org/wiki/Convolution">convolution</a> <span class="citation" data-cites="wiki_impulse wiki_lti wiki_convolution">(<a href="#ref-wiki_impulse" role="doc-biblioref">Wikipedia contributors, n.d.-d</a>, <a href="#ref-wiki_lti" role="doc-biblioref">n.d.-f</a>, <a href="#ref-wiki_convolution" role="doc-biblioref">n.d.-a</a>)</span>.</p>
 <p>Feed the pedal the simplest input, a single click: the <em>unit impulse</em> <span class="math inline">\(\delta[n]\)</span>, equal to 1 at <span class="math inline">\(n = 0\)</span> and 0 elsewhere. The output is the <em>impulse response</em> of the pedal, <span class="math inline">\(h[n]\)</span> <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>, ch.&nbsp;2)</span>. For the delay pedal, <span class="math inline">\(h[n] = \delta[n] + g\,\delta[n - D]\)</span>: the click, then its echo. A one-sample click is too short to hear well, so the sounds use a 30 ms <em>tick</em>, like a metronome; the figures use the true unit impulse.</p>
-<iframe class="demo" src="../../demos/delay-pedal.html" style="height:305px">
+<iframe class="demo" src="../../demos/delay-pedal.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo opens on the guitar (TIME 375 ms, MIX 0.6); its knobs are locked while it plays: stop, change, play again. Switch to the click: each click comes out as two clicks, 375 ms apart, the second 0.6 times as loud. Back on the guitar, lower TIME to 30 ms: the echo comes closer to each note, until it is no longer heard as a separate event.</p>
+</div>
 <p>For a large class of boxes, the impulse response tells everything the box will ever do to any signal: the section on convolution explains why.</p>
 </section>
 <section id="feedback-the-output-goes-back-in" class="level3" data-number="3.8">
@@ -758,8 +770,11 @@ h[n] = \delta[n] + g\,\delta[n - D] + g^2\,\delta[n - 2D] + \dots = \sum_{i=0}^{
 </div>
 <p>In a real pedal, the growth stops at the limits of the electronics (clipping, S2), and the pedal screams; guitarists sometimes do it on purpose. Every loop obeys this rule: a microphone and a loudspeaker in the same room whistle when the loop gain exceeds 1 (the <em>Larsen effect</em>, or <a href="https://en.wikipedia.org/wiki/Audio_feedback">audio feedback</a>).</p>
 <p><em>Ask yourself:</em> compare with the one-echo pedal: what comes out for one click?</p>
-<iframe class="demo" src="../../demos/delay-pedal.html?feedback" style="height:305px">
+<iframe class="demo" src="../../demos/delay-pedal.html?feedback">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo opens on the click (one every 4 s), FEEDBACK at 0.6; a cursor lights up each echo as you hear it (stop it to change a knob). Raise FEEDBACK to 0.9: the echoes last longer, each only 10 % smaller than the one before. Then raise it above 1 (lower your volume first): each echo is louder than the last, and the meter rises above 0 dBFS. The demo limits the sound at <span class="math inline">\(-6\)</span> dBFS; without this protection, it would keep growing.</p>
+</div>
 <div class="listen">
 <p>The guitar with FEEDBACK <span class="math inline">\(g = 0.6\)</span>, then with <span class="math inline">\(g = 1.05\)</span> (<strong>loud</strong> at the end): <audio controls="" src="sounds/feedback_guitar.mp3"></audio> <audio controls="" src="sounds/feedback_unstable.mp3"></audio></p>
 </div>
@@ -792,8 +807,11 @@ y[n] = \sum_k x[k]\, h[n-k] = (h * x)[n].
 <div class="listen">
 <p>Three ticks, then the same ticks through the delay pedal: <audio controls="" src="sounds/clicks_in.flac"></audio> <audio controls="" src="sounds/clicks_out.flac"></audio></p>
 </div>
-<iframe class="demo" src="../../demos/convolution.html" style="height:255px">
+<iframe class="demo" src="../../demos/convolution.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo applies an impulse response <span class="math inline">\(h\)</span> to the input: one echo or feedback (stop it to change them). With the drums and one echo, every hit comes back once, 375 ms later; with feedback, again and again. Then change the input: the same <span class="math inline">\(h\)</span> works for the click, the drums and the guitar, it describes the box for every input.</p>
+</div>
 <p>The same <span class="math inline">\(h\)</span> works for the click, the drums and the guitar: it describes the box for every input.</p>
 <p>This holds for any linear and time-invariant (LTI) box: an echo, an EQ, a cabinet, a room (part 4), a fader (<a href="#gf-lti">Going further</a> gives the formal argument). A multiplication by a number <span class="math inline">\(a\)</span> is the simplest case: its impulse response is a single click of height <span class="math inline">\(a\)</span>, <span class="math inline">\(h[n] = a\,\delta[n]\)</span>.</p>
 <p>It fails otherwise, and clipping is the first example. Clipping is not linear: sines of amplitude 0.1 and 0.2 through the soft curve with <span class="math inline">\(G = 30\)</span> come out almost identical, both flattened, whereas a linear box would double the output (left of the figure). We can still feed it a click: a click of height 0.5 gives a single click of height <span class="math inline">\(c(0.5)\)</span>, with <span class="math inline">\(c\)</span> the curve. Convolving a sine with this “impulse response” predicts a sine with no harmonics (right, grey); the real output has odd harmonics up to high orders (orange). Without linearity, <span class="math inline">\(h\)</span> describes only the output for one click of one height; a clipping pedal is described by its curve instead.</p>
@@ -917,8 +935,11 @@ y = h * x \quad \Longleftrightarrow \quad Y[k] = H[k]\, X[k], \qquad H: \text{th
 D(t) = \text{TIME} + \text{DEPTH} \cdot \sin(2\pi\, \text{RATE}\; t).
 \]</span></p>
 <p>With a delay of a few milliseconds, the echo merges with the sound and colours it; when the delay moves, the colour sweeps up and down, a “jet plane” sound: the <em>flanger</em>. With a delay around 20 ms and a small depth, the copy is slightly late and slightly out of tune (a moving delay shifts the pitch a little), like a second player never exactly together with the first: the <em>chorus</em>.</p>
-<iframe class="demo" src="../../demos/chorus-flanger.html" style="height:440px">
+<iframe class="demo" src="../../demos/chorus-flanger.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> start with the flanger (TIME 2 ms): listen to the colour sweep, and watch the notches move. Then set TIME to 20 ms, DEPTH to 1 ms and RATE to 0.6 Hz for a chorus.</p>
+</div>
 <!-- TODO(Axel): the LFO equation D(t) is new; check that it matches chorus-flanger.html (sine LFO, DEPTH as peak deviation). -->
 <div class="listen">
 <p>Chorus, then flanger, on the guitar: <audio controls="" src="sounds/chorus.mp3"></audio> <audio controls="" src="sounds/flanger.mp3"></audio></p>
@@ -1014,8 +1035,11 @@ g[n] = \alpha\, g[n-1] + (1 - \alpha)\, g_c[n], \qquad \alpha = \e^{-1/(\tau f_s
 </div>
 <p>The same knobs thus give opposite results: evening out a part, or sharpening its attacks.</p>
 <p>A compressor changes the sound, and musicians use it for that <span class="citation" data-cites="reiss2014audio">(<a href="#ref-reiss2014audio" role="doc-biblioref">Reiss and McPherson 2014</a>)</span>: pumping, punchier drums, a longer guitar sustain, a denser mix. Many guitarists leave a compressor pedal on all the time, and engineers choose compressor models for their colour. Setting one is not simple: the knobs interact, and a few decibels of gain reduction change the feel of a part more than its loudness. Always compare at the same loudness, or the louder version always seems better. <em>Fifty Shades of Compression</em>, a demo by Diemo Schwarz for SMC 2026, walks through many settings, with their sound and their effect on the waveform (<a href="https://www.youtube.com/watch?v=SBs1k2TefiE&amp;t=98s">video, from 1:38</a>).</p>
-<iframe class="demo" src="../../demos/compressor.html" style="height:440px">
+<iframe class="demo" src="../../demos/compressor.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> start with the guitar and RATIO 1 (no compression), and listen to the contrast between loud and soft notes. Set THRESHOLD to <span class="math inline">\(-40\)</span> dB and RATIO to 10: the gain (green) moves with each note, and the notes come out closer in level. Shorten RELEASE to 20 ms: the gain follows each note closely, and the decays are audibly reshaped. Then switch to the drums and compare ATTACK at 1 ms and at 30 ms: at 30 ms each hit passes before the gain drops, and stands out.</p>
+</div>
 <details class="going-further" id="gf-compressor">
 <summary>
 <strong>Going further</strong> — A real compressor
@@ -1087,8 +1111,11 @@ g[n] = \alpha\, g[n-1] + (1 - \alpha)\, g_c[n], \qquad \alpha = \e^{-1/(\tau f_s
 <li>the <em>reverberation tail</em>, reflections of reflections merged into a dense, slowly decaying noise.</li>
 </ul>
 <p>Our three rooms are real, recorded by the University of York for its OpenAIR library <span class="citation" data-cites="murphy2010openair">(<a href="#ref-murphy2010openair" role="doc-biblioref">Murphy and Shelley 2010</a>)</span>: a recording studio (the live room of Genesis 6, small, with absorbing panels on its walls), a concert hall (Jack Lyons, 350 seats) and a cathedral (York Minster, about 140 000 m<span class="math inline">\(^3\)</span>). In all three the microphone stands a few metres from the loudspeaker, with about the same balance between direct sound and room, so that only the room changes. The lab uses the same three rooms.</p>
-<iframe class="demo" src="../../demos/room-send.html" style="height:325px">
+<iframe class="demo" src="../../demos/room-send.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo sends the dry sound <span class="math inline">\(x\)</span> to the chosen room, <span class="math inline">\(y = x + \text{SEND} \cdot (h_\text{room} * x)\)</span>, and draws the level of <span class="math inline">\(y\)</span> in blocks of 10 ms, in dB, for the three rooms (the chosen one thick) and for the dry sound (dashed). Start with the click: the same click comes out of each room with a longer and longer tail. Then the guitar: while it plays, the three rooms look alike, because the dry sound dominates; after it stops, the studio stops at once, the concert hall rings for about two seconds, the cathedral for about seven. Move SEND while it plays: at 0 only the dry sound is left.</p>
+</div>
 <p>The demo sends a dry sound to the chosen room, <span class="math inline">\(y = x + \text{SEND} \cdot (h_{\text{room}} * x)\)</span>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1211,8 +1238,11 @@ y_L[n] = a_L\, x[n], \qquad y_R[n] = a_R\, x[n].
 \]</span></p>
 <p>Scaling and summing are the two properties of a linear box (part 3): the desk is linear, and the mix is the superposition of the tracks (S1).</p>
 <p>The bus has one limit, its range. The peaks of the sum can exceed the peaks of every track (figure below), and above 0 dBFS the sum is clipped (S2). The faders must leave <em>headroom</em>, as GAIN does at the input of each channel.</p>
-<iframe class="demo" src="../../demos/mixer.html" style="height:335px">
+<iframe class="demo" src="../../demos/mixer.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo plays the three tracks of the band through their faders, with the peak level of each track and of the sum. Bring each fader down to <span class="math inline">\(-40\)</span> dB and back, to hear what each track brings. Then push all three to +10 dB: the sum exceeds full scale, the CLIP light turns on, and the mix sounds harsh.</p>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/bus_sum.svg" class="img-fluid figure-img" style="width:100.0%"></p>
@@ -1405,24 +1435,12 @@ Zölzer, Udo, ed. 2011. <em><span>DAFX</span>: Digital Audio Effects</em>. 2nd e
 
 
 <script>
-(function () {
-  function fit(f) {
-    try {
-      var d = f.contentDocument; if (!d || !d.body) return;
-      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
-    } catch (e) { /* cross-origin: keep the height set in the source */ }
-  }
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
   document.querySelectorAll('iframe.demo').forEach(function (f) {
-    f.addEventListener('load', function () {
-      fit(f);
-      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
-    });
-    fit(f);
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-  document.querySelectorAll('details').forEach(function (d) {
-    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
-  });
-})();
+});
 </script>
 
 <script>

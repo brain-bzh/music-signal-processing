@@ -23,7 +23,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="250" style="height:250px"></canvas>
-<div class="try"><b>Try:</b> play the tone, then raise its frequency f slowly while it plays. Below f<sub>s</sub>/2, the pitch goes up. Above f<sub>s</sub>/2, the pitch goes <em>down</em>, although f keeps rising: the samples (black dots) also lie on a slower sinusoid (dashed), and that is the one the converter has stored.<span id="trystair" style="display:none"> Then set f just below f<sub>s</sub>/2 and switch the playback to "staircase".</span></div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');
@@ -43,8 +42,9 @@ function update(){
  else Live.set({partials:[[Math.max(fa,1),0.3]], hold:0});       // DAC output: a pure tone at the heard frequency
 }
 let stair=false;
-if (/[?&]staircase\b/.test(location.search)) { $('mode').style.display=''; $('trystair').style.display=''; }
+if (/[?&]staircase\b/.test(location.search)) { $('mode').style.display=''; }
 $('mode').onclick=()=>{stair=!stair; update();};
 Live.bind($('play'));
 ['f','fs'].forEach(id=>$(id).oninput=update); update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

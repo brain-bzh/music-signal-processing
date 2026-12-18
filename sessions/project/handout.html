@@ -64,7 +64,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1cfe89a63d792a7f67b726ca8ac25043.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -550,24 +550,12 @@ Raffel, Colin, Brian McFee, Eric J. Humphrey, et al. 2014. <span>“<span class=
 
 
 <script>
-(function () {
-  function fit(f) {
-    try {
-      var d = f.contentDocument; if (!d || !d.body) return;
-      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
-    } catch (e) { /* cross-origin: keep the height set in the source */ }
-  }
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
   document.querySelectorAll('iframe.demo').forEach(function (f) {
-    f.addEventListener('load', function () {
-      fit(f);
-      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
-    });
-    fit(f);
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-  document.querySelectorAll('details').forEach(function (d) {
-    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
-  });
-})();
+});
 </script>
 
 <script>

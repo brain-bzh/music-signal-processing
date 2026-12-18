@@ -312,7 +312,7 @@ Estimated: about 70.5 min of material (29 content slides, 6 live demos), about 7
 <section id="the-tone-stack-an-eq" class="slide level2">
 <h2>The tone stack: an EQ</h2>
 <p>The tone stack (BASS, MID, TREBLE) is an <strong>equaliser (EQ)</strong>: it raises or lowers bands of frequencies. Its gain at each frequency is its <strong>frequency response</strong>. Drag each band:</p>
-<iframe class="demo" src="../../demos/eq-pedal.html" style="height:405px">
+<iframe class="demo" src="../../demos/eq-pedal.html">
 </iframe>
 </section>
 <section id="master-louder-not-different" class="slide level2">
@@ -421,14 +421,14 @@ y[n] = \tanh(G\,x[n]) / \tanh(G)
 </section>
 <section id="clipping-creates-new-frequencies" class="slide level2">
 <h2>Clipping creates new frequencies</h2>
-<iframe class="demo" src="../../demos/overdrive.html" style="height:385px">
+<iframe class="demo" src="../../demos/overdrive.html">
 </iframe>
 <p><em>Let’s see:</em> the sine, Hard: raise GAIN. Then switch to Soft at the same GAIN. Then the guitar.</p>
 </section>
 <section id="tone-a-low-pass-after-the-clipping" class="slide level2">
 <h2>TONE: a low-pass after the clipping</h2>
 <p>Most overdrive pedals have a second knob, TONE: a <strong>low-pass</strong> filter, which turns the highest frequencies down <span class="citation" data-cites="yeh2009digital">(<a href="#/references" role="doc-biblioref" onclick="">Yeh 2009, sec. 2.4</a>)</span>:</p>
-<iframe class="demo" src="../../demos/tone.html" style="height:385px">
+<iframe class="demo" src="../../demos/tone.html">
 </iframe>
 </section>
 <section id="overdrive-distortion-fuzz-all-clipping" class="slide level2 continued">
@@ -455,14 +455,14 @@ y[n] = x[n] + g\, x[n - D]
 </section>
 <section id="one-click-in-two-clicks-out" class="slide level2 continued">
 <h2>One click in, two clicks out</h2>
-<iframe class="demo" src="../../demos/delay-pedal.html" style="height:305px">
+<iframe class="demo" src="../../demos/delay-pedal.html">
 </iframe>
 <p><em>Let’s see:</em> switch to the click: one click in, two clicks out, 375 ms apart.</p>
 </section>
 <section id="feedback-the-output-goes-back-in" class="slide level2">
 <h2>Feedback: the output goes back in</h2>
 <p>Real delay pedals feed the <strong>output</strong> back in, with a FEEDBACK knob <span class="math inline">\(g\)</span>: <span class="math inline">\(\;y[n] = x[n] + g\, y[n - D]\)</span></p>
-<iframe class="demo" src="../../demos/delay-pedal.html?feedback" style="height:305px">
+<iframe class="demo" src="../../demos/delay-pedal.html?feedback">
 </iframe>
 <div class="box">
 <p>Each trip around the loop multiplies the echo by <span class="math inline">\(g\)</span>, the <strong>loop gain</strong>: it must be below 1.</p>
@@ -473,7 +473,7 @@ y[n] = x[n] + g\, x[n - D]
 <p>One click in gives the <strong>impulse response</strong> <span class="math inline">\(h\)</span>. If the box is <strong>linear</strong> and <strong>time-invariant</strong>, each sample <span class="math inline">\(x[k]\)</span> launches a copy of <span class="math inline">\(h\)</span>: <span class="math display">\[
 y[n] = \sum_k x[k]\, h[n-k] = (h * x)[n] \qquad \text{(convolution)}
 \]</span></p>
-<iframe class="demo" src="../../demos/convolution.html" style="height:255px">
+<iframe class="demo" src="../../demos/convolution.html">
 </iframe>
 <div class="note">
 <p><em>Additional info:</em> with a loop, <span class="math inline">\(h\)</span> never ends (IIR), without, it ends (FIR). Convolution in time is multiplication in frequency: the DFT of <span class="math inline">\(h\)</span> is the box’s EQ curve (<span class="math inline">\(\rightarrow\)</span> course text).</p>
@@ -602,7 +602,7 @@ y[n] = \sum_k x[k]\, h[n-k] = (h * x)[n] \qquad \text{(convolution)}
 <section id="send-the-guitar-to-a-room" class="slide level2">
 <h2>Send the guitar to a room</h2>
 <p>A room is linear and time-invariant: one click gives <span class="math inline">\(h_{\text{room}}\)</span>. The reverb <strong>convolves</strong>: <span class="math inline">\(\; y = x + \text{SEND} \cdot (h_{\text{room}} * x)\)</span>.</p>
-<iframe class="demo" src="../../demos/room-send.html" style="height:325px">
+<iframe class="demo" src="../../demos/room-send.html">
 </iframe>
 <div class="note">
 <p>Three recorded rooms <span class="citation" data-cites="murphy2010openair">(<a href="#/references" role="doc-biblioref" onclick="">Murphy and Shelley 2010</a>)</span>.</p>
@@ -630,7 +630,7 @@ y[n] = \sum_k x[k]\, h[n-k] = (h * x)[n] \qquad \text{(convolution)}
 <section id="the-bus-adds-the-channels" class="slide level2">
 <h2>The bus adds the channels</h2>
 <p>FADER: one gain per track. The bus sums: <span class="math inline">\(\; \text{mix}[n] = a_1 x_1[n] + a_2 x_2[n] + a_3 x_3[n]\)</span></p>
-<iframe class="demo" src="../../demos/mixer.html" style="height:335px">
+<iframe class="demo" src="../../demos/mixer.html">
 </iframe>
 <p><em>Let’s see:</em> each fader down and back; then all three at <span class="math inline">\(+10\)</span> dB.</p>
 </section>
@@ -717,16 +717,12 @@ Zölzer, Udo, ed. 2011. <em><span>DAFX</span>: Digital Audio Effects</em>. 2nd e
 
 
 <script>
-(function () {
-  function hide(f) {
-    try { f.contentDocument.querySelectorAll('.try').forEach(function (e) { e.style.display = 'none'; }); }
-    catch (e) { /* cross-origin: leave it */ }
-  }
-  document.querySelectorAll('.reveal iframe').forEach(function (f) {
-    f.addEventListener('load', function () { hide(f); });
-    hide(f);
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-})();
+});
 </script>
 
 <script>

@@ -1,8 +1,9 @@
 <!doctype html>
 <!-- Building notes by stacking pure fifths (Pythagorean construction): note n has frequency
      f0 · (3/2)^n, folded into one octave [f0, 2 f0) by dividing by 2 as often as needed.
-     Position on the circle = size in cents above C, 1200 log2(ratio), one turn = one octave.
-     Twelve fifths land 23.46 cents above the starting note: the Pythagorean comma.
+     Position on the circle = log2(ratio) of a turn above C, one turn = one octave (computed in cents
+     internally; the page shows no cents: S1 defines them after this demo, with 12-TET).
+     Twelve fifths land at ratio 1.0136 above the starting note (23.46 cents): the Pythagorean comma.
      Loy (2006), Musimathics vol. 1. Used in S1, part 4. f0 = C4 = 261.63 Hz.
      Audio: each step plays the previous note (folded into C4–C5) with a pure fifth above it (×3/2, not folded),
      so every step sounds like the same interval; after 12 fifths,
@@ -33,7 +34,6 @@
  <canvas id="c" width="860" height="860"></canvas>
  <div><table id="tab"></table><div id="msg" style="margin-top:8px;font-size:16px"></div></div>
 </div>
-<div class="try"><b>Try:</b> add fifths one by one and listen to each new pair of notes: each step is the same pure fifth, from the previous note to the new one. The second fifth gives D, the fourth gives E. After twelve fifths the demo plays C and the last note, B♯, together: almost the same note, but not exactly.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d'), F0=261.63;
@@ -52,12 +52,12 @@ function draw(){
  for(let i=0;i<=n;i++){const ct=cents(i), [x,y]=P(ct), [lx,ly]=[cx+(R+48)*Math.sin(ct/1200*2*Math.PI), cy-(R+48)*Math.cos(ct/1200*2*Math.PI)];
   g.fillStyle=i===n?'#d9480f':'#00548a'; g.beginPath(); g.arc(x,y,13,0,7); g.fill(); if(!(i===12)) {g.fillText(NAMES[i],lx,ly);} }
  if(n===12){const [x,y]=P(cents(12)); g.fillStyle='#d9480f'; g.fillText('B♯',x+70,y-40);}
- g.font='24px system-ui'; g.fillStyle='#555'; g.fillText('one turn = one octave (1200 cents)',cx,W-14);
+ g.font='24px system-ui'; g.fillStyle='#555'; g.fillText('one turn = one octave',cx,W-14);
  g.textAlign='left'; g.textBaseline='alphabetic';
- let h='<tr><th>fifths</th><th>note</th><th>ratio (folded)</th><th>cents above C</th></tr>';
- for(let i=0;i<=n;i++){const ct=cents(i); h+=`<tr class="${i===n&&n>0?'new':''}"><td>${i}</td><td>${NAMES[i]}</td><td>${Math.pow(2,ct/1200).toFixed(4)}</td><td>${ct.toFixed(1)}</td></tr>`;}
+ let h='<tr><th>fifths</th><th>note</th><th>ratio (folded)</th></tr>';
+ for(let i=0;i<=n;i++){const ct=cents(i); h+=`<tr class="${i===n&&n>0?'new':''}"><td>${i}</td><td>${NAMES[i]}</td><td>${Math.pow(2,ct/1200).toFixed(4)}</td></tr>`;}
  $('tab').innerHTML=h; $('n').textContent=n;
- $('msg').innerHTML=n===12?'<b>12 fifths: B♯ is 23.46 cents above C.</b> The circle does not close: this gap is the <b>Pythagorean comma</b>. Hear C and B♯ together: they beat.':
+ $('msg').innerHTML=n===12?'<b>12 fifths: B♯ is 1.36 % above C (ratio 1.0136).</b> The circle does not close: this gap is the <b>Pythagorean comma</b>. Hear C and B♯ together: they beat.':
   (n===2?'The fifth of the fifth: D (a whole tone above C).':(n===4?'Four fifths give E: the major third.':''));
 }
 function step(){ if(n>=12) return; n++; draw();
@@ -69,4 +69,5 @@ $('stop').onclick=()=>{clearInterval(timer); clearTimeout(stopT); Live.stop();};
 $('reset').onclick=()=>{clearInterval(timer); n=0; Live.stop(); draw();};
 Live.label=()=>{};
 draw();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

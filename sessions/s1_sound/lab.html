@@ -99,7 +99,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8afc3b983272e8ff265bf9ee817e5214.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7016efa5a52584d253e51a29abfa0627.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -303,15 +303,16 @@ window.Quarto = {
 <div class="lab-plan"><a class="seg setup" style="flex-grow:10" href="#setup"><strong>10 min</strong><span>Setup</span></a><a class="seg" style="flex-grow:40" href="#ex1"><strong>40 min</strong><span>1. Tones and timbre</span></a><a class="seg" style="flex-grow:35" href="#ex2"><strong>35 min</strong><span>2. Fifths and the comma</span></a><a class="seg" style="flex-grow:35" href="#ex3"><strong>35 min</strong><span>3. MIDI to sound</span></a><a class="seg slack" style="flex-grow:30" href="#wrap-up"><strong>30 min</strong><span>Wrap-up</span></a></div><p class="lab-plan-caption">Two slots of 1 h 15, 150 min in all. Extensions (closed boxes) are not timed: open them only if you have time left.</p>
 <!-- Lab of S1, first version (2026-12-14). Plan and minutes: COURSE.md §3 (S1 lab); template: theme/lab.lua (header) and AGENT.md §5.
 Solutions: the cells labelled sol-... (run when the page is rendered, never shown, removed from the notebook by theme/make_lab_downloads.py). -->
-<p>In the lecture you heard a pure tone, harmonics, envelopes, the comma and a melody played from MIDI numbers. Today you build each of these sounds yourself, in a few lines of numpy. If you can make a sound from its formula, you know what the sound is made of: this is why the course starts with synthesis, before analysis in the next sessions.</p>
+<p>In the lecture you heard a pure tone, harmonics, envelopes, the Pythagorean comma, and a melody played from MIDI numbers. The lab will help you building each of these sounds yourself, in a few lines of <code>numpy</code>.</p>
 <p>How to work:</p>
 <ul>
-<li>keep this page open next to the notebook: the notebook holds only the code, all the instructions are here;</li>
-<li>read from top to bottom, and run every cell in order;</li>
-<li>each question is a green block with five tabs, to take in order: <strong>Context</strong> (why, and the maths), <strong>What to do</strong>, <strong>Your code</strong> (the <code>...</code> marks what is missing), <strong>Check</strong> (this page plays and plots the expected result, so you can compare by ear and by eye) and <strong>Take-home</strong> (the one thing to remember);</li>
-<li>open an extension only if you have time left.</li>
+<li>This page will give you the instructions;</li>
+<li>You have to download a notebook: it holds all the code (partly given, the rest to fill).</li>
+<li>Read from top to bottom, and run every cell in order;</li>
+<li>Each question is a green block with five tabs, to take in order: <strong>Context</strong> (why, and the maths), <strong>What to do</strong>, <strong>Your code</strong> (the <code>...</code> marks what is missing), <strong>Check</strong> (this page plays and plots the expected result, so you can compare by ear and by eye) and <strong>Take-home</strong> (the one thing to remember);</li>
+<li>If you have time left, you are invited to open an extension.</li>
 </ul>
-<p>Use headphones, and start with a low volume.</p>
+<p><strong>Use headphones</strong>, and start with a low volume.</p>
 <section id="setup" class="level1 setup">
 <h1 class="setup">Setup</h1>
 <div class="ex-meta">
@@ -320,10 +321,10 @@ Solutions: the cells labelled sol-... (run when the page is rendered, never show
 <p>The labs run in the course’s Python environment, made with <a href="https://docs.astral.sh/uv/">uv</a> in a folder <code>msp-labs/</code>.</p>
 <ol type="1">
 <li><strong>Once for the whole course:</strong> set it up with the page <a href="../../labs/setup.html">Python setup for the labs</a> (about 10 minutes, ideally before today). If you already use uv: download <a href="../../labs/msp-labs.zip">msp-labs.zip</a>, unzip it, and run <code>uv sync</code> inside <code>msp-labs/</code>.</li>
-<li>Download the notebook <code>lab1.ipynb</code> (box at the top of this page) into <code>msp-labs/</code>, next to <code>audio_utils.py</code>, and the files of this lab, <code>lab1-data.zip</code> (box at the top): unzip it there, it makes the folder <code>lab1-data/</code>. If you prefer plain Python scripts, convert it (<a href="../../labs/setup.html#plain-python">one command</a>).</li>
+<li>Look for the download links (boxes at the top of this page), and download <code>lab1.ipynb</code> (the notebook), <code>audio_utils.py</code> (a list of utilitaries), and <code>lab1-data.zip</code> (the files of this lab). Unzip the audio files there, it makes the folder <code>lab1-data/</code>. (2.alt: If you prefer plain Python scripts, convert it (<a href="../../labs/setup.html#plain-python">one command</a>).)</li>
 <li>Open it with the environment of the folder (<code>uv run jupyter lab</code> in <code>msp-labs/</code>, or VS Code with the <code>.venv</code> kernel), and run the cell below.</li>
 </ol>
-<div id="218be85e" class="cell" data-execution_count="2">
+<div id="9f8d5723" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -349,7 +350,6 @@ Solutions: the cells labelled sol-... (run when the page is rendered, never show
 <li>to build sounds: <code>time_axis(dur)</code>, <code>silence(dur)</code> (a silent sound of <code>dur</code> seconds) and <code>add_at(out, x, start)</code> (adds the sound <code>x</code> into the sound <code>out</code>, <code>start</code> seconds after its beginning);</li>
 <li>to listen and look: <code>play</code>, <code>plot_wave</code> (a sound against time) and <code>plot_piano_roll</code>.</li>
 </ul>
-<p>Everything the lecture derived, you write yourself.</p>
 <div class="check">
 <p>A player appears; you hear a steady tone for one second (A4, 440 Hz). If the cell fails on <code>import audio_utils</code>, the notebook and <code>audio_utils.py</code> are not in the same folder; on any other <code>ModuleNotFoundError</code>, the notebook does not use the <code>.venv</code> of <code>msp-labs/</code> (step 5 of the <a href="../../labs/setup.html">setup page</a>).</p>
 </div>
@@ -367,7 +367,7 @@ Solutions: the cells labelled sol-... (run when the page is rendered, never show
 </div>
 <div id="q1" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q1-tab-context" aria-controls="q1-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q1-tab-todo" aria-controls="q1-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q1-tab-yourcode" aria-controls="q1-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q1-tab-validate" aria-controls="q1-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q1-tab-takehome" aria-controls="q1-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q1-context" class="q-panel q-panel-context" aria-labelledby="q1-tab-context" role="tabpanel">
+<div id="q1-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q1-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>Every sound of this lab is built from pure tones, so this function is the brick of all that follows. A pure tone has three parameters <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>:</p>
 <div class="box">
@@ -378,7 +378,7 @@ x(t) = A \cos\left(2\pi f t + \varphi\right)
 <p>Lecture: <a href="handout.html#a-pure-tone-and-its-three-parameters">a pure tone and its three parameters</a>.</p>
 <button type="button" class="q-next" data-next="q1-tab-todo">Next: What to do →</button>
 </div>
-<div id="q1-todo" class="q-panel q-panel-todo" aria-labelledby="q1-tab-todo" role="tabpanel">
+<div id="q1-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q1-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Complete <code>pure_tone</code> in <strong>Your code</strong>: one line.</li>
@@ -387,9 +387,9 @@ x(t) = A \cos\left(2\pi f t + \varphi\right)
 </ol>
 <button type="button" class="q-next" data-next="q1-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q1-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q1-tab-yourcode" role="tabpanel">
+<div id="q1-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q1-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="6624e92d" class="cell your-turn" data-execution_count="3">
+<div id="bcb8d1c0" class="cell your-turn" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pure_tone(f, A<span class="op">=</span><span class="fl">0.5</span>, phi<span class="op">=</span><span class="fl">0.0</span>, dur<span class="op">=</span><span class="fl">1.0</span>):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A cos(2 pi f t + phi), for dur seconds."""</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> time_axis(dur)</span>
@@ -398,10 +398,10 @@ x(t) = A \cos\left(2\pi f t + \varphi\right)
 <p>Hint: <code>t</code> is an array, so <code>np.cos(... t ...)</code> computes <span class="math inline">\(x(t)\)</span> at every time at once, with no loop.</p>
 <button type="button" class="q-next" data-next="q1-tab-validate">Next: Check →</button>
 </div>
-<div id="q1-validate" class="q-panel q-panel-validate" aria-labelledby="q1-tab-validate" role="tabpanel">
+<div id="q1-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q1-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="fd1985ed" class="cell" data-execution_count="5">
+<div id="7d9dadd3" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> pure_tone(<span class="dv">440</span>)                   <span class="co"># A = 0.5, phi = 0</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>x_quiet <span class="op">=</span> pure_tone(<span class="dv">440</span>, A<span class="op">=</span><span class="fl">0.1</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x_shift <span class="op">=</span> pure_tone(<span class="dv">440</span>, phi<span class="op">=</span>np.pi <span class="op">/</span> <span class="dv">2</span>)</span>
@@ -470,7 +470,7 @@ silence (every sample is 0, up to rounding errors)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q1-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q1-takehome" class="q-panel q-panel-takehome" aria-labelledby="q1-tab-takehome" role="tabpanel">
+<div id="q1-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q1-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p><span class="math inline">\(f\)</span> sets the pitch, <span class="math inline">\(A\)</span> the loudness. The phase <span class="math inline">\(\varphi\)</span> moves the waveform, but the ear does not hear it on a single tone.</p>
 </div>
@@ -483,7 +483,7 @@ silence (every sample is 0, up to rounding errors)</code></pre>
 </div>
 <div id="q2" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q2-tab-context" aria-controls="q2-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q2-tab-todo" aria-controls="q2-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q2-tab-yourcode" aria-controls="q2-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q2-tab-validate" aria-controls="q2-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q2-tab-takehome" aria-controls="q2-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q2-context" class="q-panel q-panel-context" aria-labelledby="q2-tab-context" role="tabpanel">
+<div id="q2-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q2-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>A note of an instrument is not one pure tone but a sum of harmonics, at the multiples <span class="math inline">\(k f_0\)</span> of its fundamental <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>:</p>
 <div class="box">
@@ -491,11 +491,11 @@ silence (every sample is 0, up to rounding errors)</code></pre>
 x(t) = \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 \]</span> The harmonics <span class="math inline">\(k f_0\)</span> set the pitch; their amplitudes <span class="math inline">\(a_k\)</span> shape the timbre.</p>
 </div>
-<p>We set all phases to 0: they matter much less to the ear than the amplitudes (you heard it in 1.1). The clarinet-like sound of the lecture has odd harmonics only, <span class="math inline">\(a_k = 1/k\)</span> for odd <span class="math inline">\(k\)</span>; the trumpet-like one has all harmonics, strongest around <span class="math inline">\(k = 3\)</span> to 5.</p>
+<p>We set all phases to 0 for now (they matter less to the ear than the amplitudes). The clarinet-like sound of the lecture has odd harmonics only, <span class="math inline">\(a_k = 1/k\)</span> for odd <span class="math inline">\(k\)</span>; the trumpet-like one has all harmonics, strongest around <span class="math inline">\(k = 3\)</span> to 5.</p>
 <p>Lecture: <a href="handout.html#fourier-and-the-harmonic-series">Fourier and the harmonic series</a>.</p>
 <button type="button" class="q-next" data-next="q2-tab-todo">Next: What to do →</button>
 </div>
-<div id="q2-todo" class="q-panel q-panel-todo" aria-labelledby="q2-tab-todo" role="tabpanel">
+<div id="q2-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q2-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>harmonic_sum</code>: a loop over <span class="math inline">\(k\)</span> that adds one cosine per harmonic (two or three lines).</li>
@@ -504,15 +504,15 @@ x(t) = \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 </ol>
 <button type="button" class="q-next" data-next="q2-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q2-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q2-tab-yourcode" role="tabpanel">
+<div id="q2-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q2-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <p>The amplitudes are stored in an array <code>amps</code> with <code>amps[k - 1]</code> <span class="math inline">\(= a_k\)</span> (Python counts from 0, harmonics from 1). <code>trumpet_amps</code> is given.</p>
-<div id="cb6bc0ad" class="cell your-turn" data-execution_count="6">
+<div id="4019babe" class="cell your-turn" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> harmonic_sum(f0, amps, dur<span class="op">=</span><span class="fl">1.5</span>):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Sum of the harmonics k f0 (k = 1, 2, ...), amplitudes amps[k - 1], phases 0."""</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> time_axis(dur)</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.zeros_like(t)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code: a loop over k</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code: a loop over your harmonics</span></span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x</span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> <span class="dv">20</span></span>
@@ -523,10 +523,10 @@ x(t) = \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 <p>Hint: <code>np.where(k % 2 == 1, ..., ...)</code> picks a value for odd <span class="math inline">\(k\)</span> and another for even <span class="math inline">\(k\)</span>.</p>
 <button type="button" class="q-next" data-next="q2-tab-validate">Next: Check →</button>
 </div>
-<div id="q2-validate" class="q-panel q-panel-validate" aria-labelledby="q2-tab-validate" role="tabpanel">
+<div id="q2-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q2-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="ec5faa4a" class="cell" data-execution_count="8">
+<div id="4a25e015" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">2.5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, amps, name <span class="kw">in</span> <span class="bu">zip</span>(axs, [clarinet_amps, trumpet_amps], [<span class="st">"clarinet"</span>, <span class="st">"trumpet"</span>]):</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    ax.stem(k <span class="op">*</span> <span class="dv">440</span>, amps <span class="op">/</span> amps.<span class="bu">max</span>())</span>
@@ -589,7 +589,7 @@ x(t) = \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 <p><em>Ask yourself:</em> what do you hear with only <code>clarinet_amps[:1]</code>? With the first three harmonics?</p>
 <button type="button" class="q-next" data-next="q2-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q2-takehome" class="q-panel q-panel-takehome" aria-labelledby="q2-tab-takehome" role="tabpanel">
+<div id="q2-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q2-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Same <span class="math inline">\(f_0\)</span>, same pitch. The amplitudes <span class="math inline">\(a_k\)</span> of the harmonics make the timbre.</p>
 </div>
@@ -602,7 +602,7 @@ x(t) = \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 </div>
 <div id="q3" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q3-tab-context" aria-controls="q3-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q3-tab-todo" aria-controls="q3-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q3-tab-yourcode" aria-controls="q3-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q3-tab-validate" aria-controls="q3-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q3-tab-takehome" aria-controls="q3-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q3-context" class="q-panel q-panel-context" aria-labelledby="q3-tab-context" role="tabpanel">
+<div id="q3-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q3-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>A real note is not steady: it starts, settles and fades. The temporal envelope <span class="math inline">\(e(t)\)</span> multiplies the sum of harmonics <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 1.3</a>)</span>:</p>
 <div class="box">
@@ -616,7 +616,7 @@ x(t) = e(t) \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 <p>Lecture: <a href="handout.html#amplitude-is-not-fixed-it-evolves-with-time">the temporal envelope</a>.</p>
 <button type="button" class="q-next" data-next="q3-tab-todo">Next: What to do →</button>
 </div>
-<div id="q3-todo" class="q-panel q-panel-todo" aria-labelledby="q3-tab-todo" role="tabpanel">
+<div id="q3-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q3-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>adsr</code> (one or two lines) with <code>np.interp</code>.</li>
@@ -624,9 +624,9 @@ x(t) = e(t) \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 </ol>
 <button type="button" class="q-next" data-next="q3-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q3-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q3-tab-yourcode" role="tabpanel">
+<div id="q3-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q3-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="388edb0b" class="cell your-turn" data-execution_count="9">
+<div id="10a2863b" class="cell your-turn" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> adsr(dur, attack<span class="op">=</span><span class="fl">0.04</span>, decay<span class="op">=</span><span class="fl">0.1</span>, sustain<span class="op">=</span><span class="fl">0.8</span>, release<span class="op">=</span><span class="fl">0.2</span>):</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Linear ADSR envelope of a note of dur seconds.</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">    attack, decay, release: durations in seconds; sustain: a level in [0, 1]."""</span></span>
@@ -636,10 +636,10 @@ x(t) = e(t) \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 <p>Hint: <code>np.interp(t, times, levels)</code> draws the straight lines joining the points <code>(times[i], levels[i])</code>, at every time of <code>t</code>.</p>
 <button type="button" class="q-next" data-next="q3-tab-validate">Next: Check →</button>
 </div>
-<div id="q3-validate" class="q-panel q-panel-validate" aria-labelledby="q3-tab-validate" role="tabpanel">
+<div id="q3-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q3-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it. The notes <code>clar</code> and <code>trum</code> of 1.2 last 1.5 s, so their envelopes do too.</p>
-<div id="69e9f8a9" class="cell" data-execution_count="11">
+<div id="b30294b9" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>env_struck <span class="op">=</span> adsr(<span class="fl">1.5</span>, attack<span class="op">=</span><span class="fl">0.005</span>, decay<span class="op">=</span><span class="fl">1.2</span>, sustain<span class="op">=</span><span class="fl">0.0</span>, release<span class="op">=</span><span class="fl">0.05</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> plot_wave(adsr(<span class="fl">1.5</span>), label<span class="op">=</span><span class="st">"adsr(1.5)"</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>plot_wave(env_struck, ax<span class="op">=</span>ax, label<span class="op">=</span><span class="st">"struck-like"</span>)</span>
@@ -688,11 +688,12 @@ x(t) = e(t) \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 </div>
 <button type="button" class="q-next" data-next="q3-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q3-takehome" class="q-panel q-panel-takehome" aria-labelledby="q3-tab-takehome" role="tabpanel">
+<div id="q3-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q3-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
-<p>The envelope <span class="math inline">\(e(t)\)</span> shapes the note in time, and changes the instrument we hear as much as the <span class="math inline">\(a_k\)</span>. You now have a small synthesiser, <code>harmonic_sum(f0, amps) * adsr(dur)</code>: exercises 2 and 3 reuse it.</p>
+<p>The envelope <span class="math inline">\(e(t)\)</span> shapes the note in time, and changes the instrument we hear as much as the <span class="math inline">\(a_k\)</span>.</p>
 </div>
 </div>
+<p>You now have a small synthesiser, <code>harmonic_sum(f0, amps) * adsr(dur)</code>. Yay! Exercises 2 and 3 reuse it.</p>
 <details class="going-further extension">
 <summary>
 <strong>Extension</strong> — Square and triangle waves, from their harmonics
@@ -704,7 +705,7 @@ x(t) = e(t) \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 \text{triangle}(t) = \frac{8}{\pi^2} \sum_{k \text{ odd}} \frac{1}{k^2} \cos\left(2\pi k f_0 t\right).
 \]</span></p>
 <p>The two shapes, drawn directly at <span class="math inline">\(f_0 = 220\)</span> Hz:</p>
-<div id="81504976" class="cell" data-execution_count="12">
+<div id="9cf4f8b5" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> time_axis(<span class="fl">1.5</span>)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>square <span class="op">=</span> np.sign(np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">220</span> <span class="op">*</span> t))                 <span class="co"># +1 or -1</span></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>triangle <span class="op">=</span> <span class="dv">2</span> <span class="op">/</span> np.pi <span class="op">*</span> np.arcsin(np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">220</span> <span class="op">*</span> t))  <span class="co"># straight lines between -1 and +1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -731,17 +732,17 @@ x(t) = e(t) \sum_{k=1}^{K} a_k \cos\left(2\pi k f_0 t\right)
 </div>
 <div id="q4" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q4-tab-context" aria-controls="q4-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q4-tab-todo" aria-controls="q4-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q4-tab-yourcode" aria-controls="q4-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q4-tab-validate" aria-controls="q4-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q4-tab-takehome" aria-controls="q4-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q4-context" class="q-panel q-panel-context" aria-labelledby="q4-tab-context" role="tabpanel">
+<div id="q4-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q4-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
-<p>The ear hears ratios of frequencies, not differences. Cents measure an interval on a logarithmic scale <span class="citation" data-cites="loy2006musimathics">(<a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>:</p>
+<p>The ear hears ratios of frequencies, not differences. A cent is one hundredth of a 12-TET semitone (ratio <span class="math inline">\(2^{1/12}\)</span>), so the octave is 1200 cents and an interval measures <span class="citation" data-cites="loy2006musimathics">(<a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>:</p>
 <div class="box">
 <p><span class="math display">\[
 c = 1200 \log_2 \frac{f_2}{f_1}
-\]</span> The octave is 1200 cents, the 12-TET semitone 100 cents.</p>
+\]</span> The number of 12-TET semitones from <span class="math inline">\(f_1\)</span> to <span class="math inline">\(f_2\)</span> is <span class="math inline">\(12 \log_2 (f_2/f_1)\)</span>; times 100 gives cents.</p>
 </div>
 <button type="button" class="q-next" data-next="q4-tab-todo">Next: What to do →</button>
 </div>
-<div id="q4-todo" class="q-panel q-panel-todo" aria-labelledby="q4-tab-todo" role="tabpanel">
+<div id="q4-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q4-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>cents</code> (one line, <code>np.log2</code>).</li>
@@ -749,19 +750,19 @@ c = 1200 \log_2 \frac{f_2}{f_1}
 </ol>
 <button type="button" class="q-next" data-next="q4-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q4-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q4-tab-yourcode" role="tabpanel">
+<div id="q4-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q4-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="27b480d5" class="cell your-turn" data-execution_count="13">
+<div id="2bea35eb" class="cell your-turn" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cents(f1, f2):</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Size of the interval from f1 to f2, in cents."""</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code (np.log2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <button type="button" class="q-next" data-next="q4-tab-validate">Next: Check →</button>
 </div>
-<div id="q4-validate" class="q-panel q-panel-validate" aria-labelledby="q4-tab-validate" role="tabpanel">
+<div id="q4-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q4-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="9d17f7fb" class="cell" data-execution_count="15">
+<div id="38677905" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"octave       : </span><span class="sc">{</span>cents(<span class="dv">440</span>, <span class="dv">880</span>)<span class="sc">:8.2f}</span><span class="ss"> cents"</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"semitone     : </span><span class="sc">{</span>cents(<span class="dv">440</span>, <span class="dv">440</span> <span class="op">*</span> <span class="dv">2</span> <span class="op">**</span> (<span class="dv">1</span> <span class="op">/</span> <span class="dv">12</span>))<span class="sc">:8.2f}</span><span class="ss"> cents"</span>)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"pure fifth   : </span><span class="sc">{</span>cents(<span class="dv">2</span>, <span class="dv">3</span>)<span class="sc">:8.2f}</span><span class="ss"> cents"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -776,9 +777,9 @@ pure fifth   :   701.96 cents</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q4-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q4-takehome" class="q-panel q-panel-takehome" aria-labelledby="q4-tab-takehome" role="tabpanel">
+<div id="q4-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q4-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
-<p>An interval is a ratio; in cents, ratios add up: 1200 cents per octave, 100 per 12-TET semitone.</p>
+<p>The cents measure the gap between notes: 1200 cents per octave, 100 per 12-TET semitone.</p>
 </div>
 </div>
 </section>
@@ -789,7 +790,7 @@ pure fifth   :   701.96 cents</code></pre>
 </div>
 <div id="q5" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q5-tab-context" aria-controls="q5-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q5-tab-todo" aria-controls="q5-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q5-tab-yourcode" aria-controls="q5-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q5-tab-validate" aria-controls="q5-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q5-tab-takehome" aria-controls="q5-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q5-context" class="q-panel q-panel-context" aria-labelledby="q5-tab-context" role="tabpanel">
+<div id="q5-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q5-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>Pythagoras builds the notes by stacking pure fifths (ratio <span class="math inline">\(3/2\)</span>), folded back into one octave <span class="citation" data-cites="loy2006musimathics">(<a href="#ref-loy2006musimathics" role="doc-biblioref">Loy 2006</a>)</span>:</p>
 <div class="box">
@@ -800,7 +801,7 @@ f_n = f_C \left(\tfrac{3}{2}\right)^{n} 2^{-m_n}
 <p>After twelve fifths, do we land back on C?</p>
 <button type="button" class="q-next" data-next="q5-tab-todo">Next: What to do →</button>
 </div>
-<div id="q5-todo" class="q-panel q-panel-todo" aria-labelledby="q5-tab-todo" role="tabpanel">
+<div id="q5-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q5-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Complete the loop of <code>stack_fifths</code> (three lines: one multiplication, then a <code>while</code> loop).</li>
@@ -808,9 +809,9 @@ f_n = f_C \left(\tfrac{3}{2}\right)^{n} 2^{-m_n}
 </ol>
 <button type="button" class="q-next" data-next="q5-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q5-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q5-tab-yourcode" role="tabpanel">
+<div id="q5-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q5-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="2fa13c5a" class="cell your-turn" data-execution_count="16">
+<div id="43881554" class="cell your-turn" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stack_fifths(f_start, n_fifths<span class="op">=</span><span class="dv">12</span>):</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The notes reached by n_fifths pure fifths from f_start,</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co">    each folded back into [f_start, 2 f_start)."""</span></span>
@@ -823,10 +824,10 @@ f_n = f_C \left(\tfrac{3}{2}\right)^{n} 2^{-m_n}
 </div>
 <button type="button" class="q-next" data-next="q5-tab-validate">Next: Check →</button>
 </div>
-<div id="q5-validate" class="q-panel q-panel-validate" aria-labelledby="q5-tab-validate" role="tabpanel">
+<div id="q5-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q5-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="dcce54d5" class="cell" data-execution_count="18">
+<div id="ec20efb1" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>f_C <span class="op">=</span> <span class="fl">261.63</span>                     <span class="co"># C4 (any starting note gives the same cents)</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>names <span class="op">=</span> [<span class="st">"G"</span>, <span class="st">"D"</span>, <span class="st">"A"</span>, <span class="st">"E"</span>, <span class="st">"B"</span>, <span class="st">"F#"</span>, <span class="st">"C#"</span>, <span class="st">"G#"</span>, <span class="st">"D#"</span>, <span class="st">"A#"</span>, <span class="st">"E#"</span>, <span class="st">"B#"</span>]</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>fifths <span class="op">=</span> stack_fifths(f_C)</span>
@@ -873,7 +874,7 @@ f_n = f_C \left(\tfrac{3}{2}\right)^{n} 2^{-m_n}
 <p><em>Ask yourself:</em> how many times did your <code>while</code> loop divide by 2 in total, over the 12 fifths?</p>
 <button type="button" class="q-next" data-next="q5-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q5-takehome" class="q-panel q-panel-takehome" aria-labelledby="q5-tab-takehome" role="tabpanel">
+<div id="q5-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q5-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Twelve pure fifths miss seven octaves by 23.46 cents: the Pythagorean comma. No tuning can keep all fifths pure.</p>
 </div>
@@ -886,13 +887,13 @@ f_n = f_C \left(\tfrac{3}{2}\right)^{n} 2^{-m_n}
 </div>
 <div id="q6" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q6-tab-context" aria-controls="q6-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q6-tab-todo" aria-controls="q6-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q6-tab-yourcode" aria-controls="q6-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q6-tab-validate" aria-controls="q6-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q6-tab-takehome" aria-controls="q6-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q6-context" class="q-panel q-panel-context" aria-labelledby="q6-tab-context" role="tabpanel">
+<div id="q6-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q6-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>12-TET spreads the comma over the 12 fifths: a fifth is 7 semitones, the ratio <span class="math inline">\(2^{7/12}\)</span>, slightly narrower than <span class="math inline">\(3/2\)</span>. Two notes whose frequencies are close but not equal <em>beat</em>: the loudness swells and fades at the difference of their frequencies.</p>
 <p>Lecture: <a href="handout.html#twelve-fifths-almost-make-seven-octaves">twelve fifths almost make seven octaves</a>, <a href="handout.html#equal-temperament-the-comma-spread-over-all-12-fifths">equal temperament</a>.</p>
 <button type="button" class="q-next" data-next="q6-tab-todo">Next: What to do →</button>
 </div>
-<div id="q6-todo" class="q-panel q-panel-todo" aria-labelledby="q6-tab-todo" role="tabpanel">
+<div id="q6-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q6-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Compute the ratio <code>fifth_12tet</code>.</li>
@@ -901,17 +902,17 @@ f_n = f_C \left(\tfrac{3}{2}\right)^{n} 2^{-m_n}
 </ol>
 <button type="button" class="q-next" data-next="q6-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q6-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q6-tab-yourcode" role="tabpanel">
+<div id="q6-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q6-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <p>Given: <code>note</code>, one note of your synthesiser (harmonics <span class="math inline">\(a_k = 1/k\)</span> up to <span class="math inline">\(k = 8\)</span>, ADSR envelope).</p>
-<div id="538a9b2c" class="cell" data-execution_count="19">
+<div id="a1e12fdb" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> note(f, dur<span class="op">=</span><span class="fl">2.0</span>):</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""One note of your synthesiser: harmonics 1 to 8 (a_k = 1/k), ADSR envelope."""</span></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> harmonic_sum(f, <span class="dv">1</span> <span class="op">/</span> k[:<span class="dv">8</span>], dur) <span class="op">*</span> adsr(dur, attack<span class="op">=</span><span class="fl">0.03</span>, decay<span class="op">=</span><span class="fl">0.1</span>, sustain<span class="op">=</span><span class="fl">0.8</span>, release<span class="op">=</span><span class="fl">0.2</span>)</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>A3 <span class="op">=</span> <span class="fl">220.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="331dfb2a" class="cell your-turn" data-execution_count="20">
+<div id="96856a57" class="cell your-turn" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fifth_12tet <span class="op">=</span> ...   <span class="co"># your code: the ratio of the 12-TET fifth</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>pure <span class="op">=</span> ...          <span class="co"># your code: note(A3) + the note a pure fifth above</span></span>
@@ -920,10 +921,10 @@ f_n = f_C \left(\tfrac{3}{2}\right)^{n} 2^{-m_n}
 </div>
 <button type="button" class="q-next" data-next="q6-tab-validate">Next: Check →</button>
 </div>
-<div id="q6-validate" class="q-panel q-panel-validate" aria-labelledby="q6-tab-validate" role="tabpanel">
+<div id="q6-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q6-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="67665c69" class="cell" data-execution_count="22">
+<div id="4b315276" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>gap <span class="op">=</span> cents(<span class="dv">1</span>, <span class="dv">3</span> <span class="op">/</span> <span class="dv">2</span>) <span class="op">-</span> cents(<span class="dv">1</span>, fifth_12tet)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"12-TET fifth: </span><span class="sc">{</span>cents(<span class="dv">1</span>, fifth_12tet)<span class="sc">:.2f}</span><span class="ss"> cents, </span><span class="sc">{</span>gap<span class="sc">:.2f}</span><span class="ss"> cents narrower than pure"</span>)</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>play([pure, tet], label<span class="op">=</span><span class="st">"pure fifth, then 12-TET fifth"</span>)</span>
@@ -970,9 +971,9 @@ pure fifth, then 12-TET fifth</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q6-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q6-takehome" class="q-panel q-panel-takehome" aria-labelledby="q6-tab-takehome" role="tabpanel">
+<div id="q6-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q6-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
-<p>12-TET makes every fifth 1.96 cents narrow, too little to hear. The whole comma, 23.46 cents, is heard as beats.</p>
+<p>12-TET makes every fifth 1.96 cents narrow, too little to hear, but the whole comma, 23.46 cents, is heard.</p>
 </div>
 </div>
 <details class="going-further extension">
@@ -980,12 +981,12 @@ pure fifth, then 12-TET fifth</code></pre>
 <strong>Extension</strong> — The 12 fifths in Pythagorean tuning and in Werckmeister III
 </summary>
 <div class="going-further-body">
-<p>Lecture: <a href="handout.html#where-to-put-the-comma">where to put the comma?</a>. Each tuning gives the 12 fifths of the circle (C–G, G–D, …, F–C) sizes that sum to 7 octaves, 8400 cents.</p>
+<p>Lecture: <a href="handout.html#where-to-put-the-comma">where to put the comma?</a>. Each tuning gives the 12 fifths of the circle (C–G, G–D, …, F–C), and their gaps sum to 7 octaves, 8400 cents.</p>
 <ul>
 <li><em>Pythagorean</em>: eleven pure fifths (701.96 cents); the twelfth, G<span class="math inline">\(\sharp\)</span>–E<span class="math inline">\(\flat\)</span> (the ninth of the circle from C), takes what is left.</li>
 <li><em>Werckmeister III</em>: C–G, G–D, D–A and B–F<span class="math inline">\(\sharp\)</span> are narrowed by a quarter of the comma; the other eight are pure <span class="citation" data-cites="barbour1951tuning">(<a href="#ref-barbour1951tuning" role="doc-biblioref">Barbour 1951</a>)</span>.</li>
 </ul>
-<p>Write the 12 sizes of each tuning in an array, check that each array sums to 8400, and play the circle: for each fifth, <code>note(A3) + note(A3 * 2 ** (size / 1200))</code>. Which fifth howls in the Pythagorean circle, and by how many cents is it narrower than a pure fifth?</p>
+<p>Write the 12 gaps in each tuning in an array, check that each array sums to 8400, and play the circle: for each fifth, <code>note(A3) + note(A3 * 2 ** (size / 1200))</code>. Which fifth howls in the Pythagorean circle, and by how many cents is it narrower than a pure fifth?</p>
 </div>
 </details>
 </section>
@@ -1003,7 +1004,7 @@ pure fifth, then 12-TET fifth</code></pre>
 </div>
 <div id="q7" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q7-tab-context" aria-controls="q7-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q7-tab-todo" aria-controls="q7-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q7-tab-yourcode" aria-controls="q7-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q7-tab-validate" aria-controls="q7-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q7-tab-takehome" aria-controls="q7-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q7-context" class="q-panel q-panel-context" aria-labelledby="q7-tab-context" role="tabpanel">
+<div id="q7-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q7-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>MIDI numbers the piano keys: A4 = 440 Hz is note 69; one semitone is <span class="math inline">\(+1\)</span>, one octave <span class="math inline">\(+12\)</span> <span class="citation" data-cites="mma1996midi">(<a href="#ref-mma1996midi" role="doc-biblioref">MIDI Manufacturers Association 1996</a>)</span>.</p>
 <div class="box">
@@ -1014,7 +1015,7 @@ p = 69 + 12 \log_2\frac{f}{440} \qquad\Longleftrightarrow\qquad f = 440 \cdot 2^
 <p>Lecture: <a href="handout.html#midi-numbers-the-piano-keys">MIDI numbers the piano keys</a>.</p>
 <button type="button" class="q-next" data-next="q7-tab-todo">Next: What to do →</button>
 </div>
-<div id="q7-todo" class="q-panel q-panel-todo" aria-labelledby="q7-tab-todo" role="tabpanel">
+<div id="q7-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q7-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>midi_to_hz</code> and <code>hz_to_midi</code> (one line each).</li>
@@ -1022,9 +1023,9 @@ p = 69 + 12 \log_2\frac{f}{440} \qquad\Longleftrightarrow\qquad f = 440 \cdot 2^
 </ol>
 <button type="button" class="q-next" data-next="q7-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q7-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q7-tab-yourcode" role="tabpanel">
+<div id="q7-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q7-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="ed15cb57" class="cell your-turn" data-execution_count="23">
+<div id="86ced193" class="cell your-turn" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> midi_to_hz(p):</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1033,10 +1034,10 @@ p = 69 + 12 \log_2\frac{f}{440} \qquad\Longleftrightarrow\qquad f = 440 \cdot 2^
 </div>
 <button type="button" class="q-next" data-next="q7-tab-validate">Next: Check →</button>
 </div>
-<div id="q7-validate" class="q-panel q-panel-validate" aria-labelledby="q7-tab-validate" role="tabpanel">
+<div id="q7-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q7-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="0d8eac3b" class="cell" data-execution_count="25">
+<div id="32f78770" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> [<span class="dv">69</span>, <span class="dv">60</span>, <span class="dv">81</span>, <span class="dv">48</span>]:</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"p = </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>midi_to_hz(p)<span class="sc">:7.2f}</span><span class="ss"> Hz"</span>)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"445 Hz: p = </span><span class="sc">{</span>hz_to_midi(<span class="dv">445</span>)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1053,7 +1054,7 @@ p = 48:  130.81 Hz
 </div>
 <button type="button" class="q-next" data-next="q7-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q7-takehome" class="q-panel q-panel-takehome" aria-labelledby="q7-tab-takehome" role="tabpanel">
+<div id="q7-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q7-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>A MIDI number is a pitch on a semitone scale: <span class="math inline">\(+1\)</span> per semitone, <span class="math inline">\(+12\)</span> per octave, 69 for A4 = 440 Hz.</p>
 </div>
@@ -1066,26 +1067,26 @@ p = 48:  130.81 Hz
 </div>
 <div id="q8" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q8-tab-context" aria-controls="q8-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q8-tab-todo" aria-controls="q8-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode q-tab-empty" id="q8-tab-yourcode" aria-controls="q8-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code (none)</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q8-tab-validate" aria-controls="q8-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q8-tab-takehome" aria-controls="q8-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q8-context" class="q-panel q-panel-context" aria-labelledby="q8-tab-context" role="tabpanel">
+<div id="q8-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q8-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The file holds the first eight bars of the <em>Ode to Joy</em> (Beethoven, public domain): the melody of the lecture, and a bass line written for the lab. A MIDI file stores <em>note on</em> and <em>note off</em> messages; <code>pretty_midi</code> turns them into notes with a start and an end in seconds, a note number <span class="math inline">\(p\)</span> (<code>pitch</code>) and a velocity <span class="citation" data-cites="raffel2014prettymidi">(<a href="#ref-raffel2014prettymidi" role="doc-biblioref">Raffel and Ellis 2014</a>)</span>.</p>
 <p>Lecture: <a href="handout.html#what-a-midi-file-contains">what a MIDI file contains</a>.</p>
 <button type="button" class="q-next" data-next="q8-tab-todo">Next: What to do →</button>
 </div>
-<div id="q8-todo" class="q-panel q-panel-todo" aria-labelledby="q8-tab-todo" role="tabpanel">
+<div id="q8-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q8-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <p>Nothing to write: run the cell of <strong>Check</strong>, and look at what a note is made of.</p>
 <button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
 </div>
-<div id="q8-yourcode" class="q-panel q-panel-yourcode q-panel-empty" aria-labelledby="q8-tab-yourcode" role="tabpanel">
+<div id="q8-yourcode" class="q-panel q-panel-yourcode q-panel-empty" role="tabpanel" aria-labelledby="q8-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <p><strong>Nothing to code in this question.</strong> Go to <strong>Check</strong> and run its cell.</p>
 <button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
 </div>
-<div id="q8-validate" class="q-panel q-panel-validate" aria-labelledby="q8-tab-validate" role="tabpanel">
+<div id="q8-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q8-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="b7a889c1" class="cell" data-execution_count="26">
+<div id="a0374c15" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pretty_midi</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>pm <span class="op">=</span> pretty_midi.PrettyMIDI(DATA <span class="op">+</span> <span class="st">"ode_to_joy.mid"</span>)</span>
@@ -1120,7 +1121,7 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q8-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q8-takehome" class="q-panel q-panel-takehome" aria-labelledby="q8-tab-takehome" role="tabpanel">
+<div id="q8-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q8-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>A MIDI note is four numbers: start, end, pitch, velocity. No sound in it.</p>
 </div>
@@ -1133,7 +1134,7 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 </div>
 <div id="q9" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q9-tab-context" aria-controls="q9-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q9-tab-todo" aria-controls="q9-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q9-tab-yourcode" aria-controls="q9-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q9-tab-validate" aria-controls="q9-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q9-tab-takehome" aria-controls="q9-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q9-context" class="q-panel q-panel-context" aria-labelledby="q9-tab-context" role="tabpanel">
+<div id="q9-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q9-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>To play the file, each MIDI note becomes one note of your synthesiser, scaled by its velocity <span class="math inline">\(v\)</span> and placed at its start time:</p>
 <div class="box">
@@ -1143,7 +1144,7 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q9-tab-todo">Next: What to do →</button>
 </div>
-<div id="q9-todo" class="q-panel q-panel-todo" aria-labelledby="q9-tab-todo" role="tabpanel">
+<div id="q9-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q9-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Complete the loop of <code>render</code> (three or four lines): for each note, compute its frequency and its duration, synthesise it with <code>harmonic_sum</code> and <code>adsr</code>, and add it into <code>out</code> at its start time.</li>
@@ -1151,9 +1152,9 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 </ol>
 <button type="button" class="q-next" data-next="q9-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q9-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q9-tab-yourcode" role="tabpanel">
+<div id="q9-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q9-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="ff64298f" class="cell your-turn" data-execution_count="27">
+<div id="c8b4a393" class="cell your-turn" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> render(notes, amps, tail<span class="op">=</span><span class="fl">0.5</span>, <span class="op">**</span>envelope):</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""One synthesised note per MIDI note, added at its start time.</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="co">    envelope: the arguments of adsr (attack, decay, sustain, release)."""</span></span>
@@ -1162,13 +1163,13 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 <span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>        ...  <span class="co"># your code</span></span>
 <span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Hint: <code>add_at(out, x, n.start)</code> adds the note <code>x</code> into <code>out</code> at the time <code>n.start</code>.</p>
+<p>Hint: <code>out</code> starts as a silence as long as the song; <code>add_at(out, x, n.start)</code> adds the note <code>x</code> into <code>out</code> at the time <code>n.start</code>.</p>
 <button type="button" class="q-next" data-next="q9-tab-validate">Next: Check →</button>
 </div>
-<div id="q9-validate" class="q-panel q-panel-validate" aria-labelledby="q9-tab-validate" role="tabpanel">
+<div id="q9-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q9-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it. The shortest notes last 0.225 s, so the envelope must be shorter than that.</p>
-<div id="6a68011e" class="cell" data-execution_count="29">
+<div id="b48404b9" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>env <span class="op">=</span> <span class="bu">dict</span>(attack<span class="op">=</span><span class="fl">0.02</span>, decay<span class="op">=</span><span class="fl">0.05</span>, sustain<span class="op">=</span><span class="fl">0.8</span>, release<span class="op">=</span><span class="fl">0.06</span>)</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>song <span class="op">=</span> render(notes, clarinet_amps, <span class="op">**</span>env)</span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>plot_wave(song)</span>
@@ -1201,7 +1202,7 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q9-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q9-takehome" class="q-panel q-panel-takehome" aria-labelledby="q9-tab-takehome" role="tabpanel">
+<div id="q9-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q9-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Rendering a MIDI file is a loop: one synthesised note per MIDI note, added at its start time.</p>
 </div>
@@ -1214,12 +1215,12 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 </div>
 <div id="q10" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q10-tab-context" aria-controls="q10-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q10-tab-todo" aria-controls="q10-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q10-tab-yourcode" aria-controls="q10-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q10-tab-validate" aria-controls="q10-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q10-tab-takehome" aria-controls="q10-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q10-context" class="q-panel q-panel-context" aria-labelledby="q10-tab-context" role="tabpanel">
+<div id="q10-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q10-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
-<p>The MIDI file says what to play and when; your synthesiser decides what it sounds like. Change the synthesiser, or the notes, and listen.</p>
+<p>The MIDI file says what to play and when, and your synthesiser decides what it sounds like. Change the synthesiser, or the notes, and listen.</p>
 <button type="button" class="q-next" data-next="q10-tab-todo">Next: What to do →</button>
 </div>
-<div id="q10-todo" class="q-panel q-panel-todo" aria-labelledby="q10-tab-todo" role="tabpanel">
+<div id="q10-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q10-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <p>Render the same notes twice more (one line each):</p>
 <ol type="1">
@@ -1229,9 +1230,9 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 <p>Then run <strong>Check</strong>.</p>
 <button type="button" class="q-next" data-next="q10-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q10-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q10-tab-yourcode" role="tabpanel">
+<div id="q10-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q10-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="46c36fbf" class="cell your-turn" data-execution_count="30">
+<div id="1e5ad045" class="cell your-turn" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>song_plucked <span class="op">=</span> ...      <span class="co"># your code</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>notes_up <span class="op">=</span> ...          <span class="co"># your code</span></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>song_up <span class="op">=</span> render(notes_up, clarinet_amps, <span class="op">**</span>env)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1239,10 +1240,10 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 <p>Hint: <code>pretty_midi.Note(n.velocity, n.pitch + 7, n.start, n.end)</code> is the note <code>n</code>, 7 semitones up; build the list with one per note.</p>
 <button type="button" class="q-next" data-next="q10-tab-validate">Next: Check →</button>
 </div>
-<div id="q10-validate" class="q-panel q-panel-validate" aria-labelledby="q10-tab-validate" role="tabpanel">
+<div id="q10-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q10-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="1d8e68d1" class="cell" data-execution_count="32">
+<div id="03b7b8a2" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>play(song_plucked, label<span class="op">=</span><span class="st">"same file, another instrument"</span>)</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>play(song_up, label<span class="op">=</span><span class="st">"same instrument, every note 7 semitones higher"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1276,7 +1277,7 @@ Note(start=1.000000, end=1.450000, pitch=65, velocity=96)</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q10-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q10-takehome" class="q-panel q-panel-takehome" aria-labelledby="q10-tab-takehome" role="tabpanel">
+<div id="q10-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q10-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>MIDI holds no sound: changing <code>amps</code> and the envelope changes the instrument without touching the file.</p>
 </div>

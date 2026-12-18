@@ -155,7 +155,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">S2 – Digitising sound</h1>
-  <p class="subtitle">Sampling, quantisation, time-frequency</p>
+  <p class="subtitle">Sampling, quantisation, and time-frequency representations</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -234,12 +234,12 @@ Total: about 72 min (28 content slides incl. 2 memes and 6 recaps, 4 live demos,
 \]</span></p>
 </div>
 </section>
-<section id="a-signal-and-a-converter" class="slide level2">
-<h2>A signal and a converter</h2>
-<p>In S1, the sound was a continuous, analog signal.<br>
-But computers ask for quantised numbers (digital signals).</p>
+<section id="analog-to-digital-converter" class="slide level2">
+<h2>Analog-to-digital converter</h2>
+<p>In S1, we saw sound as a continuous, analog signal.<br>
+But computers ask for quantised numbers (digital signals)!</p>
 
-<img data-src="figures/chain_1.svg" style="width:85.0%" class="r-stretch quarto-figure-center"><p class="caption">The simplest chain: an analog signal, a converter, a digital signal <span class="citation" data-cites="pohlmann2011principles">(<a href="#/references" role="doc-biblioref" onclick="">Pohlmann 2011</a>)</span>.</p><p>The <strong>converter</strong> (ADC, analogue-to-digital converter) measures the voltage at regular instants, and writes each value as a number.</p>
+<img data-src="figures/chain_1.svg" style="width:85.0%" class="r-stretch quarto-figure-center"><p class="caption">The simplest chain: an analog signal, a converter, a digital signal <span class="citation" data-cites="pohlmann2011principles">(<a href="#/references" role="doc-biblioref" onclick="">Pohlmann 2011</a>)</span>.</p><p>The <strong>converter</strong> (ADC, analog-to-digital converter) measures the voltage at regular instants, and writes each value as a number.</p>
 <div class="listen">
 <p>Running example: Brahms, <em>Hungarian Dance No.&nbsp;5</em> <span class="citation" data-cites="mcfee2015librosa">(<a href="#/references" role="doc-biblioref" onclick="">McFee et al. 2015</a>)</span>. <audio controls="" src="sounds/brahms_excerpt.flac"></audio></p>
 </div>
@@ -257,7 +257,7 @@ But computers ask for quantised numbers (digital signals).</p>
 <section id="what-happens-when-f_s-is-too-low" class="slide level2">
 <h2>What happens when <span class="math inline">\(f_s\)</span> is too low?</h2>
 <p>The converter keeps <span class="math inline">\(x[n] = x(nT_s)\)</span>; <span class="math inline">\(f_s = 1/T_s\)</span> is the <strong>sampling rate</strong>.</p>
-<iframe class="demo" src="../../demos/aliasing.html" style="height:345px">
+<iframe class="demo" src="../../demos/aliasing.html">
 </iframe>
 <p><em>Let’s see:</em> raise <span class="math inline">\(f\)</span> slowly above <span class="math inline">\(f_s/2\)</span> while it plays.</p>
 <div class="note">
@@ -296,7 +296,7 @@ But computers ask for quantised numbers (digital signals).</p>
 <section id="below-f_s2-the-samples-lose-nothing" class="slide level2 continued">
 <h2>Below <span class="math inline">\(f_s/2\)</span>, the samples lose nothing</h2>
 <div class="box">
-<p><strong>Sampling theorem.</strong> If <span class="math inline">\(x(t)\)</span> contains no frequency at or above <span class="math inline">\(f_s/2\)</span> (the <strong>Nyquist frequency</strong>), the samples determine <span class="math inline">\(x(t)\)</span> exactly, with an ideal rebuild (<span class="math inline">\(\rightarrow\)</span> <em>Going further</em>) <span class="citation" data-cites="shannon1949communication nyquist1928certain">(<a href="#/references" role="doc-biblioref" onclick="">Shannon 1949</a>; <a href="#/references" role="doc-biblioref" onclick="">Nyquist 1928</a>)</span>.</p>
+<p><strong>Nyquist–Shannon sampling theorem.</strong> If <span class="math inline">\(x(t)\)</span> contains no frequency at or above <span class="math inline">\(f_s/2\)</span> (the <strong>Nyquist frequency</strong>), the samples determine <span class="math inline">\(x(t)\)</span> exactly, with an ideal rebuild (<span class="math inline">\(\rightarrow\)</span> <em>Going further</em>) <span class="citation" data-cites="shannon1949communication nyquist1928certain">(<a href="#/references" role="doc-biblioref" onclick="">Shannon 1949</a>; <a href="#/references" role="doc-biblioref" onclick="">Nyquist 1928</a>)</span>.</p>
 </div>
 
 <img data-src="figures/chain_2.svg" style="width:75.0%" class="r-stretch quarto-figure-center"><p class="caption">The chain so far: above <span class="math inline">\(f_s/2\)</span>, tones fold back, so a low-pass filter removes them first.</p><p>Time is now discrete. The amplitude is not: each sample is still a real number.</p>
@@ -323,7 +323,7 @@ But computers ask for quantised numbers (digital signals).</p>
 <section id="rounding-to-2b-levels-hear-the-bits" class="slide level2">
 <h2>Rounding to <span class="math inline">\(2^b\)</span> levels: hear the bits</h2>
 <p><span class="math inline">\(b\)</span> bits: <span class="math inline">\(2^b\)</span> levels in <span class="math inline">\([-1, 1)\)</span>, a step <span class="math inline">\(\Delta = 2/2^b\)</span>, an error within <span class="math inline">\(\pm\Delta/2\)</span>.</p>
-<iframe class="demo" src="../../demos/quantisation.html" style="height:390px">
+<iframe class="demo" src="../../demos/quantisation.html">
 </iframe>
 <p><em>Let’s see:</em> 3 bits, then add bits one by one while it plays.</p>
 <div class="note">
@@ -391,8 +391,8 @@ clipped
 <h1>Seeing frequencies: the DFT</h1>
 
 </section>
-<section id="we-have-the-numbers-where-are-the-notes" class="slide level2">
-<h2>We have the numbers: where are the notes?</h2>
+<section id="we-have-the-numbers-but-where-are-the-notes" class="slide level2">
+<h2>We have the numbers, but where are the notes?</h2>
 <p>The computer now holds <span class="math inline">\(x[n]\)</span>. But pitch, harmonics and timbre (S1) live in the <strong>frequencies</strong>, and the waveform hides them.</p>
 
 <img data-src="figures/numbers_to_frequencies.svg" style="width:100.0%" class="r-stretch quarto-figure-center"><p class="caption">40 ms of the running example.</p></section>
@@ -405,7 +405,7 @@ clipped
 <section id="which-sinusoids-sweep-a-probe" class="slide level2">
 <h2>Which sinusoids? Sweep a probe</h2>
 <p>Multiply the frame by a <strong>probe</strong> cosine, add the products: large if the frame contains its frequency.</p>
-<iframe class="demo" src="../../demos/dft-probe.html" style="height:425px">
+<iframe class="demo" src="../../demos/dft-probe.html">
 </iframe>
 </section>
 <section id="from-cosine-probes-dct-to-the-dft" class="slide level2">
@@ -439,8 +439,8 @@ X[k] = \sum_{n=0}^{N-1} x[n]\, \e^{-2\pi \j k n / N}, \qquad \text{probe } k \te
 <p><span class="math inline">\(|X[k]|\)</span>: the amplitude, whatever the phase; the angle of <span class="math inline">\(X[k]\)</span>: the phase.</p>
 </div>
 </section>
-<section id="a-dft-says-which-frequencies-not-when" class="slide level2 continued">
-<h2>A DFT says which frequencies, not when</h2>
+<section id="a-dft-says-which-frequencies-but-not-when" class="slide level2 continued">
+<h2>A DFT says which frequencies, but not when</h2>
 <div class="box">
 <p>The DFT measures how much of each bin frequency <span class="math inline">\(k f_s/N\)</span> the frame contains.</p>
 </div>
@@ -511,7 +511,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}
 </section>
 <section id="time-or-frequency-never-both-sharp" class="slide level2">
 <h2>Time or frequency: never both sharp</h2>
-<iframe class="demo" src="../../demos/stft-tradeoff.html" style="height:350px">
+<iframe class="demo" src="../../demos/stft-tradeoff.html">
 </iframe>
 <div class="box">
 <p><strong>Uncertainty principle.</strong> For any window, <span class="math inline">\(\sigma_t\, \sigma_f \geq 1/(4\pi)\)</span> (<span class="math inline">\(\sigma_t\)</span>: spread in time, <span class="math inline">\(\sigma_f\)</span>: spread in frequency) <span class="citation" data-cites="gabor1946theory">(<a href="#/references" role="doc-biblioref" onclick="">Gabor 1946</a>)</span>.</p>
@@ -670,16 +670,12 @@ Shannon, Claude E. 1949. <span>“Communication in the Presence of Noise.”</sp
 
 
 <script>
-(function () {
-  function hide(f) {
-    try { f.contentDocument.querySelectorAll('.try').forEach(function (e) { e.style.display = 'none'; }); }
-    catch (e) { /* cross-origin: leave it */ }
-  }
-  document.querySelectorAll('.reveal iframe').forEach(function (f) {
-    f.addEventListener('load', function () { hide(f); });
-    hide(f);
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-})();
+});
 </script>
 
 <script>

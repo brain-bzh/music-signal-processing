@@ -64,7 +64,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1cfe89a63d792a7f67b726ca8ac25043.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -573,8 +573,11 @@ r[\tau] = \sum_{n} \underbrace{x[n]}_{\text{the note}} \times \underbrace{x[n + 
 \]</span></p>
 <p>searched between the shortest and longest expected periods (here 1 to 20 ms). In practice, <span class="math inline">\(r\)</span> is computed with two FFTs: it is the inverse DFT of <span class="math inline">\(|X[k]|^2\)</span>, with enough zero-padding <span class="citation" data-cites="rabiner1977use wiki_autocorrelation">(<a href="#ref-rabiner1977use" role="doc-biblioref">Rabiner 1977</a>; <a href="#ref-wiki_autocorrelation" role="doc-biblioref">Wikipedia contributors, n.d.-a</a>)</span>.</p>
 <p>On the E3 frame, where the highest DFT peak was <span class="math inline">\(2f_0\)</span>, the autocorrelation peaks at <span class="math inline">\(T_0\)</span>: the right note.</p>
-<iframe class="demo" src="../../demos/autocorrelation.html" style="height:355px">
+<iframe class="demo" src="../../demos/autocorrelation.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> drag the lag <span class="math inline">\(\tau\)</span> slowly from 0 to 20 ms, with the guitar, then the sine. The copy lines up with the note at <span class="math inline">\(\tau = T_0 \approx 6.07\)</span> ms, where <span class="math inline">\(r\)</span> has its first peak, and again at <span class="math inline">\(2T_0\)</span> and <span class="math inline">\(3T_0\)</span>.</p>
+</div>
 </section>
 <section id="octave-errors-yin-takes-the-first-dip" class="level3" data-number="3.4">
 <h3 data-number="3.4" class="anchored" data-anchor-id="octave-errors-yin-takes-the-first-dip"><span class="header-section-number">3.4</span> Octave errors: YIN takes the first dip</h3>
@@ -707,8 +710,11 @@ d'[\tau] = \frac{d[\tau]}{\underbrace{\tfrac{1}{\tau} \sum_{j=1}^{\tau} d[j]}_{\
 \]</span></p>
 <p>with <span class="math inline">\(W\)</span> frames on each side (<span class="math inline">\(\pm 0.1\)</span> s here), and merges peaks closer than 50 ms. The moving average adapts to the context: in a loud, busy passage, a peak must stand out more.</p>
 <p>The threshold <span class="math inline">\(\delta\)</span> is a choice. Too low, small bumps become onsets: at <span class="math inline">\(\delta = 0.02\)</span>, 13 false onsets, most in the ringing chord. Too high, soft notes are missed: at <span class="math inline">\(\delta = 0.3\)</span>, only 4 of the 20 onsets remain. We keep <span class="math inline">\(\delta = 0.1\)</span>: 18 onsets found, 1 false onset.</p>
-<iframe class="demo" src="../../demos/onset-picking.html" style="height:390px">
+<iframe class="demo" src="../../demos/onset-picking.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> play the piano, then lower <span class="math inline">\(\delta\)</span> to 0.02: extra ticks appear in the ringing chord. Raise it to 0.3: the soft notes lose their tick.</p>
+</div>
 <div class="box">
 <p>An onset is where new frequencies appear: spectral flux, then peak picking.</p>
 </div>
@@ -815,7 +821,10 @@ r[\tau] = \sum_m \nu[m] \times \nu[m + \tau].
 </tr>
 </tbody>
 </table>
-<p>The demo shows five reference onsets and five estimates: an estimate is correct when it falls in the shaded window of a reference, and each reference validates one estimate only. With a tolerance of 0, no estimate is correct; at <span class="math inline">\(\pm 50\)</span> ms, two are; with a huge tolerance, almost every estimate is correct, even far from any note, and the score says nothing. <iframe class="demo" src="../../demos/tolerance.html" style="height:315px"></iframe></p>
+<p>The demo shows five reference onsets and five estimates: an estimate is correct when it falls in the shaded window of a reference, and each reference validates one estimate only. With a tolerance of 0, no estimate is correct; at <span class="math inline">\(\pm 50\)</span> ms, two are; with a huge tolerance, almost every estimate is correct, even far from any note, and the score says nothing. <iframe class="demo" src="../../demos/tolerance.html"></iframe></p>
+<div class="try">
+<p><strong>Try:</strong> move the tolerance from 0 to 250 ms and watch which estimates turn green. Which estimates become correct, and when does an estimate start to “steal” a reference it should not? Press Play to hear the references (low tick, left) and the estimates (high tick, right).</p>
+</div>
 <p>Tempo has a second score, because listeners often disagree by a factor 2 <span class="citation" data-cites="mckinney2007evaluation">(<a href="#ref-mckinney2007evaluation" role="doc-biblioref">McKinney et al. 2007</a>)</span>:</p>
 <ul>
 <li><em>Accuracy 1</em>: correct if within 4 % of the reference tempo;</li>
@@ -852,8 +861,11 @@ P = \frac{TP}{TP + FP}, \qquad R = \frac{TP}{TP + FN}, \qquad F = \frac{2PR}{P +
 <section id="precision-or-recall" class="level3" data-number="6.3">
 <h3 data-number="6.3" class="anchored" data-anchor-id="precision-or-recall"><span class="header-section-number">6.3</span> Precision or recall?</h3>
 <p>The demo now evaluates the detector on a harder recording: another passage of the piano piece (chords and a bass line, 6 s, 15 onsets), in the simulated hall of S3, with noise 20 dB below the music (hall and noise are a placeholder; the onsets are exact). Reverberation smears the attacks and noise adds bumps to the flux: no threshold is good everywhere.</p>
-<iframe class="demo" src="../../demos/onset-picking.html?eval" style="height:390px">
+<iframe class="demo" src="../../demos/onset-picking.html?eval">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> move <span class="math inline">\(\delta\)</span> from 0 to 0.2 on the piano in a hall: the dot moves along the precision-recall curve. Which <span class="math inline">\(\delta\)</span> would you report? Then compare the AUC of the two recordings.</p>
+</div>
 <ul>
 <li><span class="math inline">\(\delta = 0\)</span>: 14 of 15 onsets found, with 57 false positives (<span class="math inline">\(P = 0.20\)</span>, <span class="math inline">\(R = 0.93\)</span>).</li>
 <li><span class="math inline">\(\delta = 0.05\)</span>: <span class="math inline">\(P = 0.52\)</span>, <span class="math inline">\(R = 0.80\)</span>, <span class="math inline">\(F = 0.63\)</span>.</li>
@@ -1054,24 +1066,12 @@ Wikipedia contributors. n.d.-b. <em>Wavelet</em>. Wikipedia, The Free Encycloped
 
 
 <script>
-(function () {
-  function fit(f) {
-    try {
-      var d = f.contentDocument; if (!d || !d.body) return;
-      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
-    } catch (e) { /* cross-origin: keep the height set in the source */ }
-  }
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
   document.querySelectorAll('iframe.demo').forEach(function (f) {
-    f.addEventListener('load', function () {
-      fit(f);
-      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
-    });
-    fit(f);
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-  document.querySelectorAll('details').forEach(function (d) {
-    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
-  });
-})();
+});
 </script>
 
 <script>

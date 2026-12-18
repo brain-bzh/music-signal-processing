@@ -20,7 +20,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="300" style="height:300px"></canvas>
-<div class="try"><b>Try:</b> the demo rounds a pure tone at half of full scale to b bits; the error is drawn below, at the same scale as the tone. Play at 3 bits: there are only 8 levels, the stored values form a coarse staircase, and the tone buzzes. Add bits one by one while it plays: each bit doubles the number of levels and halves the error, and the buzz fades; around 10 bits, the error is too small to see.<span id="trydith" style="display:none"> Then go back to 3 bits and switch the dither on: the buzz becomes a hiss, and the tone remains.</span></div>
 <script src="_live-engine.js"></script>
 <script>
 const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
@@ -60,8 +59,9 @@ function update() {
   g.fillStyle = '#d9480f'; g.fillText('error Q(x) − x (same scale)', 12, H * 0.66);
   Live.set({ partials: [[F, A]], quant: [b, dither], post: 1 });
 }
-if (/[?&]dither\b/.test(location.search)) { $('dith').style.display = ''; $('trydith').style.display = ''; }
+if (/[?&]dither\b/.test(location.search)) { $('dith').style.display = ''; }
 $('dith').onclick = () => { dither = !dither; update(); };
 Live.bind($('play'));
 $('b').oninput = update; update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

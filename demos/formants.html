@@ -22,7 +22,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="290" style="height:290px"></canvas>
-<div class="try"><b>Try:</b> play /a/ and, while it plays, drag F<sub>1</sub> down and F<sub>2</sub> up (sliders, or click in the vowel chart): /a/ turns into /i/. Switch the vocal-tract filter off: only the buzzing source remains, the same for every vowel. Switch it on again and move f<sub>0</sub>: the comb slides under a fixed envelope, and the vowel stays.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');
@@ -57,4 +56,5 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const F=V[b.data
 $('filt').onclick=()=>{filterOn=!filterOn; update();};
 Live.bind($('play'));
 ['F1','F2','F3','f'].forEach(id=>$(id).oninput=update); update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

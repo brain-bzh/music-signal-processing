@@ -99,7 +99,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8afc3b983272e8ff265bf9ee817e5214.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7016efa5a52584d253e51a29abfa0627.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -261,15 +261,15 @@ window.Quarto = {
   <li><a href="#hear-aliasing" id="toc-hear-aliasing" class="nav-link" data-scroll-target="#hear-aliasing">2.1 Hear aliasing</a></li>
   <li><a href="#requantise-and-measure-the-snr" id="toc-requantise-and-measure-the-snr" class="nav-link" data-scroll-target="#requantise-and-measure-the-snr">2.2 Requantise and measure the SNR</a></li>
   </ul></li>
-  <li><a href="#ex3" id="toc-ex3" class="nav-link" data-scroll-target="#ex3">Exercise 3: The DFT and the window length</a>
+  <li><a href="#ex3" id="toc-ex3" class="nav-link" data-scroll-target="#ex3">Exercise 3: The DFT</a>
   <ul class="collapse">
   <li><a href="#the-dft-from-its-probes" id="toc-the-dft-from-its-probes" class="nav-link" data-scroll-target="#the-dft-from-its-probes">3.1 The DFT from its probes</a></li>
-  <li><a href="#two-notes-114-hz-apart-how-long-a-frame" id="toc-two-notes-114-hz-apart-how-long-a-frame" class="nav-link" data-scroll-target="#two-notes-114-hz-apart-how-long-a-frame">3.2 Two notes 114 Hz apart: how long a frame?</a></li>
   </ul></li>
   <li><a href="#ex4" id="toc-ex4" class="nav-link" data-scroll-target="#ex4">Exercise 4: STFT and spectrogram</a>
   <ul class="collapse">
   <li><a href="#the-spectrogram-of-the-running-example" id="toc-the-spectrogram-of-the-running-example" class="nav-link" data-scroll-target="#the-spectrogram-of-the-running-example">4.1 The spectrogram of the running example</a></li>
   <li><a href="#short-or-long-window" id="toc-short-or-long-window" class="nav-link" data-scroll-target="#short-or-long-window">4.2 Short or long window?</a></li>
+  <li><a href="#how-to-draw-a-spectrogram-db-and-a-logarithmic-frequency-axis" id="toc-how-to-draw-a-spectrogram-db-and-a-logarithmic-frequency-axis" class="nav-link" data-scroll-target="#how-to-draw-a-spectrogram-db-and-a-logarithmic-frequency-axis">4.3 How to draw a spectrogram: dB and a logarithmic frequency axis</a></li>
   </ul></li>
   <li><a href="#ex5" id="toc-ex5" class="nav-link" data-scroll-target="#ex5">Exercise 5: Hear the phase</a>
   <ul class="collapse">
@@ -305,18 +305,18 @@ window.Quarto = {
 
 <div class="material-bar"><a class="btn" href="handout.html"><strong>Written course</strong><span>the lecture this lab builds on</span></a><a class="btn" href="lab2.ipynb" download=""><strong>Download the notebook</strong><span>lab2.ipynb, the code to complete</span></a><a class="btn" href="lab2-data.zip" download=""><strong>Download the data</strong><span>lab2-data.zip, the sounds of this lab; unzip it next to the notebook</span></a><a class="btn" href="../../labs/audio_utils.py" download=""><strong>audio_utils.py</strong><span>helpers to build, play and plot sounds; put it next to the notebook</span></a></div>
 <div class="staff"></div>
-<div class="lab-plan"><a class="seg setup" style="flex-grow:5" href="#setup"><strong>5 min</strong><span>Setup</span></a><a class="seg" style="flex-grow:25" href="#ex1"><strong>25 min</strong><span>1. Open the box of Lab 1</span></a><a class="seg" style="flex-grow:30" href="#ex2"><strong>30 min</strong><span>2. Aliasing and quantisation</span></a><a class="seg" style="flex-grow:30" href="#ex3"><strong>30 min</strong><span>3. The DFT and the window length</span></a><a class="seg" style="flex-grow:20" href="#ex4"><strong>20 min</strong><span>4. STFT and spectrogram</span></a><a class="seg" style="flex-grow:10" href="#ex5"><strong>10 min</strong><span>5. Hear the phase</span></a><a class="seg slack" style="flex-grow:30" href="#wrap-up"><strong>30 min</strong><span>Wrap-up</span></a></div><p class="lab-plan-caption">Two slots of 1 h 15, 150 min in all. Extensions (closed boxes) are not timed: open them only if you have time left.</p>
+<div class="lab-plan"><a class="seg setup" style="flex-grow:5" href="#setup"><strong>5 min</strong><span>Setup</span></a><a class="seg" style="flex-grow:30" href="#ex1"><strong>30 min</strong><span>1. Open the box of Lab 1</span></a><a class="seg" style="flex-grow:30" href="#ex2"><strong>30 min</strong><span>2. Aliasing and quantisation</span></a><a class="seg" style="flex-grow:10" href="#ex3"><strong>10 min</strong><span>3. The DFT</span></a><a class="seg" style="flex-grow:30" href="#ex4"><strong>30 min</strong><span>4. STFT and spectrogram</span></a><a class="seg" style="flex-grow:15" href="#ex5"><strong>15 min</strong><span>5. Hear the phase</span></a><a class="seg slack" style="flex-grow:30" href="#wrap-up"><strong>30 min</strong><span>Wrap-up</span></a></div><p class="lab-plan-caption">Two slots of 1 h 15, 150 min in all. Extensions (closed boxes) are not timed: open them only if you have time left.</p>
 <!-- Lab of S2, first version (2026-12-15). Plan and minutes: COURSE.md §3 (S2 lab); template: theme/lab.lua (header) and AGENT.md §5.
 Owner, 2026-12-15: part of the lab rebuilds and explains the helpers of Lab 1 (how its sounds were made): Exercise 1.
 Solutions: the cells labelled sol-... (run when the page is rendered, never shown, removed from the notebook by theme/make_lab_downloads.py). -->
-<p>You rewrite the three helpers that hid sampling in Lab 1, hear sampling and quantisation, build the DFT, then compute spectrograms with librosa: the tool of every later session. Each question is a green block: take its tabs in order (Context, What to do, Your code, Check, Take-home). The notebook holds only the code: keep this page open next to it. Headphones, low volume: some sounds are piercing or harsh.</p>
+<p>First, you will rewrite the three helpers that hid sampling in Lab 1. Then, you will hear sampling and quantisation, build the DFT, and finally compute spectrograms with librosa: the tool of every later session. Each question is a green block: take its tabs in order (Context, What to do, Your code, Check, Take-home). The notebook holds only the code: keep this page open next to it. Headphones, low volume: some sounds are piercing or harsh.</p>
 <section id="setup" class="level1 setup">
 <h1 class="setup">Setup</h1>
 <div class="ex-meta">
 <span class="minutes">5 min</span>
 </div>
 <p>Same environment as Lab 1 (<a href="../../labs/setup.html">Python setup for the labs</a>). Download <code>lab2.ipynb</code>, the latest <code>audio_utils.py</code> and the sounds of this lab, <code>lab2-data.zip</code> (boxes at the top), into <code>msp-labs/</code>; unzip the sounds there (it makes the folder <code>lab2-data/</code>), open the notebook with its environment, and run the cell below.</p>
-<div id="24ac7326" class="cell" data-execution_count="2">
+<div id="cd0c3b0a" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -352,7 +352,7 @@ the running example of the lecture</code></pre>
 <section id="ex1" class="level1">
 <h1>Exercise 1: Open the box of Lab 1</h1>
 <div class="ex-meta">
-<span class="minutes">25 min</span>
+<span class="minutes">30 min</span>
 </div>
 <p>Lecture: <a href="handout.html#what-happens-when-f_s-is-too-low">what happens when <span class="math inline">\(f_s\)</span> is too low?</a>, <a href="handout.html#a-converter-sampling-and-quantisation">a converter: sampling and quantisation</a>. In Lab 1, <code>time_axis(dur)</code> looked like continuous time; it was <span class="math inline">\(f_s = 44\,100\)</span> instants per second. Rewrite it, with <span class="math inline">\(f_s\)</span> in plain sight.</p>
 <section id="the-time-axis-is-sampled" class="level2">
@@ -362,7 +362,7 @@ the running example of the lecture</code></pre>
 </div>
 <div id="q1" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q1-tab-context" aria-controls="q1-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q1-tab-todo" aria-controls="q1-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q1-tab-yourcode" aria-controls="q1-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q1-tab-validate" aria-controls="q1-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q1-tab-takehome" aria-controls="q1-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q1-context" class="q-panel q-panel-context" aria-labelledby="q1-tab-context" role="tabpanel">
+<div id="q1-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q1-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>In Lab 1, <code>time_axis(dur)</code> looked like continuous time. It was in fact <span class="math inline">\(f_s = 44\,100\)</span> instants per second: a sound is stored as its samples <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>.</p>
 <div class="box">
@@ -372,7 +372,7 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 </div>
 <button type="button" class="q-next" data-next="q1-tab-todo">Next: What to do →</button>
 </div>
-<div id="q1-todo" class="q-panel q-panel-todo" aria-labelledby="q1-tab-todo" role="tabpanel">
+<div id="q1-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q1-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>time_axis(dur, fs)</code> (one line).</li>
@@ -380,9 +380,9 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 </ol>
 <button type="button" class="q-next" data-next="q1-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q1-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q1-tab-yourcode" role="tabpanel">
+<div id="q1-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q1-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="6cf2e84c" class="cell your-turn" data-execution_count="3">
+<div id="d7465edd" class="cell your-turn" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> time_axis(dur, fs):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The sampling instants n / fs of a sound of dur seconds."""</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -390,10 +390,10 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 <p>Hint: <code>np.arange(M)</code> gives <span class="math inline">\(0, 1, \dots, M-1\)</span>.</p>
 <button type="button" class="q-next" data-next="q1-tab-validate">Next: Check →</button>
 </div>
-<div id="q1-validate" class="q-panel q-panel-validate" aria-labelledby="q1-tab-validate" role="tabpanel">
+<div id="q1-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q1-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="701085c8" class="cell" data-execution_count="5">
+<div id="28a2a29d" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"same as Lab 1:"</span>, np.array_equal(time_axis(<span class="fl">1.0</span>, <span class="dv">44100</span>), audio_utils.time_axis(<span class="fl">1.0</span>)))</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fs <span class="kw">in</span> [<span class="dv">44100</span>, <span class="dv">8000</span>]:</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"1 s at fs = </span><span class="sc">{</span>fs<span class="sc">:5d}</span><span class="ss"> Hz: </span><span class="sc">{</span><span class="bu">len</span>(time_axis(<span class="fl">1.0</span>, fs))<span class="sc">}</span><span class="ss"> samples"</span>)</span>
@@ -452,7 +452,7 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 </div>
 <button type="button" class="q-next" data-next="q1-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q1-takehome" class="q-panel q-panel-takehome" aria-labelledby="q1-tab-takehome" role="tabpanel">
+<div id="q1-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q1-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>A digital sound is a list of numbers <em>and</em> its rate <span class="math inline">\(f_s\)</span>: without <span class="math inline">\(f_s\)</span>, the numbers mean nothing.</p>
 </div>
@@ -465,7 +465,7 @@ x[n] = x(nT_s), \qquad T_s = \frac{1}{f_s}, \qquad n = 0, 1, \dots, \operatornam
 </div>
 <div id="q2" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q2-tab-context" aria-controls="q2-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q2-tab-todo" aria-controls="q2-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q2-tab-yourcode" aria-controls="q2-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q2-tab-validate" aria-controls="q2-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q2-tab-takehome" aria-controls="q2-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q2-context" class="q-panel q-panel-context" aria-labelledby="q2-tab-context" role="tabpanel">
+<div id="q2-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q2-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p><code>silence</code> and <code>add_at</code> of Lab 1 also hid the samples. Placing a sound at <code>start</code> seconds means starting at a sample:</p>
 <div class="box">
@@ -476,7 +476,7 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 <p>Lecture: <a href="handout.html#a-converter-sampling-and-quantisation">a converter: sampling and quantisation</a>.</p>
 <button type="button" class="q-next" data-next="q2-tab-todo">Next: What to do →</button>
 </div>
-<div id="q2-todo" class="q-panel q-panel-todo" aria-labelledby="q2-tab-todo" role="tabpanel">
+<div id="q2-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q2-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>silence(dur, fs)</code> (one line).</li>
@@ -485,9 +485,9 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 </ol>
 <button type="button" class="q-next" data-next="q2-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q2-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q2-tab-yourcode" role="tabpanel">
+<div id="q2-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q2-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="3c84097e" class="cell your-turn" data-execution_count="6">
+<div id="8873d2bd" class="cell your-turn" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> silence(dur, fs):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A silent sound of dur seconds: zeros."""</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span>
@@ -502,10 +502,10 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 <p>Hint: <code>out[n0:n0 + len(x)] += x</code> adds in place.</p>
 <button type="button" class="q-next" data-next="q2-tab-validate">Next: Check →</button>
 </div>
-<div id="q2-validate" class="q-panel q-panel-validate" aria-labelledby="q2-tab-validate" role="tabpanel">
+<div id="q2-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q2-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="1a32d8ba" class="cell" data-execution_count="8">
+<div id="b26bf001" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> harmonic_sum(f0, amps, dur, fs):</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Lab 1, 1.2: sum of the harmonics k f0, amplitudes amps[k - 1]."""</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> time_axis(dur, fs)</span>
@@ -571,9 +571,9 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 <p><em>Ask yourself:</em> at 44.1 kHz, when is sample 22 050? By how much can <code>add_at</code> misplace a note?</p>
 <button type="button" class="q-next" data-next="q2-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q2-takehome" class="q-panel q-panel-takehome" aria-labelledby="q2-tab-takehome" role="tabpanel">
+<div id="q2-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q2-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
-<p>Every Lab 1 sound was this: formulas computed at <span class="math inline">\(f_s\)</span> instants per second, added at the right sample.</p>
+<p>Every Lab 1 sound was obtained like this: formulas computed at <span class="math inline">\(f_s\)</span> instants per second, added at the right sample.</p>
 </div>
 </div>
 </section>
@@ -591,7 +591,7 @@ n_0 = \operatorname{round}(\text{start} \cdot f_s).
 </div>
 <div id="q3" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q3-tab-context" aria-controls="q3-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q3-tab-todo" aria-controls="q3-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q3-tab-yourcode" aria-controls="q3-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q3-tab-validate" aria-controls="q3-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q3-tab-takehome" aria-controls="q3-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q3-context" class="q-panel q-panel-context" aria-labelledby="q3-tab-context" role="tabpanel">
+<div id="q3-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q3-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>Sampled at <span class="math inline">\(f_s\)</span>, a tone above <span class="math inline">\(f_s/2\)</span> gives the same samples as a lower tone: it <em>folds back</em> (aliasing) <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>.</p>
 <div class="box">
@@ -602,7 +602,7 @@ f_{\text{heard}} = \left| f - \operatorname{round}\!\left(\frac{f}{f_s}\right) f
 <p>Lecture: <a href="handout.html#a-tone-above-f_s2-folds-back-aliasing">a tone above <span class="math inline">\(f_s/2\)</span> folds back</a>.</p>
 <button type="button" class="q-next" data-next="q3-tab-todo">Next: What to do →</button>
 </div>
-<div id="q3-todo" class="q-panel q-panel-todo" aria-labelledby="q3-tab-todo" role="tabpanel">
+<div id="q3-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q3-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>f_heard</code> (one line).</li>
@@ -611,9 +611,9 @@ f_{\text{heard}} = \left| f - \operatorname{round}\!\left(\frac{f}{f_s}\right) f
 </ol>
 <button type="button" class="q-next" data-next="q3-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q3-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q3-tab-yourcode" role="tabpanel">
+<div id="q3-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q3-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="daf78a77" class="cell your-turn" data-execution_count="9">
+<div id="e816e4e8" class="cell your-turn" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f_heard(f, fs):</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The frequency heard when a tone at f is sampled at fs."""</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code</span></span>
@@ -623,10 +623,10 @@ f_{\text{heard}} = \left| f - \operatorname{round}\!\left(\frac{f}{f_s}\right) f
 </div>
 <button type="button" class="q-next" data-next="q3-tab-validate">Next: Check →</button>
 </div>
-<div id="q3-validate" class="q-panel q-panel-validate" aria-labelledby="q3-tab-validate" role="tabpanel">
+<div id="q3-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q3-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="c90451fd" class="cell" data-execution_count="11">
+<div id="278c8ee1" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> [<span class="dv">3000</span>, <span class="dv">5000</span>, <span class="dv">7000</span>, <span class="dv">9000</span>]:</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>f<span class="sc">}</span><span class="ss"> Hz at fs = 8 kHz is heard at </span><span class="sc">{</span>f_heard(f, <span class="dv">8000</span>)<span class="sc">:.0f}</span><span class="ss"> Hz"</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"same samples:"</span>, np.allclose(x5k, x3k))</span>
@@ -675,7 +675,7 @@ same samples: True
 <div class="check">
 <p>3000, 3000, 1000, 1000 Hz; <code>same samples: True</code>. At 8 kHz, the 5 kHz tone sounds like the 3 kHz one.</p>
 </div>
-<div id="ffb9c65a" class="cell" data-execution_count="12">
+<div id="4d932cd5" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"harmonics of the clarinet above fs/2 = 4 kHz, at fs = 8 kHz:"</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kk <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">21</span>, <span class="dv">2</span>):</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> kk <span class="op">*</span> <span class="dv">440</span> <span class="op">&gt;</span> <span class="dv">4000</span>:</span>
@@ -717,7 +717,7 @@ your arpeggio at fs = 44.1 kHz</code></pre>
 <p><em>Ask yourself:</em> which harmonics should <code>note</code> keep at 8 kHz?</p>
 <button type="button" class="q-next" data-next="q3-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q3-takehome" class="q-panel q-panel-takehome" aria-labelledby="q3-tab-takehome" role="tabpanel">
+<div id="q3-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q3-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Above <span class="math inline">\(f_s/2\)</span>, a frequency folds back to a wrong one. A synthesiser must not compute harmonics above <span class="math inline">\(f_s/2\)</span>.</p>
 </div>
@@ -730,7 +730,7 @@ your arpeggio at fs = 44.1 kHz</code></pre>
 </div>
 <div id="q4" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q4-tab-context" aria-controls="q4-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q4-tab-todo" aria-controls="q4-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q4-tab-yourcode" aria-controls="q4-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q4-tab-validate" aria-controls="q4-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q4-tab-takehome" aria-controls="q4-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q4-context" class="q-panel q-panel-context" aria-labelledby="q4-tab-context" role="tabpanel">
+<div id="q4-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q4-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>With <span class="math inline">\(b\)</span> bits, each sample is rounded to one of <span class="math inline">\(2^b\)</span> levels; the rounding error is a noise <span class="citation" data-cites="muller2021fmp bennett1948spectra">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.2</a>; <a href="#ref-bennett1948spectra" role="doc-biblioref">Bennett 1948</a>)</span>.</p>
 <div class="box">
@@ -742,7 +742,7 @@ Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor, \qquad
 <p>Lecture: <a href="handout.html#rounding-to-2b-levels-hear-the-bits">rounding to <span class="math inline">\(2^b\)</span> levels</a>, <a href="handout.html#one-more-bit-halves-the-error-6-db">+6 dB per bit</a>.</p>
 <button type="button" class="q-next" data-next="q4-tab-todo">Next: What to do →</button>
 </div>
-<div id="q4-todo" class="q-panel q-panel-todo" aria-labelledby="q4-tab-todo" role="tabpanel">
+<div id="q4-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q4-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Write <code>quantise(x, b)</code>: the formula, then <code>np.clip</code> to <span class="math inline">\([-1, 1 - \Delta]\)</span>.</li>
@@ -751,9 +751,9 @@ Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor, \qquad
 </ol>
 <button type="button" class="q-next" data-next="q4-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q4-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q4-tab-yourcode" role="tabpanel">
+<div id="q4-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q4-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="bc79d3f5" class="cell your-turn" data-execution_count="13">
+<div id="ccb206f4" class="cell your-turn" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> quantise(x, b):</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Round x to the nearest of the 2**b levels of [-1, 1)."""</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    delta <span class="op">=</span> ...  <span class="co"># your code</span></span>
@@ -765,10 +765,10 @@ Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor, \qquad
 </div>
 <button type="button" class="q-next" data-next="q4-tab-validate">Next: Check →</button>
 </div>
-<div id="q4-validate" class="q-panel q-panel-validate" aria-labelledby="q4-tab-validate" role="tabpanel">
+<div id="q4-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q4-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="e2fac049" class="cell" data-execution_count="15">
+<div id="38f3e833" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>sine <span class="op">=</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">997</span> <span class="op">*</span> time_axis(<span class="fl">1.0</span>, <span class="dv">44100</span>))   <span class="co"># full scale, amplitude 1</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">" b   measured   6.02 b + 1.76"</span>)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> b <span class="kw">in</span> [<span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>]:</span>
@@ -820,7 +820,7 @@ running example: 16 bits (the file), 8 bits, 4 bits</code></pre>
 <p><em>Ask yourself:</em> what is <code>snr_db(x_brahms, quantise(x_brahms, 16))</code>? (The file is 16-bit.)</p>
 <button type="button" class="q-next" data-next="q4-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q4-takehome" class="q-panel q-panel-takehome" aria-labelledby="q4-tab-takehome" role="tabpanel">
+<div id="q4-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q4-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Each bit halves the rounding error: +6 dB of SNR per bit, for a full-scale signal.</p>
 </div>
@@ -831,7 +831,7 @@ running example: 16 bits (the file), 8 bits, 4 bits</code></pre>
 </summary>
 <div class="going-further-body">
 <p>Lecture: <a href="handout.html#gf-dither">dither</a>. A fade-out quantised to 8 bits, the fade undone so the error grows:</p>
-<div id="a7a839a7" class="cell" data-execution_count="16">
+<div id="4f4d905b" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> (np.linspace(<span class="dv">0</span>, <span class="op">-</span><span class="dv">36</span>, <span class="bu">len</span>(x_brahms)) <span class="op">/</span> <span class="dv">20</span>)   <span class="co"># from 0 to -36 dB</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>plain <span class="op">=</span> quantise(x_brahms <span class="op">*</span> g, <span class="dv">8</span>) <span class="op">/</span> g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -844,9 +844,9 @@ running example: 16 bits (the file), 8 bits, 4 bits</code></pre>
 </section>
 </section>
 <section id="ex3" class="level1">
-<h1>Exercise 3: The DFT and the window length</h1>
+<h1>Exercise 3: The DFT</h1>
 <div class="ex-meta">
-<span class="minutes">30 min</span>
+<span class="minutes">10 min</span>
 </div>
 <p>Lecture: <a href="handout.html#which-sinusoids-sweep-a-probe">sweep a probe</a>, <a href="handout.html#from-cosine-probes-dct-to-the-dft">from cosine probes to the DFT</a>, <a href="handout.html#the-dft-all-the-probes-at-once">the DFT: all the probes at once</a>.</p>
 <section id="the-dft-from-its-probes" class="level2">
@@ -856,7 +856,7 @@ running example: 16 bits (the file), 8 bits, 4 bits</code></pre>
 </div>
 <div id="q5" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q5-tab-context" aria-controls="q5-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q5-tab-todo" aria-controls="q5-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q5-tab-yourcode" aria-controls="q5-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q5-tab-validate" aria-controls="q5-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q5-tab-takehome" aria-controls="q5-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q5-context" class="q-panel q-panel-context" aria-labelledby="q5-tab-context" role="tabpanel">
+<div id="q5-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q5-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The DFT measures each frequency with two probes, a cosine and a sine <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>, §2.4)</span>:</p>
 <div class="box">
@@ -867,7 +867,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 <p>Lecture: <a href="handout.html#which-sinusoids-sweep-a-probe">sweep a probe</a>, <a href="handout.html#the-dft-all-the-probes-at-once">the DFT: all the probes at once</a>.</p>
 <button type="button" class="q-next" data-next="q5-tab-todo">Next: What to do →</button>
 </div>
-<div id="q5-todo" class="q-panel q-panel-todo" aria-labelledby="q5-tab-todo" role="tabpanel">
+<div id="q5-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q5-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Complete the loop of <code>dft</code>: the two probe sums for bin <code>k</code> (one line).</li>
@@ -875,9 +875,9 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 </ol>
 <button type="button" class="q-next" data-next="q5-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q5-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q5-tab-yourcode" role="tabpanel">
+<div id="q5-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q5-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="c5863389" class="cell your-turn" data-execution_count="17">
+<div id="fb245ee5" class="cell your-turn" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dft(x):</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The DFT of the frame x, from its cosine and sine probes."""</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> <span class="bu">len</span>(x)</span>
@@ -889,10 +889,10 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 </div>
 <button type="button" class="q-next" data-next="q5-tab-validate">Next: Check →</button>
 </div>
-<div id="q5-validate" class="q-panel q-panel-validate" aria-labelledby="q5-tab-validate" role="tabpanel">
+<div id="q5-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q5-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="9fd47ae9" class="cell" data-execution_count="19">
+<div id="43e9473a" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>fs, N <span class="op">=</span> <span class="dv">8000</span>, <span class="dv">400</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> time_axis(N <span class="op">/</span> fs, fs)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>frame <span class="op">=</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">220</span> <span class="op">*</span> t) <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">440</span> <span class="op">*</span> t) <span class="op">+</span> <span class="fl">0.3</span> <span class="op">*</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">660</span> <span class="op">*</span> t)</span>
@@ -920,7 +920,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>N = 4096: your dft 420 ms, np.fft.fft 0.17 ms</code></pre>
+<pre><code>N = 4096: your dft 257 ms, np.fft.fft 0.11 ms</code></pre>
 </div>
 </div>
 <div class="check">
@@ -932,112 +932,45 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 <p><em>Ask yourself:</em> with a 440 Hz sine instead, what changes in <code>X[22]</code>, and in <code>np.abs(X[22])</code>?</p>
 <button type="button" class="q-next" data-next="q5-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q5-takehome" class="q-panel q-panel-takehome" aria-labelledby="q5-tab-takehome" role="tabpanel">
+<div id="q5-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q5-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>The DFT is a bank of cosine and sine probes. <code>np.fft.fft</code> computes the same numbers in <span class="math inline">\(N \log_2 N\)</span> operations instead of <span class="math inline">\(N^2\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.4.3</a>)</span>: we use it from now on (<code>np.fft.rfft</code> keeps the bins 0 to <span class="math inline">\(f_s/2\)</span>).</p>
 </div>
 </div>
-</section>
-<section id="two-notes-114-hz-apart-how-long-a-frame" class="level2">
-<h2 class="anchored" data-anchor-id="two-notes-114-hz-apart-how-long-a-frame">3.2 Two notes 114 Hz apart: how long a frame?</h2>
-<div class="ex-meta">
-<span class="mode implement">Implement</span>
-</div>
-<div id="q6" class="question">
-<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q6-tab-context" aria-controls="q6-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q6-tab-todo" aria-controls="q6-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q6-tab-yourcode" aria-controls="q6-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q6-tab-validate" aria-controls="q6-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q6-tab-takehome" aria-controls="q6-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q6-context" class="q-panel q-panel-context" aria-labelledby="q6-tab-context" role="tabpanel">
-<p class="q-panel-label"><span class="q-num">1</span>Context</p>
-<p>A4 and C♯5 are 114 Hz apart. To see two peaks, the frame must be long enough:</p>
-<div class="box">
-<p>A frame of <span class="math inline">\(T_w\)</span> seconds has bins <span class="math inline">\(1/T_w\)</span> Hz apart <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.4</a>)</span>; two partials separate only if several bins apart.</p>
-</div>
-<p>The frame is multiplied by the Hann window (the bump of the STFT slide).</p>
-<button type="button" class="q-next" data-next="q6-tab-todo">Next: What to do →</button>
-</div>
-<div id="q6-todo" class="q-panel q-panel-todo" aria-labelledby="q6-tab-todo" role="tabpanel">
-<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<details class="going-further extension">
+<summary>
+<strong>Extension</strong> — Window length and shape: two close notes, leakage
+</summary>
+<div class="going-further-body">
+<p>Lecture: <a href="handout.html#how-long-should-the-window-be">how long should the window be?</a>, Going further: <a href="handout.html#gf-leakage">leakage and windows</a>, <a href="handout.html#gf-two-partials">two close partials</a>.</p>
+<p>A frame of <span class="math inline">\(T_w\)</span> seconds has bins <span class="math inline">\(1/T_w\)</span> Hz apart <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.4</a>)</span>. A4 and C♯5 are 114 Hz apart: how long must the frame be to show two peaks?</p>
 <ol type="1">
-<li>Write <code>spectrum(x, fs, Tw)</code>: the first <span class="math inline">\(T_w\)</span> seconds times the window, then the frequencies of the bins and the magnitudes <span class="math inline">\(|X[k]|\)</span>.</li>
-<li>Run <strong>Check</strong>: it plays the two notes and plots the spectrum for <span class="math inline">\(T_w\)</span> = 10, 20, 40 and 80 ms.</li>
+<li>Complete <code>spectrum</code>: the first <span class="math inline">\(T_w\)</span> seconds times the Hann window, then the frequencies of the bins and <span class="math inline">\(|X[k]|\)</span> (<code>np.fft.rfftfreq(N, 1 / fs)</code>, <code>np.fft.rfft</code>).</li>
+<li>Run the loop: from which length do you see two peaks? (Expected: one peak near 500 Hz at 10 ms, two appearing at 20 ms, two clear peaks at 40 and 80 ms.) Compare with the rule of the Going further: with Hann, about 4 bins, so <span class="math inline">\(T_w \gtrsim 4/114 \approx 35\)</span> ms.</li>
+<li><span class="math inline">\(N = 64\)</span>, no window: a sine on bin 8, then on bin 8.5. Where does the second one’s energy go?</li>
+<li>Rectangular vs Hann on a dense grid (<code>np.fft.rfft(w, 64 * N)</code>, dB): side lobes (<span class="math inline">\(-13\)</span>, <span class="math inline">\(-31\)</span> dB) and main-lobe widths.</li>
+<li>Redo 2 with C♯5 at <span class="math inline">\(-40\)</span> dB: which window shows it?</li>
 </ol>
-<button type="button" class="q-next" data-next="q6-tab-yourcode">Next: Your code →</button>
-</div>
-<div id="q6-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q6-tab-yourcode" role="tabpanel">
-<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="340b68c3" class="cell your-turn" data-execution_count="20">
+<div id="a324a87a" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.signal <span class="im">import</span> get_window</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> spectrum(x, fs, Tw):</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Frequencies of the bins and |X[k]| of the first Tw seconds of x, Hann window."""</span></span>
 <span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> <span class="bu">int</span>(<span class="bu">round</span>(Tw <span class="op">*</span> fs))</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> get_window(<span class="st">"hann"</span>, N)       <span class="co"># given</span></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code: return freqs, mags</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> get_window(<span class="st">"hann"</span>, N)</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>    ...  <span class="co"># your code: return freqs, mags</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>fs <span class="op">=</span> <span class="dv">44100</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">2.5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, Tw <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.04</span>, <span class="fl">0.08</span>]):</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>    tc <span class="op">=</span> time_axis(Tw, fs) <span class="op">-</span> Tw <span class="op">/</span> <span class="dv">2</span>   <span class="co"># one frame, centred where the two notes are in phase</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>    f, mag <span class="op">=</span> spectrum(np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">440</span> <span class="op">*</span> tc) <span class="op">+</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="fl">554.37</span> <span class="op">*</span> tc), fs, Tw)</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>    ax.plot(f, mag <span class="op">/</span> mag.<span class="bu">max</span>(), <span class="st">".-"</span>)</span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="dv">250</span>, <span class="dv">750</span>)</span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"Tw = </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> Tw<span class="sc">:.0f}</span><span class="ss"> ms, bins </span><span class="sc">{</span><span class="dv">1</span> <span class="op">/</span> Tw<span class="sc">:.0f}</span><span class="ss"> Hz"</span>)</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"frequency (Hz)"</span>)</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Hint: <code>np.fft.rfftfreq(N, 1 / fs)</code> and <code>np.fft.rfft(...)</code>.</p>
-<button type="button" class="q-next" data-next="q6-tab-validate">Next: Check →</button>
-</div>
-<div id="q6-validate" class="q-panel q-panel-validate" aria-labelledby="q6-tab-validate" role="tabpanel">
-<p class="q-panel-label"><span class="q-num">4</span>Check</p>
-<p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="716f4668" class="cell" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>fs <span class="op">=</span> <span class="dv">44100</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> time_axis(<span class="fl">1.0</span>, fs)</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>two <span class="op">=</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">440</span> <span class="op">*</span> t) <span class="op">+</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="fl">554.37</span> <span class="op">*</span> t)</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>play(two, sr<span class="op">=</span>fs, label<span class="op">=</span><span class="st">"A4 + C♯5 (440 and 554 Hz): two notes"</span>)</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">2.5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, Tw <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.04</span>, <span class="fl">0.08</span>]):</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>    tc <span class="op">=</span> time_axis(Tw, fs) <span class="op">-</span> Tw <span class="op">/</span> <span class="dv">2</span>   <span class="co"># one frame, centred where the two notes are in phase</span></span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>    f, mag <span class="op">=</span> spectrum(np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="dv">440</span> <span class="op">*</span> tc) <span class="op">+</span> np.cos(<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> <span class="fl">554.37</span> <span class="op">*</span> tc), fs, Tw)</span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>    ax.plot(f, mag <span class="op">/</span> mag.<span class="bu">max</span>(), <span class="st">".-"</span>)</span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="dv">250</span>, <span class="dv">750</span>)</span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"Tw = </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> Tw<span class="sc">:.0f}</span><span class="ss"> ms, bins </span><span class="sc">{</span><span class="dv">1</span> <span class="op">/</span> Tw<span class="sc">:.0f}</span><span class="ss"> Hz"</span>)</span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"frequency (Hz)"</span>)</span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>A4 + C♯5 (440 and 554 Hz): two notes</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-
-                <audio controls="controls">
-                    <source src="lab_players/5b8838ee8e.flac" type="audio/flac">
-                    Your browser does not support the audio element.
-                </audio>
-              
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="lab_files/figure-html/cell-23-output-3.png" width="873" height="266" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="check">
-<ul>
-<li>10 ms: one peak near 500 Hz, between the two notes.</li>
-<li>20 ms: two peaks appear.</li>
-<li>40 and 80 ms: two clear peaks, at 440 and 554 Hz.</li>
-</ul>
-</div>
-<button type="button" class="q-next" data-next="q6-tab-takehome">Next: Take-home →</button>
-</div>
-<div id="q6-takehome" class="q-panel q-panel-takehome" aria-labelledby="q6-tab-takehome" role="tabpanel">
-<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
-<p>To separate partials <span class="math inline">\(\Delta f\)</span> apart, the window must last several <span class="math inline">\(1/\Delta f\)</span>: with Hann, from about 4 bins, <span class="math inline">\(T_w \gtrsim 4/114 \approx 35\)</span> ms here (<a href="handout.html#gf-two-partials">Going further: two close partials</a>).</p>
-</div>
-</div>
-<details class="going-further extension">
-<summary>
-<strong>Extension</strong> — Window shapes and leakage
-</summary>
-<div class="going-further-body">
-<p>Lecture: <a href="handout.html#gf-leakage">the DFT in practice: leakage and windows</a>.</p>
-<ol type="1">
-<li><span class="math inline">\(N = 64\)</span>, no window: a sine on bin 8, then on bin 8.5. Where does the second one’s energy go?</li>
-<li>Rectangular vs Hann on a dense grid (<code>np.fft.rfft(w, 64 * N)</code>, dB): side lobes (<span class="math inline">\(-13\)</span>, <span class="math inline">\(-31\)</span> dB) and main-lobe widths.</li>
-<li>Redo 3.2 with the second partial at <span class="math inline">\(-40\)</span> dB: which window shows it?</li>
-</ol>
 </div>
 </details>
 </section>
@@ -1045,7 +978,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 <section id="ex4" class="level1">
 <h1>Exercise 4: STFT and spectrogram</h1>
 <div class="ex-meta">
-<span class="minutes">20 min</span>
+<span class="minutes">30 min</span>
 </div>
 <p>Lecture: <a href="handout.html#one-dft-has-no-notion-of-time">one DFT has no notion of time</a>, <a href="handout.html#short-windows-one-after-the-other-frames-and-hop">frames and hop</a>, <a href="handout.html#the-spectrogram-xm-k-as-an-image">the spectrogram</a>, <a href="handout.html#how-long-should-the-window-be">how long should the window be?</a>, <a href="handout.html#time-or-frequency-never-both-sharp">never both sharp</a>.</p>
 <section id="the-spectrogram-of-the-running-example" class="level2">
@@ -1053,9 +986,9 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 <div class="ex-meta">
 <span class="mode implement">Implement</span>
 </div>
-<div id="q7" class="question">
-<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q7-tab-context" aria-controls="q7-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q7-tab-todo" aria-controls="q7-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q7-tab-yourcode" aria-controls="q7-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q7-tab-validate" aria-controls="q7-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q7-tab-takehome" aria-controls="q7-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q7-context" class="q-panel q-panel-context" aria-labelledby="q7-tab-context" role="tabpanel">
+<div id="q6" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q6-tab-context" aria-controls="q6-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q6-tab-todo" aria-controls="q6-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q6-tab-yourcode" aria-controls="q6-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q6-tab-validate" aria-controls="q6-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q6-tab-takehome" aria-controls="q6-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q6-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q6-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>One DFT has no notion of time. The STFT cuts the sound into short overlapping frames and takes the DFT of each <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1.4</a>, §2.5.3)</span>:</p>
 <div class="box">
@@ -1064,53 +997,53 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 \]</span> Frame <span class="math inline">\(m\)</span> starts at sample <span class="math inline">\(mJ\)</span> (hop <span class="math inline">\(J\)</span>), is windowed, then goes through the DFT.</p>
 </div>
 <p>The spectrogram is <span class="math inline">\(|X|\)</span> in dB, as an image. Lecture: <a href="handout.html#short-windows-one-after-the-other-frames-and-hop">frames and hop</a>, <a href="handout.html#the-spectrogram-xm-k-as-an-image">the spectrogram</a>.</p>
-<button type="button" class="q-next" data-next="q7-tab-todo">Next: What to do →</button>
+<button type="button" class="q-next" data-next="q6-tab-todo">Next: What to do →</button>
 </div>
-<div id="q7-todo" class="q-panel q-panel-todo" aria-labelledby="q7-tab-todo" role="tabpanel">
+<div id="q6-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q6-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>Compute <code>X</code> with <code>librosa.stft</code> <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span> (Hann window by default), <span class="math inline">\(N = 4096\)</span>, <span class="math inline">\(J = 512\)</span>.</li>
 <li>Compute its level in dB, <code>S_db</code> (add <code>1e-10</code> to avoid <span class="math inline">\(\log 0\)</span>).</li>
 <li>Run <strong>Check</strong>: it shows the spectrogram of the running example and plays it.</li>
 </ol>
-<button type="button" class="q-next" data-next="q7-tab-yourcode">Next: Your code →</button>
+<button type="button" class="q-next" data-next="q6-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q7-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q7-tab-yourcode" role="tabpanel">
+<div id="q6-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q6-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="0b8fc632" class="cell your-turn" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>N, J <span class="op">=</span> <span class="dv">4096</span>, <span class="dv">512</span></span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> ...      <span class="co"># your code: librosa.stft</span></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>S_db <span class="op">=</span> ...   <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="390f775e" class="cell your-turn" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>N, J <span class="op">=</span> <span class="dv">4096</span>, <span class="dv">512</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> ...      <span class="co"># your code: librosa.stft</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>S_db <span class="op">=</span> ...   <span class="co"># your code</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<button type="button" class="q-next" data-next="q7-tab-validate">Next: Check →</button>
+<button type="button" class="q-next" data-next="q6-tab-validate">Next: Check →</button>
 </div>
-<div id="q7-validate" class="q-panel q-panel-validate" aria-labelledby="q7-tab-validate" role="tabpanel">
+<div id="q6-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q6-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="021c108a" class="cell" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_spectrogram(S_db, fs, J, fmax<span class="op">=</span><span class="dv">4000</span>, ax<span class="op">=</span><span class="va">None</span>, title<span class="op">=</span><span class="va">None</span>):</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ax <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>        _, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.5</span>))</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    img <span class="op">=</span> librosa.display.specshow(S_db, sr<span class="op">=</span>fs, hop_length<span class="op">=</span>J, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"hz"</span>, ax<span class="op">=</span>ax,</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>                                   vmin<span class="op">=</span>S_db.<span class="bu">max</span>() <span class="op">-</span> <span class="dv">80</span>, vmax<span class="op">=</span>S_db.<span class="bu">max</span>(), cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="dv">0</span>, fmax)</span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> title:</span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>        ax.set_title(title)</span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> img</span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"X: </span><span class="sc">{</span>X<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> bins x </span><span class="sc">{</span>X<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> frames | window </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> N <span class="op">/</span> fs_brahms<span class="sc">:.0f}</span><span class="ss"> ms, "</span></span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"hop </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> J <span class="op">/</span> fs_brahms<span class="sc">:.1f}</span><span class="ss"> ms, bins </span><span class="sc">{</span>fs_brahms <span class="op">/</span> N<span class="sc">:.1f}</span><span class="ss"> Hz apart"</span>)</span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>img <span class="op">=</span> show_spectrogram(S_db, fs_brahms, J)</span>
-<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>plt.colorbar(img, <span class="bu">format</span><span class="op">=</span><span class="st">"%+.0f dB"</span>)</span>
-<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
-<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>play(x_brahms, sr<span class="op">=</span>fs_brahms, label<span class="op">=</span><span class="st">"listen while you read the image"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="ae8fb447" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_spectrogram(S_db, fs, J, fmax<span class="op">=</span><span class="dv">4000</span>, ax<span class="op">=</span><span class="va">None</span>, title<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ax <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>        _, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.5</span>))</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    img <span class="op">=</span> librosa.display.specshow(S_db, sr<span class="op">=</span>fs, hop_length<span class="op">=</span>J, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"hz"</span>, ax<span class="op">=</span>ax,</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>                                   vmin<span class="op">=</span>S_db.<span class="bu">max</span>() <span class="op">-</span> <span class="dv">80</span>, vmax<span class="op">=</span>S_db.<span class="bu">max</span>(), cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="dv">0</span>, fmax)</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> title:</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>        ax.set_title(title)</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> img</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"X: </span><span class="sc">{</span>X<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> bins x </span><span class="sc">{</span>X<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> frames | window </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> N <span class="op">/</span> fs_brahms<span class="sc">:.0f}</span><span class="ss"> ms, "</span></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"hop </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> J <span class="op">/</span> fs_brahms<span class="sc">:.1f}</span><span class="ss"> ms, bins </span><span class="sc">{</span>fs_brahms <span class="op">/</span> N<span class="sc">:.1f}</span><span class="ss"> Hz apart"</span>)</span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>img <span class="op">=</span> show_spectrogram(S_db, fs_brahms, J)</span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>plt.colorbar(img, <span class="bu">format</span><span class="op">=</span><span class="st">"%+.0f dB"</span>)</span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>play(x_brahms, sr<span class="op">=</span>fs_brahms, label<span class="op">=</span><span class="st">"listen while you read the image"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>X: 2049 bins x 690 frames | window 93 ms, hop 11.6 ms, bins 10.8 Hz apart</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="lab_files/figure-html/cell-26-output-2.png" width="724" height="325" class="figure-img"></p>
+<p><img src="lab_files/figure-html/cell-24-output-2.png" width="724" height="325" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1132,10 +1065,9 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 <li><strong>Image:</strong> each note a stack of horizontal lines (its harmonics), waving (vibrato); onsets as vertical edges.</li>
 </ul>
 </div>
-<p><em>Ask yourself:</em> why dB? Display <code>np.abs(X)</code> instead.</p>
-<button type="button" class="q-next" data-next="q7-tab-takehome">Next: Take-home →</button>
+<button type="button" class="q-next" data-next="q6-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q7-takehome" class="q-panel q-panel-takehome" aria-labelledby="q7-tab-takehome" role="tabpanel">
+<div id="q6-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q6-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>The spectrogram shows which frequencies sound when: the tool of every later session.</p>
 </div>
@@ -1146,14 +1078,14 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 <div class="ex-meta">
 <span class="mode implement">Implement</span>
 </div>
-<div id="q8" class="question">
-<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q8-tab-context" aria-controls="q8-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q8-tab-todo" aria-controls="q8-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q8-tab-yourcode" aria-controls="q8-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q8-tab-validate" aria-controls="q8-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q8-tab-takehome" aria-controls="q8-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q8-context" class="q-panel q-panel-context" aria-labelledby="q8-tab-context" role="tabpanel">
+<div id="q7" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q7-tab-context" aria-controls="q7-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q7-tab-todo" aria-controls="q7-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode" id="q7-tab-yourcode" aria-controls="q7-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q7-tab-validate" aria-controls="q7-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q7-tab-takehome" aria-controls="q7-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q7-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q7-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The lecture’s test signal: A4 + C♯5, and a click every 250 ms. Load it and listen (given):</p>
-<div id="e07e0ff5" class="cell" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>x_tf, fs_tf <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"tf_test_signal.flac"</span>)</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>play(x_tf, sr<span class="op">=</span>fs_tf, label<span class="op">=</span><span class="st">"A4 + C♯5 and a click every 250 ms (clicks are loud)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6f3ebf6a" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>x_tf, fs_tf <span class="op">=</span> sf.read(DATA <span class="op">+</span> <span class="st">"tf_test_signal.flac"</span>)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>play(x_tf, sr<span class="op">=</span>fs_tf, label<span class="op">=</span><span class="st">"A4 + C♯5 and a click every 250 ms (clicks are loud)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>A4 + C♯5 and a click every 250 ms (clicks are loud)</code></pre>
 </div>
@@ -1167,41 +1099,41 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </div>
 </div>
 <p>A short window locates events in time; a long one separates close frequencies. Lecture: <a href="handout.html#how-long-should-the-window-be">how long should the window be?</a>, <a href="handout.html#time-or-frequency-never-both-sharp">never both sharp</a>.</p>
-<button type="button" class="q-next" data-next="q8-tab-todo">Next: What to do →</button>
+<button type="button" class="q-next" data-next="q7-tab-todo">Next: What to do →</button>
 </div>
-<div id="q8-todo" class="q-panel q-panel-todo" aria-labelledby="q8-tab-todo" role="tabpanel">
+<div id="q7-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q7-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <ol type="1">
 <li>In the loop, compute <code>N_tf</code>, the number of samples of a <span class="math inline">\(T_w\)</span>-second window.</li>
 <li>Compute <code>S</code>, the spectrogram in dB with hop <span class="math inline">\(N/4\)</span>.</li>
 <li>Run <strong>Check</strong>: spectrograms with 10 and 200 ms windows, side by side.</li>
 </ol>
-<button type="button" class="q-next" data-next="q8-tab-yourcode">Next: Your code →</button>
+<button type="button" class="q-next" data-next="q7-tab-yourcode">Next: Your code →</button>
 </div>
-<div id="q8-yourcode" class="q-panel q-panel-yourcode" aria-labelledby="q8-tab-yourcode" role="tabpanel">
+<div id="q7-yourcode" class="q-panel q-panel-yourcode" role="tabpanel" aria-labelledby="q7-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
-<div id="8129c76d" class="cell your-turn" data-execution_count="27">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>S_tf, J_tf <span class="op">=</span> [], []</span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> Tw <span class="kw">in</span> [<span class="fl">0.010</span>, <span class="fl">0.200</span>]:</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    N_tf <span class="op">=</span> ...   <span class="co"># your code: samples per window</span></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> ...      <span class="co"># your code: the spectrogram in dB</span></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    S_tf.append(S)</span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    J_tf.append(N_tf <span class="op">//</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6a9a5eab" class="cell your-turn" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>S_tf, J_tf <span class="op">=</span> [], []</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> Tw <span class="kw">in</span> [<span class="fl">0.010</span>, <span class="fl">0.200</span>]:</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    N_tf <span class="op">=</span> ...   <span class="co"># your code: samples per window</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> ...      <span class="co"># your code: the spectrogram in dB</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>    S_tf.append(S)</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>    J_tf.append(N_tf <span class="op">//</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
+<button type="button" class="q-next" data-next="q7-tab-validate">Next: Check →</button>
 </div>
-<div id="q8-validate" class="q-panel q-panel-validate" aria-labelledby="q8-tab-validate" role="tabpanel">
+<div id="q7-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q7-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="7e1511a4" class="cell" data-execution_count="29">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">3.5</span>))</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, Tw, S, J_ <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="fl">0.010</span>, <span class="fl">0.200</span>], S_tf, J_tf):</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    show_spectrogram(S, fs_tf, J_, fmax<span class="op">=</span><span class="dv">1500</span>, ax<span class="op">=</span>ax, title<span class="op">=</span><span class="ss">f"Tw = </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> Tw<span class="sc">:.0f}</span><span class="ss"> ms"</span>)</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6c0af7be" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">3.5</span>))</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, Tw, S, J_ <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="fl">0.010</span>, <span class="fl">0.200</span>], S_tf, J_tf):</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    show_spectrogram(S, fs_tf, J_, fmax<span class="op">=</span><span class="dv">1500</span>, ax<span class="op">=</span>ax, title<span class="op">=</span><span class="ss">f"Tw = </span><span class="sc">{</span><span class="dv">1000</span> <span class="op">*</span> Tw<span class="sc">:.0f}</span><span class="ss"> ms"</span>)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="lab_files/figure-html/cell-30-output-1.png" width="900" height="340" class="figure-img"></p>
+<p><img src="lab_files/figure-html/cell-28-output-1.png" width="900" height="340" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1213,11 +1145,76 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </ul>
 </div>
 <p><em>Ask yourself:</em> which window for onsets? For two notes 6 Hz apart around 100 Hz?</p>
-<button type="button" class="q-next" data-next="q8-tab-takehome">Next: Take-home →</button>
+<button type="button" class="q-next" data-next="q7-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q8-takehome" class="q-panel q-panel-takehome" aria-labelledby="q8-tab-takehome" role="tabpanel">
+<div id="q7-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q7-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>Time or frequency, never both sharp: <span class="math inline">\(\sigma_t \sigma_f \geq 1/(4\pi)\)</span> <span class="citation" data-cites="gabor1946theory">(<a href="#ref-gabor1946theory" role="doc-biblioref">Gabor 1946</a>)</span>. Choose the window for what you need to see.</p>
+</div>
+</div>
+</section>
+<section id="how-to-draw-a-spectrogram-db-and-a-logarithmic-frequency-axis" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-draw-a-spectrogram-db-and-a-logarithmic-frequency-axis">4.3 How to draw a spectrogram: dB and a logarithmic frequency axis</h2>
+<div class="ex-meta">
+<span class="mode run-evaluate">Run + evaluate</span>
+</div>
+<div id="q8" class="question">
+<div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q8-tab-context" aria-controls="q8-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q8-tab-todo" aria-controls="q8-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode q-tab-empty" id="q8-tab-yourcode" aria-controls="q8-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code (none)</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q8-tab-validate" aria-controls="q8-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q8-tab-takehome" aria-controls="q8-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
+<div id="q8-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q8-tab-context">
+<p class="q-panel-label"><span class="q-num">1</span>Context</p>
+<p>The same <span class="math inline">\(X\)</span> as in 4.1, drawn three ways: magnitude <span class="math inline">\(|X|\)</span> on a linear scale, level in dB, and level in dB with a logarithmic frequency axis (<code>y_axis="log"</code> in librosa). The ticks mark the note A in six octaves, from A2 (110 Hz) to A7 (3520 Hz): each octave doubles the frequency. Lecture: <a href="handout.html#the-spectrogram-xm-k-as-an-image">the spectrogram</a>, <a href="handout.html#many-other-time-frequency-representations-exist">many other time-frequency representations</a>.</p>
+<button type="button" class="q-next" data-next="q8-tab-todo">Next: What to do →</button>
+</div>
+<div id="q8-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q8-tab-todo">
+<p class="q-panel-label"><span class="q-num">2</span>What to do</p>
+<p>Nothing to write. Run <strong>Check</strong> and compare the three images.</p>
+<button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
+</div>
+<div id="q8-yourcode" class="q-panel q-panel-yourcode q-panel-empty" role="tabpanel" aria-labelledby="q8-tab-yourcode">
+<p class="q-panel-label"><span class="q-num">3</span>Your code</p>
+<p><strong>Nothing to code in this question.</strong> Go to <strong>Check</strong> and run its cell.</p>
+<button type="button" class="q-next" data-next="q8-tab-validate">Next: Check →</button>
+</div>
+<div id="q8-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q8-tab-validate">
+<p class="q-panel-label"><span class="q-num">4</span>Check</p>
+<p>Run this cell in your notebook, and compare with the result shown under it.</p>
+<div id="998df2df" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>A_notes <span class="op">=</span> [<span class="dv">110</span>, <span class="dv">220</span>, <span class="dv">440</span>, <span class="dv">880</span>, <span class="dv">1760</span>, <span class="dv">3520</span>]                <span class="co"># A2 to A7: one octave apart</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>A_names <span class="op">=</span> [<span class="st">"A2"</span>, <span class="st">"A3"</span>, <span class="st">"A4"</span>, <span class="st">"A5"</span>, <span class="st">"A6"</span>, <span class="st">"A7"</span>]</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.6</span>), sharey<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>librosa.display.specshow(np.<span class="bu">abs</span>(X), sr<span class="op">=</span>fs_brahms, hop_length<span class="op">=</span>J, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"hz"</span>,</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>                         ax<span class="op">=</span>axs[<span class="dv">0</span>], cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">0</span>].<span class="bu">set</span>(ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">4000</span>), title<span class="op">=</span><span class="st">"|X|, linear"</span>)</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>show_spectrogram(S_db, fs_brahms, J, ax<span class="op">=</span>axs[<span class="dv">1</span>], title<span class="op">=</span><span class="st">"dB, frequency axis in Hz"</span>)</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>librosa.display.specshow(S_db, sr<span class="op">=</span>fs_brahms, hop_length<span class="op">=</span>J, x_axis<span class="op">=</span><span class="st">"time"</span>, y_axis<span class="op">=</span><span class="st">"log"</span>, ax<span class="op">=</span>axs[<span class="dv">2</span>],</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>                         vmin<span class="op">=</span>S_db.<span class="bu">max</span>() <span class="op">-</span> <span class="dv">80</span>, vmax<span class="op">=</span>S_db.<span class="bu">max</span>(), cmap<span class="op">=</span><span class="st">"magma"</span>)</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>axs[<span class="dv">2</span>].<span class="bu">set</span>(ylim<span class="op">=</span>(<span class="dv">100</span>, <span class="dv">4000</span>), title<span class="op">=</span><span class="st">"dB, logarithmic frequency axis"</span>)</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axs[<span class="dv">1</span>:]:</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks(A_notes, A_names)</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">""</span>)</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="lab_files/figure-html/cell-29-output-1.png" width="1145" height="336" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="check">
+<ul>
+<li><strong><span class="math inline">\(|X|\)</span>, linear:</strong> almost black; only the loudest partials, below about 1.5 kHz, show.</li>
+<li><strong>dB:</strong> every partial shows, up to 4 kHz; but the octaves A2 to A5 are squeezed at the bottom, and A6 to A7 take most of the height.</li>
+<li><strong>Logarithmic axis:</strong> the six octaves are evenly spaced, as on a piano keyboard.</li>
+</ul>
+</div>
+<p><em>Ask yourself:</em> why is the bottom of the logarithmic image blocky? (The bins are still 10.8 Hz apart: how many bins between A2 and A3?)</p>
+<button type="button" class="q-next" data-next="q8-tab-takehome">Next: Take-home →</button>
+</div>
+<div id="q8-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q8-tab-takehome">
+<p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
+<p>We draw spectrograms in dB, so that weak partials show next to loud ones, and often with a logarithmic frequency axis, on which every octave has the same height: the idea of the CQT (S4).</p>
 </div>
 </div>
 <details class="going-further extension">
@@ -1226,19 +1223,19 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </summary>
 <div class="going-further-body">
 <p>Complete the loop (two lines: cut frame <span class="math inline">\(m\)</span>, window it, store its <code>np.fft.rfft</code> in column <code>m</code>), then compare with librosa.</p>
-<div id="6809c3b2" class="cell" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stft(x, N, J):</span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""STFT of x: Hann window of N samples, hop J. Rows: bins k = 0..N/2; columns: frames m."""</span></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> get_window(<span class="st">"hann"</span>, N)</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> (<span class="bu">len</span>(x) <span class="op">-</span> N) <span class="op">//</span> J               <span class="co"># the number of whole frames</span></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> np.zeros((N <span class="op">//</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span>, M), dtype<span class="op">=</span><span class="bu">complex</span>)</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> <span class="bu">range</span>(M):</span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>        ...  <span class="co"># your code</span></span>
-<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> X</span>
-<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>X_mine <span class="op">=</span> stft(x_brahms, <span class="dv">4096</span>, <span class="dv">512</span>)</span>
-<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>X_lib <span class="op">=</span> librosa.stft(x_brahms, n_fft<span class="op">=</span><span class="dv">4096</span>, hop_length<span class="op">=</span><span class="dv">512</span>, center<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"same as librosa:"</span>, np.allclose(X_mine, X_lib))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="28ca6079" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> stft(x, N, J):</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""STFT of x: Hann window of N samples, hop J. Rows: bins k = 0..N/2; columns: frames m."""</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> get_window(<span class="st">"hann"</span>, N)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> (<span class="bu">len</span>(x) <span class="op">-</span> N) <span class="op">//</span> J               <span class="co"># the number of whole frames</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> np.zeros((N <span class="op">//</span> <span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span>, M), dtype<span class="op">=</span><span class="bu">complex</span>)</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> <span class="bu">range</span>(M):</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>        ...  <span class="co"># your code</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> X</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>X_mine <span class="op">=</span> stft(x_brahms, <span class="dv">4096</span>, <span class="dv">512</span>)</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>X_lib <span class="op">=</span> librosa.stft(x_brahms, n_fft<span class="op">=</span><span class="dv">4096</span>, hop_length<span class="op">=</span><span class="dv">512</span>, center<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"same as librosa:"</span>, np.allclose(X_mine, X_lib))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>center=False</code>: the first frame starts at sample 0, as yours. Why does <code>X</code> of 4.1 have 690 frames and <code>X_mine</code> 682? (librosa pads by <span class="math inline">\(N/2\)</span> by default, so frame <span class="math inline">\(m\)</span> is centred at <span class="math inline">\(t_m\)</span>.)</p>
 </div>
@@ -1248,7 +1245,7 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 <section id="ex5" class="level1">
 <h1>Exercise 5: Hear the phase</h1>
 <div class="ex-meta">
-<span class="minutes">10 min</span>
+<span class="minutes">15 min</span>
 </div>
 <p>Lecture: <a href="handout.html#griffin-lim-time-frequency-and-back">Griffin-Lim, and what its iterations recover</a>.</p>
 <section id="magnitude-only-random-phases-and-griffin-lim" class="level2">
@@ -1258,49 +1255,49 @@ X(m, k) = \sum_{n=0}^{N-1} x[n + mJ]\, w[n]\, \e^{-2\pi \j k n/N}, \qquad t_m = 
 </div>
 <div id="q9" class="question">
 <div class="q-tabs" role="tablist"><button type="button" role="tab" class="q-tab q-tab-context" id="q9-tab-context" aria-controls="q9-context" aria-selected="true" tabindex="0"><span class="q-num">1</span>Context</button><button type="button" role="tab" class="q-tab q-tab-todo" id="q9-tab-todo" aria-controls="q9-todo" aria-selected="false" tabindex="-1"><span class="q-num">2</span>What to do</button><button type="button" role="tab" class="q-tab q-tab-yourcode q-tab-empty" id="q9-tab-yourcode" aria-controls="q9-yourcode" aria-selected="false" tabindex="-1"><span class="q-num">3</span>Your code (none)</button><button type="button" role="tab" class="q-tab q-tab-validate" id="q9-tab-validate" aria-controls="q9-validate" aria-selected="false" tabindex="-1"><span class="q-num">4</span>Check</button><button type="button" role="tab" class="q-tab q-tab-takehome" id="q9-tab-takehome" aria-controls="q9-takehome" aria-selected="false" tabindex="-1"><span class="q-num">5</span>Take-home</button></div>
-<div id="q9-context" class="q-panel q-panel-context" aria-labelledby="q9-tab-context" role="tabpanel">
+<div id="q9-context" class="q-panel q-panel-context" role="tabpanel" aria-labelledby="q9-tab-context">
 <p class="q-panel-label"><span class="q-num">1</span>Context</p>
 <p>The spectrogram keeps <span class="math inline">\(|X|\)</span> and drops the phase. Can we go back to the sound? Griffin-Lim estimates phases consistent with the overlapping frames <span class="citation" data-cites="griffin1984signal">(<a href="#ref-griffin1984signal" role="doc-biblioref">Griffin and Lim 1984</a>)</span>. The error is <span class="math inline">\(20 \log_{10} \big( \lVert\, |Y| - |X|\, \rVert / \lVert X \rVert \big)\)</span> dB, with <span class="math inline">\(Y\)</span> the STFT of the rebuilt sound.</p>
 <p>Lecture: <a href="handout.html#griffin-lim-time-frequency-and-back">Griffin-Lim, and what its iterations recover</a>.</p>
 <button type="button" class="q-next" data-next="q9-tab-todo">Next: What to do →</button>
 </div>
-<div id="q9-todo" class="q-panel q-panel-todo" aria-labelledby="q9-tab-todo" role="tabpanel">
+<div id="q9-todo" class="q-panel q-panel-todo" role="tabpanel" aria-labelledby="q9-tab-todo">
 <p class="q-panel-label"><span class="q-num">2</span>What to do</p>
 <p>Nothing to write. Run <strong>Check</strong>: the running example rebuilt from <span class="math inline">\(|X|\)</span> with random phases, then with Griffin-Lim after 10 and 100 iterations. Listen to each, and compare the errors.</p>
 <button type="button" class="q-next" data-next="q9-tab-validate">Next: Check →</button>
 </div>
-<div id="q9-yourcode" class="q-panel q-panel-yourcode q-panel-empty" aria-labelledby="q9-tab-yourcode" role="tabpanel">
+<div id="q9-yourcode" class="q-panel q-panel-yourcode q-panel-empty" role="tabpanel" aria-labelledby="q9-tab-yourcode">
 <p class="q-panel-label"><span class="q-num">3</span>Your code</p>
 <p><strong>Nothing to code in this question.</strong> Go to <strong>Check</strong> and run its cell.</p>
 <button type="button" class="q-next" data-next="q9-tab-validate">Next: Check →</button>
 </div>
-<div id="q9-validate" class="q-panel q-panel-validate" aria-labelledby="q9-tab-validate" role="tabpanel">
+<div id="q9-validate" class="q-panel q-panel-validate" role="tabpanel" aria-labelledby="q9-tab-validate">
 <p class="q-panel-label"><span class="q-num">4</span>Check</p>
 <p>Run this cell in your notebook, and compare with the result shown under it.</p>
-<div id="f0f5ec9c" class="cell" data-execution_count="31">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>N, J <span class="op">=</span> <span class="dv">2048</span>, <span class="dv">512</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>mag <span class="op">=</span> np.<span class="bu">abs</span>(librosa.stft(x_brahms, n_fft<span class="op">=</span>N, hop_length<span class="op">=</span>J))</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mag_error_db(y):</span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    Y <span class="op">=</span> np.<span class="bu">abs</span>(librosa.stft(y, n_fft<span class="op">=</span>N, hop_length<span class="op">=</span>J))</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">20</span> <span class="op">*</span> np.log10(np.linalg.norm(Y <span class="op">-</span> mag) <span class="op">/</span> np.linalg.norm(mag))</span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>y_rand <span class="op">=</span> librosa.istft(mag <span class="op">*</span> np.exp(<span class="ot">2j</span> <span class="op">*</span> np.pi <span class="op">*</span> rng.random(mag.shape)), hop_length<span class="op">=</span>J, length<span class="op">=</span><span class="bu">len</span>(x_brahms))</span>
-<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> {<span class="st">"random phases"</span>: y_rand}</span>
-<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n_iter <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">100</span>]:</span>
-<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>    results[<span class="ss">f"Griffin-Lim, </span><span class="sc">{</span>n_iter<span class="sc">}</span><span class="ss"> iterations"</span>] <span class="op">=</span> librosa.griffinlim(</span>
-<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>        mag, n_iter<span class="op">=</span>n_iter, hop_length<span class="op">=</span>J, momentum<span class="op">=</span><span class="dv">0</span>, init<span class="op">=</span><span class="st">"random"</span>, length<span class="op">=</span><span class="bu">len</span>(x_brahms))</span>
-<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, y <span class="kw">in</span> results.items():</span>
-<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:28s}</span><span class="ss">: magnitude error </span><span class="sc">{</span>mag_error_db(y)<span class="sc">:6.1f}</span><span class="ss"> dB"</span>)</span>
-<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>play(x_brahms, sr<span class="op">=</span>fs_brahms, label<span class="op">=</span><span class="st">"original"</span>)</span>
-<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, y <span class="kw">in</span> results.items():</span>
-<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>    play(y, sr<span class="op">=</span>fs_brahms, label<span class="op">=</span>name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5892f273" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>N, J <span class="op">=</span> <span class="dv">2048</span>, <span class="dv">512</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>mag <span class="op">=</span> np.<span class="bu">abs</span>(librosa.stft(x_brahms, n_fft<span class="op">=</span>N, hop_length<span class="op">=</span>J))</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mag_error_db(y):</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>    Y <span class="op">=</span> np.<span class="bu">abs</span>(librosa.stft(y, n_fft<span class="op">=</span>N, hop_length<span class="op">=</span>J))</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">20</span> <span class="op">*</span> np.log10(np.linalg.norm(Y <span class="op">-</span> mag) <span class="op">/</span> np.linalg.norm(mag))</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>y_rand <span class="op">=</span> librosa.istft(mag <span class="op">*</span> np.exp(<span class="ot">2j</span> <span class="op">*</span> np.pi <span class="op">*</span> rng.random(mag.shape)), hop_length<span class="op">=</span>J, length<span class="op">=</span><span class="bu">len</span>(x_brahms))</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> {<span class="st">"random phases"</span>: y_rand}</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n_iter <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">100</span>]:</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>    results[<span class="ss">f"Griffin-Lim, </span><span class="sc">{</span>n_iter<span class="sc">}</span><span class="ss"> iterations"</span>] <span class="op">=</span> librosa.griffinlim(</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>        mag, n_iter<span class="op">=</span>n_iter, hop_length<span class="op">=</span>J, momentum<span class="op">=</span><span class="dv">0</span>, init<span class="op">=</span><span class="st">"random"</span>, length<span class="op">=</span><span class="bu">len</span>(x_brahms))</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, y <span class="kw">in</span> results.items():</span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:28s}</span><span class="ss">: magnitude error </span><span class="sc">{</span>mag_error_db(y)<span class="sc">:6.1f}</span><span class="ss"> dB"</span>)</span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a>play(x_brahms, sr<span class="op">=</span>fs_brahms, label<span class="op">=</span><span class="st">"original"</span>)</span>
+<span id="cb40-18"><a href="#cb40-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, y <span class="kw">in</span> results.items():</span>
+<span id="cb40-19"><a href="#cb40-19" aria-hidden="true" tabindex="-1"></a>    play(y, sr<span class="op">=</span>fs_brahms, label<span class="op">=</span>name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>random phases               : magnitude error   -4.1 dB
-Griffin-Lim, 10 iterations  : magnitude error  -12.8 dB
-Griffin-Lim, 100 iterations : magnitude error  -21.5 dB
+Griffin-Lim, 10 iterations  : magnitude error  -13.0 dB
+Griffin-Lim, 100 iterations : magnitude error  -21.3 dB
 original</code></pre>
 </div>
 <div class="cell-output cell-output-display">
@@ -1328,7 +1325,7 @@ original</code></pre>
 <div class="cell-output cell-output-display">
 
                 <audio controls="controls">
-                    <source src="lab_players/08db7e9cbf.flac" type="audio/flac">
+                    <source src="lab_players/9225b8f52f.flac" type="audio/flac">
                     Your browser does not support the audio element.
                 </audio>
               
@@ -1339,7 +1336,7 @@ original</code></pre>
 <div class="cell-output cell-output-display">
 
                 <audio controls="controls">
-                    <source src="lab_players/5f28c6ced0.flac" type="audio/flac">
+                    <source src="lab_players/2161af566b.flac" type="audio/flac">
                     Your browser does not support the audio element.
                 </audio>
               
@@ -1353,7 +1350,7 @@ original</code></pre>
 </div>
 <button type="button" class="q-next" data-next="q9-tab-takehome">Next: Take-home →</button>
 </div>
-<div id="q9-takehome" class="q-panel q-panel-takehome" aria-labelledby="q9-tab-takehome" role="tabpanel">
+<div id="q9-takehome" class="q-panel q-panel-takehome" role="tabpanel" aria-labelledby="q9-tab-takehome">
 <p class="q-panel-label"><span class="q-num">5</span>Take-home</p>
 <p>The phase matters for overlapping frames: Griffin-Lim estimates consistent phases, it does not recover the original ones.</p>
 </div>
@@ -1378,7 +1375,7 @@ original</code></pre>
 <li>What were the 44 100 numbers of <code>time_axis(1.0)</code>, and what does <span class="math inline">\(f_s\)</span> limit?</li>
 <li>A 6 kHz tone at 8 kHz: what do you hear? The Lab 1 clarinet at 880 Hz: its first folded harmonic?</li>
 <li>How many bits for 60 dB SNR on a full-scale sine?</li>
-<li>Hann window, partials 10 Hz apart: how long a window, and what is lost?</li>
+<li>Two notes 10 Hz apart: a long or a short window, and what is lost?</li>
 </ol>
 <p><em>Next time (S3):</em> your spectrogram shows what each effect of a guitar’s pedalboard, amplifier and mixing desk does.</p>
 </section>

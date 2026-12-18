@@ -19,7 +19,6 @@
  <button id="play">▶ Play</button>
 </div>
 <div class="plots"><canvas id="w" width="700" height="300"></canvas><canvas id="s" width="700" height="300"></canvas></div>
-<div class="try"><b>Try:</b> the demo fixes f<sub>0</sub> = 220 Hz and a<sub>k</sub> = 1/k (an illustrative choice). Start with k = 1 only, play, then switch on k = 2, 3, 4… one by one while it plays. The waveform changes shape and the sound gets brighter, but the period, and so the pitch, stays the same.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), K=10, F0=220, A=k=>1/k;
@@ -46,4 +45,5 @@ function update(){
 }
 Live.bind($('play'));
 update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

@@ -12,7 +12,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="260" style="height:260px"></canvas>
-<div class="try"><b>Try:</b> play, then move only φ while it plays: the curve shifts, but the sound stays the same; the phase of a single pure tone is not audible. Then move f: the pitch changes. Then A: the loudness changes.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id), c=$('c'), g=c.getContext('2d');
@@ -30,4 +29,5 @@ function update(){
 }
 Live.bind($('play'));
 ['f','a','p'].forEach(id=>$(id).oninput=update); update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

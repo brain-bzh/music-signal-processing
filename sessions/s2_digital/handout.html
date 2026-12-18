@@ -64,7 +64,7 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-168d346d499f622630746423c3da70b8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-1cfe89a63d792a7f67b726ca8ac25043.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -214,7 +214,7 @@ window.Quarto = {
   <ul>
   <li><a href="#from-a-signal-to-numbers" id="toc-from-a-signal-to-numbers" class="nav-link active" data-scroll-target="#from-a-signal-to-numbers"><span class="header-section-number">1</span> From a signal to numbers</a>
   <ul class="collapse">
-  <li><a href="#a-signal-and-a-converter" id="toc-a-signal-and-a-converter" class="nav-link" data-scroll-target="#a-signal-and-a-converter"><span class="header-section-number">1.1</span> A signal and a converter</a></li>
+  <li><a href="#analog-to-digital-converter" id="toc-analog-to-digital-converter" class="nav-link" data-scroll-target="#analog-to-digital-converter"><span class="header-section-number">1.1</span> Analog-to-digital converter</a></li>
   <li><a href="#a-converter-sampling-and-quantisation" id="toc-a-converter-sampling-and-quantisation" class="nav-link" data-scroll-target="#a-converter-sampling-and-quantisation"><span class="header-section-number">1.2</span> A converter: sampling and quantisation</a></li>
   </ul></li>
   <li><a href="#sampling-how-often" id="toc-sampling-how-often" class="nav-link" data-scroll-target="#sampling-how-often"><span class="header-section-number">2</span> Sampling: how often?</a>
@@ -231,7 +231,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#seeing-frequencies-the-dft" id="toc-seeing-frequencies-the-dft" class="nav-link" data-scroll-target="#seeing-frequencies-the-dft"><span class="header-section-number">4</span> Seeing frequencies: the DFT</a>
   <ul class="collapse">
-  <li><a href="#we-have-the-numbers-where-are-the-notes" id="toc-we-have-the-numbers-where-are-the-notes" class="nav-link" data-scroll-target="#we-have-the-numbers-where-are-the-notes"><span class="header-section-number">4.1</span> We have the numbers: where are the notes?</a></li>
+  <li><a href="#we-have-the-numbers-but-where-are-the-notes" id="toc-we-have-the-numbers-but-where-are-the-notes" class="nav-link" data-scroll-target="#we-have-the-numbers-but-where-are-the-notes"><span class="header-section-number">4.1</span> We have the numbers, but where are the notes?</a></li>
   <li><a href="#which-sinusoids-sweep-a-probe" id="toc-which-sinusoids-sweep-a-probe" class="nav-link" data-scroll-target="#which-sinusoids-sweep-a-probe"><span class="header-section-number">4.2</span> Which sinusoids? Sweep a probe</a></li>
   <li><a href="#from-cosine-probes-dct-to-the-dft" id="toc-from-cosine-probes-dct-to-the-dft" class="nav-link" data-scroll-target="#from-cosine-probes-dct-to-the-dft"><span class="header-section-number">4.3</span> From cosine probes (DCT) to the DFT</a></li>
   <li><a href="#the-dft-all-the-probes-at-once" id="toc-the-dft-all-the-probes-at-once" class="nav-link" data-scroll-target="#the-dft-all-the-probes-at-once"><span class="header-section-number">4.4</span> The DFT: all the probes at once</a></li>
@@ -264,7 +264,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">S2 – Digitising sound</h1>
-<p class="subtitle lead">Sampling, quantisation, time-frequency</p>
+<p class="subtitle lead">Sampling, quantisation, and time-frequency representations</p>
 </div>
 
 
@@ -336,10 +336,10 @@ Total: about 72 min (28 content slides incl. 2 memes and 6 recaps, 4 live demos,
 \newcommand{\DFT}{\operatorname{DFT}}
 \]</span></p>
 </div>
-<section id="a-signal-and-a-converter" class="level3" data-number="1.1">
-<h3 data-number="1.1" class="anchored" data-anchor-id="a-signal-and-a-converter"><span class="header-section-number">1.1</span> A signal and a converter</h3>
+<section id="analog-to-digital-converter" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="analog-to-digital-converter"><span class="header-section-number">1.1</span> Analog-to-digital converter</h3>
 <p>In S1, the sound was a continuous, analog signal <span class="math inline">\(x(t)\)</span>, but a computer can only store a finite list of numbers. This session builds, step by step, the chain that goes from one to the other.</p>
-<p>The sound arrives as an <em>analog</em> electric signal <span class="math inline">\(x(t)\)</span>: a voltage that follows the air pressure (left of the figure). A <em>converter</em> (ADC, <a href="https://en.wikipedia.org/wiki/Analog-to-digital_converter">analogue-to-digital converter</a>) turns this voltage into numbers. It measures the voltage at regular instants, thousands of times per second (sampling, part 2), and rounds each value to a number with a fixed number of bits (quantisation, part 3) <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. The output is a <em>digital</em> signal <span class="math inline">\(x[n]\)</span>: a list of numbers, drawn as dots (right of the figure).</p>
+<p>The sound arrives as an <em>analog</em> electric signal <span class="math inline">\(x(t)\)</span>: a voltage that follows the air pressure (left of the figure). A <em>converter</em> (ADC, <a href="https://en.wikipedia.org/wiki/Analog-to-digital_converter">analog-to-digital converter</a>) turns this voltage into numbers. It measures the voltage at regular instants, thousands of times per second (sampling, part 2), and rounds each value to a number with a fixed number of bits (quantisation, part 3) <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. The output is a <em>digital</em> signal <span class="math inline">\(x[n]\)</span>: a list of numbers (drawn as dots on the right of the figure).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/chain_1.svg" class="img-fluid figure-img" style="width:85.0%"></p>
@@ -347,7 +347,8 @@ Total: about 72 min (28 content slides incl. 2 memes and 6 recaps, 4 live demos,
 </figure>
 </div>
 <p>The converter is a chip, in the sound card of a computer or a phone, or in the <em>audio interface</em> that musicians plug into a laptop.</p>
-<p>All the examples of this session use the same recording: an excerpt of Brahms’s <em>Hungarian Dance No.&nbsp;5</em>, played by the US Army Strings and in the public domain <span class="citation" data-cites="usarmystrings_brahms">(<a href="#ref-usarmystrings_brahms" role="doc-biblioref">US Army Strings, n.d.</a>)</span>. It is the example recording “brahms” of the Python library librosa <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>. The file was distributed as Ogg Vorbis, a perceptual coder (S1, <a href="../s1_sound/handout.html#gf-masking">Going further: masking and MP3</a>), which removed its content above about 16 kHz.</p>
+<p>All the examples of this session use the same recording: an excerpt of Brahms’s <em>Hungarian Dance No.&nbsp;5</em>, in the public domain <span class="citation" data-cites="usarmystrings_brahms">(<a href="#ref-usarmystrings_brahms" role="doc-biblioref">US Army Strings, n.d.</a>)</span>, and available via the Python library librosa <span class="citation" data-cites="mcfee2015librosa">(<a href="#ref-mcfee2015librosa" role="doc-biblioref">McFee et al. 2015</a>)</span>.</p>
+<p>Note that the file was distributed as Ogg Vorbis, a format whose encoding removed the content above about 16 kHz.</p>
 <div class="listen">
 <p>Running example: Brahms, <em>Hungarian Dance No.&nbsp;5</em>. <audio controls="" src="sounds/brahms_excerpt.flac"></audio></p>
 </div>
@@ -360,14 +361,14 @@ Total: about 72 min (28 content slides incl. 2 memes and 6 recaps, 4 live demos,
 <figcaption><strong>Sampling</strong>: how often to measure? (part 2). <strong>Quantisation</strong>: how many levels? (part 3). After <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2</a>)</span>.</figcaption>
 </figure>
 </div>
-<p>The converter does two things, and the figure separates them: time on the horizontal axis, amplitude on the vertical axis <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2</a>)</span>.</p>
+<p>The converter must convert two axes of the signal: the time (horizontal axis) and the amplitude (vertical axis) <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2</a>)</span>.</p>
 <ul>
 <li>Top left, the <em>analogue</em> signal <span class="math inline">\(x(t)\)</span>: a value at every instant, and any real value.</li>
 <li>Top right, the <em>sampled</em> signal: one value every <span class="math inline">\(T_s\)</span> seconds, nothing in between. This is <em>sampling</em> (part 2).</li>
-<li>Bottom left, the <em>quantised</em> signal: each value is rounded to the nearest allowed level (dotted lines), so that it fits in a fixed number of bits. This is <em>quantisation</em> (part 3). This panel is a thought experiment: no converter quantises without sampling.</li>
+<li>Bottom left, the <em>quantised</em> signal: each value is rounded to the nearest allowed level (dotted lines), so that it fits in a fixed number of bits. This is <em>quantisation</em> (part 3). (Note that this panel is a thought experiment: no converter quantises without sampling.)</li>
 <li>Bottom right, the <em>digital</em> signal, sampled and quantised: a finite list of numbers, each from a finite set. This is what the computer stores.</li>
 </ul>
-<p>Each step loses information and raises a question. How often must the converter measure, so that the curve can be drawn back from the dots (part 2)? How many levels does it need, so that the rounding is not heard (part 3)?</p>
+<p>Each step loses information and raises a question: - How often must the converter measure, so that the curve can be drawn back from the dots (part 2)? - How many levels does it need, so that the rounding is not heard (part 3)?</p>
 <!-- part 2 — 15 min -->
 </section>
 </section>
@@ -382,9 +383,13 @@ Total: about 72 min (28 content slides incl. 2 memes and 6 recaps, 4 live demos,
 </figure>
 </div>
 <p>The converter measures <span class="math inline">\(x(t)\)</span> every <span class="math inline">\(T_s\)</span> seconds, the <em>sampling period</em>. The number of measurements per second is the <em>sampling rate</em> <span class="math inline">\(f_s = 1/T_s\)</span>, in hertz. The stored signal is the sequence of <em>samples</em> <span class="math inline">\(x[n] = x(nT_s)\)</span>, with <span class="math inline">\(n\)</span> an integer <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>. What happens between two samples is not stored. Can the curve still be recovered from the dots, and under which condition?</p>
-<iframe class="demo" src="../../demos/aliasing.html" style="height:345px">
+<iframe class="demo" src="../../demos/aliasing.html">
 </iframe>
-<p>To be heard, the dots must be turned back into a voltage by a <em>digital-to-analogue converter</em> (DAC). The demo plays what a good DAC outputs: a smooth sine, at <span class="math inline">\(f\)</span> below <span class="math inline">\(f_s/2\)</span> and at the folded frequency above. This is a simplification: a real DAC builds a staircase and then smooths it, which matters near <span class="math inline">\(f_s/2\)</span> (<a href="#what-a-dac-really-does">What a DAC really does</a>, at the end of this part). This is also why, just below <span class="math inline">\(f_s/2\)</span>, the dots seem to swell and fade on the plot: the dots alone do not show the tone, the rebuilt sine does.</p>
+<div class="try">
+<p><strong>Try:</strong> play the tone, then raise its frequency <span class="math inline">\(f\)</span> slowly while it plays. Below <span class="math inline">\(f_s/2\)</span>, the pitch goes up. Above <span class="math inline">\(f_s/2\)</span>, the pitch goes <em>down</em>, although <span class="math inline">\(f\)</span> keeps rising: the samples (black dots) also lie on a slower sinusoid (dashed), and that is the one the converter has stored.</p>
+</div>
+<p>When <span class="math inline">\(f &gt; f_s/2\)</span>, the converter cannot recover the original signal: sampled dots are confused with a slower sinusoid (<span class="math inline">\(\leq f_s/2\)</span>). These “confused” frequencies are called “folded frequencies”.</p>
+<p>Note that, to be heard, the dots must be turned back into a voltage by a <em>digital-to-analogue converter</em> (DAC). The demo plays what a good DAC outputs: a smooth sine, at <span class="math inline">\(f\)</span> below <span class="math inline">\(f_s/2\)</span> and at the folded frequency above. This is a simplification: a real DAC builds a staircase and then smooths it, which matters near <span class="math inline">\(f_s/2\)</span> (<a href="#what-a-dac-really-does">What a DAC really does</a>, at the end of this part). This is also why, just below <span class="math inline">\(f_s/2\)</span>, the dots seem to swell and fade on the plot: the dots alone do not show the tone, the rebuilt sine does.</p>
 </section>
 <section id="a-tone-above-f_s2-folds-back-aliasing" class="level3" data-number="2.2">
 <h3 data-number="2.2" class="anchored" data-anchor-id="a-tone-above-f_s2-folds-back-aliasing"><span class="header-section-number">2.2</span> A tone above <span class="math inline">\(f_s/2\)</span> folds back: aliasing</h3>
@@ -394,7 +399,7 @@ Total: about 72 min (28 content slides incl. 2 memes and 6 recaps, 4 live demos,
 <figcaption>The converter cannot tell them apart <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.2.2.1</a>)</span>.</figcaption>
 </figure>
 </div>
-<p>The figure explains the demo. At <span class="math inline">\(f_s = 8\)</span> kHz, a 5 kHz tone (blue) and a 3 kHz tone (orange, dashed) pass through the same samples. Once sampled, nothing distinguishes them, and the lower one is played back.</p>
+<p>That figure explains the previous demo: at <span class="math inline">\(f_s = 8\)</span> kHz, a 5 kHz tone (blue) and a 3 kHz tone (orange, dashed) pass through the same samples! Once sampled, nothing distinguishes them, and the lower one is played back.</p>
 <p>In general, for every integer <span class="math inline">\(k\)</span>, the tones at <span class="math inline">\(f\)</span> and <span class="math inline">\(f - k f_s\)</span> give the same samples:</p>
 <p><span class="math display">\[
 \cos\!\left(2\pi f n T_s\right) = \cos\!\left(2\pi (f - k f_s) n T_s + 2\pi k n\right) = \cos\!\left(2\pi (f - k f_s) n T_s\right),
@@ -440,7 +445,7 @@ f_{\text{heard}} = \left| f - \operatorname{round}\!\left(\frac{f}{f_s}\right) f
 </div>
 <p>With the filter, the sound is dull (every partial above <span class="math inline">\(f_s/2 = 2205\)</span> Hz is gone), but it adds nothing that was not in the music. On this recording, the folded partials are about 16 dB weaker than the music, which partly hides them. The third example plays them alone, brought to the same loudness. The very low sampling rate makes the effect obvious.</p>
 <div class="box">
-<p><strong>Sampling theorem.</strong> If <span class="math inline">\(x(t)\)</span> contains no frequency at or above <span class="math inline">\(f_s/2\)</span> (the <strong>Nyquist frequency</strong>), the samples determine <span class="math inline">\(x(t)\)</span> exactly, with an ideal rebuild (<span class="math inline">\(\rightarrow\)</span> <em>Going further</em>) <span class="citation" data-cites="shannon1949communication nyquist1928certain">(<a href="#ref-shannon1949communication" role="doc-biblioref">Shannon 1949</a>; <a href="#ref-nyquist1928certain" role="doc-biblioref">Nyquist 1928</a>)</span>.</p>
+<p><strong>Nyquist–Shannon sampling theorem.</strong> If <span class="math inline">\(x(t)\)</span> contains no frequency at or above <span class="math inline">\(f_s/2\)</span> (the <strong>Nyquist frequency</strong>), the samples determine <span class="math inline">\(x(t)\)</span> exactly, with an ideal rebuild (<span class="math inline">\(\rightarrow\)</span> <em>Going further</em>) <span class="citation" data-cites="shannon1949communication nyquist1928certain">(<a href="#ref-shannon1949communication" role="doc-biblioref">Shannon 1949</a>; <a href="#ref-nyquist1928certain" role="doc-biblioref">Nyquist 1928</a>)</span>.</p>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -461,20 +466,21 @@ f_{\text{heard}} = \left| f - \operatorname{round}\!\left(\frac{f}{f_s}\right) f
 x(t) = \sum_{n \in \Z} x[n]\, \operatorname{sinc}\!\left(\frac{t - nT_s}{T_s}\right), \qquad \operatorname{sinc}(u) = \frac{\sin(\pi u)}{\pi u}.
 \]</span></p>
 <p>Each sinc is 1 at its own sample and 0 at every other sample, so the sum passes through all the samples. Between them, it is the only curve with no frequency at or above <span class="math inline">\(f_s/2\)</span>. In filter terms, it is an ideal low-pass filter with cut-off <span class="math inline">\(f_s/2\)</span>, applied to the samples <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>.</p>
-<p><strong>What a DAC does.</strong> An infinite sum cannot be computed, so a DAC works in two steps <span class="citation" data-cites="pohlmann2011principles oppenheim2010discrete">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>; <a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>. First, it holds each sample for <span class="math inline">\(T_s\)</span> seconds (<em>zero-order hold</em>): a staircase through the dots. The corners of the staircase add copies of the tone, called <em>images</em>, at <span class="math inline">\(f_s - f\)</span>, <span class="math inline">\(f_s + f\)</span>, <span class="math inline">\(2f_s - f\)</span>, … Second, an analogue low-pass <em>reconstruction filter</em> removes everything above <span class="math inline">\(f_s/2\)</span>, which leaves the tone at <span class="math inline">\(f\)</span>.</p>
-<p><strong>Why a margin is needed.</strong> The first image, at <span class="math inline">\(f_s - f\)</span>, has <span class="math inline">\(f/(f_s - f)\)</span> times the amplitude of the tone <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>. As <span class="math inline">\(f\)</span> approaches <span class="math inline">\(f_s/2\)</span>, the image gets both closer to the tone and almost as loud. No real filter can keep <span class="math inline">\(f\)</span> and remove a frequency so close to it, so the music must stay a little below <span class="math inline">\(f_s/2\)</span>: the CD keeps up to 20 kHz, with <span class="math inline">\(f_s/2 = 22.05\)</span> kHz <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
-<!-- TODO(Axel): the "Why 44.1 kHz" box was merged here (it was a separate Going further); check that you agree with the merge. -->
-<p><strong>Why 44.1 kHz.</strong> The exact value comes from the first digital audio recorders, which stored samples on video tape: 44.1 kHz gave a whole number of samples per video line in both the European and the American video formats <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
-<p><strong>Oversampling.</strong> An analogue filter that passes 20 kHz and stops 22.05 kHz is steep and hard to build. So modern converters <em>oversample</em>: they sample much faster than the final rate, so that a gentle analogue filter is enough, then filter and reduce the rate digitally, where steep filters are easy <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. DACs do the same in reverse: they compute extra samples between the dots digitally, which pushes the images far above the audible range <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
+<p><strong>What the DAC does in practice.</strong> An infinite sum cannot be computed, so a DAC works in two steps <span class="citation" data-cites="pohlmann2011principles oppenheim2010discrete">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>; <a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>. First, it holds each sample for <span class="math inline">\(T_s\)</span> seconds (<em>zero-order hold</em>): a staircase through the dots. The corners of the staircase add copies of the tone, called <em>images</em>, at <span class="math inline">\(f_s - f\)</span>, <span class="math inline">\(f_s + f\)</span>, <span class="math inline">\(2f_s - f\)</span>, … Second, an analogue low-pass <em>reconstruction filter</em> removes everything above <span class="math inline">\(f_s/2\)</span>, which leaves the tone at <span class="math inline">\(f\)</span>.</p>
+<p><strong>Why does it uses a margin?</strong> The first image, at <span class="math inline">\(f_s - f\)</span>, has <span class="math inline">\(f/(f_s - f)\)</span> times the amplitude of the tone <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>. As <span class="math inline">\(f\)</span> approaches <span class="math inline">\(f_s/2\)</span>, the image gets both closer to the tone and almost as loud. No real filter can keep <span class="math inline">\(f\)</span> and remove a frequency so close to it, so the music must stay a little below <span class="math inline">\(f_s/2\)</span>: the CD keeps up to 20 kHz, with <span class="math inline">\(f_s/2 = 22.05\)</span> kHz <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/dac_staircase.svg" class="img-fluid figure-img" style="width:100.0%"></p>
 <figcaption>Left: a 1500 Hz tone sampled at 4 kHz, the staircase (orange) and the output of the filter (blue). Right: the spectrum of the staircase; the filter keeps only the green zone, below <span class="math inline">\(f_s/2\)</span> <span class="citation" data-cites="pohlmann2011principles oppenheim2010discrete">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>; <a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>.</figcaption>
 </figure>
 </div>
-<p><em>Hear it:</em> in the demo, the “Playback” button switches between “DAC” (both steps, as in class) and “Staircase” (step 1 alone). Set <span class="math inline">\(f = 1900\)</span> Hz with <span class="math inline">\(f_s = 4000\)</span> Hz and play the staircase: the image at 2100 Hz is almost as loud as the tone (<span class="math inline">\(1900/2100\)</span>) and only 200 Hz away, and the sound is rough.</p>
-<iframe class="demo" src="../../demos/aliasing.html?staircase" style="height:470px">
+<iframe class="demo" src="../../demos/aliasing.html?staircase">
 </iframe>
+<div class="try">
+<p><em>Hear it:</em> in the demo, the “Playback” button switches between “DAC” (both steps, as in class) and “Staircase” (step 1 alone). Set <span class="math inline">\(f = 1900\)</span> Hz with <span class="math inline">\(f_s = 4000\)</span> Hz and play the staircase: the image at 2100 Hz is almost as loud as the tone (<span class="math inline">\(1900/2100\)</span>) and only 200 Hz away, and the sound is rough.</p>
+</div>
+<p><strong>Ok, so why 44.1 kHz, and not 45?</strong> The first digital audio recorders, in the late 1970s, stored the samples on video tape, along the lines of the TV picture. 44.1 kHz was chosen because it works for both the European format (PAL) and the American black-and-white format (NTSC) (exactly 3 samples of each channel) <span class="citation" data-cites="willcocks1978notes">(<a href="#ref-willcocks1978notes" role="doc-biblioref">Willcocks 1978</a>)</span>. Today, studios generally record at 96 kHz, which leaves a wider margin above 20 kHz; the cost is files twice as large, which matters less today than 50 years ago.</p>
+<p><strong>Oversampling, in practice.</strong> An analogue filter that passes 20 kHz and stops 22.05 kHz is steep and hard to build. So modern converters <em>oversample</em>: they sample much faster than the final rate, so that a gentle analogue filter is enough, then filter and reduce the rate digitally, where steep filters are easy <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. DACs do the same in reverse: they compute extra samples between the dots digitally, which pushes the images far above the audible range <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
 </div>
 </details>
 <!-- part 3 — 11 min -->
@@ -499,22 +505,26 @@ Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor.
 <p><span class="math display">\[
 \sigma_e^2 = \frac{1}{\Delta}\int_{-\Delta/2}^{\Delta/2} e^2 \, de = \frac{\Delta^2}{12}.
 \]</span></p>
-<!-- TODO(Axel): the formula for Q(x) (round to nearest, mid-tread) is new; check that it matches the demo and the lab (mid-tread vs mid-rise). -->
-<iframe class="demo" src="../../demos/quantisation.html" style="height:390px">
+<iframe class="demo" src="../../demos/quantisation.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo rounds a pure tone at half of full scale to <span class="math inline">\(b\)</span> bits; the error is drawn below, at the same scale as the tone. Play at 3 bits: there are only 8 levels, the stored values form a coarse staircase, and the tone buzzes. Add bits one by one while it plays: each bit doubles the number of levels and halves the error, and the buzz fades; around 10 bits, the error is too small to see.</p>
+</div>
 <p>For a pure tone the error repeats with the tone and is heard as a buzz; for music it sounds like a hiss. Adding a tiny noise before rounding, called <em>dither</em>, turns the buzz of quiet passages into a faint, steady hiss <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span> (<a href="#gf-dither">Going further</a>).</p>
 <details class="going-further" id="gf-dither">
 <summary>
-<strong>Going further</strong> — Dither: what it is, and when to use it
+<strong>Going further</strong> — Dither: trading buzzes for noise
 </summary>
 <div class="going-further-body">
 <p>For a quiet signal, only a few steps <span class="math inline">\(\Delta\)</span> high, the quantisation error is not noise-like: it follows the signal (for a tone, it is periodic, with harmonics of the tone) and sounds buzzy or granular. <a href="https://en.wikipedia.org/wiki/Dither"><em>Dither</em></a> is a small random noise added before rounding <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span>. With <em>TPDF dither</em> (the difference of two independent uniform noises, each one step <span class="math inline">\(\Delta\)</span> wide), the mean and power of the error no longer depend on the signal. The distortion becomes a steady hiss, at the price of a higher noise power, and details smaller than one step remain audible inside it <span class="citation" data-cites="lipshitz1992quantization">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>)</span>.</p>
-<iframe class="demo" src="../../demos/quantisation.html?dither" style="height:440px">
+<iframe class="demo" src="../../demos/quantisation.html?dither">
 </iframe>
-<p>On music: the running example fades out from 0 to <span class="math inline">\(-36\)</span> dB, is quantised to 8 bits, then the fade is undone, so that the error grows as the music gets quieter. Without dither, the end sounds granular; with dither, the music stays clean and a steady hiss rises behind it.</p>
-<audio controls="" src="sounds/fade_8bit.flac">
-</audio>
-<p>Without dither. <audio controls="" src="sounds/fade_8bit_dither.flac"></audio> With dither.</p>
+<div class="try">
+<p><strong>Try:</strong> the demo rounds a pure tone at half of full scale to <span class="math inline">\(b\)</span> bits. Play at 3 bits: there are only 8 levels, the stored values form a coarse staircase, and the tone buzzes (exactly as before). Then switch the dither on: the buzz becomes a hiss, and the tone remains.</p>
+</div>
+<p>Let’s illustrate this on music, with a fade-out, so that the problem grows gradually. We fade the running example out on purpose (from 0 to <span class="math inline">\(-36\)</span> dB), quantise it to 8 bits, then undo the fade. The music thus keeps the same level from start to end, but the error grows towards the end, where the faded signal was quietest. Without dither, the end sounds granular while, with dither, the music stays clean and a steady hiss rises behind it.</p>
+<p>Without dither: <audio controls="" src="sounds/fade_8bit.flac"></audio></p>
+<p>With dither: <audio controls="" src="sounds/fade_8bit_dither.flac"></audio></p>
 <p><strong>When to use it.</strong> Whenever the number of bits is reduced, for example when a 24-bit studio recording becomes a 16-bit CD file <span class="citation" data-cites="lipshitz1992quantization pohlmann2011principles">(<a href="#ref-lipshitz1992quantization" role="doc-biblioref">Lipshitz et al. 1992</a>; <a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>. When recording at 24 bits, no dither is usually added: the analogue noise of the chain is already larger than one step, and acts as a natural dither <span class="citation" data-cites="pohlmann2011principles">(<a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</p>
 </div>
 </details>
@@ -533,7 +543,7 @@ Q(x) = \Delta \left\lfloor \frac{x}{\Delta} + \frac{1}{2} \right\rfloor.
 <figcaption>Measured on a sine of amplitude 1 (dots) and predicted (line) <span class="citation" data-cites="bennett1948spectra pohlmann2011principles">(<a href="#ref-bennett1948spectra" role="doc-biblioref">Bennett 1948</a>; <a href="#ref-pohlmann2011principles" role="doc-biblioref">Pohlmann 2011</a>)</span>.</figcaption>
 </figure>
 </div>
-<p>The dots of the figure are measured on a full-scale sine quantised with <span class="math inline">\(b = 2, \dots, 24\)</span> bits; they fall on the line. At 16 bits (the CD), the SNR is about 98 dB. On the running example, 8 bits leave a hiss behind the music, and 4 bits a loud, rough noise.</p>
+<p>The dots of the figure are measured on a full-scale sine quantised with <span class="math inline">\(b = 2, \dots, 24\)</span> bits, confirming the theory in practice. At 16 bits (the CD), the SNR is about 98 dB. On the running example, 8 bits leave a hiss behind the music, and 4 bits a loud, rough noise.</p>
 <div class="listen">
 <p>16 bits (CD): <audio controls="" src="sounds/brahms_excerpt.flac"></audio></p>
 </div>
@@ -584,14 +594,7 @@ clipped
 </tbody></table>
 </div>
 <p>A clipped sine is no longer a sine: its spectrum gains new harmonics, here the odd ones <span class="math inline">\(3f, 5f, 7f, \dots\)</span>, because the clipping is symmetric. These harmonics were not in the sound, and they are heard as a harsh distortion. Clipping cannot be undone, since the values above full scale were never stored.</p>
-<details class="going-further" id="gf-clipping">
-<summary>
-<strong>Going further</strong> — Clipping inside the computer also aliases
-</summary>
-<div class="going-further-body">
-<p>Clipping also happens inside the computer, when a digital signal is amplified and limited to <span class="math inline">\([-1, 1]\)</span>. The new harmonics are then created in the sampled signal, and those above <span class="math inline">\(f_s/2\)</span> fold back (part 2) to frequencies that are not harmonics of the note. For the clipped 440 Hz sine above, at <span class="math inline">\(f_s = 44.1\)</span> kHz, the 101st harmonic (44 440 Hz) folds back to <span class="math inline">\(44\,440 - 44\,100 = 340\)</span> Hz, about 80 dB below the fundamental: weak, but present. Overdrive effects (S3) face the same problem.</p>
-</div>
-</details>
+<p>Distorsion due to clipping can be used as an effect (in particular for guitarists); we will see that in the next course!</p>
 <div class="box">
 <p>Each extra bit halves the error: about 6 dB more SNR. Above full scale, the signal is clipped.</p>
 </div>
@@ -601,14 +604,15 @@ clipped
 <figcaption>The full chain: the converter samples every <span class="math inline">\(1/f_s\)</span> seconds, then rounds each sample to <span class="math inline">\(b\)</span> bits.</figcaption>
 </figure>
 </div>
-<p>Quantisation adds an error of power <span class="math inline">\(\Delta^2/12\)</span>; each extra bit halves the error and lowers it by about 6 dB, up to <span class="math inline">\(6.02\,b + 1.76\)</span> dB for a full-scale sine (98 dB at 16 bits). A CD stores 44 100 samples per second, of 16 bits, on two channels: about 1411 kbit/s. Above full scale, the signal is clipped, which adds harmonics that cannot be removed. We now hold a list of numbers; the next part shows how to see the harmonics of S1 in it.</p>
+<p>Quantisation adds an error of power <span class="math inline">\(\Delta^2/12\)</span>; each extra bit halves the error and lowers it by about 6 dB, up to <span class="math inline">\(6.02\,b + 1.76\)</span> dB for a full-scale sine (98 dB at 16 bits). A CD stores 44 100 samples per second, of 16 bits, on two channels: about 1411 kbit/s. Above full scale, the signal is clipped, which adds harmonics that cannot be removed.</p>
+<p>So now, we may work with audio signals in a computer. Yay! In practice though, we talked about notes and frequencies in S1 (harmonics), as the basis for all music signals. How can we observe these harmonics in a computer?</p>
 <!-- part 4 — 14 min -->
 </section>
 </section>
 <section id="seeing-frequencies-the-dft" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="seeing-frequencies-the-dft"><span class="header-section-number">4</span> Seeing frequencies: the DFT</h2>
-<section id="we-have-the-numbers-where-are-the-notes" class="level3" data-number="4.1">
-<h3 data-number="4.1" class="anchored" data-anchor-id="we-have-the-numbers-where-are-the-notes"><span class="header-section-number">4.1</span> We have the numbers: where are the notes?</h3>
+<section id="we-have-the-numbers-but-where-are-the-notes" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="we-have-the-numbers-but-where-are-the-notes"><span class="header-section-number">4.1</span> We have the numbers, but where are the notes?</h3>
 <p>Parts 1 to 3 turned the signal into a list of numbers <span class="math inline">\(x[n]\)</span>, with nothing audible lost. Every program works with this list, but it describes music poorly. In S1, sounds were described by their frequencies: the pitch by <span class="math inline">\(f_0\)</span>, the timbre by the amplitudes of the harmonics <span class="math inline">\(k f_0\)</span>, a chord by several combs at once.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -616,7 +620,7 @@ clipped
 <figcaption>40 ms of the running example.</figcaption>
 </figure>
 </div>
-<p>The figure shows 40 ms of the running example: several notes and dozens of harmonics are in these numbers, and none can be read from the waveform. Most tasks of this course need these frequencies: pitch and onsets (S4), effects (S3), separation and transcription (S5). The tool that turns numbers into frequencies is the discrete Fourier transform (DFT), built in this part.</p>
+<p>The figure shows 40 ms of the running example: several notes and dozens of harmonics are in these numbers, and none can be read from the waveform. Most tasks of this course need these frequencies: effects (S3), pitch and onsets (S4), separation and transcription (S5). The tool that turns numbers into frequencies is the discrete Fourier transform (DFT).</p>
 </section>
 <section id="which-sinusoids-sweep-a-probe" class="level3" data-number="4.2">
 <h3 data-number="4.2" class="anchored" data-anchor-id="which-sinusoids-sweep-a-probe"><span class="header-section-number">4.2</span> Which sinusoids? Sweep a probe</h3>
@@ -626,7 +630,7 @@ clipped
 <figcaption>A frame of a tone with three partials (the same tone in the demo of this part).</figcaption>
 </figure>
 </div>
-<p>A periodic sound is a sum of harmonics (S1), each with its own frequency, amplitude and phase. After sampling and quantisation, all we hold is a <em>frame</em> of <span class="math inline">\(N\)</span> numbers <span class="math inline">\(x[0], \dots, x[N-1]\)</span>. The figure shows one: 400 samples (50 ms at <span class="math inline">\(f_s = 8\)</span> kHz) of a tone made of three cosines at 220, 440 and 660 Hz. The waveform does not tell which sinusoids it contains; the DFT does. You have probably met its equation in a signal-processing course; this part rebuilds it from one idea <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>)</span>.</p>
+<p>A periodic sound is a sum of harmonics (S1), each with its own frequency, amplitude and phase. After sampling and quantisation, all we hold is a <em>frame</em> of <span class="math inline">\(N\)</span> numbers <span class="math inline">\(x[0], \dots, x[N-1]\)</span>. The figure shows one: 400 samples (50 ms at <span class="math inline">\(f_s = 8\)</span> kHz) of a tone made of three cosines at 220, 440 and 660 Hz. The waveform does not tell which sinusoids it contains, but we know a tool that can: the Fourier transform. Here, because signals are digitised, we will only look at the <em>Discrete</em> Fourier Transform (DFT). You have probably met its equation in a signal-processing course, but the equation might leave the intuition at the door. In this part, we will rebuild it from its core idea <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>)</span>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/dft_idea.svg" class="img-fluid figure-img" style="width:95.0%"></p>
@@ -638,8 +642,11 @@ clipped
 S_{\cos}(f) = \frac{2}{N} \sum_{n=0}^{N-1} x[n] \cos\!\left(2\pi f \frac{n}{f_s}\right).
 \]</span></p>
 <p>If the frame contains a sinusoid at <span class="math inline">\(f\)</span>, the two rise and fall together: the products are mostly positive (green), and the sum is large. On the left, the probe at 220 Hz matches the first partial, and <span class="math inline">\(S_{\cos} = 1.00\)</span>, exactly its amplitude. If the frame contains nothing at <span class="math inline">\(f\)</span>, the products are positive about as often as negative, and the sum is small: on the right, the probe at 300 Hz gives 0. Repeating this for many probe frequencies gives the amplitude of each frequency in the frame: its spectrum.</p>
-<iframe class="demo" src="../../demos/dft-probe.html" style="height:425px">
+<iframe class="demo" src="../../demos/dft-probe.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo probes the frame with 31 cosines from 0 to 1100 Hz, in steps of 36.7 Hz (so that 220, 440 and 660 Hz are among them). Move the probe step by step: each probe leaves a bar on the right, and the spectrum fills in. Three peaks stand out, at 220, 440 and 660 Hz, with heights close to 1, 0.5 and 0.3, the amplitudes of the partials. Is the sum ever exactly 0? Switch the probe tone on to hear the probe with the frame.</p>
+</div>
 <p>The bars between the peaks are small, but not 0: the products almost cancel, not exactly. This comes from the finite frame. Over an infinitely long signal, the products of two cosines of different frequencies average out exactly (the Fourier transform of a continuous signal). Over <span class="math inline">\(N\)</span> samples, they cancel exactly only if the frame holds a whole number of periods of both frequencies. The probe at 300 Hz of the figure is such a case (in 50 ms: 11, 22 and 33 periods for the partials, 15 for the probe), and so are 0, 880 and 1100 Hz in the demo: their bars are exactly 0. The DFT probes only such frequencies, the <em>bins</em> (below); a real partial almost never falls on a bin, and its peak spreads (<a href="#gf-leakage">Going further: leakage</a>).</p>
 <details class="going-further" id="gf-frame-length">
 <summary>
@@ -663,8 +670,7 @@ S_{\sin}(f) = \frac{2}{N} \sum_{n=0}^{N-1} x[n] \sin\!\left(2\pi f \frac{n}{f_s}
 </figure>
 </div>
 <p>For a partial <span class="math inline">\(a\cos(2\pi f t + \varphi)\)</span>, the cosine probe gives about <span class="math inline">\(a\cos\varphi\)</span> and the sine probe about <span class="math inline">\(-a\sin\varphi\)</span>. So <span class="math inline">\(\sqrt{S_{\cos}^2 + S_{\sin}^2} \approx a\)</span>, whatever the phase, and the ratio <span class="math inline">\(S_{\sin}/S_{\cos}\)</span> gives the phase <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.1</a>)</span>.</p>
-<p>A cosine-only transform exists: the <em>discrete cosine transform</em> (DCT), used in MP3 and in the MFCCs of S4, and it loses no information <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>. But its coefficients depend on the phase of each partial, so a spectrogram built on it would flicker when a note starts slightly earlier or later. With both probes, the amplitude does not depend on the phase, and the phase is kept (part 6 needs it to play a spectrogram back). Euler’s formula, <span class="math inline">\(\e^{-\j\theta} = \cos\theta - \j\sin\theta\)</span>, packs both probes into one complex number: its real part is the cosine probe, its imaginary part minus the sine probe.</p>
-<!-- TODO(Axel): the normalisation 2/N in X_cos(f), X_sin(f) is added to match "divided by N/2" in the old text and the bar heights of the demo; check against dft-probe.html. -->
+<p>A cosine-only transform exists: the <em>discrete cosine transform</em> (DCT) (used in MP3 for instance), and it loses no information <span class="citation" data-cites="oppenheim2010discrete">(<a href="#ref-oppenheim2010discrete" role="doc-biblioref">Oppenheim and Schafer 2010</a>)</span>. But its coefficients depend on the phase of each partial, which may be hard to manipulate in practice. With both probes, the amplitude does not depend on the phase, which simplifies the frequency estimation process Euler’s formula, <span class="math inline">\(\e^{-\j\theta} = \cos\theta - \j\sin\theta\)</span>, packs both probes into one complex number: its real part is the cosine probe, its imaginary part minus the sine probe.</p>
 </section>
 <section id="the-dft-all-the-probes-at-once" class="level3" data-number="4.4">
 <h3 data-number="4.4" class="anchored" data-anchor-id="the-dft-all-the-probes-at-once"><span class="header-section-number">4.4</span> The DFT: all the probes at once</h3>
@@ -692,7 +698,7 @@ X[k] = \underbrace{\sum_{n=0}^{N-1} x[n] \cos\!\left(\frac{2\pi k n}{N}\right)}_
 <p><span class="math display">\[
 x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X[k]\, \e^{2\pi \j k n / N}.
 \]</span></p>
-<p>The <em>fast Fourier transform</em> (FFT) computes all the <span class="math inline">\(X[k]\)</span> in about <span class="math inline">\(N \log_2 N\)</span> operations instead of <span class="math inline">\(N^2\)</span>; <code>numpy.fft</code> uses it <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.4</a>)</span>. What happens when a partial falls between two bins, and why frames are multiplied by a window, is in <a href="#gf-leakage">Going further: leakage and windows</a>. For a visual introduction, see the 3Blue1Brown video <a href="https://www.youtube.com/watch?v=spUNpyF58BY">But what is the Fourier Transform?</a> and the <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C2/C2.html">FMP notebooks, chapter 2</a>.</p>
+<p>The <em>fast Fourier transform</em> (FFT) computes all the <span class="math inline">\(X[k]\)</span> in about <span class="math inline">\(N \log_2 N\)</span> operations instead of <span class="math inline">\(N^2\)</span>; <code>numpy.fft</code> uses it <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 2.4</a>)</span>. <a href="#gf-leakage">Going further: leakage and windows</a> introduces leakage: what happens when a partial falls between two bins? For a visual introduction, see the 3Blue1Brown video <a href="https://www.youtube.com/watch?v=spUNpyF58BY">But what is the Fourier Transform?</a> and the <a href="https://www.audiolabs-erlangen.de/resources/MIR/FMP/C2/C2.html">FMP notebooks, chapter 2</a>.</p>
 <details class="going-further" id="gf-leakage">
 <summary>
 <strong>Going further</strong> — The DFT in practice: leakage and windows
@@ -704,7 +710,7 @@ x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X[k]\, \e^{2\pi \j k n / N}.
 <figcaption>A sine on a bin gives one peak; between two bins, its energy <strong>leaks</strong> into every bin <span class="citation" data-cites="harris1978windows">(<a href="#ref-harris1978windows" role="doc-biblioref">Harris 1978</a>)</span>.</figcaption>
 </figure>
 </div>
-<p>A sine exactly on a bin gives a single non-zero coefficient (left). Halfway between two bins, its energy spreads over every bin (right): this is <em>leakage</em> <span class="citation" data-cites="harris1978windows">(<a href="#ref-harris1978windows" role="doc-biblioref">Harris 1978</a>)</span>. The DFT treats the frame as one period of a periodic signal; if the frame does not hold a whole number of periods, the repeated frame jumps at its edges, and a jump contains all frequencies. Real partials almost never fall on a bin, so leakage is the rule.</p>
+<p>A sine exactly on a bin gives a single non-zero coefficient (left). Halfway between two bins, its energy spreads over every bin (right): this is <em>leakage</em> <span class="citation" data-cites="harris1978windows">(<a href="#ref-harris1978windows" role="doc-biblioref">Harris 1978</a>)</span>. The DFT treats the frame as one period of a periodic signal; if the frame does not hold a whole number of periods, the repeated frame jumps at its edges, and a jump contains all frequencies. Real partials almost never fall on a bin, so leakage is more a feature than a bug.</p>
 <p>To reduce it, the frame is multiplied by a <a href="https://en.wikipedia.org/wiki/Window_function"><em>window</em></a> <span class="math inline">\(w[n]\)</span> that goes smoothly to 0 at both ends. No window at all is the <em>rectangular</em> window, <span class="math inline">\(w[n] = 1\)</span>; the most common smooth one is the <em>Hann</em> window, <span class="math inline">\(w[n] = \frac{1}{2} - \frac{1}{2}\cos(2\pi n/N)\)</span>. A window turns a sine into a <em>main lobe</em> at its frequency, surrounded by <em>side lobes</em> (figure below): the side lobes are the leakage. The highest side lobe is 13 dB below the peak for the rectangular window, 31 dB for Hann. The price is a main lobe twice as wide: 4 bins for Hann, 2 for the rectangular window <span class="citation" data-cites="harris1978windows">(<a href="#ref-harris1978windows" role="doc-biblioref">Harris 1978</a>)</span>. No window is best for everything.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -717,7 +723,7 @@ x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X[k]\, \e^{2\pi \j k n / N}.
 <div class="box">
 <p>The DFT measures how much of each bin frequency <span class="math inline">\(k f_s/N\)</span> the frame contains.</p>
 </div>
-<p>The DFT compares the frame with a cosine and a sine probe at each bin frequency <span class="math inline">\(k f_s/N\)</span>: <span class="math inline">\(|X[k]|\)</span> is the amplitude of that frequency, its angle the phase. The bins are <span class="math inline">\(1/T_w\)</span> Hz apart, up to <span class="math inline">\(f_s/2\)</span>. One DFT gives one spectrum for the whole frame: which frequencies are present, not when. Music changes over time, so the next part follows the spectrum in time.</p>
+<p>The DFT compares the frame with a cosine and a sine probe at each bin frequency <span class="math inline">\(k f_s/N\)</span>: <span class="math inline">\(|X[k]|\)</span> is the amplitude of that frequency, its angle the phase. The bins are <span class="math inline">\(1/T_w\)</span> Hz apart, up to <span class="math inline">\(f_s/2\)</span>. One DFT gives one spectrum for the whole frame: it computes which frequencies are present, but do not contain the time information. But music changes over time! In the next part, we introduce the <em>spectrogram</em>, containing the spectrum over time.</p>
 <!-- part 5 — 17 min -->
 </section>
 </section>
@@ -787,8 +793,11 @@ t_m = \frac{mJ}{f_s}\ \text{s}, \qquad f_k = \frac{k f_s}{N}\ \text{Hz}.
 <section id="time-or-frequency-never-both-sharp" class="level3" data-number="5.5">
 <h3 data-number="5.5" class="anchored" data-anchor-id="time-or-frequency-never-both-sharp"><span class="header-section-number">5.5</span> Time or frequency: never both sharp</h3>
 <p>The demo draws the spectrogram of the test signal, with a window length you choose.</p>
-<iframe class="demo" src="../../demos/stft-tradeoff.html" style="height:350px">
+<iframe class="demo" src="../../demos/stft-tradeoff.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> play the test signal (two notes and clicks), then set a window of about 10 ms: every click is a sharp vertical line, but the two notes merge into one wide band. Lengthen the window to 200 ms: the two notes become two thin lines, but each click is smeared over the window. No window length gives both.</p>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/tf_tradeoff.svg" class="img-fluid figure-img" style="width:95.0%"></p>
@@ -799,7 +808,7 @@ t_m = \frac{mJ}{f_s}\ \text{s}, \qquad f_k = \frac{k f_s}{N}\ \text{Hz}.
 <div class="box">
 <p><strong>Uncertainty principle.</strong> For any window, <span class="math inline">\(\sigma_t\, \sigma_f \geq 1/(4\pi)\)</span>, with equality for a Gaussian window <span class="citation" data-cites="gabor1946theory">(<a href="#ref-gabor1946theory" role="doc-biblioref">Gabor 1946</a>)</span>.</p>
 </div>
-<p>This <em>uncertainty principle</em> is a hard limit: a window short in time is wide in frequency, and the reverse. Choosing a window length means choosing which detail to keep: short windows for onsets and rhythm, long windows for close partials and pitch. You make this choice again in S4, for each estimation task.</p>
+<p>This <em>uncertainty principle</em> is a hard limit: a window short in time is wide in frequency, and the reverse. Choosing a window length means choosing which detail to keep: short windows for onsets and rhythm, long windows for close partials and pitch.</p>
 <details class="going-further" id="gf-two-partials">
 <summary>
 <strong>Going further</strong> — Two close partials: how long a window, and why zero-padding does not help
@@ -810,8 +819,11 @@ t_m = \frac{mJ}{f_s}\ \text{s}, \qquad f_k = \frac{k f_s}{N}\ \text{Hz}.
 T_w \geq \frac{2}{|f_2 - f_1|}\ \text{(rectangular)}, \qquad T_w \geq \frac{4}{|f_2 - f_1|}\ \text{(Hann)}.
 \]</span></p>
 <p>For example, two partials 10 Hz apart need a Hann window of at least 0.4 s. The condition is conservative: in clean conditions, slightly shorter windows already show two peaks.</p>
-<iframe class="demo" src="../../demos/dft-window.html" style="height:470px">
+<iframe class="demo" src="../../demos/dft-window.html">
 </iframe>
+<div class="try">
+<p><strong>Try:</strong> the demo analyses two partials at 440 and 460 Hz. With a Hann window of 50 ms there is one peak; lengthen it to about 200 ms and two peaks appear. Then set partial 2 to <span class="math inline">\(-40\)</span> dB: Hann still shows it, while the rectangular window hides it under the side lobes of the first. (The curve is the spectrum on a dense frequency grid; the dots are the DFT bins.)</p>
+</div>
 <p><em>Zero-padding</em> appends zeros to the windowed frame before the DFT. It adds bins, but they sample the same curve more densely: it never separates two peaks. In the figure, a 50 ms frame zero-padded 16 times still shows one peak; only the 400 ms window shows two.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -832,7 +844,7 @@ T_w \geq \frac{2}{|f_2 - f_1|}\ \text{(rectangular)}, \qquad T_w \geq \frac{4}{|
 <figcaption>Constant-Q transform (one row per semitone) and chromagram (12 pitch classes) of the running example <span class="citation" data-cites="brown1991calculation muller2021fmp">(<a href="#ref-brown1991calculation" role="doc-biblioref">Brown 1991</a>; <a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.1</a>)</span>.</figcaption>
 </figure>
 </div>
-<p>The <em>constant-Q transform</em> (CQT) uses log-spaced bins, for example one per semitone <span class="citation" data-cites="brown1991calculation">(<a href="#ref-brown1991calculation" role="doc-biblioref">Brown 1991</a>)</span>. The <em>chromagram</em> adds up the octaves of each of the 12 pitch classes: it shows which notes are played, regardless of the octave <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.1</a>)</span>. Both are taught in S4.</p>
+<p>The <em>constant-Q transform</em> (CQT) uses log-spaced bins, for example one per semitone <span class="citation" data-cites="brown1991calculation">(<a href="#ref-brown1991calculation" role="doc-biblioref">Brown 1991</a>)</span>. The <em>chromagram</em> adds up the octaves of each of the 12 pitch classes: it shows which notes are played, regardless of the octave <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 3.1</a>)</span>. We don’t detail them here; both are taught in S4.</p>
 <div class="box">
 <p>The spectrogram shows the signal in time and in frequency at once.</p>
 <p>But it also requires a choice of window: short for sharp onsets, long for sharp partials. It cannot do both at the same time.</p>
@@ -871,7 +883,7 @@ T_w \geq \frac{2}{|f_2 - f_1|}\ \text{(rectangular)}, \qquad T_w \geq \frac{4}{|
 </details>
 <p>Most arrays of complex numbers are not the STFT of any signal: overlapping frames share samples, so they must agree with each other <span class="citation" data-cites="muller2021fmp">(<a href="#ref-muller2021fmp" role="doc-biblioref">Müller 2021, sec. 8.1.2</a>)</span>. The <em>Griffin-Lim algorithm</em> looks for a signal whose STFT magnitude is as close as possible to the target <span class="math inline">\(|X(m, k)|\)</span> <span class="citation" data-cites="griffin1984signal">(<a href="#ref-griffin1984signal" role="doc-biblioref">Griffin and Lim 1984</a>)</span>. It starts from the target magnitudes with random phases <span class="math inline">\(\varphi^{(0)}\)</span>, and repeats two steps:</p>
 <ol type="1">
-<li>go to the time domain: <span class="math inline">\(x^{(i)} = \mathrm{ISTFT}\big(|X|\, \e^{\j\varphi^{(i)}}\big)\)</span>, by overlap-add;</li>
+<li>go to the time domain: <span class="math inline">\(x^{(i)} = \mathrm{ISTFT}\big(|X|\, \e^{\j\varphi^{(i)}}\big)\)</span>;</li>
 <li>come back to the STFT, keep its phase, and put back the target magnitudes: <span class="math inline">\(\varphi^{(i+1)} = \angle\, \mathrm{STFT}\big(x^{(i)}\big)\)</span>.</li>
 </ol>
 <div class="quarto-figure quarto-figure-center">
@@ -928,7 +940,7 @@ random phases
 </tr>
 </tbody></table>
 </div>
-<p>In the lab, you hear random phases, then Griffin-Lim (<code>librosa</code>) after 10 and 100 iterations.</p>
+<p>In the lab, you will hear sound reconstructed with random phases, then with Griffin-Lim (<code>librosa</code>) after 10 and 100 iterations.</p>
 <div class="box">
 <p>Without its phase, a spectrogram cannot be played back exactly.</p>
 </div>
@@ -947,11 +959,11 @@ random phases
 <li>The <strong>DFT</strong> compares a frame with probe sinusoids; the <strong>STFT</strong> repeats it on short windows: sharp in time or in frequency, never both.</li>
 <li>A spectrogram drops the phase: the sound can only be estimated (<strong>Griffin-Lim</strong>).</li>
 </ol>
-<p>These five statements summarise the session. The lab implements them: aliasing and quantisation, the DFT of a frame and the window length, an STFT from scratch, and the phase, heard.</p>
+<p>These five statements summarise the session. You will implement these notions in the lab: aliasing and quantisation, the DFT of a frame and the window length, an STFT from scratch, and the phase, heard.</p>
 </section>
 <section id="next-time-s3-from-the-pedalboard-to-the-mixing-desk" class="level3" data-number="7.2">
 <h3 data-number="7.2" class="anchored" data-anchor-id="next-time-s3-from-the-pedalboard-to-the-mixing-desk"><span class="header-section-number">7.2</span> Next time – S3: from the pedalboard to the mixing desk</h3>
-<p>Session 3 follows one guitar track from the instrument to the finished mix, in the order a guitarist meets the blocks: the guitar amplifier (gain, equaliser, cabinet), the effect pedals (distortion, delay, compressor), one channel of a mixing desk (reverb send, pan, fader), and the bus that adds all the tracks. For most of these blocks, feeding a single click and recording the output tells you everything the block will ever do: this recording is the <em>impulse response</em>, applied by <em>convolution</em>. Two blocks escape this rule, the distortion and the compressor. The amplifier starts with the GAIN of its preamp, which places the signal between the noise of the chain and the clipping seen today.</p>
+<p>Session 3 follows one guitar track from the instrument to the finished mix, in the order a guitarist meets the blocks: the guitar amplifier (gain, equaliser, cabinet), the effect pedals (distortion, delay, compressor), one channel of a mixing desk (reverb send, pan, fader), and the bus that adds all the tracks. For most of these blocks, feeding a single click and recording the output tells you everything the block will ever do: this recording is the <em>impulse response</em>, applied by <em>convolution</em>. Two blocks escape this rule: the distortion and the compressor. The amplifier starts with the GAIN of its preamp, which places the signal between the noise of the chain and the clipping seen today.</p>
 </section>
 </section>
 <section id="references" class="level2 smaller scrollable unlisted" data-number="8">
@@ -1005,28 +1017,19 @@ Smith, III, Julius O. 2011. <em>Spectral Audio Signal Processing</em>. W3K Publi
 <div id="ref-usarmystrings_brahms" class="csl-entry" role="listitem">
 US Army Strings. n.d. <em>Johannes Brahms, Hungarian Dance No. 5 in f-Sharp Minor, <span>WoO</span> 1 (Arr. For String Orchestra)</em>. Musopen, public domain (CC PDM 1.0); excerpt distributed as the librosa example <span>“brahms.”</span> <a href="https://musopen.org/music/43805-hungarian-dance-no-5-in-f-sharp-minor-woo-1-string-orchestra-arr/">https://musopen.org/music/43805-hungarian-dance-no-5-in-f-sharp-minor-woo-1-string-orchestra-arr/</a>.
 </div>
+<div id="ref-willcocks1978notes" class="csl-entry" role="listitem">
+Willcocks, Martin. 1978. <span>“Some Notes on Digital Audio Topics.”</span> <em>Journal of the Audio Engineering Society</em> 26 (7/8): 549–54.
+</div>
 </div>
 
 
 <script>
-(function () {
-  function fit(f) {
-    try {
-      var d = f.contentDocument; if (!d || !d.body) return;
-      f.style.height = (d.documentElement.scrollHeight + 4) + 'px';
-    } catch (e) { /* cross-origin: keep the height set in the source */ }
-  }
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
   document.querySelectorAll('iframe.demo').forEach(function (f) {
-    f.addEventListener('load', function () {
-      fit(f);
-      try { new ResizeObserver(function () { fit(f); }).observe(f.contentDocument.body); } catch (e) {}
-    });
-    fit(f);
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-  document.querySelectorAll('details').forEach(function (d) {
-    d.addEventListener('toggle', function () { if (d.open) d.querySelectorAll('iframe.demo').forEach(fit); });
-  });
-})();
+});
 </script>
 
 <script>

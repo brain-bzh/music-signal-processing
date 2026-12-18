@@ -20,7 +20,6 @@
  <button id="play">▶ Play</button>
 </div>
 <table id="tab"></table>
-<div class="try"><b>Try:</b> play the major third and switch just → 12-TET → Pythagorean while it plays (or click a row). The just third (5/4) is smooth, the 12-TET third beats slowly, the Pythagorean third (81/64) beats faster. Then try the fifth: it is almost the same in just and 12-TET tuning.</div>
 <script src="_live-engine.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -42,4 +41,5 @@ function update(){const iv=$('iv').value, sel=$('tu').value;
 $('up').onclick=()=>{upper=!upper; update();};
 Live.bind($('play'));
 ['iv','tu'].forEach(id=>$(id).oninput=update); update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

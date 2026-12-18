@@ -23,7 +23,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="330" style="height:330px"></canvas>
-<div class="try"><b>Try:</b> the thick curve is the frequency response of the EQ, applied to the guitar while it plays. Drag a dot up (boost) or down (cut), left or right along the frequencies. Raise MID to +12 dB: the guitar sounds nasal and comes forward; move the dot sideways, and the colour of the guitar follows. Pull LOW down: the guitar becomes thin. Switch to the noise, which contains all frequencies: every change of the curve is heard directly. Double-click a dot to reset it.</div>
 <script src="_sounds/riff.js"></script>
 <script src="_sounds/drums.js"></script>
 <script src="_fx-engine.js"></script>
@@ -83,4 +82,5 @@ c.ondblclick = e => { const k = nearest(pos(e)); if (k) { B[k].g = 0; update(); 
 for (const s of ['riff', 'drums', 'noise']) $('s-' + s).onclick = () => {
   src = s; for (const t of ['riff', 'drums', 'noise']) $('s-' + t).classList.toggle('sel', t === s); update(); };
 FX.bind($('play')); update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

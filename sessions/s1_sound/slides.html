@@ -198,8 +198,9 @@ Part 3 - What does the ear actually measure? -> the cochlea separates frequencie
 Part 4 - Why 12 notes? -> smooth intervals share harmonics (fifth vs tritone heard; Pythagoras);
     stacking fifths (live demo); twelve fifths almost make seven octaves (comma heard, cents);
     where to put the comma: Pythagorean, well, equal temperament (figure, the 12 fifths heard in
-    each); hear the compromise (thirds, live demo); why 12: the best fifth for N equal notes (10, 12,
-    pure heard; 31 for thirds); beyond 12 notes per octave (24, 5, 53; heard)                   (22)
+    each; cents are younger than 12-TET, Ellis 1885); hear the compromise (thirds, live demo);
+    why 12: the best fifth for N equal notes (10, 12, pure heard; 31 for thirds); beyond 12 notes
+    per octave (24, 5, 53; heard)                                                               (22)
   introduces: interval, fifth, circle of fifths, cents, Pythagorean comma, temperament, 12-TET
   requires: harmonics (P2), log pitch (P3)
 Part 5 - From a frequency to a symbol: MIDI -> MIDI numbers the piano keys (keyboard figure, then
@@ -232,7 +233,7 @@ Total: about 65.5 min + course organisation 6 min = about 71.5 min (25 content s
 <li>A microphone turns these pressure changes into an electric signal <span class="math inline">\(x(t)\)</span>.</li>
 </ul>
 <div class="note">
-<p><em>Additional info:</em> e.g.&nbsp;a membrane moves a coil in a magnetic field, which induces a voltage.</p>
+<p>e.g.&nbsp;a membrane moves a coil in a magnetic field, which induces a voltage.</p>
 </div>
 <div class="listen">
 <p>The simplest sound: a pure tone at 440 Hz. <audio controls="" src="sounds/a4_sine.flac"></audio></p>
@@ -243,9 +244,11 @@ Total: about 65.5 min + course organisation 6 min = about 71.5 min (25 content s
 <p><span class="math display">\[
 x(t) = A \cos\left(2\pi f t + \varphi\right)
 \]</span></p>
-<iframe class="demo" src="../../demos/pure-tone.html" style="height:350px">
+<iframe class="demo" src="../../demos/pure-tone.html">
 </iframe>
+<div class="fragment">
 <p><em>Ask yourself:</em> what if we sum two sines of opposite phases?</p>
+</div>
 </section>
 <section id="two-opposite-tones-cancel" class="slide level2 continued">
 <h2>Two opposite tones cancel</h2>
@@ -256,15 +259,14 @@ x(t) = A \cos\left(2\pi f t + \varphi\right)
 <p>440 Hz with <span class="math inline">\(\varphi = 0\)</span>: <audio controls="" src="sounds/opposite_phase_0.flac"></audio> 440 Hz with <span class="math inline">\(\varphi = \pi\)</span>: <audio controls="" src="sounds/opposite_phase_pi.flac"></audio> Both together: <audio controls="" src="sounds/opposite_phases_sum.flac"></audio></p>
 </div>
 </section>
-<section id="but-music-notes-are-not-sine-waves-right" class="slide level2 continued">
+<section id="but-music-notes-are-not-sine-waves-right" class="slide level2">
 <h2>… But music notes are not sine waves, right?</h2>
 <div class="listen">
-<p>The note A4 on three synthesised instruments. Clarinet-like: <audio controls="" src="sounds/a4_clarinet.flac"></audio> Trumpet-like: <audio controls="" src="sounds/a4_trumpet.flac"></audio> Piano-like: <audio controls="" src="sounds/a4_piano.flac"></audio></p>
+<p>The note A4 on three synthesised instruments.</p>
+<p>Clarinet-like: <audio controls="" src="sounds/a4_clarinet.flac"></audio> Trumpet-like: <audio controls="" src="sounds/a4_trumpet.flac"></audio> Piano/synth-like: <audio controls="" src="sounds/a4_piano.flac"></audio></p>
+<p>Here, musicians hear the <strong>same note</strong>, A4 (440 Hz)!</p>
 </div>
-<ul>
-<li>None of them sounds like a pure tone, and all three differ. So are pure tones useless?</li>
-<li>Here, musicians would hear the <strong>same note</strong>, A4 (440 Hz). What do these notes share?</li>
-</ul>
+<p><em>Ask yourself:</em> What do these notes share? What differs? Are pure tones useless?</p>
 <!-- part 2 — 10 min -->
 </section></section>
 <section>
@@ -274,8 +276,8 @@ x(t) = A \cos\left(2\pi f t + \varphi\right)
 </section>
 <section id="fourier-and-the-harmonic-series" class="slide level2">
 <h2>Fourier and the harmonic series</h2>
-<p>A periodic sound is a sum of harmonics: <span class="math inline">\(x(t) = \sum_{k} a_k \cos\left(2\pi k f_0 t + \varphi_k\right)\)</span></p>
-<iframe class="demo" src="../../demos/harmonics.html" style="height:510px">
+<p>A periodic sound is a sum of harmonics (Fourier): <span class="math inline">\(x(t) = \sum_{k} a_k \cos\left(2\pi k f_0 t + \varphi_k\right)\)</span></p>
+<iframe class="demo" src="../../demos/harmonics.html">
 </iframe>
 </section>
 <section id="same-comb-different-amplitudes-clarinet-vs-trumpet" class="slide level2">
@@ -367,7 +369,7 @@ L = 20 \log_{10}\frac{A}{A_0}\ \text{dB}
 </section>
 <section id="same-db-same-loudness" class="slide level2">
 <h2>Same dB, same loudness?</h2>
-<iframe class="demo" src="../../demos/equal-loudness.html" style="height:400px">
+<iframe class="demo" src="../../demos/equal-loudness.html">
 </iframe>
 <p>One curve = equal loudness. The unit is the <strong>phon</strong> (its dB SPL at 1 kHz) <span class="citation" data-cites="iso2003equal">(<a href="#/references" role="doc-biblioref" onclick="">International Organization for Standardization 2003</a>)</span>.</p>
 <p><em>Let’s see:</em> 1 kHz <span class="math inline">\(\rightarrow\)</span> 100 Hz, then follow the 60-phon curve.</p>
@@ -384,12 +386,10 @@ L = 20 \log_{10}\frac{A}{A_0}\ \text{dB}
 <p>100 <span class="math inline">\(\rightarrow\)</span> 1000 Hz, <span class="math inline">\(\times 10^{1/6}\)</span> per step <audio controls="" src="sounds/steps_equal_ratio.flac"></audio></p>
 </div>
 </div></div>
-<div class="fragment">
 <ul>
 <li>Perceived pitch <span class="math inline">\(\propto\)</span> <span class="math inline">\(\log f\)</span> <span class="citation" data-cites="muller2021fmp">(<a href="#/references" role="doc-biblioref" onclick="">Müller 2021, sec. 1.3</a>)</span></li>
 <li>One octave = frequency <span class="math inline">\(\times\)</span> 2, whatever the starting note</li>
 </ul>
-</div>
 </section>
 <section id="the-ear-works-with-ratios" class="slide level2 continued">
 <h2>The ear works with ratios</h2>
@@ -473,7 +473,7 @@ L = 20 \log_{10}\frac{A}{A_0}\ \text{dB}
 </section>
 <section id="lets-build-notes-by-stacking-fifths" class="slide level2">
 <h2>Let’s build notes by stacking fifths</h2>
-<iframe class="demo" src="../../demos/fifths-stack.html" style="height:440px">
+<iframe class="demo" src="../../demos/fifths-stack.html">
 </iframe>
 <p><em>Let’s see:</em> add fifths one by one. The fifth of the fifth is D; the fourth fifth is E. After 12 fifths: back on C?</p>
 </section>
@@ -509,7 +509,8 @@ both
 </tr>
 </tbody></table>
 </div>
-<p>Small intervals are measured in <strong>cents</strong>: <span class="math inline">\(c = 1200 \log_2 \frac{f_2}{f_1}\)</span>, so the semitone is 100 cents and the comma <span class="math inline">\(\approx\)</span> <strong>23.46 cents</strong> <span class="citation" data-cites="loy2006musimathics">(<a href="#/references" role="doc-biblioref" onclick="">Loy 2006</a>)</span>.</p>
+
+<img data-src="figures/fifths_stack.svg" style="width:85.0%" class="r-stretch quarto-figure-center"><p class="caption">12 fifths overshoot 7 octaves by a small gap: the Pythagorean comma <span class="citation" data-cites="loy2006musimathics">(<a href="#/references" role="doc-biblioref" onclick="">Loy 2006</a>)</span>.</p><p><strong>Cents</strong> are introduced to evaluate intervals as <span class="math inline">\(c = 1200 \log_2 \frac{f_2}{f_1}\)</span>; comma <span class="math inline">\(\approx\)</span> <strong>23.46 cents</strong> <span class="citation" data-cites="loy2006musimathics">(<a href="#/references" role="doc-biblioref" onclick="">Loy 2006</a>)</span></p>
 </section>
 <section id="where-to-put-the-comma" class="slide level2">
 <h2>Where to put the comma?</h2>
@@ -527,15 +528,15 @@ both
 </div>
 </div></div>
 <ul>
-<li>Equal temperament: semitone <span class="math inline">\(2^{1/12}\)</span>, <strong>all keys the same</strong></li>
+<li>Equal temperament: semitone <span class="math inline">\(2^{1/12}\)</span> = 100 cents, <strong>all keys are the same</strong></li>
 </ul>
 <div class="note">
-<p><em>Anecdote:</em> 12-TET: Zhu Zaiyu 1584, Stevin 1585 or later. Bach (1722): a well temperament <span class="citation" data-cites="lehman2005bach">(<a href="#/references" role="doc-biblioref" onclick="">Lehman 2005</a>)</span>.</p>
+<p><em>Anecdote:</em> 12-TET: Zhu Zaiyu 1584, Stevin 1585 or later. Bach (1722): a well temperament <span class="citation" data-cites="lehman2005bach">(<a href="#/references" role="doc-biblioref" onclick="">Lehman 2005</a>)</span>. Cents: Ellis 1885, fitted to 12-TET <span class="citation" data-cites="ellis1885musical">(<a href="#/references" role="doc-biblioref" onclick="">Ellis 1885</a>)</span>.</p>
 </div>
 </section>
 <section id="hear-the-compromise" class="slide level2 continued">
 <h2>Hear the compromise</h2>
-<iframe class="demo" src="../../demos/tuning.html" style="height:270px">
+<iframe class="demo" src="../../demos/tuning.html">
 </iframe>
 <p><em>Let’s see:</em> the major third in just, 12-TET, then Pythagorean tuning. 12-TET: no pure interval (but the octave), every key the same.</p>
 </section>
@@ -601,7 +602,7 @@ both
 <tbody>
 <tr class="odd">
 <td><strong>note on</strong></td>
-<td>channel (1–16), note number <span class="math inline">\(p\)</span> (0–127), velocity (0–127)</td>
+<td>channel (1-16), note number <span class="math inline">\(p\)</span> (0-127), velocity (0-127)</td>
 </tr>
 <tr class="even">
 <td><strong>note off</strong></td>
@@ -620,7 +621,7 @@ both
 </section>
 <section id="piano-roll-a-score-without-sound" class="slide level2 continued">
 <h2>Piano roll: a score without sound</h2>
-<iframe class="demo" src="../../demos/midi-piano-roll.html" style="height:415px">
+<iframe class="demo" src="../../demos/midi-piano-roll.html">
 </iframe>
 <!-- part 6 — take-home + next time — 3 min -->
 </section></section>
@@ -654,6 +655,9 @@ Barbour, J. Murray. 1951. <em>Tuning and Temperament: A Historical Survey</em>. 
 </div>
 <div id="ref-benson2006music" class="csl-entry" role="listitem">
 Benson, David J. 2006. <em>Music: A Mathematical Offering</em>. Cambridge University Press.
+</div>
+<div id="ref-ellis1885musical" class="csl-entry" role="listitem">
+Ellis, Alexander J. 1885. <span>“On the Musical Scales of Various Nations.”</span> <em>Journal of the Society of Arts</em> 33: 485–527.
 </div>
 <div id="ref-fletcher1998physics" class="csl-entry" role="listitem">
 Fletcher, Neville H., and Thomas D. Rossing. 1998. <em>The Physics of Musical Instruments</em>. 2nd ed. Springer.
@@ -689,16 +693,12 @@ Touma, Habib Hassan. 1996. <em>The Music of the Arabs</em>. New expanded. Transl
 
 
 <script>
-(function () {
-  function hide(f) {
-    try { f.contentDocument.querySelectorAll('.try').forEach(function (e) { e.style.display = 'none'; }); }
-    catch (e) { /* cross-origin: leave it */ }
-  }
-  document.querySelectorAll('.reveal iframe').forEach(function (f) {
-    f.addEventListener('load', function () { hide(f); });
-    hide(f);
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-})();
+});
 </script>
 
 <script>

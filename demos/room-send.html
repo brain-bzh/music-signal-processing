@@ -28,7 +28,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="250" style="height:250px"></canvas>
-<div class="try"><b>Try:</b> the demo sends the dry sound x to the chosen room, y = x + SEND · (h<sub>room</sub> ∗ x), and draws the level of y in blocks of 10 ms, in dB, for the three rooms (the chosen one thick) and for the dry sound (dashed). Start with the click: the same click comes out of each room with a longer and longer tail. Then the guitar: while it plays, the three rooms look alike, because the dry sound dominates; after it stops, the studio stops at once, the concert hall rings for about two seconds, the cathedral for about seven. Move SEND while it plays: at 0 only the dry sound is left.</div>
 <script src="_sounds/riff.js"></script>
 <script src="_sounds/room_studio.js"></script>
 <script src="_sounds/room_hall.js"></script>
@@ -136,4 +135,5 @@ window.addEventListener('message', e => { if (e.data === 'slide:stop') stop(); }
 window.addEventListener('pagehide', () => { if (t0 !== null) stop(); });
 update(false);
 </script>
+<script src="_demo.js"></script>
 </body></html>

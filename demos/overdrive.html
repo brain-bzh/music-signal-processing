@@ -24,7 +24,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="300" style="height:300px"></canvas>
-<div class="try"><b>Try:</b> the demo opens on a 220 Hz sine through hard clipping, G = 2. Raise GAIN while it plays: the output tends to a square wave, and its harmonics (bars, right) grow. Switch to Soft at the same GAIN: the same harmonics appear, but the high ones are much weaker (dashed outlines: the other curve). Then switch to the guitar.</div>
 <script src="_sounds/riff.js"></script>
 <script src="_fx-engine.js"></script>
 <script>
@@ -74,4 +73,5 @@ for (const c of ['hard', 'soft']) $('c-' + c).onclick = () => {
   hard = c === 'hard'; $('c-hard').classList.toggle('sel', hard); $('c-soft').classList.toggle('sel', !hard); update(); };
 $('g').oninput = update;
 FX.bind($('play')); update();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

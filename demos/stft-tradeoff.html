@@ -21,7 +21,6 @@
  <button id="play">▶ Play</button>
 </div>
 <canvas id="c" width="1200" height="260" style="height:260px"></canvas>
-<div class="try"><b>Try:</b> play the test signal (two notes and clicks), then set a window of about 10 ms: every click is a sharp vertical line, but the two notes merge into one wide band. Lengthen the window to 200 ms: the two notes become two thin lines, but each click is smeared over the window. No window length gives both.</div>
 <script>
 const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d');
 const fs = 22050, DUR = 2, L = fs * DUR, FMAX = 2000, FLOOR = -50;
@@ -91,4 +90,5 @@ $('play').onclick = () => P.on ? P.stop() : P.start();
 window.addEventListener('message', e => { if (e.data === 'slide:stop') P.stop(); });
 window.addEventListener('pagehide', () => P.stop());
 $('t').oninput = draw; draw(); P.label();
-</script></body></html>
+</script><script src="_demo.js"></script>
+</body></html>

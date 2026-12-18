@@ -351,7 +351,7 @@ C_{\text{acc}}[n, m] = \underbrace{C[n, m]}_{\text{cost here}} + \min\big(\under
 </section>
 <section id="dtw-cell-by-cell" class="slide level2">
 <h2>DTW, cell by cell</h2>
-<iframe class="demo" src="../../demos/dtw.html" style="height:430px">
+<iframe class="demo" src="../../demos/dtw.html">
 </iframe>
 </section>
 <section id="the-path-on-the-piano" class="slide level2">
@@ -403,7 +403,7 @@ C_{\text{acc}}[n, m] = \underbrace{C[n, m]}_{\text{cost here}} + \min\big(\under
 </section>
 <section id="hear-each-component" class="slide level2">
 <h2>Hear each component</h2>
-<iframe class="demo" src="../../demos/nmf-components.html" style="height:465px">
+<iframe class="demo" src="../../demos/nmf-components.html">
 </iframe>
 </section>
 <section id="nmf-separates-sources" class="slide level2">
@@ -964,16 +964,12 @@ Vincent, Emmanuel, Rémi Gribonval, and Cédric Févotte. 2006. <span>“Perform
 
 
 <script>
-(function () {
-  function hide(f) {
-    try { f.contentDocument.querySelectorAll('.try').forEach(function (e) { e.style.display = 'none'; }); }
-    catch (e) { /* cross-origin: leave it */ }
-  }
-  document.querySelectorAll('.reveal iframe').forEach(function (f) {
-    f.addEventListener('load', function () { hide(f); });
-    hide(f);
+window.addEventListener('message', function (e) {
+  if (!e.data || typeof e.data.demoHeight !== 'number') return;
+  document.querySelectorAll('iframe.demo').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = e.data.demoHeight + 'px';
   });
-})();
+});
 </script>
 
 <script>
